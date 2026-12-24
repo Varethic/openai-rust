@@ -1,0 +1,12 @@
+# Security
+
+This is a new independent SDK, not a production readiness or full API parity claim.
+
+- HTTPS uses reqwest with rustls and platform certificate verification. HTTP is accepted only for explicit loopback base URLs for local fixtures.
+- Redirect following and ambient proxy detection are disabled. The caller must deliberately select a custom base URL before a credential can be sent there.
+- API key header values are marked sensitive; configuration, client, raw response and API error summaries avoid printing credential or body contents. Explicit response data access can contain sensitive provider data.
+- A default retry budget applies only to read methods. Retrying mutations requires an explicit stable idempotency key. Retries do not replay a successful open stream or a failed body read.
+- Bounded response, upload, download and SSE event sizes protect local memory; per-call size limits can only narrow configured budgets. Explicit deadlines bound transport attempts. Multipart filenames must be safe basenames; file input uses explicit caller-owned bytes, with no implicit filesystem read or write.
+- Use fake keys/fixtures for tests, never commit `.env`, and independently evaluate the SDK and dependencies before deployment.
+
+Do not submit credentials, private payloads, or exploit details in a public issue. If repository private vulnerability reporting is available, use it for sensitive reports; otherwise use the project maintainer's established private contact channel. Report non-sensitive defects with sanitized examples.

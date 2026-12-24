@@ -1,0 +1,93 @@
+# openai-rust
+
+An independent, asynchronous OpenAI-compatible SDK written in Rust. It is not an official OpenAI library, and it is not affiliated with or endorsed by OpenAI. Its reference is [openai-python at commit 3e432ed070623e8b2ea7e131d06b297ca0d36b73](https://github.com/openai/openai-python/tree/3e432ed070623e8b2ea7e131d06b297ca0d36b73).
+
+## Current scope
+
+Version 0.2.0 extends the foundational implementation, **not complete Python SDK parity**.
+
+- Models: list, retrieve, delete.
+- Responses: create, retrieve, delete, cancel, compact, list input items, count input tokens; create and retrieve SSE.
+- Chat Completions: create, retrieve, update, list, delete, list stored messages; create SSE.
+- Embeddings and Moderations: create with typed text/token and multimodal inputs; default embedding base64-to-f32 normalization, explicit encoding preservation, and raw JSON access.
+- Files: create, retrieve, list, delete, content, binary stream, legacy text content and bounded processing poll.
+- Uploads: create, cancel, complete, parts.create and sequential in-memory chunked upload with explicit stage/partial progress reporting.
+- Batches: create, retrieve, list, cancel.
+- Async authenticated HTTPS transport using reqwest and rustls, explicit config, bounded response bodies, typed errors with raw diagnostic bytes, explicit request options, cursor safeguards, bounded futures, guarded multipart and owned binary streams.
+- Typed common requests and responses, sender-side missing/null/value distinction, selected dynamic extension values, and raw response access.
+
+## Use from another Rust crate
+
+The crate is currently intended for local development. It has not been published to crates.io.
+
+```toml
+[dependencies]
+openai = { package = "openai-rust", path = "../openai-rust" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+```
+
+```rust,no_run
+use openai::{Client, Config, Error};
+use openai::Responses::ResponseCreateRequest;
+
+#[tokio::main]
+async fn main() -> Result<(), Error> {
+    let client = Client::New(Config::FromEnvironment()?)?;
+    let request = ResponseCreateRequest::New("gpt-4o-mini", "Hello");
+    let response = client.Responses().Create(&request).await?;
+    let _ = response;
+    Ok(())
+}
+```
+
+Set the API key explicitly through `Config::New` or `OPENAI_API_KEY` in the application's environment. `Config::FromEnvironment` also reads `OPENAI_BASE_URL`, `OPENAI_ORG_ID`, and `OPENAI_PROJECT_ID`. It never reads a dotenv file. Do not commit secrets.
+
+```rust,no_run
+use openai::{Client, Error};
+use openai::Responses::{ResponseCreateRequest, ResponseStreamEvent};
+
+#[tokio::main]
+async fn main() -> Result<(), Error> {
+    let client = Client::FromEnvironment()?;
+    let request = ResponseCreateRequest::New("gpt-4o-mini", "Hello");
+    let mut stream = client.Responses().CreateStream(&request).await?;
+    while let Some(event) = stream.NextJson::<ResponseStreamEvent>().await? {
+        let _ = event;
+    }
+    Ok(())
+}
+```
+
+The stream owns its HTTP response. Use `Next` for raw SSE data and metadata, `NextJson` for typed JSON events, and `Close` to stop reading. Dropping the stream releases the local body; this is not a guarantee of server-side cancellation.
+
+For embeddings, omitted encoding requests base64 from the provider and normalizes encoded little-endian float32 vectors into numbers. Explicit encoding keeps the wire representation, and the raw response is separately available.
+
+```rust,no_run
+use openai::{Client, Error};
+use openai::Embeddings::EmbeddingCreateRequest;
+
+#[tokio::main]
+async fn main() -> Result<(), Error> {
+    let client = Client::FromEnvironment()?;
+    let request = EmbeddingCreateRequest::New("text-embedding-3-small", "Hello");
+    let result = client.Embeddings().Create(&request).await?;
+    for item in result.data {
+        let _ = item.embedding.ToFloats()?;
+    }
+    Ok(())
+}
+```
+
+File uploads and parts accept caller-owned bytes, never open arbitrary paths. Download APIs return bounded raw bytes or an owned binary stream; callers may explicitly write chunks to a destination they control. Upload mutation retries are not automatic by default. Partial chunked workflows report their confirmed progress, do not silently cancel/replay, and require caller reconciliation.
+
+## Verification
+
+Run the local, fixture-based suite without sending model requests:
+
+```powershell
+cargo fmt --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+```
+
+Cargo can use `--locked --offline` once the locked dependency packages have been cached. Development uses the installed stable Windows MSVC Rust toolchain and locked crates. The scope is tested with native offline loopback mocks; a live provider/TLS handshake is not asserted. See [architecture](docs/Architecture.md), [coverage and limitations](docs/Parity.md), and [security](SECURITY.md).

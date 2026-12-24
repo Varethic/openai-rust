@@ -1,0 +1,773 @@
+use crate::ConfigModule::CheckedHeader;
+use crate::{ApiError, BinaryStream, Config, Error, MultipartBody, SseStream, TransportKind};
+use reqwest::{
+    Method, Response, Url,
+    header::{HeaderMap, HeaderName, HeaderValue},
+};
+use serde::de::DeserializeOwned;
+use serde_json::Value;
+use std::{
+    fmt,
+    time::{Duration, SystemTime},
+};
+use tokio::time::Instant;
+
+#[derive(Clone, Default)]
+pub struct RequestOptions {
+    headers: HeaderMap,
+    timeout: Option<Duration>,
+    maxRetries: Option<u32>,
+    idempotencyKey: Option<HeaderValue>,
+    maxResponseBytes: Option<usize>,
+    maxUploadBytes: Option<usize>,
+    maxDownloadBytes: Option<usize>,
+    maxStreamEventBytes: Option<usize>,
+}
+
+impl fmt::Debug for RequestOptions {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        out.debug_struct("RequestOptions")
+            .field("headerCount", &self.headers.len())
+            .field("timeout", &self.timeout)
+            .field("maxRetries", &self.maxRetries)
+            .field("hasIdempotencyKey", &self.idempotencyKey.is_some())
+            .finish()
+    }
+}
+
+impl RequestOptions {
+    pub fn New() -> Self {
+        Self::default()
+    }
+
+    pub fn WithHeader(mut self, name: &str, value: &str) -> Result<Self, Error> {
+        let name = HeaderName::from_bytes(name.as_bytes())
+            .map_err(|_| Error::InvalidRequest("Invalid header name".into()))?;
+        if matches!(
+            name.as_str(),
+            "authorization"
+                | "proxy-authorization"
+                | "cookie"
+                | "set-cookie"
+                | "host"
+                | "content-length"
+                | "transfer-encoding"
+                | "connection"
+                | "upgrade"
+                | "te"
+                | "trailer"
+                | "expect"
+                | "content-type"
+                | "accept"
+                | "idempotency-key"
+                | "openai-organization"
+                | "openai-project"
+                | "user-agent"
+                | "x-stainless-lang"
+                | "x-stainless-package-version"
+        ) {
+            return Err(Error::InvalidRequest("Reserved request header".into()));
+        }
+        let mut value = CheckedHeader(value, "header value")?;
+        value.set_sensitive(true);
+        self.headers.insert(name, value);
+        Ok(self)
+    }
+
+    pub fn WithTimeout(mut self, timeout: Duration) -> Result<Self, Error> {
+        if timeout.is_zero() || timeout > Duration::from_secs(86400) {
+            return Err(Error::InvalidRequest("Invalid per-request timeout".into()));
+        }
+        self.timeout = Some(timeout);
+        Ok(self)
+    }
+
+    pub fn WithMaxRetries(mut self, count: u32) -> Result<Self, Error> {
+        if count > 10 {
+            return Err(Error::InvalidRequest(
+                "Retry count must not exceed 10".into(),
+            ));
+        }
+        self.maxRetries = Some(count);
+        Ok(self)
+    }
+
+    pub fn WithMaxResponseBytes(mut self, limit: usize) -> Result<Self, Error> {
+        if limit == 0 || limit > 128 * 1024 * 1024 {
+            return Err(Error::InvalidRequest(
+                "Invalid per-call response byte limit".into(),
+            ));
+        }
+        self.maxResponseBytes = Some(limit);
+        Ok(self)
+    }
+
+    pub fn WithMaxUploadBytes(mut self, limit: usize) -> Result<Self, Error> {
+        if limit == 0 || limit > 128 * 1024 * 1024 {
+            return Err(Error::InvalidRequest(
+                "Invalid per-call upload byte limit".into(),
+            ));
+        }
+        self.maxUploadBytes = Some(limit);
+        Ok(self)
+    }
+
+    pub fn WithMaxDownloadBytes(mut self, limit: usize) -> Result<Self, Error> {
+        if limit == 0 || limit > 2 * 1024 * 1024 * 1024usize {
+            return Err(Error::InvalidRequest(
+                "Invalid per-call download byte limit".into(),
+            ));
+        }
+        self.maxDownloadBytes = Some(limit);
+        Ok(self)
+    }
+
+    pub fn WithMaxStreamEventBytes(mut self, limit: usize) -> Result<Self, Error> {
+        if limit == 0 || limit > 32 * 1024 * 1024 {
+            return Err(Error::InvalidRequest(
+                "Invalid per-call SSE event byte limit".into(),
+            ));
+        }
+        self.maxStreamEventBytes = Some(limit);
+        Ok(self)
+    }
+
+    fn ResponseLimit(&self, config: &Config) -> usize {
+        self.maxResponseBytes
+            .unwrap_or(config.maxResponseBytes)
+            .min(config.maxResponseBytes)
+    }
+
+    fn UploadLimit(&self, config: &Config) -> usize {
+        self.maxUploadBytes
+            .unwrap_or(config.maxUploadBytes)
+            .min(config.maxUploadBytes)
+    }
+
+    fn DownloadLimit(&self, config: &Config) -> usize {
+        self.maxDownloadBytes
+            .unwrap_or(config.maxDownloadBytes)
+            .min(config.maxDownloadBytes)
+    }
+
+    fn EventLimit(&self, config: &Config) -> usize {
+        self.maxStreamEventBytes
+            .unwrap_or(config.maxStreamEventBytes)
+            .min(config.maxStreamEventBytes)
+    }
+
+    // A stable caller-supplied key explicitly enables retrying mutations.
+    pub fn WithIdempotencyKey(mut self, key: &str) -> Result<Self, Error> {
+        let mut value = CheckedHeader(key, "idempotency key")?;
+        value.set_sensitive(true);
+        self.idempotencyKey = Some(value);
+        Ok(self)
+    }
+}
+
+pub struct RawResponse {
+    pub status: reqwest::StatusCode,
+    headers: HeaderMap,
+    body: Vec<u8>,
+}
+
+impl fmt::Debug for RawResponse {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        out.debug_struct("RawResponse")
+            .field("status", &self.status)
+            .field("bodyBytes", &self.body.len())
+            .finish_non_exhaustive()
+    }
+}
+
+impl RawResponse {
+    pub fn Body(&self) -> &[u8] {
+        &self.body
+    }
+    pub fn Headers(&self) -> &HeaderMap {
+        &self.headers
+    }
+    pub fn RequestId(&self) -> Option<String> {
+        RequestId(&self.headers)
+    }
+
+    pub fn Parse<T: DeserializeOwned>(&self) -> Result<T, Error> {
+        let input = if self.body.is_empty() {
+            b"null" as &[u8]
+        } else {
+            &self.body
+        };
+        serde_json::from_slice(input).map_err(|error| Error::FromJson(error, self.RequestId()))
+    }
+}
+
+pub(crate) fn RequestId(headers: &HeaderMap) -> Option<String> {
+    headers
+        .get("x-request-id")
+        .and_then(|value| value.to_str().ok())
+        .map(str::to_owned)
+}
+
+pub(crate) fn EncodeSegment(value: &str) -> Result<String, Error> {
+    if value.is_empty()
+        || value.trim() != value
+        || value == "."
+        || value == ".."
+        || value.contains('\\')
+        || value.chars().any(char::is_control)
+    {
+        return Err(Error::InvalidRequest("Invalid endpoint identifier".into()));
+    }
+    let mut encoded = String::with_capacity(value.len());
+    const Hex: &[u8; 16] = b"0123456789ABCDEF";
+    for byte in value.bytes() {
+        if byte.is_ascii_alphanumeric() || b"-._~".contains(&byte) {
+            encoded.push(char::from(byte));
+        } else {
+            encoded.push('%');
+            encoded.push(char::from(Hex[(byte >> 4) as usize]));
+            encoded.push(char::from(Hex[(byte & 15) as usize]));
+        }
+    }
+    Ok(encoded)
+}
+
+fn BuildUrl(base: &Url, path: &str, query: &[(&str, &str)]) -> Result<Url, Error> {
+    if path.is_empty()
+        || path.starts_with('/')
+        || path.contains(['?', '#', '\\'])
+        || path.chars().any(char::is_control)
+        || path.split('/').any(|part| part.is_empty())
+        || path.contains(':')
+    {
+        return Err(Error::InvalidRequest(
+            "Endpoint must be a relative path".into(),
+        ));
+    }
+    for part in path.split('/') {
+        let dotDecoded = part.to_ascii_lowercase().replace("%2e", ".");
+        if dotDecoded == "." || dotDecoded == ".." {
+            return Err(Error::InvalidRequest(
+                "Endpoint contains a traversal segment".into(),
+            ));
+        }
+        let bytes = part.as_bytes();
+        let mut index = 0;
+        while index < bytes.len() {
+            if bytes[index] == b'%' {
+                if index + 2 >= bytes.len()
+                    || !bytes[index + 1].is_ascii_hexdigit()
+                    || !bytes[index + 2].is_ascii_hexdigit()
+                {
+                    return Err(Error::InvalidRequest("Malformed endpoint escape".into()));
+                }
+                index += 3;
+            } else {
+                index += 1;
+            }
+        }
+    }
+    let url = base
+        .join(path)
+        .map_err(|_| Error::InvalidRequest("Invalid endpoint path".into()))?;
+    if url.origin() != base.origin()
+        || !url.path().starts_with(base.path())
+        || url.path() == base.path()
+        || url.query().is_some()
+        || url.fragment().is_some()
+    {
+        return Err(Error::InvalidRequest(
+            "Endpoint escapes the configured base URL".into(),
+        ));
+    }
+    let mut url = url;
+    {
+        let mut pairs = url.query_pairs_mut();
+        for (name, value) in query {
+            if name.is_empty()
+                || name.chars().any(char::is_control)
+                || value.chars().any(char::is_control)
+            {
+                return Err(Error::InvalidRequest("Invalid query parameter".into()));
+            }
+            pairs.append_pair(name, value);
+        }
+    }
+    if query.is_empty() {
+        url.set_query(None);
+    }
+    Ok(url)
+}
+
+fn RetryableStatus(status: reqwest::StatusCode, headers: &HeaderMap) -> bool {
+    if let Some(hint) = headers
+        .get("x-should-retry")
+        .and_then(|value| value.to_str().ok())
+    {
+        if hint.eq_ignore_ascii_case("false") {
+            return false;
+        }
+        if hint.eq_ignore_ascii_case("true") {
+            return true;
+        }
+    }
+    matches!(status.as_u16(), 408 | 409 | 429 | 500..=599)
+}
+
+fn RetryDelay(headers: Option<&HeaderMap>, attempt: u32) -> Duration {
+    if let Some(headers) = headers {
+        let millis = headers
+            .get("retry-after-ms")
+            .and_then(|h| h.to_str().ok())
+            .and_then(|s| s.parse::<f64>().ok())
+            .filter(|number| number.is_finite() && *number >= 0.0 && *number <= 60_000.0);
+        if let Some(number) = millis {
+            return Duration::from_secs_f64(number / 1000.0);
+        }
+        if let Some(text) = headers
+            .get("retry-after")
+            .and_then(|value| value.to_str().ok())
+        {
+            if let Ok(number) = text.parse::<f64>()
+                && number.is_finite()
+                && (0.0..=60.0).contains(&number)
+            {
+                return Duration::from_secs_f64(number);
+            }
+            if let Ok(date) = httpdate::parse_http_date(text) {
+                let duration = date.duration_since(SystemTime::now()).unwrap_or_default();
+                if duration <= Duration::from_secs(60) {
+                    return duration;
+                }
+            }
+        }
+    }
+    Duration::from_millis((500u64 << attempt.min(4)).min(8_000))
+}
+
+async fn ReadBounded(mut response: Response, limit: usize) -> Result<RawResponse, Error> {
+    let status = response.status();
+    let headers = response.headers().clone();
+    if response
+        .content_length()
+        .is_some_and(|length| length > limit as u64)
+    {
+        return Err(Error::ResponseTooLarge { limit, status });
+    }
+    let mut body = Vec::new();
+    while let Some(chunk) = response.chunk().await.map_err(Error::FromTransport)? {
+        if chunk.len() > limit.saturating_sub(body.len()) {
+            return Err(Error::ResponseTooLarge { limit, status });
+        }
+        body.extend_from_slice(&chunk);
+    }
+    Ok(RawResponse {
+        status,
+        headers,
+        body,
+    })
+}
+
+#[derive(Clone, Copy)]
+enum WireBody<'a> {
+    Json(Option<&'a Value>),
+    Multipart(&'a MultipartBody),
+}
+
+#[derive(Clone)]
+pub struct Client {
+    config: Config,
+    transport: reqwest::Client,
+}
+
+impl fmt::Debug for Client {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        out.debug_struct("Client")
+            .field("config", &self.config)
+            .finish_non_exhaustive()
+    }
+}
+
+impl Client {
+    pub fn New(config: Config) -> Result<Self, Error> {
+        let transport = reqwest::Client::builder()
+            .redirect(reqwest::redirect::Policy::none())
+            .retry(reqwest::retry::never())
+            .no_proxy()
+            .connect_timeout(Duration::from_secs(10).min(config.timeout))
+            .build()
+            .map_err(Error::FromTransport)?;
+        Ok(Self { config, transport })
+    }
+
+    pub fn FromEnvironment() -> Result<Self, Error> {
+        Self::New(Config::FromEnvironment()?)
+    }
+
+    pub fn BaseUrl(&self) -> &Url {
+        self.config.BaseUrl()
+    }
+
+    pub fn MaxUploadBytes(&self) -> usize {
+        self.config.maxUploadBytes
+    }
+
+    async fn Send(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: WireBody<'_>,
+        options: &RequestOptions,
+        accept: &'static str,
+    ) -> Result<Response, Error> {
+        let url = BuildUrl(&self.config.baseUrl, path, query)?;
+        let timeout = options.timeout.unwrap_or(self.config.timeout);
+        let deadline = Instant::now() + timeout;
+        let safeToRetry = matches!(method, Method::GET | Method::HEAD | Method::OPTIONS)
+            || options.idempotencyKey.is_some();
+        let retries = if safeToRetry {
+            options.maxRetries.unwrap_or(self.config.maxRetries)
+        } else {
+            0
+        };
+        let mut authorization = b"Bearer ".to_vec();
+        authorization.extend_from_slice(self.config.apiKey.as_bytes());
+        let mut authorization = HeaderValue::from_bytes(&authorization)
+            .map_err(|_| Error::InvalidRequest("Invalid authorization".into()))?;
+        authorization.set_sensitive(true);
+        let json = match body {
+            WireBody::Json(value) => value.map(serde_json::to_vec).transpose()?,
+            WireBody::Multipart(form) => {
+                form.Validate(options.UploadLimit(&self.config))?;
+                None
+            }
+        };
+        let mut attempt = 0;
+        loop {
+            let remaining = deadline.saturating_duration_since(Instant::now());
+            if remaining.is_zero() {
+                return Err(Error::Transport(TransportKind::Timeout));
+            }
+            let mut request = self
+                .transport
+                .request(method.clone(), url.clone())
+                .timeout(remaining)
+                .header("Authorization", authorization.clone())
+                .header(
+                    "User-Agent",
+                    concat!("openai-rust/", env!("CARGO_PKG_VERSION")),
+                )
+                .header("X-Stainless-Lang", "rust")
+                .header("X-Stainless-Package-Version", env!("CARGO_PKG_VERSION"))
+                .header("Accept", accept)
+                .headers(options.headers.clone());
+            if let Some(value) = &self.config.organization {
+                request = request.header("OpenAI-Organization", value.clone());
+            }
+            if let Some(value) = &self.config.project {
+                request = request.header("OpenAI-Project", value.clone());
+            }
+            if let Some(value) = &options.idempotencyKey {
+                request = request.header("Idempotency-Key", value.clone());
+            }
+            if let Some(json) = &json {
+                request = request
+                    .header("Content-Type", "application/json")
+                    .body(json.clone());
+            }
+            if let WireBody::Multipart(form) = body {
+                request = request.multipart(form.BuildForm(options.UploadLimit(&self.config))?);
+            }
+            match request.send().await {
+                Ok(response) => {
+                    if response.status().is_success() {
+                        return Ok(response);
+                    }
+                    if attempt < retries && RetryableStatus(response.status(), response.headers()) {
+                        let delay = RetryDelay(Some(response.headers()), attempt);
+                        if delay < deadline.saturating_duration_since(Instant::now()) {
+                            drop(response);
+                            tokio::time::sleep(delay).await;
+                            attempt += 1;
+                            continue;
+                        }
+                    }
+                    let reply = ReadBounded(response, options.ResponseLimit(&self.config)).await?;
+                    return Err(Error::Api(Box::new(ApiError::New(
+                        reply.status,
+                        reply.RequestId(),
+                        reply.body,
+                    ))));
+                }
+                Err(cause) => {
+                    let error = Error::FromTransport(cause);
+                    if attempt < retries
+                        && matches!(
+                            error,
+                            Error::Transport(TransportKind::Connection | TransportKind::Timeout)
+                        )
+                    {
+                        let delay = RetryDelay(None, attempt);
+                        if delay < deadline.saturating_duration_since(Instant::now()) {
+                            tokio::time::sleep(delay).await;
+                            attempt += 1;
+                            continue;
+                        }
+                    }
+                    return Err(error);
+                }
+            }
+        }
+    }
+
+    pub async fn RequestRaw(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+    ) -> Result<RawResponse, Error> {
+        self.RequestRawWithOptions(method, path, query, body, &RequestOptions::default())
+            .await
+    }
+
+    pub async fn RequestRawWithOptions(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+        options: &RequestOptions,
+    ) -> Result<RawResponse, Error> {
+        let response = self
+            .Send(
+                method,
+                path,
+                query,
+                WireBody::Json(body),
+                options,
+                "application/json",
+            )
+            .await?;
+        ReadBounded(response, options.ResponseLimit(&self.config)).await
+    }
+
+    pub async fn Request<T: DeserializeOwned>(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+    ) -> Result<T, Error> {
+        self.RequestRaw(method, path, query, body).await?.Parse()
+    }
+
+    pub async fn RequestWithOptions<T: DeserializeOwned>(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+        options: &RequestOptions,
+    ) -> Result<T, Error> {
+        self.RequestRawWithOptions(method, path, query, body, options)
+            .await?
+            .Parse()
+    }
+
+    pub async fn Open(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+    ) -> Result<SseStream, Error> {
+        self.OpenWithOptions(method, path, query, body, &RequestOptions::default())
+            .await
+    }
+
+    pub async fn OpenWithOptions(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+        options: &RequestOptions,
+    ) -> Result<SseStream, Error> {
+        let response = self
+            .Send(
+                method,
+                path,
+                query,
+                WireBody::Json(body),
+                options,
+                "text/event-stream",
+            )
+            .await?;
+        SseStream::New(response, options.EventLimit(&self.config))
+    }
+
+    pub async fn RequestMultipartRaw(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: &MultipartBody,
+    ) -> Result<RawResponse, Error> {
+        self.RequestMultipartRawWithOptions(method, path, query, body, &RequestOptions::default())
+            .await
+    }
+
+    pub async fn RequestMultipartRawWithOptions(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: &MultipartBody,
+        options: &RequestOptions,
+    ) -> Result<RawResponse, Error> {
+        let response = self
+            .Send(
+                method,
+                path,
+                query,
+                WireBody::Multipart(body),
+                options,
+                "application/json",
+            )
+            .await?;
+        ReadBounded(response, options.ResponseLimit(&self.config)).await
+    }
+
+    pub async fn RequestMultipart<T: DeserializeOwned>(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: &MultipartBody,
+    ) -> Result<T, Error> {
+        self.RequestMultipartRaw(method, path, query, body)
+            .await?
+            .Parse()
+    }
+
+    pub async fn RequestMultipartWithOptions<T: DeserializeOwned>(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: &MultipartBody,
+        options: &RequestOptions,
+    ) -> Result<T, Error> {
+        self.RequestMultipartRawWithOptions(method, path, query, body, options)
+            .await?
+            .Parse()
+    }
+
+    pub async fn RequestBinary(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+    ) -> Result<RawResponse, Error> {
+        self.RequestBinaryWithOptions(method, path, query, body, &RequestOptions::default())
+            .await
+    }
+
+    pub async fn RequestBinaryWithOptions(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+        options: &RequestOptions,
+    ) -> Result<RawResponse, Error> {
+        let response = self
+            .Send(
+                method,
+                path,
+                query,
+                WireBody::Json(body),
+                options,
+                "application/binary",
+            )
+            .await?;
+        ReadBounded(response, options.ResponseLimit(&self.config)).await
+    }
+
+    pub async fn OpenBinary(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+    ) -> Result<BinaryStream, Error> {
+        self.OpenBinaryWithOptions(method, path, query, body, &RequestOptions::default())
+            .await
+    }
+
+    pub async fn OpenBinaryWithOptions(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+        options: &RequestOptions,
+    ) -> Result<BinaryStream, Error> {
+        let response = self
+            .Send(
+                method,
+                path,
+                query,
+                WireBody::Json(body),
+                options,
+                "application/binary",
+            )
+            .await?;
+        BinaryStream::New(response, options.DownloadLimit(&self.config))
+    }
+}
+
+#[cfg(test)]
+mod Tests {
+    use super::*;
+
+    #[test]
+    fn RelativeEndpointAndPercentEncoding() {
+        let base = Config::New("fixture")
+            .unwrap()
+            .WithBaseUrl("https://example.test/v1")
+            .unwrap();
+        let segment = EncodeSegment("a/b +%").unwrap();
+        assert_eq!(segment, "a%2Fb%20%2B%25");
+        let url = BuildUrl(
+            base.BaseUrl(),
+            &format!("models/{segment}"),
+            &[("include[]", "a b"), ("include[]", "x")],
+        )
+        .unwrap();
+        assert_eq!(url.path(), "/v1/models/a%2Fb%20%2B%25");
+        assert_eq!(
+            url.query_pairs().collect::<Vec<_>>(),
+            vec![
+                ("include[]".into(), "a b".into()),
+                ("include[]".into(), "x".into())
+            ]
+        );
+        for path in [
+            "../x",
+            "/x",
+            "//evil.test/x",
+            "https://evil.test/",
+            "%2e%2e/x",
+            "models/../x",
+            "models/%2e%2e/x",
+            "models/%zz",
+            "models?x=1",
+        ] {
+            assert!(BuildUrl(base.BaseUrl(), path, &[]).is_err(), "{path}");
+        }
+    }
+}
