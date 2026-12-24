@@ -1,6 +1,18 @@
 {
   "helpers": [
     {
+      "limitations": "Raw native SSE; no managed parsed completion stream lifecycle.",
+      "method": "CreateStream",
+      "resource": "ChatCompletionsResource",
+      "rustFile": "src/Chat.rs",
+      "status": "partial",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ChatStreamTypedChunksAndDone"
+      ],
+      "upstream": "client.chat.completions.stream"
+    },
+    {
       "limitations": "Bounded typed polling; whole Python helper semantics not audited.",
       "method": "WaitForProcessing",
       "resource": "FilesResource",
@@ -11,6 +23,18 @@
         "FilesProcessingPollTerminalAndBounded"
       ],
       "upstream": "client.files.wait_for_processing"
+    },
+    {
+      "limitations": "Raw native SSE, no managed parsed response stream lifecycle.",
+      "method": "CreateStream",
+      "resource": "ResponsesResource",
+      "rustFile": "src/Responses.rs",
+      "status": "partial",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ResponsesCreateAndResumeStream"
+      ],
+      "upstream": "client.responses.stream"
     },
     {
       "limitations": "Explicit caller-owned bytes, bounded ordered workflow; no Python path/file-object semantics.",
@@ -26,32 +50,36 @@
       "upstream": "client.uploads.upload_file_chunked"
     },
     {
-      "limitations": "Raw native SSE; no managed parsed completion stream lifecycle.",
-      "method": "CreateStream",
-      "resource": "ChatCompletionsResource",
-      "rustFile": "src/Chat.rs",
+      "limitations": "Authenticated typed 33 known event variants and raw verified escape hatch, without Python permissive Pydantic construction/runtime semantics.",
+      "method": "Unwrap",
+      "resource": "GenWebhooksResource",
+      "rustFile": "src/Webhook.rs",
       "status": "partial",
-      "testFile": "tests/ResourceTests.rs",
+      "testFile": "tests/WebhookTests.rs",
       "tests": [
-        "ChatStreamTypedChunksAndDone"
+        "VerifiedEnvelopeAndUnknownRawDecode"
       ],
-      "upstream": "client.chat.completions.stream"
+      "upstream": "client.webhooks.unwrap"
     },
     {
-      "limitations": "Raw native SSE, no managed parsed response stream lifecycle.",
-      "method": "CreateStream",
-      "resource": "ResponsesResource",
-      "rustFile": "src/Responses.rs",
+      "limitations": "Native typed verification, exact original bytes/timestamp, raw/prefixed secret, constant-time comparison, bounded inputs; strict secret encoding and duplicate header rejection, Python exception metadata/comparison short-circuit not replicated.",
+      "method": "VerifySignature",
+      "resource": "GenWebhooksResource",
+      "rustFile": "src/Webhook.rs",
       "status": "partial",
-      "testFile": "tests/ResourceTests.rs",
+      "testFile": "tests/WebhookTests.rs",
       "tests": [
-        "ResponsesCreateAndResumeStream"
+        "SignatureFormsAndSecretEncodings",
+        "ReplayWindowAndOriginalTimestampText",
+        "RequiredHeaderOrderAndInvalidTimestamp",
+        "SecretPrecedenceInvalidUtf8AndErrorRedaction",
+        "BigUtf8AndMultipleCandidateComparison"
       ],
-      "upstream": "client.responses.stream"
+      "upstream": "client.webhooks.verify_signature"
     }
   ],
   "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
-  "release": "0.7.0",
+  "release": "0.8.0",
   "routes": [
     {
       "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",

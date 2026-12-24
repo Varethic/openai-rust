@@ -6,6 +6,7 @@ use std::{fmt, time::Duration};
 pub struct Config {
     pub(crate) apiKey: Option<HeaderValue>,
     pub(crate) adminKey: Option<HeaderValue>,
+    pub(crate) webhookVerifier: Option<std::sync::Arc<crate::Webhook::WebhookVerifier>>,
     pub(crate) baseUrl: Url,
     pub(crate) organization: Option<HeaderValue>,
     pub(crate) project: Option<HeaderValue>,
@@ -22,6 +23,7 @@ impl fmt::Debug for Config {
         out.debug_struct("Config")
             .field("apiKey", &"[redacted]")
             .field("adminKey", &"[redacted]")
+            .field("hasWebhookVerifier", &self.webhookVerifier.is_some())
             .field("baseUrl", &self.baseUrl.origin().ascii_serialization())
             .field("timeout", &self.timeout)
             .field("maxRetries", &self.maxRetries)
@@ -106,6 +108,13 @@ impl Config {
         Ok(self)
     }
 
+    pub fn WithWebhookSecret(mut self, secret: &str) -> Result<Self, Error> {
+        let verifier = crate::Webhook::WebhookVerifier::New(secret)
+            .map_err(|_| Error::InvalidRequest("Invalid webhook secret".into()))?;
+        self.webhookVerifier = Some(std::sync::Arc::new(verifier));
+        Ok(self)
+    }
+
     fn WithCredentials(
         apiKey: Option<HeaderValue>,
         adminKey: Option<HeaderValue>,
@@ -118,6 +127,7 @@ impl Config {
         Ok(Self {
             apiKey,
             adminKey,
+            webhookVerifier: None,
             baseUrl: ParseBaseUrl("https://api.openai.com/v1")?,
             organization: None,
             project: None,
@@ -152,6 +162,7 @@ impl Config {
             ),
             ("OPENAI_ORG_ID", Self::WithOrganization),
             ("OPENAI_PROJECT_ID", Self::WithProject),
+            ("OPENAI_WEBHOOK_SECRET", Self::WithWebhookSecret),
         ] {
             match std::env::var(name) {
                 Ok(value) => config = apply(config, &value)?,

@@ -2,30 +2,56 @@
   "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
   "rows": [
     {
-      "evidence": "Same pinned response ID, include item, include_obfuscation=true and starting_after=0. Native GET exact repeated-array query, synthetic typed completion or explicitly closed owned SSE response. Prior repeated include values also exercised natively.",
+      "evidence": "Exact empty session_id through prepared raw-response preflight and actual awaited Retrieve entrypoint, with the full pinned field-qualified error diagnostic and no dispatch.",
       "fixtures": [
         {
-          "file": "tests/ResourceTests.rs",
-          "test": "PinnedResponseRetrieveIncludeRepeatedAndStreamMode"
+          "file": "tests/IndexedSupport/ExtraChecks.rs",
+          "test": "EmptyPathDiagnosticIsSourceQualifiedAndBeforeDispatch"
         }
       ],
-      "limitations": "Native checks exact route/portable parameters on a local fixture, not every Python fixture backend or Pydantic assertion. Nonstream default omits explicit stream=false; raw stream close is native ownership, not Python response identity.",
-      "status": "partial",
-      "transport": "native-windows-loopback",
-      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_method_retrieve_with_all_params_overload_1"
+      "limitations": "Native typed InvalidRequest replaces Python ValueError; backend/loose/strict modes cannot affect validation before HTTP and are not emulated.",
+      "status": "verified-alternate",
+      "transport": "native-windows-preflight-no-network",
+      "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestAsyncSessions::test_path_params_retrieve"
     },
     {
-      "evidence": "Same pinned response ID, include item, include_obfuscation=true and starting_after=0. Native GET exact repeated-array query, synthetic typed completion or explicitly closed owned SSE response. Prior repeated include values also exercised natively.",
+      "evidence": "Exact empty session_id through prepared raw-response preflight and actual awaited Retrieve entrypoint, with the full pinned field-qualified error diagnostic and no dispatch.",
+      "fixtures": [
+        {
+          "file": "tests/IndexedSupport/ExtraChecks.rs",
+          "test": "EmptyPathDiagnosticIsSourceQualifiedAndBeforeDispatch"
+        }
+      ],
+      "limitations": "Native typed InvalidRequest replaces Python ValueError; backend/loose/strict modes cannot affect validation before HTTP and are not emulated.",
+      "status": "verified-alternate",
+      "transport": "native-windows-preflight-no-network",
+      "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestSessions::test_path_params_retrieve"
+    },
+    {
+      "evidence": "Same pinned response ID, after, include, explicit zero limit and ascending order; native GET exact decoded query and typed page populated by independent local mock.",
       "fixtures": [
         {
           "file": "tests/ResourceTests.rs",
-          "test": "PinnedResponseRetrieveIncludeRepeatedAndStreamMode"
+          "test": "PinnedResponseInputItemsExplicitZeroAndInclude"
         }
       ],
-      "limitations": "Native checks exact route/portable parameters on a local fixture, not every Python fixture backend or Pydantic assertion. Nonstream default omits explicit stream=false; raw stream close is native ownership, not Python response identity.",
+      "limitations": "No exact Python sync/async backend or all parametrize/runtime class identity; fixture page is native synthetic wire model.",
       "status": "partial",
       "transport": "native-windows-loopback",
-      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_method_retrieve_with_all_params_overload_2"
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestAsyncInputItems::test_method_list_with_all_params"
+    },
+    {
+      "evidence": "Same pinned response ID, after, include, explicit zero limit and ascending order; native GET exact decoded query and typed page populated by independent local mock.",
+      "fixtures": [
+        {
+          "file": "tests/ResourceTests.rs",
+          "test": "PinnedResponseInputItemsExplicitZeroAndInclude"
+        }
+      ],
+      "limitations": "No exact Python sync/async backend or all parametrize/runtime class identity; fixture page is native synthetic wire model.",
+      "status": "partial",
+      "transport": "native-windows-loopback",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestInputItems::test_method_list_with_all_params"
     },
     {
       "evidence": "Same pinned response ID, include item, include_obfuscation=true and starting_after=0. Native GET exact repeated-array query, synthetic typed completion or explicitly closed owned SSE response. Prior repeated include values also exercised natively.",
@@ -54,56 +80,212 @@
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_method_retrieve_with_all_params_overload_2"
     },
     {
-      "evidence": "Same pinned response ID, after, include, explicit zero limit and ascending order; native GET exact decoded query and typed page populated by independent local mock.",
+      "evidence": "Same pinned response ID, include item, include_obfuscation=true and starting_after=0. Native GET exact repeated-array query, synthetic typed completion or explicitly closed owned SSE response. Prior repeated include values also exercised natively.",
       "fixtures": [
         {
           "file": "tests/ResourceTests.rs",
-          "test": "PinnedResponseInputItemsExplicitZeroAndInclude"
+          "test": "PinnedResponseRetrieveIncludeRepeatedAndStreamMode"
         }
       ],
-      "limitations": "No exact Python sync/async backend or all parametrize/runtime class identity; fixture page is native synthetic wire model.",
+      "limitations": "Native checks exact route/portable parameters on a local fixture, not every Python fixture backend or Pydantic assertion. Nonstream default omits explicit stream=false; raw stream close is native ownership, not Python response identity.",
       "status": "partial",
       "transport": "native-windows-loopback",
-      "upstream": "tests/api_resources/responses/test_input_items.py::TestInputItems::test_method_list_with_all_params"
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_method_retrieve_with_all_params_overload_1"
     },
     {
-      "evidence": "Same pinned response ID, after, include, explicit zero limit and ascending order; native GET exact decoded query and typed page populated by independent local mock.",
+      "evidence": "Same pinned response ID, include item, include_obfuscation=true and starting_after=0. Native GET exact repeated-array query, synthetic typed completion or explicitly closed owned SSE response. Prior repeated include values also exercised natively.",
       "fixtures": [
         {
           "file": "tests/ResourceTests.rs",
-          "test": "PinnedResponseInputItemsExplicitZeroAndInclude"
+          "test": "PinnedResponseRetrieveIncludeRepeatedAndStreamMode"
         }
       ],
-      "limitations": "No exact Python sync/async backend or all parametrize/runtime class identity; fixture page is native synthetic wire model.",
+      "limitations": "Native checks exact route/portable parameters on a local fixture, not every Python fixture backend or Pydantic assertion. Nonstream default omits explicit stream=false; raw stream close is native ownership, not Python response identity.",
       "status": "partial",
       "transport": "native-windows-loopback",
-      "upstream": "tests/api_resources/responses/test_input_items.py::TestAsyncInputItems::test_method_list_with_all_params"
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_method_retrieve_with_all_params_overload_2"
     },
     {
-      "evidence": "Exact empty session_id through prepared raw-response preflight and actual awaited Retrieve entrypoint, with the full pinned field-qualified error diagnostic and no dispatch.",
+      "evidence": "All candidates are checked with the locked subtle constant-time primitive; a valid middle signature accepted.",
       "fixtures": [
         {
-          "file": "tests/IndexedSupport/ExtraChecks.rs",
-          "test": "EmptyPathDiagnosticIsSourceQualifiedAndBeforeDispatch"
+          "file": "tests/WebhookTests.rs",
+          "test": "BigUtf8AndMultipleCandidateComparison"
         }
       ],
-      "limitations": "Native typed InvalidRequest replaces Python ValueError; backend/loose/strict modes cannot affect validation before HTTP and are not emulated.",
-      "status": "verified-alternate",
-      "transport": "native-windows-preflight-no-network",
-      "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestSessions::test_path_params_retrieve"
+      "limitations": "Rust deliberately evaluates every bounded candidate rather than Python short-circuit mock call order; no Python mock identity claim.",
+      "status": "partial",
+      "transport": "native-windows-in-process-no-network",
+      "upstream": "tests/lib/test_webhook_signature.py::test_constant_time_comparison_order"
     },
     {
-      "evidence": "Exact empty session_id through prepared raw-response preflight and actual awaited Retrieve entrypoint, with the full pinned field-qualified error diagnostic and no dispatch.",
+      "evidence": "All three exact empty/bad/multiple-bad signature strings return false from SignatureMatchesAt.",
       "fixtures": [
         {
-          "file": "tests/IndexedSupport/ExtraChecks.rs",
-          "test": "EmptyPathDiagnosticIsSourceQualifiedAndBeforeDispatch"
+          "file": "tests/WebhookTests.rs",
+          "test": "BigUtf8AndMultipleCandidateComparison"
         }
       ],
-      "limitations": "Native typed InvalidRequest replaces Python ValueError; backend/loose/strict modes cannot affect validation before HTTP and are not emulated.",
+      "limitations": "Native result distinguishes invalid headers/key/clock from false mismatch.",
       "status": "verified-alternate",
-      "transport": "native-windows-preflight-no-network",
-      "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestAsyncSessions::test_path_params_retrieve"
+      "transport": "native-windows-in-process-no-network",
+      "upstream": "tests/lib/test_webhook_signature.py::test_helper_returns_false_for_mismatch"
+    },
+    {
+      "evidence": "All three source invalid timestamp forms are rejected before comparison with typed InvalidTimestamp.",
+      "fixtures": [
+        {
+          "file": "tests/WebhookTests.rs",
+          "test": "RequiredHeaderOrderAndInvalidTimestamp"
+        }
+      ],
+      "limitations": "Python exception cause and suppress-context metadata not asserted.",
+      "status": "partial",
+      "transport": "native-windows-in-process-no-network",
+      "upstream": "tests/lib/test_webhook_signature.py::test_invalid_timestamp_exception"
+    },
+    {
+      "evidence": "Both exact invalid byte arrays ff and c3 rejected before signing with InvalidUtf8.",
+      "fixtures": [
+        {
+          "file": "tests/WebhookTests.rs",
+          "test": "SecretPrecedenceInvalidUtf8AndErrorRedaction"
+        }
+      ],
+      "limitations": "Typed native error replaces UnicodeDecodeError.",
+      "status": "verified-alternate",
+      "transport": "native-windows-in-process-no-network",
+      "upstream": "tests/lib/test_webhook_signature.py::test_invalid_utf8_payload_keeps_decode_error"
+    },
+    {
+      "evidence": "Same leading ASCII byte and 2M U+00E9 characters signed and verified incrementally in 64KiB chunks without concatenating body in verifier.",
+      "fixtures": [
+        {
+          "file": "tests/WebhookTests.rs",
+          "test": "BigUtf8AndMultipleCandidateComparison"
+        }
+      ],
+      "limitations": "Python tracemalloc peak-allocation assertion not measured; native algorithm implementation plus large fixture only.",
+      "status": "partial",
+      "transport": "native-windows-in-process-no-network",
+      "upstream": "tests/lib/test_webhook_signature.py::test_large_signature_without_full_body_copies"
+    },
+    {
+      "evidence": "Exact whsec_a malformed base64 rejected even with valid configured key.",
+      "fixtures": [
+        {
+          "file": "tests/WebhookTests.rs",
+          "test": "SecretPrecedenceInvalidUtf8AndErrorRedaction"
+        }
+      ],
+      "limitations": "Native InvalidSecret replaces binascii.Error, no fallback.",
+      "status": "verified-alternate",
+      "transport": "native-windows-in-process-no-network",
+      "upstream": "tests/lib/test_webhook_signature.py::test_malformed_secret_keeps_base64_error"
+    },
+    {
+      "evidence": "Exact signature rejection, error and client Debug do not disclose key, payload, supplied signature or prefixed secret.",
+      "fixtures": [
+        {
+          "file": "tests/WebhookTests.rs",
+          "test": "SecretPrecedenceInvalidUtf8AndErrorRedaction"
+        }
+      ],
+      "limitations": "Python previous exception context/cause metadata not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-in-process-no-network",
+      "upstream": "tests/lib/test_webhook_signature.py::test_mismatch_preserves_wrapper_exception_chaining"
+    },
+    {
+      "evidence": "Actual resource without configured or explicit secret returns MissingSecret before header work.",
+      "fixtures": [
+        {
+          "file": "tests/WebhookTests.rs",
+          "test": "SecretPrecedenceInvalidUtf8AndErrorRedaction"
+        }
+      ],
+      "limitations": "Python context/cause/suppress-context details not implemented.",
+      "status": "partial",
+      "transport": "native-windows-in-process-no-network",
+      "upstream": "tests/lib/test_webhook_signature.py::test_missing_secret_preserves_wrapper_exception_chaining"
+    },
+    {
+      "evidence": "Exact non-ASCII signature candidate is rejected with NonAsciiSignature.",
+      "fixtures": [
+        {
+          "file": "tests/WebhookTests.rs",
+          "test": "BigUtf8AndMultipleCandidateComparison"
+        }
+      ],
+      "limitations": "Typed native error replaces Python TypeError.",
+      "status": "verified-alternate",
+      "transport": "native-windows-in-process-no-network",
+      "upstream": "tests/lib/test_webhook_signature.py::test_non_ascii_signature_keeps_compare_error"
+    },
+    {
+      "evidence": "Configured synthetic key succeeds; all three explicit invalid/empty keys reject rather than falling back, preserving override precedence.",
+      "fixtures": [
+        {
+          "file": "tests/WebhookTests.rs",
+          "test": "SecretPrecedenceInvalidUtf8AndErrorRedaction"
+        }
+      ],
+      "limitations": "Native invalid-secret variant replaces Python ValueError.",
+      "status": "verified-alternate",
+      "transport": "native-windows-in-process-no-network",
+      "upstream": "tests/lib/test_webhook_signature.py::test_rejects_empty_signing_key_even_with_client_secret"
+    },
+    {
+      "evidence": "All eight source timestamp/tolerance boundaries including negative tolerance match exact typed old/new results.",
+      "fixtures": [
+        {
+          "file": "tests/WebhookTests.rs",
+          "test": "ReplayWindowAndOriginalTimestampText"
+        }
+      ],
+      "limitations": "Python exception cause and suppress-context metadata not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-in-process-no-network",
+      "upstream": "tests/lib/test_webhook_signature.py::test_replay_window_boundaries"
+    },
+    {
+      "evidence": "All three exact missing-header combinations rejected in required signature/timestamp/id order with typed missing header names.",
+      "fixtures": [
+        {
+          "file": "tests/WebhookTests.rs",
+          "test": "RequiredHeaderOrderAndInvalidTimestamp"
+        }
+      ],
+      "limitations": "Native error enum replaces Python ValueError; duplicate-header rejection is intentionally stricter.",
+      "status": "verified-alternate",
+      "transport": "native-windows-in-process-no-network",
+      "upstream": "tests/lib/test_webhook_signature.py::test_required_header_order"
+    },
+    {
+      "evidence": "Independent pinned synthetic HMAC vector, raw/prefixed inputs, borrowed/owned UTF-8 bytes, bare/prefixed/multiple signatures and case-insensitive headers; actual resource and standalone checks.",
+      "fixtures": [
+        {
+          "file": "tests/WebhookTests.rs",
+          "test": "SignatureFormsAndSecretEncodings"
+        }
+      ],
+      "limitations": "Rust borrowed/owned UTF-8 byte slices replace Python str/bytes and sync/async wrappers; no HTTP needed.",
+      "status": "verified-alternate",
+      "transport": "native-windows-in-process-no-network",
+      "upstream": "tests/lib/test_webhook_signature.py::test_signature_forms_and_secret_encodings"
+    },
+    {
+      "evidence": "All three exact leading zero, plus-sign and surrounding-whitespace timestamps accepted using the signed original bytes.",
+      "fixtures": [
+        {
+          "file": "tests/WebhookTests.rs",
+          "test": "ReplayWindowAndOriginalTimestampText"
+        }
+      ],
+      "limitations": "Rust bounded integer parser replaces Python arbitrary-precision int.",
+      "status": "verified-alternate",
+      "transport": "native-windows-in-process-no-network",
+      "upstream": "tests/lib/test_webhook_signature.py::test_signature_uses_original_timestamp_text"
     }
   ]
 }

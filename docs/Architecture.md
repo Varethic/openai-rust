@@ -19,4 +19,6 @@ The library publishes one crate, `openai`, with resource accessor methods on a c
 
 - SpecialResources implements final typed multipart and binary route cohort, credential-free plans with raw/open response ownership, pinned Accept and beta requirements and SSE-only agent events. Realtime call SDP uses raw bytes or filename-free MIME-tagged SDP/JSON multipart, with bounded upload preflight and explicit missing/null difference. Source-derived special contract checker verifies exact name/verb/path/source hash, transport and local fixture.
 
+- Webhook and WebhookTypes implement offline verification with the pinned HMAC-SHA256 signed bytes, raw/prefixed secret, original timestamp and replay bounds. Ring and subtle were already checksum-locked and are now direct dependencies for HMAC and constant-time comparison. Explicit verified typed/raw decode is separate from outbound HTTP.
+
 The transport uses the crates.io packages recorded in Cargo.lock: reqwest with rustls, serde/serde_json, Tokio, futures-util, httpdate and base64. All resolved registry entries have Cargo checksums. The SDK does not implement TLS cryptography itself.

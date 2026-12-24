@@ -1770,12 +1770,284 @@
       "upstream": "openai.types.skills.SkillVersion"
     },
     {
+      "canonical": "src/openai/types/webhooks/agent_environment_expired_webhook_event.py:AgentEnvironmentExpiredWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksAgentEnvironmentExpiredWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentEnvironmentExpiredWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_environment_failed_webhook_event.py:AgentEnvironmentFailedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksAgentEnvironmentFailedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentEnvironmentFailedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_environment_ready_webhook_event.py:AgentEnvironmentReadyWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksAgentEnvironmentReadyWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentEnvironmentReadyWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_environment_suspended_webhook_event.py:AgentEnvironmentSuspendedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksAgentEnvironmentSuspendedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentEnvironmentSuspendedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_action_required_webhook_event.py:AgentSessionActionRequiredWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksAgentSessionActionRequiredWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentSessionActionRequiredWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_created_webhook_event.py:AgentSessionCreatedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksAgentSessionCreatedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentSessionCreatedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_failed_webhook_event.py:AgentSessionFailedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksAgentSessionFailedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentSessionFailedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_idle_webhook_event.py:AgentSessionIdleWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksAgentSessionIdleWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentSessionIdleWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_in_progress_webhook_event.py:AgentSessionInProgressWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksAgentSessionInProgressWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentSessionInProgressWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/batch_cancelled_webhook_event.py:BatchCancelledWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksBatchCancelledWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.BatchCancelledWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/batch_completed_webhook_event.py:BatchCompletedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksBatchCompletedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.BatchCompletedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/batch_expired_webhook_event.py:BatchExpiredWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksBatchExpiredWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.BatchExpiredWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/batch_failed_webhook_event.py:BatchFailedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksBatchFailedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.BatchFailedWebhookEvent"
+    },
+    {
       "canonical": "src/openai/types/webhooks/deleted_webhook_endpoint.py:DeletedWebhookEndpoint",
       "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
       "rustFile": "src/ExtraResources.rs",
       "rustType": "GenWebhooksDeletedWebhookEndpoint",
       "status": "declared-structure",
       "upstream": "openai.types.webhooks.DeletedWebhookEndpoint"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/eval_run_canceled_webhook_event.py:EvalRunCanceledWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksEvalRunCanceledWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.EvalRunCanceledWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/eval_run_failed_webhook_event.py:EvalRunFailedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksEvalRunFailedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.EvalRunFailedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/eval_run_succeeded_webhook_event.py:EvalRunSucceededWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksEvalRunSucceededWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.EvalRunSucceededWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/fine_tuning_job_cancelled_webhook_event.py:FineTuningJobCancelledWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksFineTuningJobCancelledWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.FineTuningJobCancelledWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/fine_tuning_job_failed_webhook_event.py:FineTuningJobFailedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksFineTuningJobFailedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.FineTuningJobFailedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/fine_tuning_job_succeeded_webhook_event.py:FineTuningJobSucceededWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksFineTuningJobSucceededWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.FineTuningJobSucceededWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/health_alert_resolved_webhook_event.py:HealthAlertResolvedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksHealthAlertResolvedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.HealthAlertResolvedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/health_alert_triggered_webhook_event.py:HealthAlertTriggeredWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksHealthAlertTriggeredWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.HealthAlertTriggeredWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/live_call_incoming_webhook_event.py:LiveCallIncomingWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksLiveCallIncomingWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.LiveCallIncomingWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/live_transport_connected_webhook_event.py:LiveTransportConnectedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksLiveTransportConnectedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.LiveTransportConnectedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/live_transport_incoming_webhook_event.py:LiveTransportIncomingWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksLiveTransportIncomingWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.LiveTransportIncomingWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/realtime_call_incoming_webhook_event.py:RealtimeCallIncomingWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksRealtimeCallIncomingWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.RealtimeCallIncomingWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/response_cancelled_webhook_event.py:ResponseCancelledWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksResponseCancelledWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.ResponseCancelledWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/response_completed_webhook_event.py:ResponseCompletedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksResponseCompletedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.ResponseCompletedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/response_failed_webhook_event.py:ResponseFailedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksResponseFailedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.ResponseFailedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/response_incomplete_webhook_event.py:ResponseIncompleteWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksResponseIncompleteWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.ResponseIncompleteWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/safety_alert_created_webhook_event.py:SafetyAlertCreatedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksSafetyAlertCreatedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.SafetyAlertCreatedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/safety_deactivation_issued_webhook_event.py:SafetyDeactivationIssuedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksSafetyDeactivationIssuedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.SafetyDeactivationIssuedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/safety_org_alert_created_webhook_event.py:SafetyOrgAlertCreatedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksSafetyOrgAlertCreatedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.SafetyOrgAlertCreatedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/safety_warning_issued_webhook_event.py:SafetyWarningIssuedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "GenWebhooksSafetyWarningIssuedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.SafetyWarningIssuedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/unwrap_webhook_event.py:UnwrapWebhookEvent",
+      "limitations": "Exact 33 source discriminants/typed records, remaining deep dynamic annotations explicitly cataloged.",
+      "rustFile": "src/WebhookTypes.rs",
+      "rustType": "UnwrapWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.UnwrapWebhookEvent"
     },
     {
       "canonical": "src/openai/types/webhooks/webhook_endpoint.py:WebhookEndpoint",

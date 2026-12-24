@@ -1,6 +1,6 @@
 [package]
 name = "openai-rust"
-version = "0.7.0"
+version = "0.8.0"
 edition = "2024"
 rust-version = "1.88"
 license = "Apache-2.0"
@@ -17,6 +17,8 @@ tokio = { version = "1", features = ["time", "rt", "macros"] }
 futures-util = "0.3"
 httpdate = "1"
 base64 = "=0.23.1"
+ring = "=0.17.14"
+subtle = "=2.6.1"
 
 [dev-dependencies]
 tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "sync", "macros", "time"] }

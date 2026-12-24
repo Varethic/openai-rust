@@ -16,9 +16,9 @@ The official public source archive SHA-256 is `8835c08e1bc2499fbe74a81007f5397e1
 
 The prior 74-action summary excluded the deprecated file-content alias. Neither counting convention measures overall behavioral parity. The index also has two same-route method pairs: Files content/retrieve_content, and Fine-Tuning checkpoint permissions retrieve/list.
 
-## Active milestone (v0.7.0)
+## Active milestone (v0.8.0)
 
-429 of 429 named method bindings, 427 of 427 distinct verb/path pairs, each linked to an actual native route fixture. The bounded generated graph maps 226 source-qualified type references (139 declared structures, 87 partial structures); 1,026 indexed type references remain unreconciled. These are not complete semantic model claims. Four helper mappings remain partial; six source-test definitions have partial evidence and two pure path-validation definitions are verified native alternates (2 of 6,078 SDK-facing definitions, not a complete semantic parity percentage). The exact previously excluded 16 names are all reconciled in SpecialRouteContracts.json, with independent source-AST dispatch and fixture identity checks. AuditParity reports an empty missingRouteNames set; route-name completeness does not prove every operation behavior.
+429 of 429 named method bindings, 427 of 427 distinct verb/path pairs, each linked to an actual native route fixture. The bounded generated graph maps 260 source-qualified type references (173 declared structures, 87 partial structures); 992 indexed type references remain unreconciled. These are not complete semantic model claims. Six helper mappings are explicitly partial; twelve source-test definitions have partial evidence and ten are verified native alternates (10 of 6,078 SDK-facing definitions, not a complete semantic parity percentage). The exact previously excluded 16 names are all reconciled in SpecialRouteContracts.json, with independent source-AST dispatch and fixture identity checks. AuditParity reports an empty missingRouteNames set; route-name completeness does not prove every operation behavior.
 
 ## Durable evidence and reproduction
 

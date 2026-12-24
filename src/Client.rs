@@ -557,6 +557,12 @@ impl Client {
         }
     }
 
+    pub(crate) fn ConfiguredWebhookVerifier(
+        &self,
+    ) -> Option<std::sync::Arc<crate::Webhook::WebhookVerifier>> {
+        self.config.webhookVerifier.clone()
+    }
+
     pub async fn RequestRaw(
         &self,
         method: Method,

@@ -1,0 +1,848 @@
+{
+  "archiveSha256": "8835c08e1bc2499fbe74a81007f5397e16e669eecaf14c44a65d225e0cea8949",
+  "dynamicFallbacks": [],
+  "enumCount": 69,
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "publicTypeMappings": [
+    {
+      "canonical": "src/openai/types/webhooks/agent_environment_expired_webhook_event.py:AgentEnvironmentExpiredWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksAgentEnvironmentExpiredWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentEnvironmentExpiredWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_environment_failed_webhook_event.py:AgentEnvironmentFailedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksAgentEnvironmentFailedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentEnvironmentFailedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_environment_ready_webhook_event.py:AgentEnvironmentReadyWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksAgentEnvironmentReadyWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentEnvironmentReadyWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_environment_suspended_webhook_event.py:AgentEnvironmentSuspendedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksAgentEnvironmentSuspendedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentEnvironmentSuspendedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_action_required_webhook_event.py:AgentSessionActionRequiredWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksAgentSessionActionRequiredWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentSessionActionRequiredWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_created_webhook_event.py:AgentSessionCreatedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksAgentSessionCreatedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentSessionCreatedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_failed_webhook_event.py:AgentSessionFailedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksAgentSessionFailedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentSessionFailedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_idle_webhook_event.py:AgentSessionIdleWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksAgentSessionIdleWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentSessionIdleWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_in_progress_webhook_event.py:AgentSessionInProgressWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksAgentSessionInProgressWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.AgentSessionInProgressWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/batch_cancelled_webhook_event.py:BatchCancelledWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksBatchCancelledWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.BatchCancelledWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/batch_completed_webhook_event.py:BatchCompletedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksBatchCompletedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.BatchCompletedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/batch_expired_webhook_event.py:BatchExpiredWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksBatchExpiredWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.BatchExpiredWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/batch_failed_webhook_event.py:BatchFailedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksBatchFailedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.BatchFailedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/eval_run_canceled_webhook_event.py:EvalRunCanceledWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksEvalRunCanceledWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.EvalRunCanceledWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/eval_run_failed_webhook_event.py:EvalRunFailedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksEvalRunFailedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.EvalRunFailedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/eval_run_succeeded_webhook_event.py:EvalRunSucceededWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksEvalRunSucceededWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.EvalRunSucceededWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/fine_tuning_job_cancelled_webhook_event.py:FineTuningJobCancelledWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksFineTuningJobCancelledWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.FineTuningJobCancelledWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/fine_tuning_job_failed_webhook_event.py:FineTuningJobFailedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksFineTuningJobFailedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.FineTuningJobFailedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/fine_tuning_job_succeeded_webhook_event.py:FineTuningJobSucceededWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksFineTuningJobSucceededWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.FineTuningJobSucceededWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/health_alert_resolved_webhook_event.py:HealthAlertResolvedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksHealthAlertResolvedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.HealthAlertResolvedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/health_alert_triggered_webhook_event.py:HealthAlertTriggeredWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksHealthAlertTriggeredWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.HealthAlertTriggeredWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/live_call_incoming_webhook_event.py:LiveCallIncomingWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksLiveCallIncomingWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.LiveCallIncomingWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/live_transport_connected_webhook_event.py:LiveTransportConnectedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksLiveTransportConnectedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.LiveTransportConnectedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/live_transport_incoming_webhook_event.py:LiveTransportIncomingWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksLiveTransportIncomingWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.LiveTransportIncomingWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/realtime_call_incoming_webhook_event.py:RealtimeCallIncomingWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksRealtimeCallIncomingWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.RealtimeCallIncomingWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/response_cancelled_webhook_event.py:ResponseCancelledWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksResponseCancelledWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.ResponseCancelledWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/response_completed_webhook_event.py:ResponseCompletedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksResponseCompletedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.ResponseCompletedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/response_failed_webhook_event.py:ResponseFailedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksResponseFailedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.ResponseFailedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/response_incomplete_webhook_event.py:ResponseIncompleteWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksResponseIncompleteWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.ResponseIncompleteWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/safety_alert_created_webhook_event.py:SafetyAlertCreatedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksSafetyAlertCreatedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.SafetyAlertCreatedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/safety_deactivation_issued_webhook_event.py:SafetyDeactivationIssuedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksSafetyDeactivationIssuedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.SafetyDeactivationIssuedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/safety_org_alert_created_webhook_event.py:SafetyOrgAlertCreatedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksSafetyOrgAlertCreatedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.SafetyOrgAlertCreatedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/safety_warning_issued_webhook_event.py:SafetyWarningIssuedWebhookEvent",
+      "limitations": "Bounded typed source annotations and native signed synthetic event fixtures; not Python runtime or provider interoperability.",
+      "rustType": "GenWebhooksSafetyWarningIssuedWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.SafetyWarningIssuedWebhookEvent"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/unwrap_webhook_event.py:UnwrapWebhookEvent",
+      "limitations": "Exact 33 source discriminants/typed records, remaining deep dynamic annotations explicitly cataloged.",
+      "rustType": "UnwrapWebhookEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.UnwrapWebhookEvent"
+    }
+  ],
+  "recordCount": 71,
+  "unionCount": 0,
+  "variants": [
+    {
+      "canonical": "src/openai/types/webhooks/agent_environment_expired_webhook_event.py:AgentEnvironmentExpiredWebhookEvent",
+      "event": "agent.environment.expired",
+      "exact": true,
+      "rustType": "GenWebhooksAgentEnvironmentExpiredWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "agent.environment.expired"
+      },
+      "test": "WebhookModelAgentEnvironmentExpired",
+      "variant": "AgentEnvironmentExpired"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_environment_failed_webhook_event.py:AgentEnvironmentFailedWebhookEvent",
+      "event": "agent.environment.failed",
+      "exact": true,
+      "rustType": "GenWebhooksAgentEnvironmentFailedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "agent.environment.failed"
+      },
+      "test": "WebhookModelAgentEnvironmentFailed",
+      "variant": "AgentEnvironmentFailed"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_environment_ready_webhook_event.py:AgentEnvironmentReadyWebhookEvent",
+      "event": "agent.environment.ready",
+      "exact": true,
+      "rustType": "GenWebhooksAgentEnvironmentReadyWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "agent.environment.ready"
+      },
+      "test": "WebhookModelAgentEnvironmentReady",
+      "variant": "AgentEnvironmentReady"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_environment_suspended_webhook_event.py:AgentEnvironmentSuspendedWebhookEvent",
+      "event": "agent.environment.suspended",
+      "exact": true,
+      "rustType": "GenWebhooksAgentEnvironmentSuspendedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "agent.environment.suspended"
+      },
+      "test": "WebhookModelAgentEnvironmentSuspended",
+      "variant": "AgentEnvironmentSuspended"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_action_required_webhook_event.py:AgentSessionActionRequiredWebhookEvent",
+      "event": "agent.session.action_required",
+      "exact": true,
+      "rustType": "GenWebhooksAgentSessionActionRequiredWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture",
+          "required_action": {
+            "type": "computer_use_approval_request"
+          }
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "agent.session.action_required"
+      },
+      "test": "WebhookModelAgentSessionActionRequired",
+      "variant": "AgentSessionActionRequired"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_created_webhook_event.py:AgentSessionCreatedWebhookEvent",
+      "event": "agent.session.created",
+      "exact": true,
+      "rustType": "GenWebhooksAgentSessionCreatedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "connect": {
+            "remote_url": "fixture"
+          },
+          "environment_id": "fixture",
+          "environment_type": "fixture",
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "agent.session.created"
+      },
+      "test": "WebhookModelAgentSessionCreated",
+      "variant": "AgentSessionCreated"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_failed_webhook_event.py:AgentSessionFailedWebhookEvent",
+      "event": "agent.session.failed",
+      "exact": true,
+      "rustType": "GenWebhooksAgentSessionFailedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "environment_id": "fixture",
+          "environment_type": "fixture",
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "agent.session.failed"
+      },
+      "test": "WebhookModelAgentSessionFailed",
+      "variant": "AgentSessionFailed"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_idle_webhook_event.py:AgentSessionIdleWebhookEvent",
+      "event": "agent.session.idle",
+      "exact": true,
+      "rustType": "GenWebhooksAgentSessionIdleWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "environment_id": "fixture",
+          "environment_type": "fixture",
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "agent.session.idle"
+      },
+      "test": "WebhookModelAgentSessionIdle",
+      "variant": "AgentSessionIdle"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/agent_session_in_progress_webhook_event.py:AgentSessionInProgressWebhookEvent",
+      "event": "agent.session.in_progress",
+      "exact": true,
+      "rustType": "GenWebhooksAgentSessionInProgressWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "environment_id": "fixture",
+          "environment_type": "fixture",
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "agent.session.in_progress"
+      },
+      "test": "WebhookModelAgentSessionInProgress",
+      "variant": "AgentSessionInProgress"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/batch_cancelled_webhook_event.py:BatchCancelledWebhookEvent",
+      "event": "batch.cancelled",
+      "exact": true,
+      "rustType": "GenWebhooksBatchCancelledWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "batch.cancelled"
+      },
+      "test": "WebhookModelBatchCancelled",
+      "variant": "BatchCancelled"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/batch_completed_webhook_event.py:BatchCompletedWebhookEvent",
+      "event": "batch.completed",
+      "exact": true,
+      "rustType": "GenWebhooksBatchCompletedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "batch.completed"
+      },
+      "test": "WebhookModelBatchCompleted",
+      "variant": "BatchCompleted"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/batch_expired_webhook_event.py:BatchExpiredWebhookEvent",
+      "event": "batch.expired",
+      "exact": true,
+      "rustType": "GenWebhooksBatchExpiredWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "batch.expired"
+      },
+      "test": "WebhookModelBatchExpired",
+      "variant": "BatchExpired"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/batch_failed_webhook_event.py:BatchFailedWebhookEvent",
+      "event": "batch.failed",
+      "exact": true,
+      "rustType": "GenWebhooksBatchFailedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "batch.failed"
+      },
+      "test": "WebhookModelBatchFailed",
+      "variant": "BatchFailed"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/eval_run_canceled_webhook_event.py:EvalRunCanceledWebhookEvent",
+      "event": "eval.run.canceled",
+      "exact": true,
+      "rustType": "GenWebhooksEvalRunCanceledWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "eval.run.canceled"
+      },
+      "test": "WebhookModelEvalRunCanceled",
+      "variant": "EvalRunCanceled"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/eval_run_failed_webhook_event.py:EvalRunFailedWebhookEvent",
+      "event": "eval.run.failed",
+      "exact": true,
+      "rustType": "GenWebhooksEvalRunFailedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "eval.run.failed"
+      },
+      "test": "WebhookModelEvalRunFailed",
+      "variant": "EvalRunFailed"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/eval_run_succeeded_webhook_event.py:EvalRunSucceededWebhookEvent",
+      "event": "eval.run.succeeded",
+      "exact": true,
+      "rustType": "GenWebhooksEvalRunSucceededWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "eval.run.succeeded"
+      },
+      "test": "WebhookModelEvalRunSucceeded",
+      "variant": "EvalRunSucceeded"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/fine_tuning_job_cancelled_webhook_event.py:FineTuningJobCancelledWebhookEvent",
+      "event": "fine_tuning.job.cancelled",
+      "exact": true,
+      "rustType": "GenWebhooksFineTuningJobCancelledWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "fine_tuning.job.cancelled"
+      },
+      "test": "WebhookModelFineTuningJobCancelled",
+      "variant": "FineTuningJobCancelled"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/fine_tuning_job_failed_webhook_event.py:FineTuningJobFailedWebhookEvent",
+      "event": "fine_tuning.job.failed",
+      "exact": true,
+      "rustType": "GenWebhooksFineTuningJobFailedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "fine_tuning.job.failed"
+      },
+      "test": "WebhookModelFineTuningJobFailed",
+      "variant": "FineTuningJobFailed"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/fine_tuning_job_succeeded_webhook_event.py:FineTuningJobSucceededWebhookEvent",
+      "event": "fine_tuning.job.succeeded",
+      "exact": true,
+      "rustType": "GenWebhooksFineTuningJobSucceededWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "fine_tuning.job.succeeded"
+      },
+      "test": "WebhookModelFineTuningJobSucceeded",
+      "variant": "FineTuningJobSucceeded"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/live_call_incoming_webhook_event.py:LiveCallIncomingWebhookEvent",
+      "event": "live.call.incoming",
+      "exact": true,
+      "rustType": "GenWebhooksLiveCallIncomingWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "session_id": "fixture",
+          "sip_headers": [
+            {
+              "name": "fixture",
+              "value": "fixture"
+            }
+          ],
+          "sip_media_security": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "live.call.incoming"
+      },
+      "test": "WebhookModelLiveCallIncoming",
+      "variant": "LiveCallIncoming"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/live_transport_connected_webhook_event.py:LiveTransportConnectedWebhookEvent",
+      "event": "live.transport.connected",
+      "exact": true,
+      "rustType": "GenWebhooksLiveTransportConnectedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "session_id": "fixture",
+          "type": "webrtc"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "live.transport.connected"
+      },
+      "test": "WebhookModelLiveTransportConnected",
+      "variant": "LiveTransportConnected"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/live_transport_incoming_webhook_event.py:LiveTransportIncomingWebhookEvent",
+      "event": "live.transport.incoming",
+      "exact": true,
+      "rustType": "GenWebhooksLiveTransportIncomingWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "session_id": "fixture",
+          "sip_headers": [
+            {
+              "name": "fixture",
+              "value": "fixture"
+            }
+          ],
+          "sip_media_security": "fixture",
+          "type": "sip"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "live.transport.incoming"
+      },
+      "test": "WebhookModelLiveTransportIncoming",
+      "variant": "LiveTransportIncoming"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/realtime_call_incoming_webhook_event.py:RealtimeCallIncomingWebhookEvent",
+      "event": "realtime.call.incoming",
+      "exact": true,
+      "rustType": "GenWebhooksRealtimeCallIncomingWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "call_id": "fixture",
+          "sip_headers": [
+            {
+              "name": "fixture",
+              "value": "fixture"
+            }
+          ],
+          "sip_media_security": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "realtime.call.incoming"
+      },
+      "test": "WebhookModelRealtimeCallIncoming",
+      "variant": "RealtimeCallIncoming"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/response_cancelled_webhook_event.py:ResponseCancelledWebhookEvent",
+      "event": "response.cancelled",
+      "exact": true,
+      "rustType": "GenWebhooksResponseCancelledWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "response.cancelled"
+      },
+      "test": "WebhookModelResponseCancelled",
+      "variant": "ResponseCancelled"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/response_completed_webhook_event.py:ResponseCompletedWebhookEvent",
+      "event": "response.completed",
+      "exact": true,
+      "rustType": "GenWebhooksResponseCompletedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "response.completed"
+      },
+      "test": "WebhookModelResponseCompleted",
+      "variant": "ResponseCompleted"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/response_failed_webhook_event.py:ResponseFailedWebhookEvent",
+      "event": "response.failed",
+      "exact": true,
+      "rustType": "GenWebhooksResponseFailedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "response.failed"
+      },
+      "test": "WebhookModelResponseFailed",
+      "variant": "ResponseFailed"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/response_incomplete_webhook_event.py:ResponseIncompleteWebhookEvent",
+      "event": "response.incomplete",
+      "exact": true,
+      "rustType": "GenWebhooksResponseIncompleteWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "response.incomplete"
+      },
+      "test": "WebhookModelResponseIncomplete",
+      "variant": "ResponseIncomplete"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/safety_alert_created_webhook_event.py:SafetyAlertCreatedWebhookEvent",
+      "event": "safety.alert.created",
+      "exact": true,
+      "rustType": "GenWebhooksSafetyAlertCreatedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "safety.alert.created"
+      },
+      "test": "WebhookModelSafetyAlertCreated",
+      "variant": "SafetyAlertCreated"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/safety_deactivation_issued_webhook_event.py:SafetyDeactivationIssuedWebhookEvent",
+      "event": "safety.deactivation_issued",
+      "exact": true,
+      "rustType": "GenWebhooksSafetyDeactivationIssuedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "safety.deactivation_issued"
+      },
+      "test": "WebhookModelSafetyDeactivationIssued",
+      "variant": "SafetyDeactivationIssued"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/safety_org_alert_created_webhook_event.py:SafetyOrgAlertCreatedWebhookEvent",
+      "event": "safety.org_alert.created",
+      "exact": true,
+      "rustType": "GenWebhooksSafetyOrgAlertCreatedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "safety.org_alert.created"
+      },
+      "test": "WebhookModelSafetyOrgAlertCreated",
+      "variant": "SafetyOrgAlertCreated"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/safety_warning_issued_webhook_event.py:SafetyWarningIssuedWebhookEvent",
+      "event": "safety.warning_issued",
+      "exact": true,
+      "rustType": "GenWebhooksSafetyWarningIssuedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "safety.warning_issued"
+      },
+      "test": "WebhookModelSafetyWarningIssued",
+      "variant": "SafetyWarningIssued"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/health_alert_resolved_webhook_event.py:HealthAlertResolvedWebhookEvent",
+      "event": "health.alert.resolved",
+      "exact": true,
+      "rustType": "GenWebhooksHealthAlertResolvedWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "health.alert.resolved"
+      },
+      "test": "WebhookModelHealthAlertResolved",
+      "variant": "HealthAlertResolved"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/health_alert_triggered_webhook_event.py:HealthAlertTriggeredWebhookEvent",
+      "event": "health.alert.triggered",
+      "exact": true,
+      "rustType": "GenWebhooksHealthAlertTriggeredWebhookEvent",
+      "sample": {
+        "created_at": 1,
+        "data": {
+          "id": "fixture"
+        },
+        "id": "fixture",
+        "object": "event",
+        "type": "health.alert.triggered"
+      },
+      "test": "WebhookModelHealthAlertTriggered",
+      "variant": "HealthAlertTriggered"
+    }
+  ]
+}

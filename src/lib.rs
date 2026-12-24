@@ -56,3 +56,5 @@ pub mod AdminResources;
 pub mod ExtraResources;
 pub mod IndexedResources;
 pub mod SpecialResources;
+pub mod Webhook;
+pub mod WebhookTypes;

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0
+
+- Add offline webhook signature verification and typed authenticated unwrap, with standalone verifier, explicit configured/override secrets, raw/prefixed encoding, exact original valid UTF-8/timestamp HMAC inputs, replay bounds, duplicate-header refusal, bounded inputs and constant-time candidate comparison. Use previously locked ring and subtle directly; no new registry versions or live webhook calls.
+- Generate all 33 pinned event union discriminants and 71 native typed records; all 33 source-derived event samples verify and decode through the actual HMAC verifier. Add 34 source-qualified declared structural mappings, total 260 (173 declared,87 partial); no complete semantic type claim.
+- Provide strict known-event parse plus explicit verified raw fallback; intentional native typed errors, strict malformed-secret policy, no Python exception chaining or mock comparison ordering. No automatic replay-state database or tool execution.
+- Add two helper mappings with explicit limitations (6/30 total partial), and 14 actual source-test evidence rows (eight whole native alternates, six partial); total 10 verified native alternates and 12 partial among the 6,078 SDK-facing review definitions. Not a general parity percentage.
+- Verified full Windows check/fmt/strict Clippy, 489/489 native tests, 3/3 compile-only documentation examples, all pinned source inventories and five exact contract/generation checks. Exact named route set remains 429/429, 427/427 distinct.
+
 ## 0.7.0
 
 - Add the final 16 special transport route bindings, completing the pinned named-operation inventory: exact set equality 429/429 names, 427/427 distinct verb/path pairs, no missing names. This is route binding completeness, not full model/helper/semantic parity.
