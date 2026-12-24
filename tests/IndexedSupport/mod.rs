@@ -1,0 +1,209 @@
+use openai::{Client, Config, Error};
+use serde_json::Value;
+use std::{
+    collections::BTreeMap,
+    error::Error as StdError,
+    io::{BufRead, BufReader, Read, Write},
+    net::{TcpListener, TcpStream},
+    thread::{self, JoinHandle},
+    time::{Duration, Instant},
+};
+
+pub type TestResult = Result<(), Box<dyn StdError>>;
+
+pub struct Recorded {
+    method: String,
+    target: String,
+    headers: BTreeMap<String, String>,
+    body: Vec<u8>,
+}
+pub struct Mock {
+    url: String,
+    worker: JoinHandle<Result<Recorded, String>>,
+}
+
+fn ReadRequest(stream: &mut TcpStream) -> Result<Recorded, String> {
+    stream
+        .set_nonblocking(false)
+        .map_err(|error| error.to_string())?;
+    stream
+        .set_read_timeout(Some(Duration::from_secs(5)))
+        .map_err(|error| error.to_string())?;
+    let mut reader = BufReader::new(stream);
+    let mut first = String::new();
+    reader
+        .read_line(&mut first)
+        .map_err(|error| error.to_string())?;
+    let mut words = first.split_whitespace();
+    let method = words.next().ok_or("Missing method")?.to_owned();
+    let target = words.next().ok_or("Missing path")?.to_owned();
+    let mut headers = BTreeMap::new();
+    for _ in 0..128 {
+        let mut line = String::new();
+        if reader
+            .read_line(&mut line)
+            .map_err(|error| error.to_string())?
+            == 0
+        {
+            return Err("Unexpected header EOF".into());
+        }
+        if line == "\r\n" {
+            let length = headers
+                .get("content-length")
+                .map(|value: &String| value.parse::<usize>())
+                .transpose()
+                .map_err(|error| error.to_string())?
+                .unwrap_or(0);
+            if length > 4 * 1024 * 1024 {
+                return Err("Fixture request exceeds limit".into());
+            }
+            let mut body = vec![0u8; length];
+            reader
+                .read_exact(&mut body)
+                .map_err(|error| error.to_string())?;
+            return Ok(Recorded {
+                method,
+                target,
+                headers,
+                body,
+            });
+        }
+        let (name, value) = line.split_once(':').ok_or("Invalid header")?;
+        headers.insert(name.to_ascii_lowercase(), value.trim().to_owned());
+    }
+    Err("Too many headers".into())
+}
+
+impl Mock {
+    pub fn New(response: &str) -> Result<Self, Box<dyn StdError>> {
+        Self::WithMime(response, "application/json")
+    }
+    pub fn Sse(response: &str) -> Result<Self, Box<dyn StdError>> {
+        Self::WithMime(response, "text/event-stream")
+    }
+    fn WithMime(response: &str, mime: &'static str) -> Result<Self, Box<dyn StdError>> {
+        let listener = TcpListener::bind(("127.0.0.1", 0))?;
+        let address = listener.local_addr()?;
+        listener.set_nonblocking(true)?;
+        let response = response.to_owned();
+        let worker = thread::spawn(move || {
+            let deadline = Instant::now() + Duration::from_secs(8);
+            let mut stream = loop {
+                match listener.accept() {
+                    Ok((stream, _)) => break stream,
+                    Err(error)
+                        if error.kind() == std::io::ErrorKind::WouldBlock
+                            && Instant::now() < deadline =>
+                    {
+                        thread::sleep(Duration::from_millis(5))
+                    }
+                    Err(error) => return Err(error.to_string()),
+                }
+            };
+            let record = ReadRequest(&mut stream)?;
+            stream
+                .set_write_timeout(Some(Duration::from_secs(5)))
+                .map_err(|error| error.to_string())?;
+            let status = if response.is_empty() {
+                "204 No Content"
+            } else {
+                "200 OK"
+            };
+            write!(stream,"HTTP/1.1 {status}\r\nContent-Type: {mime}\r\nX-Request-ID: fixture\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",response.len()).map_err(|error|error.to_string())?;
+            stream
+                .write_all(response.as_bytes())
+                .map_err(|error| error.to_string())?;
+            stream.flush().map_err(|error| error.to_string())?;
+            Ok(record)
+        });
+        Ok(Self {
+            url: format!("http://{address}/v1"),
+            worker,
+        })
+    }
+    pub fn Client(&self) -> Result<Client, Error> {
+        Client::New(
+            Config::New("fixture")?
+                .WithBaseUrl(&self.url)?
+                .WithMaxRetries(0)?,
+        )
+    }
+    pub fn Finish(self) -> Result<Recorded, Box<dyn StdError>> {
+        self.worker
+            .join()
+            .map_err(|_| "Fixture worker panicked")?
+            .map_err(Into::into)
+    }
+}
+
+pub fn CheckWire(
+    record: Recorded,
+    method: &str,
+    path: &str,
+    query: Vec<(String, String)>,
+    body: Value,
+    beta: Option<String>,
+) -> TestResult {
+    CheckWireMode(record, method, path, query, body, beta, "application/json")
+}
+pub fn CheckEventWire(
+    record: Recorded,
+    method: &str,
+    path: &str,
+    query: Vec<(String, String)>,
+    body: Value,
+    beta: Option<String>,
+) -> TestResult {
+    CheckWireMode(record, method, path, query, body, beta, "text/event-stream")
+}
+fn CheckWireMode(
+    record: Recorded,
+    method: &str,
+    path: &str,
+    query: Vec<(String, String)>,
+    body: Value,
+    beta: Option<String>,
+    accept: &str,
+) -> TestResult {
+    let url = reqwest::Url::parse(&format!("http://fixture{}", record.target))?;
+    assert_eq!(record.method, method);
+    assert_eq!(url.path(), path);
+    assert_eq!(url.query_pairs().into_owned().collect::<Vec<_>>(), query);
+    assert_eq!(
+        record.headers.get("authorization").map(String::as_str),
+        Some("Bearer fixture")
+    );
+    assert_eq!(
+        record.headers.get("accept").map(String::as_str),
+        Some(accept)
+    );
+    assert_eq!(record.headers.get("openai-beta"), beta.as_ref());
+    if body.is_null() {
+        assert!(record.body.is_empty());
+    } else {
+        assert_eq!(serde_json::from_slice::<Value>(&record.body)?, body);
+    }
+    Ok(())
+}
+
+pub fn CheckDecoded(actual: Value, expected: Value) -> TestResult {
+    fn subset(actual: &Value, expected: &Value) -> bool {
+        match expected {
+            Value::Object(map) => actual.as_object().is_some_and(|value| {
+                map.iter()
+                    .all(|(k, e)| value.get(k).is_some_and(|a| subset(a, e)))
+            }),
+            Value::Array(items) => actual.as_array().is_some_and(|a| {
+                a.len() == items.len() && a.iter().zip(items).all(|(a, e)| subset(a, e))
+            }),
+            _ => actual == expected,
+        }
+    }
+    assert!(
+        subset(&actual, &expected),
+        "typed projection lost an expected wire field"
+    );
+    Ok(())
+}
+
+mod Streams;

@@ -11,4 +11,6 @@ The library publishes one crate, `openai`, with resource accessor methods on a c
 - Concurrency runs bounded futures without detached work, returning results in input order.
 - Models, Responses, Chat, Embeddings, Moderations, Files, Uploads, Batches, Audio, Images, VectorStores and FineTuning contain resource-specific typed request/response models. Unknown provider fields or still-unmodeled variants are represented where documented by explicit JSON values.
 
+- IndexedRequest and IndexedResources provide credential-free source-derived typed plans for the new JSON families, explicit bounded wire projection, raw/open/event transfer, and distinct cursor contracts. The deterministic AST generator records canonical types, dynamic fallbacks, body/query placement and actual fixture identities.
+
 The transport uses the crates.io packages recorded in Cargo.lock: reqwest with rustls, serde/serde_json, Tokio, futures-util, httpdate and base64. All resolved registry entries have Cargo checksums. The SDK does not implement TLS cryptography itself.

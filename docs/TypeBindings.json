@@ -1,4 +1,245 @@
 {
   "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
-  "rows": []
+  "rows": [
+    {
+      "canonical": "src/openai/types/completion.py:Completion",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenCompletion",
+      "status": "partial-structure",
+      "upstream": "openai.types.Completion"
+    },
+    {
+      "canonical": "src/openai/types/completion_choice.py:CompletionChoice",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenCompletionChoice",
+      "status": "partial-structure",
+      "upstream": "openai.types.CompletionChoice"
+    },
+    {
+      "canonical": "src/openai/types/completion_usage.py:CompletionUsage",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenCompletionUsage",
+      "status": "declared-structure",
+      "upstream": "openai.types.CompletionUsage"
+    },
+    {
+      "canonical": "src/openai/types/decision.py:Decision",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenDecision",
+      "status": "partial-structure",
+      "upstream": "openai.types.Decision"
+    },
+    {
+      "canonical": "src/openai/types/eval_create_response.py:EvalCreateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenEvalCreateResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.EvalCreateResponse"
+    },
+    {
+      "canonical": "src/openai/types/eval_delete_response.py:EvalDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenEvalDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.EvalDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/eval_list_response.py:EvalListResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenEvalListResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.EvalListResponse"
+    },
+    {
+      "canonical": "src/openai/types/eval_retrieve_response.py:EvalRetrieveResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenEvalRetrieveResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.EvalRetrieveResponse"
+    },
+    {
+      "canonical": "src/openai/types/eval_update_response.py:EvalUpdateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenEvalUpdateResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.EvalUpdateResponse"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_compacted_response.py:BetaCompactedResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenBetaBetaCompactedResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaCompactedResponse"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response.py:BetaResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenBetaBetaResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponse"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_error.py:BetaResponseError",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenBetaBetaResponseError",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseError"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_prompt.py:BetaResponsePrompt",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenBetaBetaResponsePrompt",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponsePrompt"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_text_config.py:BetaResponseTextConfig",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenBetaBetaResponseTextConfig",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseTextConfig"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_usage.py:BetaResponseUsage",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenBetaBetaResponseUsage",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseUsage"
+    },
+    {
+      "canonical": "src/openai/types/beta/responses/input_token_count_response.py:InputTokenCountResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenBetaResponsesInputTokenCountResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.responses.InputTokenCountResponse"
+    },
+    {
+      "canonical": "src/openai/types/chat/chat_completion_stream_options_param.py:ChatCompletionStreamOptionsParam",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenChatChatCompletionStreamOptionsParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.chat.ChatCompletionStreamOptionsParam"
+    },
+    {
+      "canonical": "src/openai/types/conversations/conversation.py:Conversation",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenConversationsConversation",
+      "status": "partial-structure",
+      "upstream": "openai.types.conversations.Conversation"
+    },
+    {
+      "canonical": "src/openai/types/conversations/conversation_deleted_resource.py:ConversationDeletedResource",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenConversationsConversationDeletedResource",
+      "status": "declared-structure",
+      "upstream": "openai.types.conversations.ConversationDeletedResource"
+    },
+    {
+      "canonical": "src/openai/types/conversations/conversation_item_list.py:ConversationItemList",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenConversationsConversationItemList",
+      "status": "partial-structure",
+      "upstream": "openai.types.conversations.ConversationItemList"
+    },
+    {
+      "canonical": "src/openai/types/evals/eval_api_error.py:EvalAPIError",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenEvalsEvalAPIError",
+      "status": "declared-structure",
+      "upstream": "openai.types.evals.EvalAPIError"
+    },
+    {
+      "canonical": "src/openai/types/evals/run_cancel_response.py:RunCancelResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenEvalsRunCancelResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.evals.RunCancelResponse"
+    },
+    {
+      "canonical": "src/openai/types/evals/run_create_response.py:RunCreateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenEvalsRunCreateResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.evals.RunCreateResponse"
+    },
+    {
+      "canonical": "src/openai/types/evals/run_delete_response.py:RunDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenEvalsRunDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.evals.RunDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/evals/run_list_response.py:RunListResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenEvalsRunListResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.evals.RunListResponse"
+    },
+    {
+      "canonical": "src/openai/types/evals/run_retrieve_response.py:RunRetrieveResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenEvalsRunRetrieveResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.evals.RunRetrieveResponse"
+    },
+    {
+      "canonical": "src/openai/types/evals/runs/output_item_list_response.py:OutputItemListResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenEvalsRunsOutputItemListResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.evals.runs.OutputItemListResponse"
+    },
+    {
+      "canonical": "src/openai/types/evals/runs/output_item_retrieve_response.py:OutputItemRetrieveResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenEvalsRunsOutputItemRetrieveResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.evals.runs.OutputItemRetrieveResponse"
+    },
+    {
+      "canonical": "src/openai/types/safety/safety_alert.py:SafetyAlert",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenSafetySafetyAlert",
+      "status": "declared-structure",
+      "upstream": "openai.types.safety.SafetyAlert"
+    },
+    {
+      "canonical": "src/openai/types/safety/safety_case.py:SafetyCase",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/IndexedResources.rs",
+      "rustType": "GenSafetySafetyCase",
+      "status": "declared-structure",
+      "upstream": "openai.types.safety.SafetyCase"
+    }
+  ]
 }

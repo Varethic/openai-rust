@@ -211,14 +211,16 @@ def Audit(repo, api, types, behavior):
         CheckBinding(repo,row); helpers.add(row["upstream"])
     typeLedger=json.loads((docs/"TypeBindings.json").read_text(encoding="utf-8"))
     if typeLedger.get("pin")!=Pin:raise ValueError("Type ledger pin mismatch")
-    typeRefs={r["upstream"] for r in types["types"]}; typeBound=set()
+    typeRefs={r["upstream"] for r in types["types"]}; typeBound=set(); typeStatus=collections.Counter()
     for row in typeLedger["rows"]:
         if row["upstream"] not in typeRefs or row["upstream"] in typeBound:
             raise ValueError("Invalid or duplicate type binding: "+row["upstream"])
         source=ReadRepoSource(repo,row["rustFile"],"src")
         if not re.search(r"\bpub\s+(?:struct|enum|type)\s+"+re.escape(row["rustType"])+r"\b",source):
             raise ValueError("Missing Rust type: "+row["rustType"])
-        typeBound.add(row["upstream"])
+        if row["status"] not in ("declared-structure","partial-structure","alternate-structure"):
+            raise ValueError("Invalid type structure status")
+        typeBound.add(row["upstream"]); typeStatus[row["status"]]+=1
     testLedger=json.loads((docs/"BehaviorEvidence.json").read_text(encoding="utf-8"))
     if testLedger.get("pin")!=Pin:raise ValueError("Behavior ledger pin mismatch")
     testRefs={r["upstream"]:r for r in behavior["tests"]};reviewed={}
@@ -245,7 +247,7 @@ def Audit(repo, api, types, behavior):
     sdkApplicable=len(sdkKeys)-sum(reviewed.get(key)=="not-applicable" for key in sdkKeys)
     return dict(pin=Pin,release=ledger["release"],routeBindings=len(bound),routeNames=len(expected),distinctBoundVerbPaths=len(pairs),
                 distinctVerbPaths=api["distinctVerbPaths"],helperMappings=len(helpers),helperInventory=len(allHelpers),
-                typeMappings=len(typeBound),typeInventory=len(typeRefs),reviewedTestDefinitions=len(reviewed),testDefinitions=len(testRefs),
+                typeMappings=len(typeBound),typeMappingStatuses=dict(typeStatus),typeInventory=len(typeRefs),reviewedTestDefinitions=len(reviewed),testDefinitions=len(testRefs),
                 wholeDefinitionComplete=complete,wholeDefinitionApplicableOrUnknown=allApplicable,
                 wholeDefinitionFloor=100*complete/allApplicable if allApplicable else None,
                 sdkFacingComplete=sdkComplete,sdkFacingApplicableOrUnknown=sdkApplicable,

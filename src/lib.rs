@@ -45,3 +45,9 @@ pub mod Images;
 
 pub mod FineTuning;
 pub mod VectorStores;
+
+#[path = "IndexedRequest.rs"]
+mod IndexedRequestModule;
+pub use IndexedRequestModule::{IndexedList, IndexedPage, IndexedRequest, RequiredNullable};
+
+pub mod IndexedResources;

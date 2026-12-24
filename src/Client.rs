@@ -824,6 +824,27 @@ impl Client {
             .await?;
         BinaryStream::New(response, options.DownloadLimit(&self.config))
     }
+
+    pub async fn OpenRawWithOptions(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+        options: &RequestOptions,
+    ) -> Result<BinaryStream, Error> {
+        let response = self
+            .Send(
+                method,
+                path,
+                query,
+                WireBody::Json(body),
+                options,
+                "application/json",
+            )
+            .await?;
+        BinaryStream::New(response, options.DownloadLimit(&self.config))
+    }
 }
 
 #[cfg(test)]

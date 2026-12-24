@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Add 31 named bindings across Conversations (8), beta Responses (7), Evals (12), legacy Completions (1), Decisions (1) and Safety (2). The audited total is 106 indexed method names / 104 distinct verb-path pairs.
+- Add source-derived typed credential-free request plans, exact body/query projection and explicit beta query/header, raw and owned response access, and native Beta Responses / legacy Completions SSE entrypoints.
+- Generate a bounded graph of 92 records, 86 string literal enums and 6 untagged unions from the pinned upstream AST; 119 explicit dynamic field fallbacks remain. Reconcile 30 public indexed type references (9 declared structures, 21 partial), not complete semantic model identity.
+- Verified Windows Rust 1.100.1: check, fmt check, strict Clippy, 115/115 native tests, 3/3 compile-only documentation examples, exact source inventory and generated adapter regeneration. Thirty-one new route tests exercise typed, raw and owned-open dispatch (93 loopback calls). No new dependencies, CI, provider calls or full behavioral parity claim.
+
 ## 0.3.1
 
 - Fix Responses retrieve/input-items query arrays to use repeated `include` keys, rather than multipart-only bracket notation, following the pinned Python query serializer. Preserve encoded values and the native response fixtures.

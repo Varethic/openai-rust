@@ -51,7 +51,7 @@
     }
   ],
   "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
-  "release": "0.3.1",
+  "release": "0.4.0",
   "routes": [
     {
       "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
@@ -222,6 +222,90 @@
       "upstream": "client.batches.retrieve"
     },
     {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Cancel",
+      "resource": "GenBetaResponsesResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedBetaResponsesCancelRoute"
+      ],
+      "upstream": "client.beta.responses.cancel"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Compact",
+      "resource": "GenBetaResponsesResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedBetaResponsesCompactRoute"
+      ],
+      "upstream": "client.beta.responses.compact"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenBetaResponsesResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedBetaResponsesCreateRoute"
+      ],
+      "upstream": "client.beta.responses.create"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenBetaResponsesResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedBetaResponsesDeleteRoute"
+      ],
+      "upstream": "client.beta.responses.delete"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenBetaResponsesInputItemsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedBetaResponsesInputItemsListRoute"
+      ],
+      "upstream": "client.beta.responses.input_items.list"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Count",
+      "resource": "GenBetaResponsesInputTokensResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedBetaResponsesInputTokensCountRoute"
+      ],
+      "upstream": "client.beta.responses.input_tokens.count"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenBetaResponsesResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedBetaResponsesRetrieveRoute"
+      ],
+      "upstream": "client.beta.responses.retrieve"
+    },
+    {
       "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
       "method": "Create",
       "resource": "ChatCompletionsResource",
@@ -294,6 +378,126 @@
       "upstream": "client.chat.completions.update"
     },
     {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenCompletionsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedCompletionsCreateRoute"
+      ],
+      "upstream": "client.completions.create"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenConversationsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedConversationsCreateRoute"
+      ],
+      "upstream": "client.conversations.create"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenConversationsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedConversationsDeleteRoute"
+      ],
+      "upstream": "client.conversations.delete"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenConversationsItemsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedConversationsItemsCreateRoute"
+      ],
+      "upstream": "client.conversations.items.create"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenConversationsItemsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedConversationsItemsDeleteRoute"
+      ],
+      "upstream": "client.conversations.items.delete"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenConversationsItemsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedConversationsItemsListRoute"
+      ],
+      "upstream": "client.conversations.items.list"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenConversationsItemsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedConversationsItemsRetrieveRoute"
+      ],
+      "upstream": "client.conversations.items.retrieve"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenConversationsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedConversationsRetrieveRoute"
+      ],
+      "upstream": "client.conversations.retrieve"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenConversationsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedConversationsUpdateRoute"
+      ],
+      "upstream": "client.conversations.update"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenDecisionsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedDecisionsCreateRoute"
+      ],
+      "upstream": "client.decisions.create"
+    },
+    {
       "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
       "method": "Create",
       "resource": "EmbeddingsResource",
@@ -304,6 +508,150 @@
         "EmbeddingsDefaultAndExplicitEncoding"
       ],
       "upstream": "client.embeddings.create"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenEvalsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedEvalsCreateRoute"
+      ],
+      "upstream": "client.evals.create"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenEvalsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedEvalsDeleteRoute"
+      ],
+      "upstream": "client.evals.delete"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenEvalsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedEvalsListRoute"
+      ],
+      "upstream": "client.evals.list"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenEvalsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedEvalsRetrieveRoute"
+      ],
+      "upstream": "client.evals.retrieve"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Cancel",
+      "resource": "GenEvalsRunsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedEvalsRunsCancelRoute"
+      ],
+      "upstream": "client.evals.runs.cancel"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenEvalsRunsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedEvalsRunsCreateRoute"
+      ],
+      "upstream": "client.evals.runs.create"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenEvalsRunsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedEvalsRunsDeleteRoute"
+      ],
+      "upstream": "client.evals.runs.delete"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenEvalsRunsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedEvalsRunsListRoute"
+      ],
+      "upstream": "client.evals.runs.list"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenEvalsRunsOutputItemsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedEvalsRunsOutputItemsListRoute"
+      ],
+      "upstream": "client.evals.runs.output_items.list"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenEvalsRunsOutputItemsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedEvalsRunsOutputItemsRetrieveRoute"
+      ],
+      "upstream": "client.evals.runs.output_items.retrieve"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenEvalsRunsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedEvalsRunsRetrieveRoute"
+      ],
+      "upstream": "client.evals.runs.retrieve"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenEvalsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedEvalsUpdateRoute"
+      ],
+      "upstream": "client.evals.update"
     },
     {
       "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
@@ -712,6 +1060,30 @@
         "ResponsesCreateAndRetrieve"
       ],
       "upstream": "client.responses.retrieve"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenSafetyAlertsResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedSafetyAlertsRetrieveRoute"
+      ],
+      "upstream": "client.safety.alerts.retrieve"
+    },
+    {
+      "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenSafetyCasesResource",
+      "rustFile": "src/IndexedResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/IndexedRouteTests.rs",
+      "tests": [
+        "PinnedSafetyCasesRetrieveRoute"
+      ],
+      "upstream": "client.safety.cases.retrieve"
     },
     {
       "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",

@@ -16,8 +16,14 @@ Reference: [openai-python 3e432ed070623e8b2ea7e131d06b297ca0d36b73](https://gith
 | Images | generate, edit, create_variation (3) |
 | Vector Stores | create, retrieve, update, list, delete, search; files.create/retrieve/update/list/delete/content; file_batches.create/retrieve/cancel/list_files (16) |
 | Fine-Tuning | jobs.create/retrieve/list/cancel/list_events/pause/resume; jobs.checkpoints.list; checkpoints.permissions.create/retrieve/list/delete; alpha.graders.run/validate (14 named, 13 distinct verb/path pairs) |
+| Conversations | create/retrieve/update/delete and items create/retrieve/list/delete (8) |
+| Beta Responses | create/retrieve/delete/cancel/compact, input items list and input tokens count (7) |
+| Evals | eval CRUD/list, run CRUD/list/cancel, output items retrieve/list (12) |
+| Legacy Completions | create (1) |
+| Decisions | create (1) |
+| Safety | alerts and cases (2) |
 
-Total: 75 indexed method names / 73 distinct verb/path pairs, counting the indexed deprecated Files retrieve_content alias and the Fine-Tuning permissions retrieve/list methods separately by name. The previous 74 summary excluded the deprecated alias. Helpers do not add distinct REST routes. See [the active goal and exact pinned crosswalk](Goal.md). Alpha grader endpoints are deprecated at the pin; offline fixtures demonstrate only SDK request/response behavior.
+Total: 106 indexed method names / 104 distinct verb/path pairs, counting the indexed deprecated Files retrieve_content alias and the Fine-Tuning permissions retrieve/list methods separately by name. The previous 74 summary excluded the deprecated alias. Helpers do not add distinct REST routes. See [the active goal and exact pinned crosswalk](Goal.md). Alpha grader endpoints are deprecated at the pin; offline fixtures demonstrate only SDK request/response behavior.
 
 Responses CreateStream/RetrieveStream and Chat CreateStream return an incremental native SSE reader. Content is decoded to selected typed event records or caller-selected Serde models. This is not a Python-managed stream accumulator, automatic schema reflection, tool runner, callbacks, or websocket client.
 
@@ -28,5 +34,7 @@ Media/data scope adds multipart file and upload parts, exact binary reads, guard
 Images use typed common request fields and explicit null/missing distinction, with reference-only JSON and attachment-driven multipart edit. Generate/Edit SSE uses typed partial/completed records with provider data retained where represented. Broad common media enums accept some values outside a particular operation's literal set; model availability and operation-specific combinations remain service-validated. Transcription returns typed JSON/verbose/diarized or text according to the explicit requested format. Text translation/transcription uses lossy UTF-8 rather than HTTPX charset selection. Audio multipart nested arrays and file fields use bracket syntax, speech raw/open binary negotiates application/octet-stream, and explicit native speech SSE uses text/event-stream. These are portable ownership adaptations, not Python stream-object identity or automatic callback lifecycle.
 
 Vector Stores typed common models and recursive filters/chunking cover the indexed routes; vector search and file content are noncursor pages. Fine-Tuning typed common jobs/events/checkpoints/hyperparameter/permissions represent known fields; complex polymorphic grader configuration remains JSON. Permission create is POST/noncursor, and permission list uses opaque last_id rather than last item ID. The seven vector upload/poll workflow helpers and automatic cursor iteration are not part of this milestone.
+
+Source-derived adapters in [IndexedRouteContracts.json](IndexedRouteContracts.json) project actual body and query fields, fixed beta query/header, encoded IDs and selected typed return shapes; each route is tested with synthetic loopback typed, raw and owned-open calls. The depth-bounded graph explicitly identifies dynamic fields; 30 indexed types are mapped (9 declared, 21 partial), not complete runtime or field-level parity.
 
 The full pinned API inventory, other resources, complete nested unions/defaults, raw and streaming response wrappers for every route, auto pagination, provider-specific Azure/Bedrock/Vertex authentication, workload identity, live/native API interoperability, managed Realtime, automatic structured-output helpers and Python runtime semantics remain incomplete or unverified. An endpoint binding is not a claim of exhaustive wire or behavioral equivalence. No overall 1:1 percentage is claimed for this initial release.

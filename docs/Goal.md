@@ -16,6 +16,10 @@ The official public source archive SHA-256 is `8835c08e1bc2499fbe74a81007f5397e1
 
 The prior 74-action summary excluded the deprecated file-content alias. Neither counting convention measures overall behavioral parity. The index also has two same-route method pairs: Files content/retrieve_content, and Fine-Tuning checkpoint permissions retrieve/list.
 
+## Active milestone (v0.4.0)
+
+106 of 429 named method bindings, 104 of 427 distinct verb/path pairs, each linked to an actual native route fixture. The bounded generated graph adds 30 source-qualified type mappings (9 declared structures, 21 partial structures); 1,222 indexed type references remain unreconciled. These are not complete semantic model claims. Four helper mappings remain partial and six upstream test definitions have partial evidence only.
+
 ## Durable evidence and reproduction
 
 - [ApiInventory.json](ApiInventory.json), [TypeInventory.json](TypeInventory.json), [BehaviorInventory.json](BehaviorInventory.json): exact source identities at the pin. Native test count is separate from Python test-definition count.

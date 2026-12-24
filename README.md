@@ -4,7 +4,7 @@ An independent, asynchronous OpenAI-compatible SDK written in Rust. It is not an
 
 ## Current scope
 
-Version 0.3.1 extends the foundational implementation, **not complete Python SDK parity**.
+Version 0.4.0 extends the foundational implementation, **not complete Python SDK parity**.
 
 - Models: list, retrieve, delete.
 - Responses: create, retrieve, delete, cancel, compact, list input items, count input tokens; create and retrieve SSE.
@@ -17,6 +17,7 @@ Version 0.3.1 extends the foundational implementation, **not complete Python SDK
 - Audio: transcriptions (JSON/verbose/diarized/text/SSE), translations, speech binary/SSE access, voices create/delete, voice consents create/retrieve/update/list/delete.
 - Vector Stores: store CRUD/search, files CRUD/content, file batch create/retrieve/cancel/list files (16 named operations).
 - Fine-Tuning: jobs and checkpoints, checkpoint permissions, two explicitly deprecated alpha grader operations (14 named operations, 13 verb/path pairs).
+- Conversations, beta Responses, Evals, legacy Completions, Decisions and Safety: 31 additional named operations, source-derived typed JSON plans, raw/open response access, and beta/legacy SSE where applicable. Bounded nested annotations still use explicit JSON values.
 - Async authenticated HTTPS transport using reqwest and rustls, explicit config, bounded response bodies, typed errors with raw diagnostic bytes, explicit request options, cursor safeguards, bounded futures, guarded multipart and owned binary streams.
 - Typed common requests and responses, sender-side missing/null/value distinction, selected dynamic extension values, and raw response access.
 
