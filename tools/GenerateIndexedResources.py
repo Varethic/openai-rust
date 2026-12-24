@@ -459,7 +459,7 @@ def Render(graph,ops,admin=False,extra=False):
     for group in sorted(groups):
         if extra and group=="beta":continue
         struct="Gen"+Pascal(group)+"Resource"
-        visibility="pub(crate) " if group=="beta" else ""
+        visibility="pub(crate) " if group=="beta" or extra else ""
         lines += [f"pub struct {struct}<'a> {{ {visibility}client: &'a Client }}"]
     lines += ["impl Client {"]
     for group in sorted(g for g in groups if "." not in g and not (extra and g=="beta")):

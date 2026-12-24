@@ -12,10 +12,10 @@ use std::{
 pub type TestResult = Result<(), Box<dyn StdError>>;
 
 pub struct Recorded {
-    method: String,
-    target: String,
-    headers: BTreeMap<String, String>,
-    body: Vec<u8>,
+    pub(crate) method: String,
+    pub(crate) target: String,
+    pub(crate) headers: BTreeMap<String, String>,
+    pub(crate) body: Vec<u8>,
 }
 pub struct Mock {
     url: String,
@@ -77,6 +77,10 @@ fn ReadRequest(stream: &mut TcpStream) -> Result<Recorded, String> {
 impl Mock {
     pub fn New(response: &str) -> Result<Self, Box<dyn StdError>> {
         Self::WithMime(response, "application/json", None)
+    }
+    #[allow(dead_code)] // Special transport integration fixtures.
+    pub fn Reply(response: &str, mime: &'static str) -> Result<Self, Box<dyn StdError>> {
+        Self::WithMime(response, mime, None)
     }
     pub fn Sse(response: &str) -> Result<Self, Box<dyn StdError>> {
         Self::WithMime(response, "text/event-stream", None)

@@ -6327,142 +6327,142 @@ pub struct GenWebhooksUpdateRequest {
 
 use crate::IndexedResources::GenBetaResource;
 pub struct GenBetaAgentsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsAutomationsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsAutomationsInvocationsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsEnvironmentsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsEnvironmentsFilesResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsEnvironmentsTemplatesResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsHistoryStoresResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsHistoryStoresSessionsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsMemoryStoresResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsMemoryStoresNotesResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsSessionsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsSessionsArtifactsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsSessionsEventsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsSessionsItemsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsSessionsOutcomeEvaluationsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsSessionsSubagentsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsSessionsSubagentsItemsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsSessionsSubagentsTurnsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsSessionsSubagentsTurnsItemsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsSessionsTracesResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsSessionsTurnsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsSessionsTurnsItemsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsVaultsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAgentsVaultsCredentialsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaAssistantsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaChatkitResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaChatkitSessionsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaChatkitThreadsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaThreadsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaThreadsMessagesResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaThreadsRunsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaThreadsRunsStepsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenContainersResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenContainersFilesResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenLiveResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenLiveSessionsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenRealtimeResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenRealtimeCallsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenRealtimeClientSecretsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenRealtimeTranslationsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenRealtimeTranslationsClientSecretsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenSkillsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenSkillsVersionsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenVideosResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenWebhooksResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenWebhooksEventTypesResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 impl Client {
     pub fn Containers(&self) -> GenContainersResource<'_> {

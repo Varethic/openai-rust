@@ -16,9 +16,9 @@ The official public source archive SHA-256 is `8835c08e1bc2499fbe74a81007f5397e1
 
 The prior 74-action summary excluded the deprecated file-content alias. Neither counting convention measures overall behavioral parity. The index also has two same-route method pairs: Files content/retrieve_content, and Fine-Tuning checkpoint permissions retrieve/list.
 
-## Active milestone (v0.6.0)
+## Active milestone (v0.7.0)
 
-413 of 429 named method bindings, 411 of 427 distinct verb/path pairs, each linked to an actual native route fixture. The bounded generated graph maps 220 source-qualified type references (134 declared structures, 86 partial structures); 1,032 indexed type references remain unreconciled. These are not complete semantic model claims. Four helper mappings remain partial; six source-test definitions have partial evidence and two pure path-validation definitions are verified native alternates (2 of 6,078 SDK-facing definitions, not a complete semantic parity percentage). The exact set of 16 remaining route names, not just a numeric difference, is recorded under excludedSpecialTransport in ExtraRouteContracts.json.
+429 of 429 named method bindings, 427 of 427 distinct verb/path pairs, each linked to an actual native route fixture. The bounded generated graph maps 226 source-qualified type references (139 declared structures, 87 partial structures); 1,026 indexed type references remain unreconciled. These are not complete semantic model claims. Four helper mappings remain partial; six source-test definitions have partial evidence and two pure path-validation definitions are verified native alternates (2 of 6,078 SDK-facing definitions, not a complete semantic parity percentage). The exact previously excluded 16 names are all reconciled in SpecialRouteContracts.json, with independent source-AST dispatch and fixture identity checks. AuditParity reports an empty missingRouteNames set; route-name completeness does not prove every operation behavior.
 
 ## Durable evidence and reproduction
 
@@ -32,7 +32,7 @@ The SDK-facing review inventory is 6,078 test definitions (3,793 generated resou
 
 ## Completion checklist
 
-- [ ] All 429 indexed method bindings; verify exact verb, path, fixed queries, encoded IDs, request body/query placement, auth/header policy and actual response mode with native loopback fixture coverage.
+- [x] All 429 indexed method bindings at the named route-fixture level; verify exact verb, path, fixed queries, encoded IDs, request body/query placement, auth/header policy and actual response mode with native loopback fixture coverage.
 - [ ] All 30 indexed helpers; document idiomatic Rust alternate lifecycle semantics and test ownership, cancellation, retries, explicit tool dispatch, and error behavior.
 - [ ] All 1,252 indexed public type references reconciled source-qualified. Verify aliases versus genuinely distinct records/unions; test requiredness, omitted vs explicit null, exact wire names, literal/discriminator sets, nested graphs and preservation of provider extensions.
 - [ ] Source-derived behavior ledger for all applicable portable assertions, including generated route cases and specialized upstream tests. Distinguish full equivalent, idiomatic alternate, partial, missing or unverified.

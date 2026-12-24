@@ -184,8 +184,8 @@ def CheckBinding(repo,row):
     source=ReadRepoSource(repo,row["rustFile"],"src")
     # Ensure method belongs to the named resource impl; crosswalk is an
     # existence guard, not a substitute for the associated executed fixture.
-    module=re.search(r"(?ms)^impl(?:<[^\n]+>)?\s+"+re.escape(row["resource"])+r"(?:<[^\n]+>)?\s*\{(.*?)(?=^\}|\Z)", source)
-    if not module or not re.search(r"\bpub\s+(?:async\s+)?fn\s+"+re.escape(row["method"])+r"\s*(?:<|\()",module[1]):
+    modules=re.finditer(r"(?ms)^impl(?:<[^\n]+>)?\s+"+re.escape(row["resource"])+r"(?:<[^\n]+>)?\s*\{(.*?)(?=^\}|\Z)", source)
+    if not any(re.search(r"\bpub\s+(?:async\s+)?fn\s+"+re.escape(row["method"])+r"\s*(?:<|\()",module[1]) for module in modules):
         raise ValueError("Missing Rust method: "+row["upstream"])
     test=ReadRepoSource(repo,row["testFile"],"tests")
     for name in row["tests"]:

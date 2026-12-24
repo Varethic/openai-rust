@@ -8,6 +8,11 @@ enum Field {
         name: String,
         value: String,
     },
+    Typed {
+        name: String,
+        mime: String,
+        bytes: Vec<u8>,
+    },
     File {
         name: String,
         filename: String,
@@ -94,6 +99,37 @@ impl MultipartBody {
         Ok(self)
     }
 
+    /// A typed non-file part with no filename (SDP or JSON).
+    pub(crate) fn WithTypedPart(
+        mut self,
+        name: &str,
+        mime: &str,
+        bytes: &[u8],
+    ) -> Result<Self, Error> {
+        CheckFieldName(name)?;
+        if mime.len() > 256
+            || mime.trim() != mime
+            || mime.chars().any(char::is_control)
+            || Part::bytes(Vec::new()).mime_str(mime).is_err()
+        {
+            return Err(Error::InvalidRequest(
+                "Invalid multipart content type".into(),
+            ));
+        }
+        let length = name
+            .len()
+            .checked_add(mime.len())
+            .and_then(|n| n.checked_add(bytes.len()))
+            .ok_or_else(|| Error::InvalidRequest("Multipart size overflow".into()))?;
+        self.AddSize(length)?;
+        self.fields.push(Field::Typed {
+            name: name.into(),
+            mime: mime.into(),
+            bytes: bytes.to_vec(),
+        });
+        Ok(self)
+    }
+
     pub fn WithFile(
         mut self,
         name: &str,
@@ -154,6 +190,12 @@ impl MultipartBody {
             match field {
                 Field::Text { name, value } => {
                     form = form.text(name.clone(), value.clone());
+                }
+                Field::Typed { name, mime, bytes } => {
+                    let part = Part::bytes(bytes.clone()).mime_str(mime).map_err(|_| {
+                        Error::InvalidRequest("Invalid multipart content type".into())
+                    })?;
+                    form = form.part(name.clone(), part);
                 }
                 Field::File {
                     name,

@@ -51,7 +51,7 @@
     }
   ],
   "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
-  "release": "0.6.0",
+  "release": "0.7.0",
   "routes": [
     {
       "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
@@ -2699,6 +2699,18 @@
       "upstream": "client.beta.agents.retrieve"
     },
     {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim.",
+      "method": "Content",
+      "resource": "GenBetaAgentsSessionsArtifactsResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedArtifactContentBinaryAndOwnedStream"
+      ],
+      "upstream": "client.beta.agents.sessions.artifacts.content"
+    },
+    {
       "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
       "method": "Delete",
       "resource": "GenBetaAgentsSessionsArtifactsResource",
@@ -2769,6 +2781,18 @@
         "PinnedBetaAgentsSessionsEventsCreateRoute"
       ],
       "upstream": "client.beta.agents.sessions.events.create"
+    },
+    {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim. Returns owned SSE with caller-selected JSON event projection, not managed agent lifecycle.",
+      "method": "Stream",
+      "resource": "GenBetaAgentsSessionsEventsResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedSessionEventStreamQueryHeaderAndClose"
+      ],
+      "upstream": "client.beta.agents.sessions.events.stream"
     },
     {
       "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
@@ -3635,6 +3659,30 @@
       "upstream": "client.containers.delete"
     },
     {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim.",
+      "method": "Retrieve",
+      "resource": "ContainersFileContentResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedContainerFileContentBinaryAndOpen"
+      ],
+      "upstream": "client.containers.files.content.retrieve"
+    },
+    {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim.",
+      "method": "Create",
+      "resource": "GenContainersFilesResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedContainerFileCreateConditionalJsonMultipartAndOpen"
+      ],
+      "upstream": "client.containers.files.create"
+    },
+    {
       "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
       "method": "Delete",
       "resource": "GenContainersFilesResource",
@@ -3693,6 +3741,18 @@
         "PinnedContainersRetrieveRoute"
       ],
       "upstream": "client.containers.retrieve"
+    },
+    {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim.",
+      "method": "Create",
+      "resource": "ContentProvenanceChecksResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedProvenanceMultipartAndTaggedResponse"
+      ],
+      "upstream": "client.content_provenance_checks.create"
     },
     {
       "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
@@ -4259,6 +4319,18 @@
       "upstream": "client.live.sessions.accept"
     },
     {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim.",
+      "method": "DownloadRecording",
+      "resource": "GenLiveSessionsResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedLiveRecordingBinaryAndOpen"
+      ],
+      "upstream": "client.live.sessions.download_recording"
+    },
+    {
       "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
       "method": "Fork",
       "resource": "GenLiveSessionsResource",
@@ -4365,6 +4437,18 @@
         "PinnedRealtimeCallsAcceptRoute"
       ],
       "upstream": "client.realtime.calls.accept"
+    },
+    {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim. Raw SDP only when session omitted; typed non-file SDP+JSON parts for supplied session, including explicit null as a native equivalent of an extra_body override. Nested session values remain partly dynamic.",
+      "method": "Create",
+      "resource": "GenRealtimeCallsResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedRealtimeSdpRawAndTypedMultipartWithExplicitNull"
+      ],
+      "upstream": "client.realtime.calls.create"
     },
     {
       "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
@@ -4535,6 +4619,30 @@
       "upstream": "client.safety.cases.retrieve"
     },
     {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim.",
+      "method": "Retrieve",
+      "resource": "SkillContentResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedSkillContentBinaryAndOpen"
+      ],
+      "upstream": "client.skills.content.retrieve"
+    },
+    {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim.",
+      "method": "Create",
+      "resource": "GenSkillsResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedSkillCreateSingleRepeatedAndOmitted"
+      ],
+      "upstream": "client.skills.create"
+    },
+    {
       "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
       "method": "Delete",
       "resource": "GenSkillsResource",
@@ -4581,6 +4689,30 @@
         "PinnedSkillsUpdateRoute"
       ],
       "upstream": "client.skills.update"
+    },
+    {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim.",
+      "method": "Retrieve",
+      "resource": "SkillVersionContentResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedSkillVersionContentBinaryAndOpen"
+      ],
+      "upstream": "client.skills.versions.content.retrieve"
+    },
+    {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim.",
+      "method": "Create",
+      "resource": "GenSkillsVersionsResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedSkillVersionConditionalDefaultAndFileArray"
+      ],
+      "upstream": "client.skills.versions.create"
     },
     {
       "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
@@ -4859,6 +4991,30 @@
       "upstream": "client.vector_stores.update"
     },
     {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim. The source declares object-reference unions but its file extraction rejects dict content; the explicit Rust reference alternative follows the declared wire fields (bracket multipart), not a claim of pinned Python runtime equality. Extension seconds includes 16 and 20 from pinned method documentation, beyond its three-literal alias.",
+      "method": "Create",
+      "resource": "GenVideosResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedVideoCreateMultipartFileAndReferenceVariants"
+      ],
+      "upstream": "client.videos.create"
+    },
+    {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim.",
+      "method": "CreateCharacter",
+      "resource": "GenVideosResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedVideoCharacterMultipartFileAndResult"
+      ],
+      "upstream": "client.videos.create_character"
+    },
+    {
       "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
       "method": "Delete",
       "resource": "GenVideosResource",
@@ -4869,6 +5025,42 @@
         "PinnedVideosDeleteRoute"
       ],
       "upstream": "client.videos.delete"
+    },
+    {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim.",
+      "method": "DownloadContent",
+      "resource": "GenVideosResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedVideoContentVariantBinaryAndOpen"
+      ],
+      "upstream": "client.videos.download_content"
+    },
+    {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim. The source declares object-reference unions but its file extraction rejects dict content; the explicit Rust reference alternative follows the declared wire fields (bracket multipart), not a claim of pinned Python runtime equality. Extension seconds includes 16 and 20 from pinned method documentation, beyond its three-literal alias.",
+      "method": "Edit",
+      "resource": "GenVideosResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedVideoEditMultipartFileAndReference"
+      ],
+      "upstream": "client.videos.edit"
+    },
+    {
+      "limitations": "Native owned buffered/open or typed multipart fixture with synthetic data; no live provider or Python file-object/runtime claim. The source declares object-reference unions but its file extraction rejects dict content; the explicit Rust reference alternative follows the declared wire fields (bracket multipart), not a claim of pinned Python runtime equality. Extension seconds includes 16 and 20 from pinned method documentation, beyond its three-literal alias.",
+      "method": "Extend",
+      "resource": "GenVideosResource",
+      "rustFile": "src/SpecialResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/SpecialRouteTests.rs",
+      "tests": [
+        "PinnedVideoExtendMultipartFileAndReference"
+      ],
+      "upstream": "client.videos.extend"
     },
     {
       "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",

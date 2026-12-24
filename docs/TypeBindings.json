@@ -50,6 +50,14 @@
       "upstream": "openai.types.ContainerRetrieveResponse"
     },
     {
+      "canonical": "src/openai/types/content_provenance_check.py:ContentProvenanceCheck",
+      "limitations": "Source-qualified declared or partial structural representation; full nested/behavioral parity not implied. Reference-object input supports explicit Rust alternative, not identical source-runtime file extraction.",
+      "rustFile": "src/SpecialResources.rs",
+      "rustType": "ContentProvenanceCheck",
+      "status": "declared-structure",
+      "upstream": "openai.types.ContentProvenanceCheck"
+    },
+    {
       "canonical": "src/openai/types/decision.py:Decision",
       "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
       "rustFile": "src/IndexedResources.rs",
@@ -106,6 +114,14 @@
       "upstream": "openai.types.EvalUpdateResponse"
     },
     {
+      "canonical": "src/openai/types/image_input_reference_param.py:ImageInputReferenceParam",
+      "limitations": "Source-qualified declared or partial structural representation; full nested/behavioral parity not implied. Reference-object input supports explicit Rust alternative, not identical source-runtime file extraction.",
+      "rustFile": "src/SpecialResources.rs",
+      "rustType": "ImageInputReferenceParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.ImageInputReferenceParam"
+    },
+    {
       "canonical": "src/openai/types/skill.py:Skill",
       "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
       "rustFile": "src/ExtraResources.rs",
@@ -120,6 +136,14 @@
       "rustType": "GenVideo",
       "status": "partial-structure",
       "upstream": "openai.types.Video"
+    },
+    {
+      "canonical": "src/openai/types/video_create_character_response.py:VideoCreateCharacterResponse",
+      "limitations": "Source-qualified declared or partial structural representation; full nested/behavioral parity not implied. Reference-object input supports explicit Rust alternative, not identical source-runtime file extraction.",
+      "rustFile": "src/SpecialResources.rs",
+      "rustType": "VideoCreateCharacterResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.VideoCreateCharacterResponse"
     },
     {
       "canonical": "src/openai/types/video_create_error.py:VideoCreateError",
@@ -144,6 +168,22 @@
       "rustType": "GenVideoGetCharacterResponse",
       "status": "declared-structure",
       "upstream": "openai.types.VideoGetCharacterResponse"
+    },
+    {
+      "canonical": "src/openai/types/video_seconds.py:VideoSeconds",
+      "limitations": "Source-qualified declared or partial structural representation; full nested/behavioral parity not implied. Reference-object input supports explicit Rust alternative, not identical source-runtime file extraction.",
+      "rustFile": "src/SpecialResources.rs",
+      "rustType": "VideoSeconds",
+      "status": "declared-structure",
+      "upstream": "openai.types.VideoSeconds"
+    },
+    {
+      "canonical": "src/openai/types/video_size.py:VideoSize",
+      "limitations": "Source-qualified declared or partial structural representation; full nested/behavioral parity not implied. Reference-object input supports explicit Rust alternative, not identical source-runtime file extraction.",
+      "rustFile": "src/SpecialResources.rs",
+      "rustType": "VideoSize",
+      "status": "declared-structure",
+      "upstream": "openai.types.VideoSize"
     },
     {
       "canonical": "src/openai/types/admin/organization/admin_api_key.py:AdminAPIKey",
@@ -1520,6 +1560,14 @@
       "rustType": "GenChatChatCompletionStreamOptionsParam",
       "status": "declared-structure",
       "upstream": "openai.types.chat.ChatCompletionStreamOptionsParam"
+    },
+    {
+      "canonical": "src/openai/types/containers/file_create_response.py:FileCreateResponse",
+      "limitations": "Source-qualified declared or partial structural representation; full nested/behavioral parity not implied. Reference-object input supports explicit Rust alternative, not identical source-runtime file extraction.",
+      "rustFile": "src/SpecialResources.rs",
+      "rustType": "ContainerFileCreateResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.containers.FileCreateResponse"
     },
     {
       "canonical": "src/openai/types/containers/file_list_response.py:FileListResponse",

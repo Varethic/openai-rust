@@ -55,3 +55,4 @@ pub use IndexedRequestModule::{
 pub mod AdminResources;
 pub mod ExtraResources;
 pub mod IndexedResources;
+pub mod SpecialResources;

@@ -384,6 +384,7 @@ async fn ReadBounded(mut response: Response, limit: usize) -> Result<RawResponse
 enum WireBody<'a> {
     Json(Option<&'a Value>),
     Multipart(&'a MultipartBody),
+    Sdp(&'a [u8]),
 }
 
 #[derive(Clone)]
@@ -464,6 +465,14 @@ impl Client {
                 form.Validate(options.UploadLimit(&self.config))?;
                 None
             }
+            WireBody::Sdp(bytes) => {
+                if bytes.len() > options.UploadLimit(&self.config) {
+                    return Err(Error::InvalidRequest(
+                        "SDP upload byte limit exceeded".into(),
+                    ));
+                }
+                None
+            }
         };
         let mut attempt = 0;
         loop {
@@ -500,6 +509,11 @@ impl Client {
             }
             if let WireBody::Multipart(form) = body {
                 request = request.multipart(form.BuildForm(options.UploadLimit(&self.config))?);
+            }
+            if let WireBody::Sdp(bytes) = body {
+                request = request
+                    .header("Content-Type", "application/sdp")
+                    .body(bytes.to_vec());
             }
             match request.send().await {
                 Ok(response) => {
@@ -660,6 +674,65 @@ impl Client {
             )
             .await?;
         ReadBounded(response, options.ResponseLimit(&self.config)).await
+    }
+
+    pub(crate) async fn OpenMultipartRawWithOptions(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: &MultipartBody,
+        options: &RequestOptions,
+    ) -> Result<BinaryStream, Error> {
+        let response = self
+            .Send(
+                method,
+                path,
+                query,
+                WireBody::Multipart(body),
+                options,
+                "application/json",
+            )
+            .await?;
+        BinaryStream::New(response, options.DownloadLimit(&self.config))
+    }
+
+    pub(crate) async fn RequestSdpRaw(
+        &self,
+        path: &str,
+        body: &[u8],
+        options: &RequestOptions,
+    ) -> Result<RawResponse, Error> {
+        let response = self
+            .Send(
+                Method::POST,
+                path,
+                &[],
+                WireBody::Sdp(body),
+                options,
+                "application/sdp",
+            )
+            .await?;
+        ReadBounded(response, options.ResponseLimit(&self.config)).await
+    }
+
+    pub(crate) async fn OpenSdpRaw(
+        &self,
+        path: &str,
+        body: &[u8],
+        options: &RequestOptions,
+    ) -> Result<BinaryStream, Error> {
+        let response = self
+            .Send(
+                Method::POST,
+                path,
+                &[],
+                WireBody::Sdp(body),
+                options,
+                "application/sdp",
+            )
+            .await?;
+        BinaryStream::New(response, options.DownloadLimit(&self.config))
     }
 
     pub async fn RequestMultipart<T: DeserializeOwned>(

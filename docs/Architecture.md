@@ -17,4 +17,6 @@ The library publishes one crate, `openai`, with resource accessor methods on a c
 
 - ExtraResources extends the existing Beta resource root with independent typed source-derived resource families. It applies pinned fixed feature headers and idempotency only through internal route plans, negotiates the source-specific empty Accept, preserves typed raw/open modes and directly exposes selected SSE entrypoints; no automatic tool execution.
 
+- SpecialResources implements final typed multipart and binary route cohort, credential-free plans with raw/open response ownership, pinned Accept and beta requirements and SSE-only agent events. Realtime call SDP uses raw bytes or filename-free MIME-tagged SDP/JSON multipart, with bounded upload preflight and explicit missing/null difference. Source-derived special contract checker verifies exact name/verb/path/source hash, transport and local fixture.
+
 The transport uses the crates.io packages recorded in Cargo.lock: reqwest with rustls, serde/serde_json, Tokio, futures-util, httpdate and base64. All resolved registry entries have Cargo checksums. The SDK does not implement TLS cryptography itself.

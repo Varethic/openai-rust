@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0
+
+- Add the final 16 special transport route bindings, completing the pinned named-operation inventory: exact set equality 429/429 names, 427/427 distinct verb/path pairs, no missing names. This is route binding completeness, not full model/helper/semantic parity.
+- Add binary raw/owned streaming for agent artifacts, container file content, live recording, skill/skill version content and video downloads. Add explicitly owned agent session event SSE with pinned beta and query.
+- Add conditional JSON/multipart container-file and skill uploads, repeated file-array parts, provenance tagged results, typed video creation/edit/extension/character inputs and responses. Source-declared reference objects have explicit Rust multipart alternatives; the pinned Python extractor rejects dicts, so exact runtime equality is not claimed.
+- Add Realtime SDP raw bytes when session is absent, or typed filename-free SDP+JSON multipart when present (including explicit null), with bounded upload checks and exact application/sdp Accept/MIME. Support raw/open request ownership for the special routes.
+- Add six source-qualified public structural mappings: total 226 (139 declared structures, 87 partial), 1,026 unreconciled. The independent special source checker verifies exact pin, operation dispatch, verb/path/auth/headers, fixture and source names.
+- Full Windows check/fmt/strict Clippy, 450/450 native tests, 3/3 compile-only docs, all three exact generated cohorts and special contracts/audit pass. No new dependencies, actual provider/admin calls, CI or complete semantic parity claim. The two previously verified native-alternate path source cases and six partial source cases remain the scoped behavioral ledger.
+
 ## 0.6.0
 
 - Add 140 named indexed ordinary method bindings: 101 beta Agents/Assistants/Threads/ChatKit, 8 Webhooks, 7 Containers, 7 Skills, 6 Live, 6 Realtime and 5 Videos. Exact named set difference: 413/429, 411/427 verb-path pairs; 16 identified special-transport methods remain.
