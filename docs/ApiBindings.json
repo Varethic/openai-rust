@@ -50,6 +50,121 @@
       "upstream": "client.uploads.upload_file_chunked"
     },
     {
+      "limitations": "Actual bounded native upload/attach/poll, stage-specific options, fixed poll headers/latched hints and owned inputs; exact Python callback/mock/backend semantics, unbounded waits and all extra body/query overrides not reproduced.",
+      "method": "CreateAndPoll",
+      "resource": "VectorFileBatchesResource",
+      "rustFile": "src/Workflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "PinnedVectorBatchCountPollingAndReturnedId"
+      ],
+      "upstream": "client.vector_stores.file_batches.create_and_poll"
+    },
+    {
+      "limitations": "Actual bounded native upload/attach/poll, stage-specific options, fixed poll headers/latched hints and owned inputs; exact Python callback/mock/backend semantics, unbounded waits and all extra body/query overrides not reproduced.",
+      "method": "Poll",
+      "resource": "VectorFileBatchesResource",
+      "rustFile": "src/Workflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "PinnedVectorBatchCountPollingAndReturnedId"
+      ],
+      "upstream": "client.vector_stores.file_batches.poll"
+    },
+    {
+      "limitations": "Actual bounded native upload/attach/poll, stage-specific options, fixed poll headers/latched hints and owned inputs; exact Python callback/mock/backend semantics, unbounded waits and all extra body/query overrides not reproduced.",
+      "method": "UploadAndPoll",
+      "resource": "VectorFileBatchesResource",
+      "rustFile": "src/Workflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "PinnedBatchActuallyOverlapsUploadsThenAttachesOrRetainsSuccesses"
+      ],
+      "upstream": "client.vector_stores.file_batches.upload_and_poll"
+    },
+    {
+      "limitations": "Actual bounded native upload/attach/poll, stage-specific options, fixed poll headers/latched hints and owned inputs; exact Python callback/mock/backend semantics, unbounded waits and all extra body/query overrides not reproduced.",
+      "method": "CreateAndPoll",
+      "resource": "VectorFilesResource",
+      "rustFile": "src/Workflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "PinnedVectorCreateAndPollStageOptionsAndZeroDeadline",
+        "PollDeadlineBeginsAfterUploadAndAttachmentAndCapsNextSleep"
+      ],
+      "upstream": "client.vector_stores.files.create_and_poll"
+    },
+    {
+      "limitations": "Actual bounded native upload/attach/poll, stage-specific options, fixed poll headers/latched hints and owned inputs; exact Python callback/mock/backend semantics, unbounded waits and all extra body/query overrides not reproduced.",
+      "method": "Poll",
+      "resource": "VectorFilesResource",
+      "rustFile": "src/Workflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "PinnedVectorFilePollLatchesFirstHintAndTerminal",
+        "PollDeadlineDoesNotDiscardTerminalInFlightResult",
+        "PollDeadlineBeginsAfterUploadAndAttachmentAndCapsNextSleep",
+        "WorkflowInvalidOptionsCauseNoDispatch"
+      ],
+      "upstream": "client.vector_stores.files.poll"
+    },
+    {
+      "limitations": "Actual bounded native upload/attach/poll, stage-specific options, fixed poll headers/latched hints and owned inputs; exact Python callback/mock/backend semantics, unbounded waits and all extra body/query overrides not reproduced.",
+      "method": "Upload",
+      "resource": "VectorFilesResource",
+      "rustFile": "src/Workflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "PinnedVectorUploadUsesAssistantsAndNoPolling",
+        "PinnedVectorUploadAndPollAttributesAndPartialFailure"
+      ],
+      "upstream": "client.vector_stores.files.upload"
+    },
+    {
+      "limitations": "Actual bounded native upload/attach/poll, stage-specific options, fixed poll headers/latched hints and owned inputs; exact Python callback/mock/backend semantics, unbounded waits and all extra body/query overrides not reproduced.",
+      "method": "UploadAndPoll",
+      "resource": "VectorFilesResource",
+      "rustFile": "src/Workflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "PinnedVectorUploadAndPollAttributesAndPartialFailure",
+        "PollDeadlineBeginsAfterUploadAndAttachmentAndCapsNextSleep"
+      ],
+      "upstream": "client.vector_stores.files.upload_and_poll"
+    },
+    {
+      "limitations": "Actual bounded native upload/attach/poll, stage-specific options, fixed poll headers/latched hints and owned inputs; exact Python callback/mock/backend semantics, unbounded waits and all extra body/query overrides not reproduced.",
+      "method": "CreateAndPoll",
+      "resource": "GenVideosResource",
+      "rustFile": "src/Workflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "PinnedVideoPollAndCreateAndPollStages"
+      ],
+      "upstream": "client.videos.create_and_poll"
+    },
+    {
+      "limitations": "Actual bounded native upload/attach/poll, stage-specific options, fixed poll headers/latched hints and owned inputs; exact Python callback/mock/backend semantics, unbounded waits and all extra body/query overrides not reproduced.",
+      "method": "Poll",
+      "resource": "GenVideosResource",
+      "rustFile": "src/Workflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "PinnedVideoPollAndCreateAndPollStages",
+        "VideoTerminalStatusPreservesTypedFailureAndDoesNotPollAgain"
+      ],
+      "upstream": "client.videos.poll"
+    },
+    {
       "limitations": "Authenticated typed 33 known event variants and raw verified escape hatch, without Python permissive Pydantic construction/runtime semantics.",
       "method": "Unwrap",
       "resource": "GenWebhooksResource",
@@ -79,7 +194,7 @@
     }
   ],
   "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
-  "release": "0.8.0",
+  "release": "0.9.0",
   "routes": [
     {
       "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",

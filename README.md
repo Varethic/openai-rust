@@ -4,7 +4,7 @@ An independent, asynchronous OpenAI-compatible SDK written in Rust. It is not an
 
 ## Current scope
 
-Version 0.8.0 extends the foundational implementation, **not complete Python SDK parity**.
+Version 0.9.0 extends the foundational implementation, **not complete Python SDK parity**.
 
 - Models: list, retrieve, delete.
 - Responses: create, retrieve, delete, cancel, compact, list input items, count input tokens; create and retrieve SSE.
@@ -21,6 +21,7 @@ Version 0.8.0 extends the foundational implementation, **not complete Python SDK
 - Administration: all 167 indexed method bindings for organization/project configuration, usage, credentials, webhooks and access management. Explicit dedicated administrator credential required. Generated admin DTO debug output redacts values; all tests use synthetic loopback data.
 - Extended ordinary resource surface: Agents, Assistants/Threads, ChatKit, Webhooks, Containers, Skills, Live, Realtime and Videos (140 additional indexed methods). Fixed beta feature headers, typed direct session/assistant stream entrypoints and exact empty-response Accept are supported. All 16 previously excluded special transports now have explicit native adapters and fixtures: multipart containers/provenance/skills/videos, raw or typed multipart Realtime SDP, binary recording/artifact/content streams, and Agents SSE-only events. The complete named API index is reconciled (429/429; 427 distinct verb/path pairs), not complete request-field, helper, runtime or behavioral parity.
 - Offline Webhook VerifySignature and typed Unwrap: all 33 pinned event discriminants, raw/prefixed secrets, original-byte HMAC, replay-window checks and explicit verified raw fallback. The verifier works standalone without an API key.
+- All seven indexed Vector Store upload/poll workflows and both Video polling helpers: bounded deadline/attempt control, first server hint, actual native overlapped batch uploads with confirmed recovery IDs; no automatic remote cancellation.
 - Async authenticated HTTPS transport using reqwest and rustls, explicit config, bounded response bodies, typed errors with raw diagnostic bytes, explicit request options, cursor safeguards, bounded futures, guarded multipart and owned binary streams.
 - Typed common requests and responses, sender-side missing/null/value distinction, selected dynamic extension values, and raw response access.
 

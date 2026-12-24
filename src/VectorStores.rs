@@ -549,7 +549,7 @@ impl VectorStoresResource<'_> {
 }
 
 pub struct VectorFilesResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 impl VectorFilesResource<'_> {
     pub async fn Create(
@@ -614,7 +614,7 @@ impl VectorFilesResource<'_> {
 }
 
 pub struct VectorFileBatchesResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 impl VectorFileBatchesResource<'_> {
     pub async fn Create(

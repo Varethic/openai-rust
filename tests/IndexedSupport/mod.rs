@@ -22,7 +22,7 @@ pub struct Mock {
     worker: JoinHandle<Result<Recorded, String>>,
 }
 
-fn ReadRequest(stream: &mut TcpStream) -> Result<Recorded, String> {
+pub(crate) fn ReadRequest(stream: &mut TcpStream) -> Result<Recorded, String> {
     stream
         .set_nonblocking(false)
         .map_err(|error| error.to_string())?;

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0
+
+- Add seven vector-store file and file-batch upload/poll helpers and two video poll/create-and-poll helpers. Use actual SDK requests, bounded native concurrent upload with confirmed ordered part IDs, no attach after any failure, stage-specific options, explicit terminal status and retry/deadline behavior; never execute remote tools or automatically cancel remote work.
+- Poll with the pinned helper headers and first server interval hint, count in-flight time, preserve terminal results, and start the polling deadline only after upload/attachment. Explicit safety bounds, typed errors and native byte ownership are intentional differences from Python's unbounded defaults, file identity and callbacks.
+- Add 289 source-derived native pre-dispatch path cases mapping 436 pinned Python test definitions, independently regenerated from the pinned archive. Each checks the same field-qualified error through raw preparation and the actual typed async SDK method without dispatch; 186 source path cases remain explicitly unrendered.
+- Exact route set remains 429/429 named (427 distinct); 15/30 indexed helpers have partial native mappings. Structural type mappings remain 260/1,252 (173 declared, 87 partial). Audited SDK-facing whole-case evidence: 447 verified native alternates and 21 partial among 6,078 source test definitions (7.3544% verified evidence floor, not an overall semantic parity score).
+- Verified Windows check, fmt, strict Clippy, 789/789 native tests and 3/3 compile-only examples; all pinned inventories, generated cohorts, special-route/webhook/path contracts passed. No live calls, credentials, CI, force push or new dependencies.
 ## 0.8.0
 
 - Add offline webhook signature verification and typed authenticated unwrap, with standalone verifier, explicit configured/override secrets, raw/prefixed encoding, exact original valid UTF-8/timestamp HMAC inputs, replay bounds, duplicate-header refusal, bounded inputs and constant-time candidate comparison. Use previously locked ring and subtle directly; no new registry versions or live webhook calls.
