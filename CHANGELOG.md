@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0
+
+- Add opt-in `Config::ForProvider` and explicit origin-bound Azure API-key or bearer, Bedrock bearer and Vertex bearer modes. Match Azure's eight deployment route rewrites, model/fixed deployment selection and explicit API-version, preserve JSON/multipart body and nondeployment root. Canonical Bedrock partition hosts and Vertex global/regional project roots, validated URI segments, typed configuration failures, no redirect/ambient credentials, fresh cooperative async token per attempt bounded by remaining deadline and redacted callback errors. Real cloud auth, SigV4, ADC/workload identity, realtime and live endpoints remain unverified or missing. Typed Chat now sends explicitly empty messages arrays like pinned source; missing model/invalid deployment still rejected.
+- Add four source-qualified Data/Admin/Live/Realtime strict type cohorts, 232 indexed refs with passing native root codec fixtures; cumulative 634/1,252 (355 declared,250 partial,29 native alias alternates), 618 remaining. Fix deterministic unused import generation without changing prior Common bytes; add exact public type crosswalk checker. No new dependencies.
+- Add nine whole native-alternate provider source definitions and 14 partial definitions. Complete literal Azure safety/encoding differences remain partial; total 1,773 whole source alternates and 1,219 partial among 6,078 SDK-facing definitions (29.1708% scoped floor only). HTTP named routes 429/429, all 30 helpers partial unchanged.
+- Verified Windows cargo check/fmt/strict Clippy, 1,737/1,737 native and 3/3 compile-only docs, source-qualified type regeneration and all pinned contracts. Local-only synthetic fixtures; no API keys/live calls/CI.
+
 ## 0.11.0
 
 - Add the remaining thirteen indexed helper name bindings, completing 30/30 partial helper mappings. Deprecated Assistants eight native helpers include bounded polling with six source terminal states, identity checks and fixed beta, explicit create/submit and owned typed-run SSE. Agents five helpers provide explicit selected snapshot upload/preparation/stage with confirmed IDs and all preflight checks, bounded directory selection without following symlinks/reparse points, scoped paginated artifact selection and caller-owned binary writer, and idle retrieve/subscription-before-input with idempotent explicit key, deduplicated own turn observation. No automatic tool execution, implicit file overwrite, unbounded loops or Python callback/context identity.

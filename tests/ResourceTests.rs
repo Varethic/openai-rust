@@ -637,7 +637,10 @@ async fn RejectsMissingIdsAndInvalidRequestBeforeDispatch() -> TestResult {
     assert!(matches!(
         client
             .ChatCompletions()
-            .Create(&ChatCompletionCreateRequest::New("fixture-model", vec![]))
+            .Create(&ChatCompletionCreateRequest::New(
+                "",
+                vec![ChatInputMessage::UserText("fixture")]
+            ))
             .await,
         Err(Error::InvalidRequest(_))
     ));

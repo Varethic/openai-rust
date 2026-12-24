@@ -1,0 +1,23 @@
+{
+  "depth": 2,
+  "name": "RealtimePublic2",
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "references": [
+    "openai.types.realtime.ResponseDoneEvent",
+    "openai.types.realtime.ResponseFunctionCallArgumentsDeltaEvent",
+    "openai.types.realtime.ResponseFunctionCallArgumentsDoneEvent",
+    "openai.types.realtime.ResponseItemReference",
+    "openai.types.realtime.ResponseMcpCallArgumentsDelta",
+    "openai.types.realtime.ResponseMcpCallArgumentsDone",
+    "openai.types.realtime.ResponseMcpCallCompleted",
+    "openai.types.realtime.ResponseMcpCallFailed",
+    "openai.types.realtime.ResponseMcpCallInProgress",
+    "openai.types.realtime.ResponseOutputItemAddedEvent",
+    "openai.types.realtime.ResponseOutputItemDoneEvent",
+    "openai.types.realtime.ResponseTextDeltaEvent",
+    "openai.types.realtime.ResponseTextDoneEvent",
+    "openai.types.realtime.SessionCreatedEvent",
+    "openai.types.realtime.SessionUpdateEvent",
+    "openai.types.realtime.SessionUpdatedEvent"
+  ]
+}

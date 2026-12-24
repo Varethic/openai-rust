@@ -2,7 +2,7 @@
 
 The library publishes one crate, `openai`, with resource accessor methods on a cloneable async Client.
 
-- Config validates credentials, HTTPS/loopback base URL, metadata, retries, deadlines and byte limits. RequestOptions restricts reserved headers and makes mutation replay opt-in.
+- Config validates credentials, HTTPS/loopback base URL, metadata, retries, deadlines and byte limits. RequestOptions restricts reserved headers and makes mutation replay opt-in. Providers add explicit origin-scoped Azure API-key/bearer, Bedrock bearer and Vertex bearer. Only the configured provider owns authentication; callback refresh occurs each attempt within remaining request deadline, with redacted failures and no redirects/ambient discovery.
 - Client owns the reqwest connection pool. It separates request construction, status classification, raw response buffering, typed Serde decoding and transfer ownership.
 - Error distinguishes request validation, network category, HTTP/API failure, malformed JSON, byte limits, SSE protocol and pagination.
 - Streaming owns one response and incrementally parses SSE framing across transport chunks, including CR, LF, CRLF and UTF-8. The caller receives raw or typed JSON events; no automatic reconnect/tool execution is implied.
@@ -23,7 +23,7 @@ The library publishes one crate, `openai`, with resource accessor methods on a c
 
 - Structured, StructuredChat and StructuredResponses provide explicit caller-provided schema/Serde traits, bounded recursive strict schema transformations, typed finish errors with redacted Debug and opt-in snapshot, strict function matching, independent final-answer output parts, and owned managed SSE. No tool callbacks/execution or reflection is implied.
 
-- CommonPublicTypes provides strict source-qualified DTOs, literal enums, non-lossy union decoding, required-null/omitted-nonnull distinctions and explicit raw extension boundaries. IndexedRequest.DecodeAs retypes an unchanged credential-free wire plan.
+- CommonPublicTypes and four Data/Admin/Live/Realtime public cohorts provide strict source-qualified DTOs, literal enums, non-lossy union decoding, required-null/omitted-nonnull distinctions and explicit raw extension boundaries. IndexedRequest.DecodeAs retypes an unchanged credential-free wire plan.
 
 - AssistantWorkflows, AgentFiles and AgentTurns add bounded source-specific poll/stream helpers, preflighted explicit file snapshots and confirmed partial staging ownership, paged exact session/turn/path artifact reads, then an actual subscribe-before-submit Agent turn state machine. Tools and output writers are caller-controlled; no automatic remote tool invocation or file overwrite.
 

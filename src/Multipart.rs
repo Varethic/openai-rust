@@ -165,6 +165,28 @@ impl MultipartBody {
         Ok(self)
     }
 
+    pub(crate) fn UniqueText(&self, key: &str) -> Result<Option<&str>, Error> {
+        let mut found = None;
+        for field in &self.fields {
+            match field {
+                Field::Text { name, value } if name == key => {
+                    if found.replace(value.as_str()).is_some() {
+                        return Err(Error::InvalidRequest(
+                            "Duplicate provider routing field".into(),
+                        ));
+                    }
+                }
+                Field::Typed { name, .. } | Field::File { name, .. } if name == key => {
+                    return Err(Error::InvalidRequest(
+                        "Provider routing field must be text".into(),
+                    ));
+                }
+                _ => {}
+            }
+        }
+        Ok(found)
+    }
+
     pub fn PayloadBytes(&self) -> usize {
         self.payloadBytes
     }

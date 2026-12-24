@@ -4,7 +4,7 @@ An independent, asynchronous OpenAI-compatible SDK written in Rust. It is not an
 
 ## Current scope
 
-Version 0.11.0 extends the foundational implementation, **not complete Python SDK parity**.
+Version 0.12.0 extends the foundational implementation, **not complete Python SDK parity**.
 
 - Models: list, retrieve, delete.
 - Responses: create, retrieve, delete, cancel, compact, list input items, count input tokens; create and retrieve SSE.
@@ -24,7 +24,8 @@ Version 0.11.0 extends the foundational implementation, **not complete Python SD
 - All seven indexed Vector Store upload/poll workflows and both Video polling helpers: bounded deadline/attempt control, first server hint, actual native overlapped batch uploads with confirmed recovery IDs; no automatic remote cancellation.
 - All 30 indexed helper names now have explicit native partial mappings, including deprecated Assistants eight helpers and Agents file selection, upload staging, scoped binary artifacts and subscribe-before-submit owned turn SSE. Automatic tool handlers, full raw/typed event state and Python-specific semantics are not complete.
 - Async authenticated HTTPS transport using reqwest and rustls, explicit config, bounded response bodies, typed errors with raw diagnostic bytes, explicit request options, cursor safeguards, bounded futures, guarded multipart and owned binary streams.
-- Typed common requests and responses, sender-side missing/null/value distinction, selected dynamic extension values, and raw response access.
+- Typed common requests and responses, sender-side missing/null/value distinction, selected dynamic extension values, and raw response access. 634 of 1,252 indexed source-qualified public type references are mapped, not complete field/runtime parity.
+- Explicit Azure API-key/bearer, Bedrock bearer, and Vertex bearer configurations with origin-bound credentials, validated endpoint paths and cooperative asynchronous token refresh. See [provider compatibility](docs/Providers.md); no automatic AWS/Google credential discovery, SigV4, workload identity or live provider claim.
 
 ## Use from another Rust crate
 

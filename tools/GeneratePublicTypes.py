@@ -204,10 +204,17 @@ def Generate(repo,archive,cohort):
         if len(native)!=len(graph.enums)+len(graph.unions)+len(graph.records):raise ValueError("Native canonical symbols collide")
         for n,typ in sorted(aliases.items()):lines.append(f"pub type {n} = {typ};")
         for n in sorted(native):lines.append(f'impl std::fmt::Debug for {n} {{ fn fmt(&self,out:&mut std::fmt::Formatter<\'_>)->std::fmt::Result{{out.write_str("{n} {{ .. }}")}} }}')
-        source="\n".join(lines)
-        for symbol in ("Optional","RequiredNullable","Omittable","BTreeMap","Value"):
-            if len(re.findall(r"\b"+symbol+r"\b",source))==1:
-                source=source.replace("use crate::Models::"+symbol+";\n","").replace(", "+symbol,"").replace(","+symbol,"").replace(symbol+",","").replace("use serde_json::"+symbol+";\n","").replace("use std::collections::"+symbol+";\n","")
+        # Only filter imports, never global type spelling replacements. An
+        # otherwise empty grouped import previously retained its final member.
+        body="\n".join(lines[7:])
+        used=lambda symbol: bool(re.search(r"\b"+symbol+r"\b",body))
+        imports=[lines[1]] if used("Optional") else []
+        core=[symbol for symbol in ("RequiredNullable","Omittable") if used(symbol)]
+        if core:imports.append("use crate::"+("{"+",".join(core)+"}" if len(core)>1 else core[0])+";")
+        imports.append(lines[3])
+        if used("Value"):imports.append(lines[4])
+        if used("BTreeMap"):imports.append(lines[5])
+        source="\n".join([lines[0]]+imports+[""]+lines[7:])
         tests=["// Native source-derived codec and presence assertions.",f"use openai::{name}Types::*;","use serde::de::DeserializeOwned;use serde::Serialize;use serde_json::Value;",
                "fn Subset(actual:&Value,expected:&Value)->bool{match expected{Value::Object(m)=>actual.as_object().is_some_and(|a|m.iter().all(|(k,v)|a.get(k).is_some_and(|item|Subset(item,v)))),Value::Array(v)=>actual.as_array().is_some_and(|a|a.len()==v.len()&&a.iter().zip(v).all(|(a,e)|Subset(a,e))),_=>actual==expected}}",
                "fn Check<T:DeserializeOwned+Serialize>(sample:&str,required:&[&str],nullable:&[&str],optionalNonNull:&[&str],requiredNonNull:&[&str]) {let expected:Value=serde_json::from_str(sample).unwrap();let parsed:T=serde_json::from_value(expected.clone()).unwrap_or_else(|error|panic!(\"Model fixture rejected: {error}\"));let wire=serde_json::to_value(parsed).unwrap();assert!(Subset(&wire,&expected));",

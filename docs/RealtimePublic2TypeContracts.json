@@ -1,0 +1,4282 @@
+{
+  "aliasCount": 0,
+  "archiveSha256": "8835c08e1bc2499fbe74a81007f5397e16e669eecaf14c44a65d225e0cea8949",
+  "cohort": "RealtimePublic2",
+  "depth": 2,
+  "dynamicFallbacks": [
+    {
+      "annotation": "RealtimeAudioFormats",
+      "context": "GenRealtimeRealtimeResponseAudioOutputFormat",
+      "file": "src/openai/types/realtime/realtime_response.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    },
+    {
+      "annotation": "ConversationItem",
+      "context": "GenRealtimeRealtimeResponseOutputItem",
+      "file": "src/openai/types/realtime/realtime_response.py",
+      "reason": "Unresolved alias; explicit raw JSON"
+    },
+    {
+      "annotation": "CachedTokensDetails",
+      "context": "GenRealtimeRealtimeResponseUsageInputTokenDetailsCachedTokensDetails",
+      "file": "src/openai/types/realtime/realtime_response_usage_input_token_details.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    },
+    {
+      "annotation": "Content",
+      "context": "GenRealtimeRealtimeConversationItemSystemMessageContentItem",
+      "file": "src/openai/types/realtime/realtime_conversation_item_system_message.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    },
+    {
+      "annotation": "Content",
+      "context": "GenRealtimeRealtimeConversationItemUserMessageContentItem",
+      "file": "src/openai/types/realtime/realtime_conversation_item_user_message.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    },
+    {
+      "annotation": "Content",
+      "context": "GenRealtimeRealtimeConversationItemAssistantMessageContentItem",
+      "file": "src/openai/types/realtime/realtime_conversation_item_assistant_message.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    },
+    {
+      "annotation": "Tool",
+      "context": "GenRealtimeRealtimeMcpListToolsToolsItem",
+      "file": "src/openai/types/realtime/realtime_mcp_list_tools.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    },
+    {
+      "annotation": "Error",
+      "context": "GenRealtimeRealtimeMcpToolCallError",
+      "file": "src/openai/types/realtime/realtime_mcp_tool_call.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    },
+    {
+      "annotation": "RealtimeAudioConfig",
+      "context": "GenRealtimeRealtimeSessionCreateRequestAudio",
+      "file": "src/openai/types/realtime/realtime_session_create_request.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    },
+    {
+      "annotation": "Union[int, Literal['inf']]",
+      "context": "GenRealtimeRealtimeSessionCreateRequestMaxOutputTokens",
+      "file": "src/openai/types/realtime/realtime_session_create_request.py",
+      "reason": "Broad/deep union retained as raw JSON"
+    },
+    {
+      "annotation": "ResponsePrompt",
+      "context": "GenRealtimeRealtimeSessionCreateRequestPrompt",
+      "file": "src/openai/types/realtime/realtime_session_create_request.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    },
+    {
+      "annotation": "RealtimeReasoning",
+      "context": "GenRealtimeRealtimeSessionCreateRequestReasoning",
+      "file": "src/openai/types/realtime/realtime_session_create_request.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    },
+    {
+      "annotation": "RealtimeToolChoiceConfig",
+      "context": "GenRealtimeRealtimeSessionCreateRequestToolChoice",
+      "file": "src/openai/types/realtime/realtime_session_create_request.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    },
+    {
+      "annotation": "RealtimeToolsConfig",
+      "context": "GenRealtimeRealtimeSessionCreateRequestTools",
+      "file": "src/openai/types/realtime/realtime_session_create_request.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    },
+    {
+      "annotation": "RealtimeTracingConfig",
+      "context": "GenRealtimeRealtimeSessionCreateRequestTracing",
+      "file": "src/openai/types/realtime/realtime_session_create_request.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    },
+    {
+      "annotation": "RealtimeTruncation",
+      "context": "GenRealtimeRealtimeSessionCreateRequestTruncation",
+      "file": "src/openai/types/realtime/realtime_session_create_request.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    },
+    {
+      "annotation": "RealtimeTranscriptionSessionAudio",
+      "context": "GenRealtimeRealtimeTranscriptionSessionCreateRequestAudio",
+      "file": "src/openai/types/realtime/realtime_transcription_session_create_request.py",
+      "reason": "Depth bounded; explicit dynamic field"
+    }
+  ],
+  "enumCount": 49,
+  "fixtures": [
+    {
+      "exactNonNullRequired": [
+        "event_id",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "event_id",
+        "response",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeResponseDoneEvent",
+      "samples": [
+        {
+          "event_id": "fixture",
+          "response": {
+            "audio": {
+              "output": {
+                "format": {
+                  "fixture": true
+                },
+                "voice": "fixture"
+              }
+            },
+            "conversation_id": "fixture",
+            "id": "fixture",
+            "max_output_tokens": 1,
+            "metadata": {
+              "fixture": "value"
+            },
+            "object": "realtime.response",
+            "output": [
+              {
+                "fixture": true
+              }
+            ],
+            "output_modalities": [
+              "text"
+            ],
+            "status": "completed",
+            "status_details": {
+              "error": {
+                "code": "fixture",
+                "message": "fixture",
+                "type": "fixture"
+              },
+              "reason": "turn_detected",
+              "type": "completed"
+            },
+            "usage": {
+              "input_token_details": {
+                "audio_tokens": 1,
+                "cached_tokens": 1,
+                "cached_tokens_details": {
+                  "fixture": true
+                },
+                "image_tokens": 1,
+                "text_tokens": 1
+              },
+              "input_tokens": 1,
+              "output_token_details": {
+                "audio_tokens": 1,
+                "text_tokens": 1
+              },
+              "output_tokens": 1,
+              "total_tokens": 1
+            }
+          },
+          "type": "response.done"
+        }
+      ],
+      "test": "PublicRealtimePublic2Shape328133CE30EBF89F",
+      "upstream": "openai.types.realtime.ResponseDoneEvent"
+    },
+    {
+      "exactNonNullRequired": [
+        "call_id",
+        "delta",
+        "event_id",
+        "item_id",
+        "output_index",
+        "response_id",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "call_id",
+        "delta",
+        "event_id",
+        "item_id",
+        "output_index",
+        "response_id",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeResponseFunctionCallArgumentsDeltaEvent",
+      "samples": [
+        {
+          "call_id": "fixture",
+          "delta": "fixture",
+          "event_id": "fixture",
+          "item_id": "fixture",
+          "output_index": 1,
+          "response_id": "fixture",
+          "type": "response.function_call_arguments.delta"
+        }
+      ],
+      "test": "PublicRealtimePublic2Shape4FDFB4CCFE5938DF",
+      "upstream": "openai.types.realtime.ResponseFunctionCallArgumentsDeltaEvent"
+    },
+    {
+      "exactNonNullRequired": [
+        "arguments",
+        "call_id",
+        "event_id",
+        "item_id",
+        "name",
+        "output_index",
+        "response_id",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "arguments",
+        "call_id",
+        "event_id",
+        "item_id",
+        "name",
+        "output_index",
+        "response_id",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeResponseFunctionCallArgumentsDoneEvent",
+      "samples": [
+        {
+          "arguments": "fixture",
+          "call_id": "fixture",
+          "event_id": "fixture",
+          "item_id": "fixture",
+          "name": "fixture",
+          "output_index": 1,
+          "response_id": "fixture",
+          "type": "response.function_call_arguments.done"
+        }
+      ],
+      "test": "PublicRealtimePublic2ShapeA80E56A7C2D3081C",
+      "upstream": "openai.types.realtime.ResponseFunctionCallArgumentsDoneEvent"
+    },
+    {
+      "exactNonNullRequired": [
+        "id",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "id",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeResponseItemReference",
+      "samples": [
+        {
+          "id": "fixture",
+          "type": "item_reference"
+        }
+      ],
+      "test": "PublicRealtimePublic2Shape8DE86D7C648A50AC",
+      "upstream": "openai.types.realtime.ResponseItemReference"
+    },
+    {
+      "exactNonNullRequired": [
+        "delta",
+        "event_id",
+        "item_id",
+        "output_index",
+        "response_id",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "delta",
+        "event_id",
+        "item_id",
+        "output_index",
+        "response_id",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeResponseMcpCallArgumentsDelta",
+      "samples": [
+        {
+          "delta": "fixture",
+          "event_id": "fixture",
+          "item_id": "fixture",
+          "obfuscation": "fixture",
+          "output_index": 1,
+          "response_id": "fixture",
+          "type": "response.mcp_call_arguments.delta"
+        }
+      ],
+      "test": "PublicRealtimePublic2ShapeF0197481D227AE40",
+      "upstream": "openai.types.realtime.ResponseMcpCallArgumentsDelta"
+    },
+    {
+      "exactNonNullRequired": [
+        "arguments",
+        "event_id",
+        "item_id",
+        "output_index",
+        "response_id",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "arguments",
+        "event_id",
+        "item_id",
+        "output_index",
+        "response_id",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeResponseMcpCallArgumentsDone",
+      "samples": [
+        {
+          "arguments": "fixture",
+          "event_id": "fixture",
+          "item_id": "fixture",
+          "output_index": 1,
+          "response_id": "fixture",
+          "type": "response.mcp_call_arguments.done"
+        }
+      ],
+      "test": "PublicRealtimePublic2ShapeCD82B33141EFDF18",
+      "upstream": "openai.types.realtime.ResponseMcpCallArgumentsDone"
+    },
+    {
+      "exactNonNullRequired": [
+        "event_id",
+        "item_id",
+        "output_index",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "event_id",
+        "item_id",
+        "output_index",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeResponseMcpCallCompleted",
+      "samples": [
+        {
+          "event_id": "fixture",
+          "item_id": "fixture",
+          "output_index": 1,
+          "type": "response.mcp_call.completed"
+        }
+      ],
+      "test": "PublicRealtimePublic2Shape4376089D63AD125C",
+      "upstream": "openai.types.realtime.ResponseMcpCallCompleted"
+    },
+    {
+      "exactNonNullRequired": [
+        "event_id",
+        "item_id",
+        "output_index",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "event_id",
+        "item_id",
+        "output_index",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeResponseMcpCallFailed",
+      "samples": [
+        {
+          "event_id": "fixture",
+          "item_id": "fixture",
+          "output_index": 1,
+          "type": "response.mcp_call.failed"
+        }
+      ],
+      "test": "PublicRealtimePublic2Shape0A5B67B05171BD9B",
+      "upstream": "openai.types.realtime.ResponseMcpCallFailed"
+    },
+    {
+      "exactNonNullRequired": [
+        "event_id",
+        "item_id",
+        "output_index",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "event_id",
+        "item_id",
+        "output_index",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeResponseMcpCallInProgress",
+      "samples": [
+        {
+          "event_id": "fixture",
+          "item_id": "fixture",
+          "output_index": 1,
+          "type": "response.mcp_call.in_progress"
+        }
+      ],
+      "test": "PublicRealtimePublic2Shape010F352D6B31CC31",
+      "upstream": "openai.types.realtime.ResponseMcpCallInProgress"
+    },
+    {
+      "exactNonNullRequired": [
+        "event_id",
+        "output_index",
+        "response_id",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "event_id",
+        "item",
+        "output_index",
+        "response_id",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeResponseOutputItemAddedEvent",
+      "samples": [
+        {
+          "event_id": "fixture",
+          "item": {
+            "content": [
+              {
+                "fixture": true
+              }
+            ],
+            "id": "fixture",
+            "object": "realtime.item",
+            "role": "system",
+            "status": "completed",
+            "type": "message"
+          },
+          "output_index": 1,
+          "response_id": "fixture",
+          "type": "response.output_item.added"
+        }
+      ],
+      "test": "PublicRealtimePublic2Shape520764CCD8E1D034",
+      "upstream": "openai.types.realtime.ResponseOutputItemAddedEvent"
+    },
+    {
+      "exactNonNullRequired": [
+        "event_id",
+        "output_index",
+        "response_id",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "event_id",
+        "item",
+        "output_index",
+        "response_id",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeResponseOutputItemDoneEvent",
+      "samples": [
+        {
+          "event_id": "fixture",
+          "item": {
+            "content": [
+              {
+                "fixture": true
+              }
+            ],
+            "id": "fixture",
+            "object": "realtime.item",
+            "role": "system",
+            "status": "completed",
+            "type": "message"
+          },
+          "output_index": 1,
+          "response_id": "fixture",
+          "type": "response.output_item.done"
+        }
+      ],
+      "test": "PublicRealtimePublic2Shape08CDD02CCD23AA12",
+      "upstream": "openai.types.realtime.ResponseOutputItemDoneEvent"
+    },
+    {
+      "exactNonNullRequired": [
+        "content_index",
+        "delta",
+        "event_id",
+        "item_id",
+        "output_index",
+        "response_id",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "content_index",
+        "delta",
+        "event_id",
+        "item_id",
+        "output_index",
+        "response_id",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeResponseTextDeltaEvent",
+      "samples": [
+        {
+          "content_index": 1,
+          "delta": "fixture",
+          "event_id": "fixture",
+          "item_id": "fixture",
+          "output_index": 1,
+          "response_id": "fixture",
+          "type": "response.output_text.delta"
+        }
+      ],
+      "test": "PublicRealtimePublic2Shape91519538F2FC6080",
+      "upstream": "openai.types.realtime.ResponseTextDeltaEvent"
+    },
+    {
+      "exactNonNullRequired": [
+        "content_index",
+        "event_id",
+        "item_id",
+        "output_index",
+        "response_id",
+        "text",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "content_index",
+        "event_id",
+        "item_id",
+        "output_index",
+        "response_id",
+        "text",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeResponseTextDoneEvent",
+      "samples": [
+        {
+          "content_index": 1,
+          "event_id": "fixture",
+          "item_id": "fixture",
+          "output_index": 1,
+          "response_id": "fixture",
+          "text": "fixture",
+          "type": "response.output_text.done"
+        }
+      ],
+      "test": "PublicRealtimePublic2ShapeE46C0165A11520EB",
+      "upstream": "openai.types.realtime.ResponseTextDoneEvent"
+    },
+    {
+      "exactNonNullRequired": [
+        "event_id",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "event_id",
+        "session",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeSessionCreatedEvent",
+      "samples": [
+        {
+          "event_id": "fixture",
+          "session": {
+            "audio": {
+              "fixture": true
+            },
+            "include": [
+              "item.input_audio_transcription.logprobs"
+            ],
+            "instructions": "fixture",
+            "max_output_tokens": {
+              "fixture": true
+            },
+            "model": "fixture",
+            "output_modalities": [
+              "text"
+            ],
+            "parallel_tool_calls": true,
+            "prompt": {
+              "fixture": true
+            },
+            "reasoning": {
+              "fixture": true
+            },
+            "tool_choice": {
+              "fixture": true
+            },
+            "tools": {
+              "fixture": true
+            },
+            "tracing": {
+              "fixture": true
+            },
+            "truncation": {
+              "fixture": true
+            },
+            "type": "realtime"
+          },
+          "type": "session.created"
+        }
+      ],
+      "test": "PublicRealtimePublic2Shape191D67392FBF707A",
+      "upstream": "openai.types.realtime.SessionCreatedEvent"
+    },
+    {
+      "exactNonNullRequired": [
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "session",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeSessionUpdateEvent",
+      "samples": [
+        {
+          "event_id": "fixture",
+          "session": {
+            "audio": {
+              "fixture": true
+            },
+            "include": [
+              "item.input_audio_transcription.logprobs"
+            ],
+            "instructions": "fixture",
+            "max_output_tokens": {
+              "fixture": true
+            },
+            "model": "fixture",
+            "output_modalities": [
+              "text"
+            ],
+            "parallel_tool_calls": true,
+            "prompt": {
+              "fixture": true
+            },
+            "reasoning": {
+              "fixture": true
+            },
+            "tool_choice": {
+              "fixture": true
+            },
+            "tools": {
+              "fixture": true
+            },
+            "tracing": {
+              "fixture": true
+            },
+            "truncation": {
+              "fixture": true
+            },
+            "type": "realtime"
+          },
+          "type": "session.update"
+        }
+      ],
+      "test": "PublicRealtimePublic2Shape154A86C6818C777B",
+      "upstream": "openai.types.realtime.SessionUpdateEvent"
+    },
+    {
+      "exactNonNullRequired": [
+        "event_id",
+        "type"
+      ],
+      "optionalNonNull": [],
+      "required": [
+        "event_id",
+        "session",
+        "type"
+      ],
+      "requiredNullable": [],
+      "rustType": "GenRealtimeSessionUpdatedEvent",
+      "samples": [
+        {
+          "event_id": "fixture",
+          "session": {
+            "audio": {
+              "fixture": true
+            },
+            "include": [
+              "item.input_audio_transcription.logprobs"
+            ],
+            "instructions": "fixture",
+            "max_output_tokens": {
+              "fixture": true
+            },
+            "model": "fixture",
+            "output_modalities": [
+              "text"
+            ],
+            "parallel_tool_calls": true,
+            "prompt": {
+              "fixture": true
+            },
+            "reasoning": {
+              "fixture": true
+            },
+            "tool_choice": {
+              "fixture": true
+            },
+            "tools": {
+              "fixture": true
+            },
+            "tracing": {
+              "fixture": true
+            },
+            "truncation": {
+              "fixture": true
+            },
+            "type": "realtime"
+          },
+          "type": "session.updated"
+        }
+      ],
+      "test": "PublicRealtimePublic2ShapeCDC3ED27A08AE48C",
+      "upstream": "openai.types.realtime.SessionUpdatedEvent"
+    }
+  ],
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "publicTypeMappings": [
+    {
+      "canonical": "src/openai/types/realtime/response_done_event.py:ResponseDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeResponseDoneEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.realtime.ResponseDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_function_call_arguments_delta_event.py:ResponseFunctionCallArgumentsDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeResponseFunctionCallArgumentsDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.realtime.ResponseFunctionCallArgumentsDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_function_call_arguments_done_event.py:ResponseFunctionCallArgumentsDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeResponseFunctionCallArgumentsDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.realtime.ResponseFunctionCallArgumentsDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_item_reference.py:ResponseItemReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeResponseItemReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.realtime.ResponseItemReference"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_mcp_call_arguments_delta.py:ResponseMcpCallArgumentsDelta",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeResponseMcpCallArgumentsDelta",
+      "status": "declared-structure",
+      "upstream": "openai.types.realtime.ResponseMcpCallArgumentsDelta"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_mcp_call_arguments_done.py:ResponseMcpCallArgumentsDone",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeResponseMcpCallArgumentsDone",
+      "status": "declared-structure",
+      "upstream": "openai.types.realtime.ResponseMcpCallArgumentsDone"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_mcp_call_completed.py:ResponseMcpCallCompleted",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeResponseMcpCallCompleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.realtime.ResponseMcpCallCompleted"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_mcp_call_failed.py:ResponseMcpCallFailed",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeResponseMcpCallFailed",
+      "status": "declared-structure",
+      "upstream": "openai.types.realtime.ResponseMcpCallFailed"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_mcp_call_in_progress.py:ResponseMcpCallInProgress",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeResponseMcpCallInProgress",
+      "status": "declared-structure",
+      "upstream": "openai.types.realtime.ResponseMcpCallInProgress"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_output_item_added_event.py:ResponseOutputItemAddedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeResponseOutputItemAddedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.realtime.ResponseOutputItemAddedEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_output_item_done_event.py:ResponseOutputItemDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeResponseOutputItemDoneEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.realtime.ResponseOutputItemDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_text_delta_event.py:ResponseTextDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeResponseTextDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.realtime.ResponseTextDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_text_done_event.py:ResponseTextDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeResponseTextDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.realtime.ResponseTextDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/session_created_event.py:SessionCreatedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeSessionCreatedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.realtime.SessionCreatedEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/session_update_event.py:SessionUpdateEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeSessionUpdateEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.realtime.SessionUpdateEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/session_updated_event.py:SessionUpdatedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustType": "GenRealtimeSessionUpdatedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.realtime.SessionUpdatedEvent"
+    }
+  ],
+  "recordCount": 35,
+  "records": [
+    {
+      "canonical": "src/openai/types/realtime/realtime_conversation_item_assistant_message.py:RealtimeConversationItemAssistantMessage",
+      "fields": [
+        {
+          "annotationText": "List[Content]",
+          "attrs": [],
+          "exact": false,
+          "field": "content",
+          "name": "content",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_assistant_message.py",
+          "required": true,
+          "sample": [
+            {
+              "fixture": true
+            }
+          ],
+          "type": "Vec<Value>",
+          "typed": false,
+          "wire": "content"
+        },
+        {
+          "annotationText": "Literal['assistant']",
+          "attrs": [],
+          "exact": true,
+          "field": "role",
+          "name": "role",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_assistant_message.py",
+          "required": true,
+          "sample": "assistant",
+          "type": "GenRealtimeRealtimeConversationItemAssistantMessageRoleLiteral",
+          "typed": false,
+          "wire": "role"
+        },
+        {
+          "annotationText": "Literal['message']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_assistant_message.py",
+          "required": true,
+          "sample": "message",
+          "type": "GenRealtimeRealtimeConversationItemAssistantMessageTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "id",
+          "name": "id",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_assistant_message.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "id"
+        },
+        {
+          "annotationText": "Optional[Literal['realtime.item']]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "object",
+          "name": "object",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_assistant_message.py",
+          "required": false,
+          "sample": "realtime.item",
+          "type": "Optional<GenRealtimeRealtimeConversationItemAssistantMessageObjectLiteral>",
+          "typed": false,
+          "wire": "object"
+        },
+        {
+          "annotationText": "Optional[Literal['completed', 'incomplete', 'in_progress']]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "status",
+          "name": "status",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_assistant_message.py",
+          "required": false,
+          "sample": "completed",
+          "type": "Optional<GenRealtimeRealtimeConversationItemAssistantMessageStatusLiteral>",
+          "typed": false,
+          "wire": "status"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeConversationItemAssistantMessage"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_conversation_item_function_call.py:RealtimeConversationItemFunctionCall",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "arguments",
+          "name": "arguments",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_function_call.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "arguments"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "name",
+          "name": "name",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_function_call.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "name"
+        },
+        {
+          "annotationText": "Literal['function_call']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_function_call.py",
+          "required": true,
+          "sample": "function_call",
+          "type": "GenRealtimeRealtimeConversationItemFunctionCallTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "id",
+          "name": "id",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_function_call.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "id"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"call_id\""
+          ],
+          "exact": true,
+          "field": "callId",
+          "name": "call_id",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_function_call.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "call_id"
+        },
+        {
+          "annotationText": "Optional[Literal['realtime.item']]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "object",
+          "name": "object",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_function_call.py",
+          "required": false,
+          "sample": "realtime.item",
+          "type": "Optional<GenRealtimeRealtimeConversationItemFunctionCallObjectLiteral>",
+          "typed": false,
+          "wire": "object"
+        },
+        {
+          "annotationText": "Optional[Literal['completed', 'incomplete', 'in_progress']]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "status",
+          "name": "status",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_function_call.py",
+          "required": false,
+          "sample": "completed",
+          "type": "Optional<GenRealtimeRealtimeConversationItemFunctionCallStatusLiteral>",
+          "typed": false,
+          "wire": "status"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeConversationItemFunctionCall"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_conversation_item_function_call_output.py:RealtimeConversationItemFunctionCallOutput",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"call_id\""
+          ],
+          "exact": true,
+          "field": "callId",
+          "name": "call_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_function_call_output.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "call_id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "output",
+          "name": "output",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_function_call_output.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "output"
+        },
+        {
+          "annotationText": "Literal['function_call_output']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_function_call_output.py",
+          "required": true,
+          "sample": "function_call_output",
+          "type": "GenRealtimeRealtimeConversationItemFunctionCallOutputTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "id",
+          "name": "id",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_function_call_output.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "id"
+        },
+        {
+          "annotationText": "Optional[Literal['realtime.item']]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "object",
+          "name": "object",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_function_call_output.py",
+          "required": false,
+          "sample": "realtime.item",
+          "type": "Optional<GenRealtimeRealtimeConversationItemFunctionCallOutputObjectLiteral>",
+          "typed": false,
+          "wire": "object"
+        },
+        {
+          "annotationText": "Optional[Literal['completed', 'incomplete', 'in_progress']]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "status",
+          "name": "status",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_function_call_output.py",
+          "required": false,
+          "sample": "completed",
+          "type": "Optional<GenRealtimeRealtimeConversationItemFunctionCallOutputStatusLiteral>",
+          "typed": false,
+          "wire": "status"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeConversationItemFunctionCallOutput"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_conversation_item_system_message.py:RealtimeConversationItemSystemMessage",
+      "fields": [
+        {
+          "annotationText": "List[Content]",
+          "attrs": [],
+          "exact": false,
+          "field": "content",
+          "name": "content",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_system_message.py",
+          "required": true,
+          "sample": [
+            {
+              "fixture": true
+            }
+          ],
+          "type": "Vec<Value>",
+          "typed": false,
+          "wire": "content"
+        },
+        {
+          "annotationText": "Literal['system']",
+          "attrs": [],
+          "exact": true,
+          "field": "role",
+          "name": "role",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_system_message.py",
+          "required": true,
+          "sample": "system",
+          "type": "GenRealtimeRealtimeConversationItemSystemMessageRoleLiteral",
+          "typed": false,
+          "wire": "role"
+        },
+        {
+          "annotationText": "Literal['message']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_system_message.py",
+          "required": true,
+          "sample": "message",
+          "type": "GenRealtimeRealtimeConversationItemSystemMessageTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "id",
+          "name": "id",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_system_message.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "id"
+        },
+        {
+          "annotationText": "Optional[Literal['realtime.item']]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "object",
+          "name": "object",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_system_message.py",
+          "required": false,
+          "sample": "realtime.item",
+          "type": "Optional<GenRealtimeRealtimeConversationItemSystemMessageObjectLiteral>",
+          "typed": false,
+          "wire": "object"
+        },
+        {
+          "annotationText": "Optional[Literal['completed', 'incomplete', 'in_progress']]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "status",
+          "name": "status",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_system_message.py",
+          "required": false,
+          "sample": "completed",
+          "type": "Optional<GenRealtimeRealtimeConversationItemSystemMessageStatusLiteral>",
+          "typed": false,
+          "wire": "status"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeConversationItemSystemMessage"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_conversation_item_user_message.py:RealtimeConversationItemUserMessage",
+      "fields": [
+        {
+          "annotationText": "List[Content]",
+          "attrs": [],
+          "exact": false,
+          "field": "content",
+          "name": "content",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_user_message.py",
+          "required": true,
+          "sample": [
+            {
+              "fixture": true
+            }
+          ],
+          "type": "Vec<Value>",
+          "typed": false,
+          "wire": "content"
+        },
+        {
+          "annotationText": "Literal['user']",
+          "attrs": [],
+          "exact": true,
+          "field": "role",
+          "name": "role",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_user_message.py",
+          "required": true,
+          "sample": "user",
+          "type": "GenRealtimeRealtimeConversationItemUserMessageRoleLiteral",
+          "typed": false,
+          "wire": "role"
+        },
+        {
+          "annotationText": "Literal['message']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_user_message.py",
+          "required": true,
+          "sample": "message",
+          "type": "GenRealtimeRealtimeConversationItemUserMessageTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "id",
+          "name": "id",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_user_message.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "id"
+        },
+        {
+          "annotationText": "Optional[Literal['realtime.item']]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "object",
+          "name": "object",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_user_message.py",
+          "required": false,
+          "sample": "realtime.item",
+          "type": "Optional<GenRealtimeRealtimeConversationItemUserMessageObjectLiteral>",
+          "typed": false,
+          "wire": "object"
+        },
+        {
+          "annotationText": "Optional[Literal['completed', 'incomplete', 'in_progress']]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "status",
+          "name": "status",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_conversation_item_user_message.py",
+          "required": false,
+          "sample": "completed",
+          "type": "Optional<GenRealtimeRealtimeConversationItemUserMessageStatusLiteral>",
+          "typed": false,
+          "wire": "status"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeConversationItemUserMessage"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_mcp_approval_request.py:RealtimeMcpApprovalRequest",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "id",
+          "name": "id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_approval_request.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "arguments",
+          "name": "arguments",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_approval_request.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "arguments"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "name",
+          "name": "name",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_approval_request.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "name"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"server_label\""
+          ],
+          "exact": true,
+          "field": "serverLabel",
+          "name": "server_label",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_approval_request.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "server_label"
+        },
+        {
+          "annotationText": "Literal['mcp_approval_request']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_approval_request.py",
+          "required": true,
+          "sample": "mcp_approval_request",
+          "type": "GenRealtimeRealtimeMcpApprovalRequestTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeMcpApprovalRequest"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_mcp_approval_response.py:RealtimeMcpApprovalResponse",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "id",
+          "name": "id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_approval_response.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"approval_request_id\""
+          ],
+          "exact": true,
+          "field": "approvalRequestId",
+          "name": "approval_request_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_approval_response.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "approval_request_id"
+        },
+        {
+          "annotationText": "bool",
+          "attrs": [],
+          "exact": true,
+          "field": "approve",
+          "name": "approve",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_approval_response.py",
+          "required": true,
+          "sample": true,
+          "type": "bool",
+          "typed": false,
+          "wire": "approve"
+        },
+        {
+          "annotationText": "Literal['mcp_approval_response']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_approval_response.py",
+          "required": true,
+          "sample": "mcp_approval_response",
+          "type": "GenRealtimeRealtimeMcpApprovalResponseTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "reason",
+          "name": "reason",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_mcp_approval_response.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "reason"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeMcpApprovalResponse"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_mcp_list_tools.py:RealtimeMcpListTools",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"server_label\""
+          ],
+          "exact": true,
+          "field": "serverLabel",
+          "name": "server_label",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_list_tools.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "server_label"
+        },
+        {
+          "annotationText": "List[Tool]",
+          "attrs": [],
+          "exact": false,
+          "field": "tools",
+          "name": "tools",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_list_tools.py",
+          "required": true,
+          "sample": [
+            {
+              "fixture": true
+            }
+          ],
+          "type": "Vec<Value>",
+          "typed": false,
+          "wire": "tools"
+        },
+        {
+          "annotationText": "Literal['mcp_list_tools']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_list_tools.py",
+          "required": true,
+          "sample": "mcp_list_tools",
+          "type": "GenRealtimeRealtimeMcpListToolsTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "id",
+          "name": "id",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_mcp_list_tools.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "id"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeMcpListTools"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_mcp_tool_call.py:RealtimeMcpToolCall",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "id",
+          "name": "id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_tool_call.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "arguments",
+          "name": "arguments",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_tool_call.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "arguments"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "name",
+          "name": "name",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_tool_call.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "name"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"server_label\""
+          ],
+          "exact": true,
+          "field": "serverLabel",
+          "name": "server_label",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_tool_call.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "server_label"
+        },
+        {
+          "annotationText": "Literal['mcp_call']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_mcp_tool_call.py",
+          "required": true,
+          "sample": "mcp_call",
+          "type": "GenRealtimeRealtimeMcpToolCallTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"approval_request_id\""
+          ],
+          "exact": true,
+          "field": "approvalRequestId",
+          "name": "approval_request_id",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_mcp_tool_call.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "approval_request_id"
+        },
+        {
+          "annotationText": "Optional[Error]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": false,
+          "field": "error",
+          "name": "error",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_mcp_tool_call.py",
+          "required": false,
+          "sample": {
+            "fixture": true
+          },
+          "type": "Optional<Value>",
+          "typed": false,
+          "wire": "error"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "output",
+          "name": "output",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_mcp_tool_call.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "output"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeMcpToolCall"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_response.py:RealtimeResponse",
+      "fields": [
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "id",
+          "name": "id",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "id"
+        },
+        {
+          "annotationText": "Optional[Audio]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": false,
+          "field": "audio",
+          "name": "audio",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response.py",
+          "required": false,
+          "sample": {
+            "output": {
+              "format": {
+                "fixture": true
+              },
+              "voice": "fixture"
+            }
+          },
+          "type": "Optional<Box<GenRealtimeRealtimeResponseAudio>>",
+          "typed": false,
+          "wire": "audio"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"conversation_id\""
+          ],
+          "exact": true,
+          "field": "conversationId",
+          "name": "conversation_id",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "conversation_id"
+        },
+        {
+          "annotationText": "Union[int, Literal['inf'], None]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"max_output_tokens\""
+          ],
+          "exact": false,
+          "field": "maxOutputTokens",
+          "name": "max_output_tokens",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response.py",
+          "required": false,
+          "sample": 1,
+          "type": "Optional<GenRealtimeRealtimeResponseMaxOutputTokensUnion>",
+          "typed": false,
+          "wire": "max_output_tokens"
+        },
+        {
+          "annotationText": "Optional[Metadata]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "metadata",
+          "name": "metadata",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response.py",
+          "required": false,
+          "sample": {
+            "fixture": "value"
+          },
+          "type": "Optional<BTreeMap<String,String>>",
+          "typed": false,
+          "wire": "metadata"
+        },
+        {
+          "annotationText": "Optional[Literal['realtime.response']]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "object",
+          "name": "object",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response.py",
+          "required": false,
+          "sample": "realtime.response",
+          "type": "Optional<GenRealtimeRealtimeResponseObjectLiteral>",
+          "typed": false,
+          "wire": "object"
+        },
+        {
+          "annotationText": "Optional[List[ConversationItem]]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": false,
+          "field": "output",
+          "name": "output",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response.py",
+          "required": false,
+          "sample": [
+            {
+              "fixture": true
+            }
+          ],
+          "type": "Optional<Vec<Value>>",
+          "typed": false,
+          "wire": "output"
+        },
+        {
+          "annotationText": "Optional[List[Literal['text', 'audio']]]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"output_modalities\""
+          ],
+          "exact": true,
+          "field": "outputModalities",
+          "name": "output_modalities",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response.py",
+          "required": false,
+          "sample": [
+            "text"
+          ],
+          "type": "Optional<Vec<GenRealtimeRealtimeResponseOutputModalitiesItemLiteral>>",
+          "typed": false,
+          "wire": "output_modalities"
+        },
+        {
+          "annotationText": "Optional[Literal['completed', 'cancelled', 'failed', 'incomplete', 'in_progress']]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "status",
+          "name": "status",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response.py",
+          "required": false,
+          "sample": "completed",
+          "type": "Optional<GenRealtimeRealtimeResponseStatusLiteral>",
+          "typed": false,
+          "wire": "status"
+        },
+        {
+          "annotationText": "Optional[RealtimeResponseStatus]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"status_details\""
+          ],
+          "exact": true,
+          "field": "statusDetails",
+          "name": "status_details",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response.py",
+          "required": false,
+          "sample": {
+            "error": {
+              "code": "fixture",
+              "message": "fixture",
+              "type": "fixture"
+            },
+            "reason": "turn_detected",
+            "type": "completed"
+          },
+          "type": "Optional<Box<GenRealtimeRealtimeResponseStatus>>",
+          "typed": false,
+          "wire": "status_details"
+        },
+        {
+          "annotationText": "Optional[RealtimeResponseUsage]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": false,
+          "field": "usage",
+          "name": "usage",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response.py",
+          "required": false,
+          "sample": {
+            "input_token_details": {
+              "audio_tokens": 1,
+              "cached_tokens": 1,
+              "cached_tokens_details": {
+                "fixture": true
+              },
+              "image_tokens": 1,
+              "text_tokens": 1
+            },
+            "input_tokens": 1,
+            "output_token_details": {
+              "audio_tokens": 1,
+              "text_tokens": 1
+            },
+            "output_tokens": 1,
+            "total_tokens": 1
+          },
+          "type": "Optional<Box<GenRealtimeRealtimeResponseUsage>>",
+          "typed": false,
+          "wire": "usage"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeResponse"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_response.py:Audio",
+      "fields": [
+        {
+          "annotationText": "Optional[AudioOutput]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": false,
+          "field": "output",
+          "name": "output",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response.py",
+          "required": false,
+          "sample": {
+            "format": {
+              "fixture": true
+            },
+            "voice": "fixture"
+          },
+          "type": "Optional<Box<GenRealtimeRealtimeResponseAudioOutput>>",
+          "typed": false,
+          "wire": "output"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeResponseAudio"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_response.py:AudioOutput",
+      "fields": [
+        {
+          "annotationText": "Optional[RealtimeAudioFormats]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": false,
+          "field": "format",
+          "name": "format",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response.py",
+          "required": false,
+          "sample": {
+            "fixture": true
+          },
+          "type": "Optional<Value>",
+          "typed": false,
+          "wire": "format"
+        },
+        {
+          "annotationText": "Union[str, Literal['alloy', 'ash', 'ballad', 'coral', 'echo', 'sage', 'shimmer', 'verse', 'marin', 'cedar'], None]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "voice",
+          "name": "voice",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "voice"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeResponseAudioOutput"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_response_status.py:RealtimeResponseStatus",
+      "fields": [
+        {
+          "annotationText": "Optional[Error]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "error",
+          "name": "error",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_status.py",
+          "required": false,
+          "sample": {
+            "code": "fixture",
+            "message": "fixture",
+            "type": "fixture"
+          },
+          "type": "Optional<Box<GenRealtimeRealtimeResponseStatusError>>",
+          "typed": false,
+          "wire": "error"
+        },
+        {
+          "annotationText": "Optional[Literal['turn_detected', 'client_cancelled', 'max_output_tokens', 'content_filter']]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "reason",
+          "name": "reason",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_status.py",
+          "required": false,
+          "sample": "turn_detected",
+          "type": "Optional<GenRealtimeRealtimeResponseStatusReasonLiteral>",
+          "typed": false,
+          "wire": "reason"
+        },
+        {
+          "annotationText": "Optional[Literal['completed', 'cancelled', 'incomplete', 'failed']]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_status.py",
+          "required": false,
+          "sample": "completed",
+          "type": "Optional<GenRealtimeRealtimeResponseStatusTypeLiteral>",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeResponseStatus"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_response_status.py:Error",
+      "fields": [
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "code",
+          "name": "code",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_status.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "code"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "message",
+          "name": "message",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_status.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "message"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_status.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeResponseStatusError"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_response_usage.py:RealtimeResponseUsage",
+      "fields": [
+        {
+          "annotationText": "Optional[RealtimeResponseUsageInputTokenDetails]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"input_token_details\""
+          ],
+          "exact": false,
+          "field": "inputTokenDetails",
+          "name": "input_token_details",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_usage.py",
+          "required": false,
+          "sample": {
+            "audio_tokens": 1,
+            "cached_tokens": 1,
+            "cached_tokens_details": {
+              "fixture": true
+            },
+            "image_tokens": 1,
+            "text_tokens": 1
+          },
+          "type": "Optional<Box<GenRealtimeRealtimeResponseUsageInputTokenDetails>>",
+          "typed": false,
+          "wire": "input_token_details"
+        },
+        {
+          "annotationText": "Optional[int]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"input_tokens\""
+          ],
+          "exact": true,
+          "field": "inputTokens",
+          "name": "input_tokens",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_usage.py",
+          "required": false,
+          "sample": 1,
+          "type": "Optional<i64>",
+          "typed": false,
+          "wire": "input_tokens"
+        },
+        {
+          "annotationText": "Optional[RealtimeResponseUsageOutputTokenDetails]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"output_token_details\""
+          ],
+          "exact": true,
+          "field": "outputTokenDetails",
+          "name": "output_token_details",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_usage.py",
+          "required": false,
+          "sample": {
+            "audio_tokens": 1,
+            "text_tokens": 1
+          },
+          "type": "Optional<Box<GenRealtimeRealtimeResponseUsageOutputTokenDetails>>",
+          "typed": false,
+          "wire": "output_token_details"
+        },
+        {
+          "annotationText": "Optional[int]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"output_tokens\""
+          ],
+          "exact": true,
+          "field": "outputTokens",
+          "name": "output_tokens",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_usage.py",
+          "required": false,
+          "sample": 1,
+          "type": "Optional<i64>",
+          "typed": false,
+          "wire": "output_tokens"
+        },
+        {
+          "annotationText": "Optional[int]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"total_tokens\""
+          ],
+          "exact": true,
+          "field": "totalTokens",
+          "name": "total_tokens",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_usage.py",
+          "required": false,
+          "sample": 1,
+          "type": "Optional<i64>",
+          "typed": false,
+          "wire": "total_tokens"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeResponseUsage"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_response_usage_input_token_details.py:RealtimeResponseUsageInputTokenDetails",
+      "fields": [
+        {
+          "annotationText": "Optional[int]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"audio_tokens\""
+          ],
+          "exact": true,
+          "field": "audioTokens",
+          "name": "audio_tokens",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_usage_input_token_details.py",
+          "required": false,
+          "sample": 1,
+          "type": "Optional<i64>",
+          "typed": false,
+          "wire": "audio_tokens"
+        },
+        {
+          "annotationText": "Optional[int]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"cached_tokens\""
+          ],
+          "exact": true,
+          "field": "cachedTokens",
+          "name": "cached_tokens",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_usage_input_token_details.py",
+          "required": false,
+          "sample": 1,
+          "type": "Optional<i64>",
+          "typed": false,
+          "wire": "cached_tokens"
+        },
+        {
+          "annotationText": "Optional[CachedTokensDetails]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"cached_tokens_details\""
+          ],
+          "exact": false,
+          "field": "cachedTokensDetails",
+          "name": "cached_tokens_details",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_usage_input_token_details.py",
+          "required": false,
+          "sample": {
+            "fixture": true
+          },
+          "type": "Optional<Value>",
+          "typed": false,
+          "wire": "cached_tokens_details"
+        },
+        {
+          "annotationText": "Optional[int]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"image_tokens\""
+          ],
+          "exact": true,
+          "field": "imageTokens",
+          "name": "image_tokens",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_usage_input_token_details.py",
+          "required": false,
+          "sample": 1,
+          "type": "Optional<i64>",
+          "typed": false,
+          "wire": "image_tokens"
+        },
+        {
+          "annotationText": "Optional[int]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"text_tokens\""
+          ],
+          "exact": true,
+          "field": "textTokens",
+          "name": "text_tokens",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_usage_input_token_details.py",
+          "required": false,
+          "sample": 1,
+          "type": "Optional<i64>",
+          "typed": false,
+          "wire": "text_tokens"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeResponseUsageInputTokenDetails"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_response_usage_output_token_details.py:RealtimeResponseUsageOutputTokenDetails",
+      "fields": [
+        {
+          "annotationText": "Optional[int]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"audio_tokens\""
+          ],
+          "exact": true,
+          "field": "audioTokens",
+          "name": "audio_tokens",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_usage_output_token_details.py",
+          "required": false,
+          "sample": 1,
+          "type": "Optional<i64>",
+          "typed": false,
+          "wire": "audio_tokens"
+        },
+        {
+          "annotationText": "Optional[int]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"text_tokens\""
+          ],
+          "exact": true,
+          "field": "textTokens",
+          "name": "text_tokens",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_response_usage_output_token_details.py",
+          "required": false,
+          "sample": 1,
+          "type": "Optional<i64>",
+          "typed": false,
+          "wire": "text_tokens"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeResponseUsageOutputTokenDetails"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_session_create_request.py:RealtimeSessionCreateRequest",
+      "fields": [
+        {
+          "annotationText": "Literal['realtime']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_session_create_request.py",
+          "required": true,
+          "sample": "realtime",
+          "type": "GenRealtimeRealtimeSessionCreateRequestTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        },
+        {
+          "annotationText": "Optional[RealtimeAudioConfig]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": false,
+          "field": "audio",
+          "name": "audio",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_session_create_request.py",
+          "required": false,
+          "sample": {
+            "fixture": true
+          },
+          "type": "Optional<Value>",
+          "typed": false,
+          "wire": "audio"
+        },
+        {
+          "annotationText": "Optional[List[Literal['item.input_audio_transcription.logprobs']]]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "include",
+          "name": "include",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_session_create_request.py",
+          "required": false,
+          "sample": [
+            "item.input_audio_transcription.logprobs"
+          ],
+          "type": "Optional<Vec<GenRealtimeRealtimeSessionCreateRequestIncludeItemLiteral>>",
+          "typed": false,
+          "wire": "include"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "instructions",
+          "name": "instructions",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_session_create_request.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "instructions"
+        },
+        {
+          "annotationText": "Union[int, Literal['inf'], None]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"max_output_tokens\""
+          ],
+          "exact": false,
+          "field": "maxOutputTokens",
+          "name": "max_output_tokens",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_session_create_request.py",
+          "required": false,
+          "sample": {
+            "fixture": true
+          },
+          "type": "Optional<Value>",
+          "typed": false,
+          "wire": "max_output_tokens"
+        },
+        {
+          "annotationText": "Union[str, Literal['gpt-realtime', 'gpt-realtime-1.5', 'gpt-realtime-2', 'gpt-realtime-2.1', 'gpt-realtime-2.1-mini', 'gpt-realtime-2025-08-28', 'gpt-4o-realtime-preview', 'gpt-4o-realtime-preview-2024-10-01', 'gpt-4o-realtime-preview-2024-12-17', 'gpt-4o-realtime-preview-2025-06-03', 'gpt-4o-mini-realtime-preview', 'gpt-4o-mini-realtime-preview-2024-12-17', 'gpt-realtime-mini', 'gpt-realtime-mini-2025-10-06', 'gpt-realtime-mini-2025-12-15', 'gpt-audio-1.5', 'gpt-audio-mini', 'gpt-audio-mini-2025-10-06', 'gpt-audio-mini-2025-12-15'], None]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "model",
+          "name": "model",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_session_create_request.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "model"
+        },
+        {
+          "annotationText": "Optional[List[Literal['text', 'audio']]]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"output_modalities\""
+          ],
+          "exact": true,
+          "field": "outputModalities",
+          "name": "output_modalities",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_session_create_request.py",
+          "required": false,
+          "sample": [
+            "text"
+          ],
+          "type": "Optional<Vec<GenRealtimeRealtimeSessionCreateRequestOutputModalitiesItemLiteral>>",
+          "typed": false,
+          "wire": "output_modalities"
+        },
+        {
+          "annotationText": "Optional[bool]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"parallel_tool_calls\""
+          ],
+          "exact": true,
+          "field": "parallelToolCalls",
+          "name": "parallel_tool_calls",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_session_create_request.py",
+          "required": false,
+          "sample": true,
+          "type": "Optional<bool>",
+          "typed": false,
+          "wire": "parallel_tool_calls"
+        },
+        {
+          "annotationText": "Optional[ResponsePrompt]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": false,
+          "field": "prompt",
+          "name": "prompt",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_session_create_request.py",
+          "required": false,
+          "sample": {
+            "fixture": true
+          },
+          "type": "Optional<Value>",
+          "typed": false,
+          "wire": "prompt"
+        },
+        {
+          "annotationText": "Optional[RealtimeReasoning]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": false,
+          "field": "reasoning",
+          "name": "reasoning",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_session_create_request.py",
+          "required": false,
+          "sample": {
+            "fixture": true
+          },
+          "type": "Optional<Value>",
+          "typed": false,
+          "wire": "reasoning"
+        },
+        {
+          "annotationText": "Optional[RealtimeToolChoiceConfig]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"tool_choice\""
+          ],
+          "exact": false,
+          "field": "toolChoice",
+          "name": "tool_choice",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_session_create_request.py",
+          "required": false,
+          "sample": {
+            "fixture": true
+          },
+          "type": "Optional<Value>",
+          "typed": false,
+          "wire": "tool_choice"
+        },
+        {
+          "annotationText": "Optional[RealtimeToolsConfig]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": false,
+          "field": "tools",
+          "name": "tools",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_session_create_request.py",
+          "required": false,
+          "sample": {
+            "fixture": true
+          },
+          "type": "Optional<Value>",
+          "typed": false,
+          "wire": "tools"
+        },
+        {
+          "annotationText": "Optional[RealtimeTracingConfig]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": false,
+          "field": "tracing",
+          "name": "tracing",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_session_create_request.py",
+          "required": false,
+          "sample": {
+            "fixture": true
+          },
+          "type": "Optional<Value>",
+          "typed": false,
+          "wire": "tracing"
+        },
+        {
+          "annotationText": "Optional[RealtimeTruncation]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": false,
+          "field": "truncation",
+          "name": "truncation",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_session_create_request.py",
+          "required": false,
+          "sample": {
+            "fixture": true
+          },
+          "type": "Optional<Value>",
+          "typed": false,
+          "wire": "truncation"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeSessionCreateRequest"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_transcription_session_create_request.py:RealtimeTranscriptionSessionCreateRequest",
+      "fields": [
+        {
+          "annotationText": "Literal['transcription']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/realtime_transcription_session_create_request.py",
+          "required": true,
+          "sample": "transcription",
+          "type": "GenRealtimeRealtimeTranscriptionSessionCreateRequestTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        },
+        {
+          "annotationText": "Optional[RealtimeTranscriptionSessionAudio]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": false,
+          "field": "audio",
+          "name": "audio",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_transcription_session_create_request.py",
+          "required": false,
+          "sample": {
+            "fixture": true
+          },
+          "type": "Optional<Value>",
+          "typed": false,
+          "wire": "audio"
+        },
+        {
+          "annotationText": "Optional[List[Literal['item.input_audio_transcription.logprobs']]]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "include",
+          "name": "include",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/realtime_transcription_session_create_request.py",
+          "required": false,
+          "sample": [
+            "item.input_audio_transcription.logprobs"
+          ],
+          "type": "Optional<Vec<GenRealtimeRealtimeTranscriptionSessionCreateRequestIncludeItemLiteral>>",
+          "typed": false,
+          "wire": "include"
+        }
+      ],
+      "rustType": "GenRealtimeRealtimeTranscriptionSessionCreateRequest"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_done_event.py:ResponseDoneEvent",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_done_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "event_id"
+        },
+        {
+          "annotationText": "RealtimeResponse",
+          "attrs": [],
+          "exact": false,
+          "field": "response",
+          "name": "response",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_done_event.py",
+          "required": true,
+          "sample": {
+            "audio": {
+              "output": {
+                "format": {
+                  "fixture": true
+                },
+                "voice": "fixture"
+              }
+            },
+            "conversation_id": "fixture",
+            "id": "fixture",
+            "max_output_tokens": 1,
+            "metadata": {
+              "fixture": "value"
+            },
+            "object": "realtime.response",
+            "output": [
+              {
+                "fixture": true
+              }
+            ],
+            "output_modalities": [
+              "text"
+            ],
+            "status": "completed",
+            "status_details": {
+              "error": {
+                "code": "fixture",
+                "message": "fixture",
+                "type": "fixture"
+              },
+              "reason": "turn_detected",
+              "type": "completed"
+            },
+            "usage": {
+              "input_token_details": {
+                "audio_tokens": 1,
+                "cached_tokens": 1,
+                "cached_tokens_details": {
+                  "fixture": true
+                },
+                "image_tokens": 1,
+                "text_tokens": 1
+              },
+              "input_tokens": 1,
+              "output_token_details": {
+                "audio_tokens": 1,
+                "text_tokens": 1
+              },
+              "output_tokens": 1,
+              "total_tokens": 1
+            }
+          },
+          "type": "Box<GenRealtimeRealtimeResponse>",
+          "typed": false,
+          "wire": "response"
+        },
+        {
+          "annotationText": "Literal['response.done']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_done_event.py",
+          "required": true,
+          "sample": "response.done",
+          "type": "GenRealtimeResponseDoneEventTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeResponseDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_function_call_arguments_delta_event.py:ResponseFunctionCallArgumentsDeltaEvent",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"call_id\""
+          ],
+          "exact": true,
+          "field": "callId",
+          "name": "call_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_delta_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "call_id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "delta",
+          "name": "delta",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_delta_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "delta"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_delta_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "event_id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"item_id\""
+          ],
+          "exact": true,
+          "field": "itemId",
+          "name": "item_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_delta_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "item_id"
+        },
+        {
+          "annotationText": "int",
+          "attrs": [
+            "rename = \"output_index\""
+          ],
+          "exact": true,
+          "field": "outputIndex",
+          "name": "output_index",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_delta_event.py",
+          "required": true,
+          "sample": 1,
+          "type": "i64",
+          "typed": false,
+          "wire": "output_index"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"response_id\""
+          ],
+          "exact": true,
+          "field": "responseId",
+          "name": "response_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_delta_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "response_id"
+        },
+        {
+          "annotationText": "Literal['response.function_call_arguments.delta']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_delta_event.py",
+          "required": true,
+          "sample": "response.function_call_arguments.delta",
+          "type": "GenRealtimeResponseFunctionCallArgumentsDeltaEventTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeResponseFunctionCallArgumentsDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_function_call_arguments_done_event.py:ResponseFunctionCallArgumentsDoneEvent",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "arguments",
+          "name": "arguments",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_done_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "arguments"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"call_id\""
+          ],
+          "exact": true,
+          "field": "callId",
+          "name": "call_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_done_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "call_id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_done_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "event_id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"item_id\""
+          ],
+          "exact": true,
+          "field": "itemId",
+          "name": "item_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_done_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "item_id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "name",
+          "name": "name",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_done_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "name"
+        },
+        {
+          "annotationText": "int",
+          "attrs": [
+            "rename = \"output_index\""
+          ],
+          "exact": true,
+          "field": "outputIndex",
+          "name": "output_index",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_done_event.py",
+          "required": true,
+          "sample": 1,
+          "type": "i64",
+          "typed": false,
+          "wire": "output_index"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"response_id\""
+          ],
+          "exact": true,
+          "field": "responseId",
+          "name": "response_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_done_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "response_id"
+        },
+        {
+          "annotationText": "Literal['response.function_call_arguments.done']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_function_call_arguments_done_event.py",
+          "required": true,
+          "sample": "response.function_call_arguments.done",
+          "type": "GenRealtimeResponseFunctionCallArgumentsDoneEventTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeResponseFunctionCallArgumentsDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_item_reference.py:ResponseItemReference",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "id",
+          "name": "id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_item_reference.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "id"
+        },
+        {
+          "annotationText": "Literal['item_reference']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_item_reference.py",
+          "required": true,
+          "sample": "item_reference",
+          "type": "GenRealtimeResponseItemReferenceTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeResponseItemReference"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_mcp_call_arguments_delta.py:ResponseMcpCallArgumentsDelta",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "delta",
+          "name": "delta",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_arguments_delta.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "delta"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_arguments_delta.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "event_id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"item_id\""
+          ],
+          "exact": true,
+          "field": "itemId",
+          "name": "item_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_arguments_delta.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "item_id"
+        },
+        {
+          "annotationText": "int",
+          "attrs": [
+            "rename = \"output_index\""
+          ],
+          "exact": true,
+          "field": "outputIndex",
+          "name": "output_index",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_arguments_delta.py",
+          "required": true,
+          "sample": 1,
+          "type": "i64",
+          "typed": false,
+          "wire": "output_index"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"response_id\""
+          ],
+          "exact": true,
+          "field": "responseId",
+          "name": "response_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_arguments_delta.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "response_id"
+        },
+        {
+          "annotationText": "Literal['response.mcp_call_arguments.delta']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_arguments_delta.py",
+          "required": true,
+          "sample": "response.mcp_call_arguments.delta",
+          "type": "GenRealtimeResponseMcpCallArgumentsDeltaTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
+          "exact": true,
+          "field": "obfuscation",
+          "name": "obfuscation",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/response_mcp_call_arguments_delta.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "obfuscation"
+        }
+      ],
+      "rustType": "GenRealtimeResponseMcpCallArgumentsDelta"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_mcp_call_arguments_done.py:ResponseMcpCallArgumentsDone",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "arguments",
+          "name": "arguments",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_arguments_done.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "arguments"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_arguments_done.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "event_id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"item_id\""
+          ],
+          "exact": true,
+          "field": "itemId",
+          "name": "item_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_arguments_done.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "item_id"
+        },
+        {
+          "annotationText": "int",
+          "attrs": [
+            "rename = \"output_index\""
+          ],
+          "exact": true,
+          "field": "outputIndex",
+          "name": "output_index",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_arguments_done.py",
+          "required": true,
+          "sample": 1,
+          "type": "i64",
+          "typed": false,
+          "wire": "output_index"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"response_id\""
+          ],
+          "exact": true,
+          "field": "responseId",
+          "name": "response_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_arguments_done.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "response_id"
+        },
+        {
+          "annotationText": "Literal['response.mcp_call_arguments.done']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_arguments_done.py",
+          "required": true,
+          "sample": "response.mcp_call_arguments.done",
+          "type": "GenRealtimeResponseMcpCallArgumentsDoneTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeResponseMcpCallArgumentsDone"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_mcp_call_completed.py:ResponseMcpCallCompleted",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_completed.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "event_id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"item_id\""
+          ],
+          "exact": true,
+          "field": "itemId",
+          "name": "item_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_completed.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "item_id"
+        },
+        {
+          "annotationText": "int",
+          "attrs": [
+            "rename = \"output_index\""
+          ],
+          "exact": true,
+          "field": "outputIndex",
+          "name": "output_index",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_completed.py",
+          "required": true,
+          "sample": 1,
+          "type": "i64",
+          "typed": false,
+          "wire": "output_index"
+        },
+        {
+          "annotationText": "Literal['response.mcp_call.completed']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_completed.py",
+          "required": true,
+          "sample": "response.mcp_call.completed",
+          "type": "GenRealtimeResponseMcpCallCompletedTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeResponseMcpCallCompleted"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_mcp_call_failed.py:ResponseMcpCallFailed",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_failed.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "event_id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"item_id\""
+          ],
+          "exact": true,
+          "field": "itemId",
+          "name": "item_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_failed.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "item_id"
+        },
+        {
+          "annotationText": "int",
+          "attrs": [
+            "rename = \"output_index\""
+          ],
+          "exact": true,
+          "field": "outputIndex",
+          "name": "output_index",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_failed.py",
+          "required": true,
+          "sample": 1,
+          "type": "i64",
+          "typed": false,
+          "wire": "output_index"
+        },
+        {
+          "annotationText": "Literal['response.mcp_call.failed']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_failed.py",
+          "required": true,
+          "sample": "response.mcp_call.failed",
+          "type": "GenRealtimeResponseMcpCallFailedTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeResponseMcpCallFailed"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_mcp_call_in_progress.py:ResponseMcpCallInProgress",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_in_progress.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "event_id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"item_id\""
+          ],
+          "exact": true,
+          "field": "itemId",
+          "name": "item_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_in_progress.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "item_id"
+        },
+        {
+          "annotationText": "int",
+          "attrs": [
+            "rename = \"output_index\""
+          ],
+          "exact": true,
+          "field": "outputIndex",
+          "name": "output_index",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_in_progress.py",
+          "required": true,
+          "sample": 1,
+          "type": "i64",
+          "typed": false,
+          "wire": "output_index"
+        },
+        {
+          "annotationText": "Literal['response.mcp_call.in_progress']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_mcp_call_in_progress.py",
+          "required": true,
+          "sample": "response.mcp_call.in_progress",
+          "type": "GenRealtimeResponseMcpCallInProgressTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeResponseMcpCallInProgress"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_output_item_added_event.py:ResponseOutputItemAddedEvent",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_output_item_added_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "event_id"
+        },
+        {
+          "annotationText": "ConversationItem",
+          "attrs": [],
+          "exact": false,
+          "field": "item",
+          "name": "item",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_output_item_added_event.py",
+          "required": true,
+          "sample": {
+            "content": [
+              {
+                "fixture": true
+              }
+            ],
+            "id": "fixture",
+            "object": "realtime.item",
+            "role": "system",
+            "status": "completed",
+            "type": "message"
+          },
+          "type": "GenRealtimeResponseOutputItemAddedEventItemUnion",
+          "typed": false,
+          "wire": "item"
+        },
+        {
+          "annotationText": "int",
+          "attrs": [
+            "rename = \"output_index\""
+          ],
+          "exact": true,
+          "field": "outputIndex",
+          "name": "output_index",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_output_item_added_event.py",
+          "required": true,
+          "sample": 1,
+          "type": "i64",
+          "typed": false,
+          "wire": "output_index"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"response_id\""
+          ],
+          "exact": true,
+          "field": "responseId",
+          "name": "response_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_output_item_added_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "response_id"
+        },
+        {
+          "annotationText": "Literal['response.output_item.added']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_output_item_added_event.py",
+          "required": true,
+          "sample": "response.output_item.added",
+          "type": "GenRealtimeResponseOutputItemAddedEventTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeResponseOutputItemAddedEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_output_item_done_event.py:ResponseOutputItemDoneEvent",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_output_item_done_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "event_id"
+        },
+        {
+          "annotationText": "ConversationItem",
+          "attrs": [],
+          "exact": false,
+          "field": "item",
+          "name": "item",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_output_item_done_event.py",
+          "required": true,
+          "sample": {
+            "content": [
+              {
+                "fixture": true
+              }
+            ],
+            "id": "fixture",
+            "object": "realtime.item",
+            "role": "system",
+            "status": "completed",
+            "type": "message"
+          },
+          "type": "GenRealtimeResponseOutputItemDoneEventItemUnion",
+          "typed": false,
+          "wire": "item"
+        },
+        {
+          "annotationText": "int",
+          "attrs": [
+            "rename = \"output_index\""
+          ],
+          "exact": true,
+          "field": "outputIndex",
+          "name": "output_index",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_output_item_done_event.py",
+          "required": true,
+          "sample": 1,
+          "type": "i64",
+          "typed": false,
+          "wire": "output_index"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"response_id\""
+          ],
+          "exact": true,
+          "field": "responseId",
+          "name": "response_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_output_item_done_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "response_id"
+        },
+        {
+          "annotationText": "Literal['response.output_item.done']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_output_item_done_event.py",
+          "required": true,
+          "sample": "response.output_item.done",
+          "type": "GenRealtimeResponseOutputItemDoneEventTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeResponseOutputItemDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_text_delta_event.py:ResponseTextDeltaEvent",
+      "fields": [
+        {
+          "annotationText": "int",
+          "attrs": [
+            "rename = \"content_index\""
+          ],
+          "exact": true,
+          "field": "contentIndex",
+          "name": "content_index",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_text_delta_event.py",
+          "required": true,
+          "sample": 1,
+          "type": "i64",
+          "typed": false,
+          "wire": "content_index"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "delta",
+          "name": "delta",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_text_delta_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "delta"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_text_delta_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "event_id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"item_id\""
+          ],
+          "exact": true,
+          "field": "itemId",
+          "name": "item_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_text_delta_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "item_id"
+        },
+        {
+          "annotationText": "int",
+          "attrs": [
+            "rename = \"output_index\""
+          ],
+          "exact": true,
+          "field": "outputIndex",
+          "name": "output_index",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_text_delta_event.py",
+          "required": true,
+          "sample": 1,
+          "type": "i64",
+          "typed": false,
+          "wire": "output_index"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"response_id\""
+          ],
+          "exact": true,
+          "field": "responseId",
+          "name": "response_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_text_delta_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "response_id"
+        },
+        {
+          "annotationText": "Literal['response.output_text.delta']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_text_delta_event.py",
+          "required": true,
+          "sample": "response.output_text.delta",
+          "type": "GenRealtimeResponseTextDeltaEventTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeResponseTextDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/response_text_done_event.py:ResponseTextDoneEvent",
+      "fields": [
+        {
+          "annotationText": "int",
+          "attrs": [
+            "rename = \"content_index\""
+          ],
+          "exact": true,
+          "field": "contentIndex",
+          "name": "content_index",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_text_done_event.py",
+          "required": true,
+          "sample": 1,
+          "type": "i64",
+          "typed": false,
+          "wire": "content_index"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_text_done_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "event_id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"item_id\""
+          ],
+          "exact": true,
+          "field": "itemId",
+          "name": "item_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_text_done_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "item_id"
+        },
+        {
+          "annotationText": "int",
+          "attrs": [
+            "rename = \"output_index\""
+          ],
+          "exact": true,
+          "field": "outputIndex",
+          "name": "output_index",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_text_done_event.py",
+          "required": true,
+          "sample": 1,
+          "type": "i64",
+          "typed": false,
+          "wire": "output_index"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"response_id\""
+          ],
+          "exact": true,
+          "field": "responseId",
+          "name": "response_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_text_done_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "response_id"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "text",
+          "name": "text",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_text_done_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "text"
+        },
+        {
+          "annotationText": "Literal['response.output_text.done']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/response_text_done_event.py",
+          "required": true,
+          "sample": "response.output_text.done",
+          "type": "GenRealtimeResponseTextDoneEventTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeResponseTextDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/session_created_event.py:SessionCreatedEvent",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/session_created_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "event_id"
+        },
+        {
+          "annotationText": "Session",
+          "attrs": [],
+          "exact": false,
+          "field": "session",
+          "name": "session",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/session_created_event.py",
+          "required": true,
+          "sample": {
+            "audio": {
+              "fixture": true
+            },
+            "include": [
+              "item.input_audio_transcription.logprobs"
+            ],
+            "instructions": "fixture",
+            "max_output_tokens": {
+              "fixture": true
+            },
+            "model": "fixture",
+            "output_modalities": [
+              "text"
+            ],
+            "parallel_tool_calls": true,
+            "prompt": {
+              "fixture": true
+            },
+            "reasoning": {
+              "fixture": true
+            },
+            "tool_choice": {
+              "fixture": true
+            },
+            "tools": {
+              "fixture": true
+            },
+            "tracing": {
+              "fixture": true
+            },
+            "truncation": {
+              "fixture": true
+            },
+            "type": "realtime"
+          },
+          "type": "GenRealtimeSessionCreatedEventSessionUnion",
+          "typed": false,
+          "wire": "session"
+        },
+        {
+          "annotationText": "Literal['session.created']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/session_created_event.py",
+          "required": true,
+          "sample": "session.created",
+          "type": "GenRealtimeSessionCreatedEventTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeSessionCreatedEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/session_update_event.py:SessionUpdateEvent",
+      "fields": [
+        {
+          "annotationText": "Session",
+          "attrs": [],
+          "exact": false,
+          "field": "session",
+          "name": "session",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/session_update_event.py",
+          "required": true,
+          "sample": {
+            "audio": {
+              "fixture": true
+            },
+            "include": [
+              "item.input_audio_transcription.logprobs"
+            ],
+            "instructions": "fixture",
+            "max_output_tokens": {
+              "fixture": true
+            },
+            "model": "fixture",
+            "output_modalities": [
+              "text"
+            ],
+            "parallel_tool_calls": true,
+            "prompt": {
+              "fixture": true
+            },
+            "reasoning": {
+              "fixture": true
+            },
+            "tool_choice": {
+              "fixture": true
+            },
+            "tools": {
+              "fixture": true
+            },
+            "tracing": {
+              "fixture": true
+            },
+            "truncation": {
+              "fixture": true
+            },
+            "type": "realtime"
+          },
+          "type": "GenRealtimeSessionUpdateEventSessionUnion",
+          "typed": false,
+          "wire": "session"
+        },
+        {
+          "annotationText": "Literal['session.update']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/session_update_event.py",
+          "required": true,
+          "sample": "session.update",
+          "type": "GenRealtimeSessionUpdateEventTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": true,
+          "origin": "src/openai/types/realtime/session_update_event.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "event_id"
+        }
+      ],
+      "rustType": "GenRealtimeSessionUpdateEvent"
+    },
+    {
+      "canonical": "src/openai/types/realtime/session_updated_event.py:SessionUpdatedEvent",
+      "fields": [
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"event_id\""
+          ],
+          "exact": true,
+          "field": "eventId",
+          "name": "event_id",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/session_updated_event.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "event_id"
+        },
+        {
+          "annotationText": "Session",
+          "attrs": [],
+          "exact": false,
+          "field": "session",
+          "name": "session",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/session_updated_event.py",
+          "required": true,
+          "sample": {
+            "audio": {
+              "fixture": true
+            },
+            "include": [
+              "item.input_audio_transcription.logprobs"
+            ],
+            "instructions": "fixture",
+            "max_output_tokens": {
+              "fixture": true
+            },
+            "model": "fixture",
+            "output_modalities": [
+              "text"
+            ],
+            "parallel_tool_calls": true,
+            "prompt": {
+              "fixture": true
+            },
+            "reasoning": {
+              "fixture": true
+            },
+            "tool_choice": {
+              "fixture": true
+            },
+            "tools": {
+              "fixture": true
+            },
+            "tracing": {
+              "fixture": true
+            },
+            "truncation": {
+              "fixture": true
+            },
+            "type": "realtime"
+          },
+          "type": "GenRealtimeSessionUpdatedEventSessionUnion",
+          "typed": false,
+          "wire": "session"
+        },
+        {
+          "annotationText": "Literal['session.updated']",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/realtime/session_updated_event.py",
+          "required": true,
+          "sample": "session.updated",
+          "type": "GenRealtimeSessionUpdatedEventTypeLiteral",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenRealtimeSessionUpdatedEvent"
+    }
+  ],
+  "unionCount": 6,
+  "unreconciled": []
+}

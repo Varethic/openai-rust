@@ -6,6 +6,7 @@ use std::{fmt, time::Duration};
 pub struct Config {
     pub(crate) apiKey: Option<HeaderValue>,
     pub(crate) adminKey: Option<HeaderValue>,
+    pub(crate) provider: Option<crate::Providers::ProviderConfig>,
     pub(crate) webhookVerifier: Option<std::sync::Arc<crate::Webhook::WebhookVerifier>>,
     pub(crate) baseUrl: Url,
     pub(crate) organization: Option<HeaderValue>,
@@ -23,6 +24,13 @@ impl fmt::Debug for Config {
         out.debug_struct("Config")
             .field("apiKey", &"[redacted]")
             .field("adminKey", &"[redacted]")
+            .field(
+                "provider",
+                &self
+                    .provider
+                    .as_ref()
+                    .map(crate::Providers::ProviderConfig::Name),
+            )
             .field("hasWebhookVerifier", &self.webhookVerifier.is_some())
             .field("baseUrl", &self.baseUrl.origin().ascii_serialization())
             .field("timeout", &self.timeout)
@@ -104,6 +112,11 @@ impl Config {
     }
 
     pub fn WithAdminKey(mut self, adminKey: &str) -> Result<Self, Error> {
+        if self.provider.is_some() {
+            return Err(Error::InvalidRequest(
+                "Provider credentials cannot authorize admin requests".into(),
+            ));
+        }
         self.adminKey = Some(Credential(adminKey, "admin API key")?);
         Ok(self)
     }
@@ -124,9 +137,21 @@ impl Config {
                 "API key or admin API key required".into(),
             ));
         }
+        Self::Defaults(apiKey, adminKey)
+    }
+
+    pub fn ForProvider(provider: crate::Providers::ProviderConfig) -> Result<Self, Error> {
+        let mut config = Self::Defaults(None, None)?;
+        config.baseUrl = provider.BaseUrl().clone();
+        config.provider = Some(provider);
+        Ok(config)
+    }
+
+    fn Defaults(apiKey: Option<HeaderValue>, adminKey: Option<HeaderValue>) -> Result<Self, Error> {
         Ok(Self {
             apiKey,
             adminKey,
+            provider: None,
             webhookVerifier: None,
             baseUrl: ParseBaseUrl("https://api.openai.com/v1")?,
             organization: None,
@@ -176,16 +201,31 @@ impl Config {
     }
 
     pub fn WithBaseUrl(mut self, url: &str) -> Result<Self, Error> {
+        if self.provider.is_some() {
+            return Err(Error::InvalidRequest(
+                "Reconstruct provider configuration to change its endpoint".into(),
+            ));
+        }
         self.baseUrl = ParseBaseUrl(url)?;
         Ok(self)
     }
 
     pub fn WithOrganization(mut self, value: &str) -> Result<Self, Error> {
+        if self.provider.as_ref().is_some_and(|p| p.Name() == "vertex") {
+            return Err(Error::InvalidRequest(
+                "Vertex owns authentication; remove OpenAI organization".into(),
+            ));
+        }
         self.organization = Some(CheckedHeader(value, "organization")?);
         Ok(self)
     }
 
     pub fn WithProject(mut self, value: &str) -> Result<Self, Error> {
+        if self.provider.as_ref().is_some_and(|p| p.Name() == "vertex") {
+            return Err(Error::InvalidRequest(
+                "Vertex owns authentication; remove OpenAI project".into(),
+            ));
+        }
         self.project = Some(CheckedHeader(value, "project")?);
         Ok(self)
     }

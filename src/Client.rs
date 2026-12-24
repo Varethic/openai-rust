@@ -58,6 +58,10 @@ impl RequestOptions {
         if matches!(
             name.as_str(),
             "authorization"
+                | "api-key"
+                | "x-amz-date"
+                | "x-amz-content-sha256"
+                | "x-amz-security-token"
                 | "proxy-authorization"
                 | "cookie"
                 | "set-cookie"
@@ -444,7 +448,38 @@ impl Client {
         options: &RequestOptions,
         accept: &'static str,
     ) -> Result<Response, Error> {
-        let url = BuildUrl(&self.config.baseUrl, path, query)?;
+        let url = if let Some(provider) = &self.config.provider {
+            if options.adminAuth {
+                return Err(Error::InvalidRequest(
+                    "Provider credentials cannot authorize admin requests".into(),
+                ));
+            }
+            let model = if provider.NeedsModel(path) {
+                match body {
+                    WireBody::Json(body) => match body.and_then(|v| v.get("model")) {
+                        None | Some(Value::Null) => None,
+                        Some(Value::String(value)) => Some(value.as_str()),
+                        Some(_) => {
+                            return Err(Error::InvalidRequest(
+                                "Provider route model must be a string".into(),
+                            ));
+                        }
+                    },
+                    WireBody::Multipart(form) => form.UniqueText("model")?,
+                    WireBody::Sdp(_) => None,
+                }
+            } else {
+                None
+            };
+            let (base, query) = provider.Route(path, query, model)?;
+            let pairs = query
+                .iter()
+                .map(|(k, v)| (k.as_str(), v.as_str()))
+                .collect::<Vec<_>>();
+            BuildUrl(&base, path, &pairs)?
+        } else {
+            BuildUrl(&self.config.baseUrl, path, query)?
+        };
         let timeout = options.timeout.unwrap_or(self.config.timeout);
         let deadline = Instant::now() + timeout;
         let safeToRetry = matches!(method, Method::GET | Method::HEAD | Method::OPTIONS)
@@ -454,21 +489,25 @@ impl Client {
         } else {
             0
         };
-        let mut authorization = b"Bearer ".to_vec();
-        let key = if options.adminAuth {
-            self.config.adminKey.as_ref().ok_or_else(|| {
-                Error::InvalidRequest("Admin API key required for this resource".into())
-            })?
+        let authorization = if self.config.provider.is_none() {
+            let mut authorization = b"Bearer ".to_vec();
+            let key = if options.adminAuth {
+                self.config.adminKey.as_ref().ok_or_else(|| {
+                    Error::InvalidRequest("Admin API key required for this resource".into())
+                })?
+            } else {
+                self.config.apiKey.as_ref().ok_or_else(|| {
+                    Error::InvalidRequest("API key required for this resource".into())
+                })?
+            };
+            authorization.extend_from_slice(key.as_bytes());
+            let mut authorization = HeaderValue::from_bytes(&authorization)
+                .map_err(|_| Error::InvalidRequest("Invalid authorization".into()))?;
+            authorization.set_sensitive(true);
+            Some(authorization)
         } else {
-            self.config
-                .apiKey
-                .as_ref()
-                .ok_or_else(|| Error::InvalidRequest("API key required for this resource".into()))?
+            None
         };
-        authorization.extend_from_slice(key.as_bytes());
-        let mut authorization = HeaderValue::from_bytes(&authorization)
-            .map_err(|_| Error::InvalidRequest("Invalid authorization".into()))?;
-        authorization.set_sensitive(true);
         let json = match body {
             WireBody::Json(value) => value.map(serde_json::to_vec).transpose()?,
             WireBody::Multipart(form) => {
@@ -490,11 +529,21 @@ impl Client {
             if remaining.is_zero() {
                 return Err(Error::Transport(TransportKind::Timeout));
             }
+            let providerHeaders = if let Some(provider) = &self.config.provider {
+                tokio::time::timeout(remaining, provider.Headers(&url))
+                    .await
+                    .map_err(|_| Error::Transport(TransportKind::Timeout))??
+            } else {
+                reqwest::header::HeaderMap::new()
+            };
+            let remaining = deadline.saturating_duration_since(Instant::now());
+            if remaining.is_zero() {
+                return Err(Error::Transport(TransportKind::Timeout));
+            }
             let mut request = self
                 .transport
                 .request(method.clone(), url.clone())
                 .timeout(remaining)
-                .header("Authorization", authorization.clone())
                 .header(
                     "User-Agent",
                     concat!("openai-rust/", env!("CARGO_PKG_VERSION")),
@@ -502,7 +551,11 @@ impl Client {
                 .header("X-Stainless-Lang", "rust")
                 .header("X-Stainless-Package-Version", env!("CARGO_PKG_VERSION"))
                 .header("Accept", options.fixedAccept.unwrap_or(accept))
-                .headers(options.headers.clone());
+                .headers(options.headers.clone())
+                .headers(providerHeaders);
+            if let Some(value) = &authorization {
+                request = request.header("Authorization", value.clone());
+            }
             if let Some(value) = &self.config.organization {
                 request = request.header("OpenAI-Organization", value.clone());
             }

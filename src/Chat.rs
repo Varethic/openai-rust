@@ -375,11 +375,11 @@ impl ChatCompletionCreateRequest {
     }
 
     pub(crate) fn Body(&self, streaming: bool) -> Result<Value, Error> {
-        if self.model.trim().is_empty() || self.messages.is_empty() {
-            return Err(Error::InvalidRequest(
-                "Model and messages must not be empty".into(),
-            ));
+        if self.model.trim().is_empty() {
+            return Err(Error::InvalidRequest("Model must not be empty".into()));
         }
+        // The pinned SDK sends an explicitly empty messages array; its
+        // acceptability is a provider concern, not a missing-input check.
         for value in [
             &self.frequencyPenalty,
             &self.presencePenalty,

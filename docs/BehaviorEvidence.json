@@ -38829,6 +38829,244 @@
       "upstream": "tests/lib/test_assistants_helper_contracts.py::test_run_poll_http_options_and_terminal_states"
     },
     {
+      "evidence": "All eight configured deployment endpoint routes plus fixed/implicit path rewrite and explicit version override verified by actual wire capture.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "AzureAllEightDeploymentRoutesAndExplicitVersion"
+        },
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "PinnedAzureRewritePreservesModelAndNonDeploymentRoutes"
+        }
+      ],
+      "limitations": "Full configured custom root, environment, exact host and Python transport parameter matrix remains open.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_azure.py::test_prepare_url_deployment_endpoint"
+    },
+    {
+      "evidence": "Explicit fixed vs no deployment routing for responses/files exact; model remains unmodified and ignored for route rewrite.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "PinnedAzureRewritePreservesModelAndNonDeploymentRoutes"
+        }
+      ],
+      "limitations": "Full source parameter matrix untested.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_azure.py::test_prepare_url_nondeployment_endpoint"
+    },
+    {
+      "evidence": "All 16 source model literals audited; 14 successful through every deployment route and actual typed Chat with explicit empty messages; same JSON model and one escaped path segment; two values are deliberately refused.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "PinnedAzureModelPathLiteralCasesThroughEveryDeploymentAndTypedChat"
+        }
+      ],
+      "limitations": "Backslash/control literals fail before send instead of being encoded; ampersand and equal signs are more strictly percent-encoded than upstream. Thus not all exact wire assertions match; only safe mock behavior.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_azure_deployment_path.py::test_async_deployment_request"
+    },
+    {
+      "evidence": "Both exact bare dot segments across all eight pinned deployment routes and actual typed Chat create with explicit empty messages reject with typed dot-segment diagnostic, zero auth callback and zero TCP accepts.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "PinnedAzureDotSegmentsAllEightEndpointsAndTypedChatDoNotSend"
+        }
+      ],
+      "limitations": "Native awaited Rust client and typed InvalidRequest replace Python sync/async httpx2 and ValueError; same observable validation before send.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_azure_deployment_path.py::test_async_dot_segment_is_rejected_before_send"
+    },
+    {
+      "evidence": "All 16 source model literals audited; 14 successful through every deployment route and actual typed Chat with explicit empty messages; same JSON model and one escaped path segment; two values are deliberately refused.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "PinnedAzureModelPathLiteralCasesThroughEveryDeploymentAndTypedChat"
+        }
+      ],
+      "limitations": "Backslash/control literals fail before send instead of being encoded; ampersand and equal signs are more strictly percent-encoded than upstream. Thus not all exact wire assertions match; only safe mock behavior.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_azure_deployment_path.py::test_deployment_model_is_one_path_segment"
+    },
+    {
+      "evidence": "Both exact bare dot segments across all eight pinned deployment routes and actual typed Chat create with explicit empty messages reject with typed dot-segment diagnostic, zero auth callback and zero TCP accepts.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "PinnedAzureDotSegmentsAllEightEndpointsAndTypedChatDoNotSend"
+        }
+      ],
+      "limitations": "Native awaited Rust client and typed InvalidRequest replace Python sync/async httpx2 and ValueError; same observable validation before send.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_azure_deployment_path.py::test_deployment_model_rejects_dot_segments"
+    },
+    {
+      "evidence": "All six combinations of omitted/fixed deployment and chat/responses/files; exact pinned model input, request method, URI including configured API-version and unaltered JSON body observed by actual loopback.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "PinnedAzureRewritePreservesModelAndNonDeploymentRoutes"
+        }
+      ],
+      "limitations": "Native awaited SDK, synthetic local root; no Python request object/class identity or real Azure.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_azure_deployment_path.py::test_deployment_rewrite_preserves_existing_routes"
+    },
+    {
+      "evidence": "All 16 source model literals audited; 14 successful through every deployment route and actual typed Chat with explicit empty messages; same JSON model and one escaped path segment; two values are deliberately refused.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "PinnedAzureModelPathLiteralCasesThroughEveryDeploymentAndTypedChat"
+        }
+      ],
+      "limitations": "Backslash/control literals fail before send instead of being encoded; ampersand and equal signs are more strictly percent-encoded than upstream. Thus not all exact wire assertions match; only safe mock behavior.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_azure_deployment_path.py::test_sync_deployment_request"
+    },
+    {
+      "evidence": "Both exact bare dot segments across all eight pinned deployment routes and actual typed Chat create with explicit empty messages reject with typed dot-segment diagnostic, zero auth callback and zero TCP accepts.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "PinnedAzureDotSegmentsAllEightEndpointsAndTypedChatDoNotSend"
+        }
+      ],
+      "limitations": "Native awaited Rust client and typed InvalidRequest replace Python sync/async httpx2 and ValueError; same observable validation before send.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_azure_deployment_path.py::test_sync_dot_segment_is_rejected_before_send"
+    },
+    {
+      "evidence": "Exact explicit full https://example.com/openai/v1/responses URL normalizes to same trailing-slash API root.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "PinnedProviderUnsafeRegionProjectEndpointAndEmptyTokenReject"
+        }
+      ],
+      "limitations": "Rust explicit region/endpoint mode and native Url replace Python constructor/URL object.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_bedrock.py::test_normalizes_responses_url"
+    },
+    {
+      "evidence": "Actual native typed Models list through explicit Bedrock bearer path and captured authorization header.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "BedrockAndVertexActualAuthAndTypedResponse"
+        }
+      ],
+      "limitations": "Not the entire pinned resource assertion matrix or Python transport wrappers.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_bedrock.py::test_passes_non_responses_resources_through"
+    },
+    {
+      "evidence": "Actual native typed Models list through explicit Bedrock bearer path and captured authorization header.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "BedrockAndVertexActualAuthAndTypedResponse"
+        }
+      ],
+      "limitations": "Not the entire pinned resource assertion matrix or Python transport wrappers.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_bedrock.py::test_passes_non_responses_resources_through_async"
+    },
+    {
+      "evidence": "Explicit us-east-1 mantle base URL matches source and seven native runtime partition roots tested.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "BedrockCanonicalDnsAndVertexRootsAreExact"
+        }
+      ],
+      "limitations": "Environment-region fallback is not implemented or tested; explicit config only.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_bedrock.py::test_region_derived_base_url"
+    },
+    {
+      "evidence": "Exact empty explicit bearer token rejected with nonempty diagnostic, before endpoint/network or ambient fallback.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "PinnedProviderUnsafeRegionProjectEndpointAndEmptyTokenReject"
+        }
+      ],
+      "limitations": "Typed ProviderCredential enum and InvalidRequest replace Python overload/exception.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_bedrock.py::test_rejects_empty_explicit_bearer_token"
+    },
+    {
+      "evidence": "Actual explicit bearer sent once to configured loopback root and typed Models list decodes.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "BedrockAndVertexActualAuthAndTypedResponse"
+        }
+      ],
+      "limitations": "Source Responses and full constructor/provider options matrix not executed; no live Bedrock.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_bedrock_provider.py::test_async_provider_owns_endpoint_and_bearer_authentication"
+    },
+    {
+      "evidence": "Actual explicit bearer sent once to configured loopback root and typed Models list decodes.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "BedrockAndVertexActualAuthAndTypedResponse"
+        }
+      ],
+      "limitations": "Source Responses and full constructor/provider options matrix not executed; no live Bedrock.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_bedrock_provider.py::test_sync_provider_owns_endpoint_and_bearer_authentication"
+    },
+    {
+      "evidence": "Seven partition runtime DNS defaults and canonical mismatch for family/region, mantle base and normalization source contract tested.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "BedrockCanonicalDnsAndVertexRootsAreExact"
+        }
+      ],
+      "limitations": "No SigV4 signing or dual-stack complete parameter matrix in this release.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_bedrock_runtime.py::test_canonical_endpoint_partitions_and_security"
+    },
+    {
+      "evidence": "All three exact injected region input strings reject with safe invalid-region diagnostic before network or auth.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "PinnedProviderUnsafeRegionProjectEndpointAndEmptyTokenReject"
+        }
+      ],
+      "limitations": "Explicit native provider constructor and typed InvalidRequest instead of Python helper exception.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_bedrock_runtime.py::test_runtime_rejects_injected_regions"
+    },
+    {
       "evidence": "Actual pending response with long poll hint is deadline-capped and dispatches no new retrieval.",
       "fixtures": [
         {
@@ -38944,6 +39182,71 @@
       "status": "partial",
       "transport": "native-windows-loopback-or-predispatch",
       "upstream": "tests/lib/test_vector_store_runtime.py::test_file_helpers_preserve_dispatch_options_and_caller_stream"
+    },
+    {
+      "evidence": "Cooperative native asynchronous callback exceeds deadline and returns typed timeout before actual dispatch; callback errors are redacted.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "CredentialRefreshUsesRemainingTimeoutAndRedaction"
+        }
+      ],
+      "limitations": "Python blocking callback/asyncio and trio off-loop behavior is not reproduced; Rust callback must yield cooperatively.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_vertex_provider.py::test_async_token_callback_deadline_prevents_dispatch"
+    },
+    {
+      "evidence": "Canonical host/root generation for global and regional location tested without network.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "BedrockCanonicalDnsAndVertexRootsAreExact"
+        }
+      ],
+      "limitations": "All pinned geographic locations and every actual Responses lifecycle route not exercised.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_vertex_provider.py::test_derived_vertex_host_is_used_by_all_response_routes"
+    },
+    {
+      "evidence": "Canonical global/regional Vertex URL generation includes colon/dot domain-scoped project as one segment.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "BedrockCanonicalDnsAndVertexRootsAreExact"
+        }
+      ],
+      "limitations": "Environment fallback and actual derived hosted response URI not exercised.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_vertex_provider.py::test_domain_scoped_project_routes_as_one_path_segment"
+    },
+    {
+      "evidence": "All three pinned non-HTTPS Google endpoint URL inputs reject with HTTPS diagnostic.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "PinnedProviderUnsafeRegionProjectEndpointAndEmptyTokenReject"
+        }
+      ],
+      "limitations": "Rust enforces HTTPS for all nonloopback hosts, a stricter general boundary; exact source cases match.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_vertex_provider.py::test_google_vertex_endpoints_require_https"
+    },
+    {
+      "evidence": "Both exact project dot segments reject with project ID diagnostic before request build.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "PinnedProviderUnsafeRegionProjectEndpointAndEmptyTokenReject"
+        }
+      ],
+      "limitations": "Explicit caller-supplied token mode replaces Python default credential selection.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http and pure source configuration validation; no real provider or credentials",
+      "upstream": "tests/lib/test_vertex_provider.py::test_rejects_project_dot_path_segments"
     },
     {
       "evidence": "Actual multipart creation followed by GET using returned ID; creation-only header absent from retrieval, custom poll header retained.",

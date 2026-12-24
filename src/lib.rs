@@ -71,3 +71,8 @@ pub mod AgentFiles;
 pub mod AgentTurns;
 pub mod AssistantWorkflows;
 pub mod CommonPublicTypes;
+pub mod DataPublic1Types;
+pub mod LivePublic1Types;
+pub mod Providers;
+pub mod RealtimePublic1Types;
+pub mod RealtimePublic2Types;

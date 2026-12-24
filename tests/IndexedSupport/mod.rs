@@ -133,6 +133,10 @@ impl Mock {
             worker,
         })
     }
+    #[allow(dead_code)]
+    pub fn BaseUrl(&self) -> &str {
+        &self.url
+    }
     pub fn Client(&self) -> Result<Client, Error> {
         self.ClientWith(Config::New("fixture")?)
     }
