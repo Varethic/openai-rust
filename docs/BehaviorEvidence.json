@@ -78,6 +78,32 @@
       "status": "partial",
       "transport": "native-windows-loopback",
       "upstream": "tests/api_resources/responses/test_input_items.py::TestAsyncInputItems::test_method_list_with_all_params"
+    },
+    {
+      "evidence": "Exact empty session_id through prepared raw-response preflight and actual awaited Retrieve entrypoint, with the full pinned field-qualified error diagnostic and no dispatch.",
+      "fixtures": [
+        {
+          "file": "tests/IndexedSupport/ExtraChecks.rs",
+          "test": "EmptyPathDiagnosticIsSourceQualifiedAndBeforeDispatch"
+        }
+      ],
+      "limitations": "Native typed InvalidRequest replaces Python ValueError; backend/loose/strict modes cannot affect validation before HTTP and are not emulated.",
+      "status": "verified-alternate",
+      "transport": "native-windows-preflight-no-network",
+      "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestSessions::test_path_params_retrieve"
+    },
+    {
+      "evidence": "Exact empty session_id through prepared raw-response preflight and actual awaited Retrieve entrypoint, with the full pinned field-qualified error diagnostic and no dispatch.",
+      "fixtures": [
+        {
+          "file": "tests/IndexedSupport/ExtraChecks.rs",
+          "test": "EmptyPathDiagnosticIsSourceQualifiedAndBeforeDispatch"
+        }
+      ],
+      "limitations": "Native typed InvalidRequest replaces Python ValueError; backend/loose/strict modes cannot affect validation before HTTP and are not emulated.",
+      "status": "verified-alternate",
+      "transport": "native-windows-preflight-no-network",
+      "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestAsyncSessions::test_path_params_retrieve"
     }
   ]
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0
+
+- Add 140 named indexed ordinary method bindings: 101 beta Agents/Assistants/Threads/ChatKit, 8 Webhooks, 7 Containers, 7 Skills, 6 Live, 6 Realtime and 5 Videos. Exact named set difference: 413/429, 411/427 verb-path pairs; 16 identified special-transport methods remain.
+- Apply source-derived fixed agents=v1, assistants=v2 and chatkit_beta=v1 headers, two pinned idempotency-header parameters, eleven fixed */* accepts for empty responses, and direct beta session/assistant SSE methods. Direct agent creation does not imply automatic schema/tool handlers or managed lifecycle. Correct ChatKit thread-item page using actual source annotation rather than its absent API-index return link.
+- Add separate typed automation and hosted-file request union variants, field-qualified empty-path preflight, and redacted generated payload Debug for additional credential-bearing resources.
+- Extra source-generated cohort: 213 bounded records, 206 finite string enums, 8 unions, 187 explicit dynamic paths; 91 newly reconciled indexed type references, total 220 (134 declared structures, 86 partial). No claim of complete nested wire or runtime behavior.
+- Verified Windows check/fmt/strict Clippy, 433/433 native tests, 3/3 compile-only examples, all three exact generator and inventory checks. 144 new fixtures; actual direct/raw/open route cases, fixed beta and idempotency headers, typed stream closure. Two exact pure path-validation source test definitions now verified native alternates; six remain partial. No live calls.
+
 ## 0.5.0
 
 - Add all 167 pinned administration method bindings, with distinct typed AWS/GCP/Azure/OCI external-key creation variants. Audited total: 273 indexed names / 271 distinct verb-path pairs.

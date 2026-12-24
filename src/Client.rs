@@ -16,6 +16,7 @@ use tokio::time::Instant;
 pub struct RequestOptions {
     headers: HeaderMap,
     adminAuth: bool,
+    fixedAccept: Option<&'static str>,
     timeout: Option<Duration>,
     maxRetries: Option<u32>,
     idempotencyKey: Option<HeaderValue>,
@@ -39,6 +40,11 @@ impl fmt::Debug for RequestOptions {
 impl RequestOptions {
     pub fn New() -> Self {
         Self::default()
+    }
+
+    pub(crate) fn FixedAccept(mut self, value: &'static str) -> Self {
+        self.fixedAccept = Some(value);
+        self
     }
 
     pub(crate) fn AdminAuthenticated(mut self) -> Self {
@@ -476,7 +482,7 @@ impl Client {
                 )
                 .header("X-Stainless-Lang", "rust")
                 .header("X-Stainless-Package-Version", env!("CARGO_PKG_VERSION"))
-                .header("Accept", accept)
+                .header("Accept", options.fixedAccept.unwrap_or(accept))
                 .headers(options.headers.clone());
             if let Some(value) = &self.config.organization {
                 request = request.header("OpenAI-Organization", value.clone());

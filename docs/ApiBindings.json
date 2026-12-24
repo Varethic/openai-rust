@@ -51,7 +51,7 @@
     }
   ],
   "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
-  "release": "0.5.0",
+  "release": "0.6.0",
   "routes": [
     {
       "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
@@ -2229,6 +2229,1004 @@
       "upstream": "client.batches.retrieve"
     },
     {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaAgentsAutomationsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsAutomationsCreateRoute",
+        "PinnedBetaAgentsAutomationsCreateOnceVariant"
+      ],
+      "upstream": "client.beta.agents.automations.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenBetaAgentsAutomationsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsAutomationsDeleteRoute"
+      ],
+      "upstream": "client.beta.agents.automations.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaAgentsAutomationsInvocationsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsAutomationsInvocationsCreateRoute"
+      ],
+      "upstream": "client.beta.agents.automations.invocations.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsAutomationsInvocationsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsAutomationsInvocationsListRoute"
+      ],
+      "upstream": "client.beta.agents.automations.invocations.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsAutomationsInvocationsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsAutomationsInvocationsRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.automations.invocations.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsAutomationsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsAutomationsListRoute"
+      ],
+      "upstream": "client.beta.agents.automations.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Pause",
+      "resource": "GenBetaAgentsAutomationsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsAutomationsPauseRoute"
+      ],
+      "upstream": "client.beta.agents.automations.pause"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Resume",
+      "resource": "GenBetaAgentsAutomationsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsAutomationsResumeRoute"
+      ],
+      "upstream": "client.beta.agents.automations.resume"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsAutomationsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsAutomationsRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.automations.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenBetaAgentsAutomationsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsAutomationsUpdateRoute"
+      ],
+      "upstream": "client.beta.agents.automations.update"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaAgentsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsCreateRoute"
+      ],
+      "upstream": "client.beta.agents.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenBetaAgentsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsDeleteRoute"
+      ],
+      "upstream": "client.beta.agents.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaAgentsEnvironmentsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsEnvironmentsCreateRoute"
+      ],
+      "upstream": "client.beta.agents.environments.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaAgentsEnvironmentsFilesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsEnvironmentsFilesCreateRoute",
+        "PinnedBetaAgentsEnvironmentsFilesCreateInlineVariant"
+      ],
+      "upstream": "client.beta.agents.environments.files.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsEnvironmentsFilesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsEnvironmentsFilesListRoute"
+      ],
+      "upstream": "client.beta.agents.environments.files.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsEnvironmentsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsEnvironmentsListRoute"
+      ],
+      "upstream": "client.beta.agents.environments.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsEnvironmentsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsEnvironmentsRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.environments.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaAgentsEnvironmentsTemplatesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsEnvironmentsTemplatesCreateRoute"
+      ],
+      "upstream": "client.beta.agents.environments.templates.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenBetaAgentsEnvironmentsTemplatesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsEnvironmentsTemplatesDeleteRoute"
+      ],
+      "upstream": "client.beta.agents.environments.templates.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsEnvironmentsTemplatesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsEnvironmentsTemplatesListRoute"
+      ],
+      "upstream": "client.beta.agents.environments.templates.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsEnvironmentsTemplatesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsEnvironmentsTemplatesRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.environments.templates.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenBetaAgentsEnvironmentsTemplatesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsEnvironmentsTemplatesUpdateRoute"
+      ],
+      "upstream": "client.beta.agents.environments.templates.update"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaAgentsHistoryStoresResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsHistoryStoresCreateRoute"
+      ],
+      "upstream": "client.beta.agents.history_stores.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenBetaAgentsHistoryStoresResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsHistoryStoresDeleteRoute"
+      ],
+      "upstream": "client.beta.agents.history_stores.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsHistoryStoresResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsHistoryStoresListRoute"
+      ],
+      "upstream": "client.beta.agents.history_stores.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsHistoryStoresResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsHistoryStoresRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.history_stores.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsHistoryStoresSessionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsHistoryStoresSessionsListRoute"
+      ],
+      "upstream": "client.beta.agents.history_stores.sessions.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenBetaAgentsHistoryStoresResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsHistoryStoresUpdateRoute"
+      ],
+      "upstream": "client.beta.agents.history_stores.update"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsListRoute"
+      ],
+      "upstream": "client.beta.agents.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaAgentsMemoryStoresResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsMemoryStoresCreateRoute"
+      ],
+      "upstream": "client.beta.agents.memory_stores.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsMemoryStoresResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsMemoryStoresListRoute"
+      ],
+      "upstream": "client.beta.agents.memory_stores.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaAgentsMemoryStoresNotesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsMemoryStoresNotesCreateRoute"
+      ],
+      "upstream": "client.beta.agents.memory_stores.notes.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenBetaAgentsMemoryStoresNotesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsMemoryStoresNotesDeleteRoute"
+      ],
+      "upstream": "client.beta.agents.memory_stores.notes.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsMemoryStoresNotesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsMemoryStoresNotesListRoute"
+      ],
+      "upstream": "client.beta.agents.memory_stores.notes.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsMemoryStoresNotesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsMemoryStoresNotesRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.memory_stores.notes.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenBetaAgentsMemoryStoresNotesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsMemoryStoresNotesUpdateRoute"
+      ],
+      "upstream": "client.beta.agents.memory_stores.notes.update"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsMemoryStoresResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsMemoryStoresRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.memory_stores.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenBetaAgentsMemoryStoresResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsMemoryStoresUpdateRoute"
+      ],
+      "upstream": "client.beta.agents.memory_stores.update"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenBetaAgentsSessionsArtifactsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsArtifactsDeleteRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.artifacts.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsSessionsArtifactsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsArtifactsListRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.artifacts.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsSessionsArtifactsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsArtifactsRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.artifacts.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaAgentsSessionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsCreateRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenBetaAgentsSessionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsDeleteRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaAgentsSessionsEventsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsEventsCreateRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.events.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsSessionsItemsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsItemsListRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.items.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsSessionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsListRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsSessionsOutcomeEvaluationsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsOutcomeEvaluationsListRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.outcome_evaluations.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsSessionsOutcomeEvaluationsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsOutcomeEvaluationsRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.outcome_evaluations.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsSessionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsSessionsSubagentsItemsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsSubagentsItemsListRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.subagents.items.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsSessionsSubagentsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsSubagentsListRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.subagents.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsSessionsSubagentsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsSubagentsRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.subagents.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsSessionsSubagentsTurnsItemsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsSubagentsTurnsItemsListRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.subagents.turns.items.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsSessionsSubagentsTurnsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsSubagentsTurnsListRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.subagents.turns.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsSessionsSubagentsTurnsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsSubagentsTurnsRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.subagents.turns.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsSessionsTracesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsTracesListRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.traces.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsSessionsTurnsItemsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsTurnsItemsListRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.turns.items.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsSessionsTurnsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsTurnsListRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.turns.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsSessionsTurnsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsTurnsRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.turns.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenBetaAgentsSessionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsSessionsUpdateRoute"
+      ],
+      "upstream": "client.beta.agents.sessions.update"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenBetaAgentsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsUpdateRoute"
+      ],
+      "upstream": "client.beta.agents.update"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaAgentsVaultsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsVaultsCreateRoute"
+      ],
+      "upstream": "client.beta.agents.vaults.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaAgentsVaultsCredentialsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsVaultsCredentialsCreateRoute"
+      ],
+      "upstream": "client.beta.agents.vaults.credentials.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenBetaAgentsVaultsCredentialsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsVaultsCredentialsDeleteRoute"
+      ],
+      "upstream": "client.beta.agents.vaults.credentials.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsVaultsCredentialsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsVaultsCredentialsListRoute"
+      ],
+      "upstream": "client.beta.agents.vaults.credentials.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsVaultsCredentialsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsVaultsCredentialsRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.vaults.credentials.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenBetaAgentsVaultsCredentialsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsVaultsCredentialsUpdateRoute"
+      ],
+      "upstream": "client.beta.agents.vaults.credentials.update"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenBetaAgentsVaultsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsVaultsDeleteRoute"
+      ],
+      "upstream": "client.beta.agents.vaults.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAgentsVaultsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsVaultsListRoute"
+      ],
+      "upstream": "client.beta.agents.vaults.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAgentsVaultsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsVaultsRetrieveRoute"
+      ],
+      "upstream": "client.beta.agents.vaults.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenBetaAgentsVaultsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAgentsVaultsUpdateRoute"
+      ],
+      "upstream": "client.beta.agents.vaults.update"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaAssistantsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAssistantsCreateRoute"
+      ],
+      "upstream": "client.beta.assistants.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenBetaAssistantsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAssistantsDeleteRoute"
+      ],
+      "upstream": "client.beta.assistants.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaAssistantsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAssistantsListRoute"
+      ],
+      "upstream": "client.beta.assistants.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaAssistantsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAssistantsRetrieveRoute"
+      ],
+      "upstream": "client.beta.assistants.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenBetaAssistantsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaAssistantsUpdateRoute"
+      ],
+      "upstream": "client.beta.assistants.update"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Cancel",
+      "resource": "GenBetaChatkitSessionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaChatkitSessionsCancelRoute"
+      ],
+      "upstream": "client.beta.chatkit.sessions.cancel"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaChatkitSessionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaChatkitSessionsCreateRoute"
+      ],
+      "upstream": "client.beta.chatkit.sessions.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenBetaChatkitThreadsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaChatkitThreadsDeleteRoute"
+      ],
+      "upstream": "client.beta.chatkit.threads.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaChatkitThreadsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaChatkitThreadsListRoute"
+      ],
+      "upstream": "client.beta.chatkit.threads.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "ListItems",
+      "resource": "GenBetaChatkitThreadsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaChatkitThreadsListItemsRoute"
+      ],
+      "upstream": "client.beta.chatkit.threads.list_items"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaChatkitThreadsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaChatkitThreadsRetrieveRoute"
+      ],
+      "upstream": "client.beta.chatkit.threads.retrieve"
+    },
+    {
       "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
       "method": "Cancel",
       "resource": "GenBetaResponsesResource",
@@ -2313,6 +3311,222 @@
       "upstream": "client.beta.responses.retrieve"
     },
     {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaThreadsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsCreateRoute"
+      ],
+      "upstream": "client.beta.threads.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "CreateAndRun",
+      "resource": "GenBetaThreadsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsCreateAndRunRoute"
+      ],
+      "upstream": "client.beta.threads.create_and_run"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenBetaThreadsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsDeleteRoute"
+      ],
+      "upstream": "client.beta.threads.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaThreadsMessagesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsMessagesCreateRoute"
+      ],
+      "upstream": "client.beta.threads.messages.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenBetaThreadsMessagesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsMessagesDeleteRoute"
+      ],
+      "upstream": "client.beta.threads.messages.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaThreadsMessagesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsMessagesListRoute"
+      ],
+      "upstream": "client.beta.threads.messages.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaThreadsMessagesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsMessagesRetrieveRoute"
+      ],
+      "upstream": "client.beta.threads.messages.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenBetaThreadsMessagesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsMessagesUpdateRoute"
+      ],
+      "upstream": "client.beta.threads.messages.update"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaThreadsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsRetrieveRoute"
+      ],
+      "upstream": "client.beta.threads.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Cancel",
+      "resource": "GenBetaThreadsRunsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsRunsCancelRoute"
+      ],
+      "upstream": "client.beta.threads.runs.cancel"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenBetaThreadsRunsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsRunsCreateRoute"
+      ],
+      "upstream": "client.beta.threads.runs.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaThreadsRunsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsRunsListRoute"
+      ],
+      "upstream": "client.beta.threads.runs.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaThreadsRunsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsRunsRetrieveRoute"
+      ],
+      "upstream": "client.beta.threads.runs.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenBetaThreadsRunsStepsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsRunsStepsListRoute"
+      ],
+      "upstream": "client.beta.threads.runs.steps.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenBetaThreadsRunsStepsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsRunsStepsRetrieveRoute"
+      ],
+      "upstream": "client.beta.threads.runs.steps.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "SubmitToolOutputs",
+      "resource": "GenBetaThreadsRunsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsRunsSubmitToolOutputsRoute"
+      ],
+      "upstream": "client.beta.threads.runs.submit_tool_outputs"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenBetaThreadsRunsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsRunsUpdateRoute"
+      ],
+      "upstream": "client.beta.threads.runs.update"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenBetaThreadsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedBetaThreadsUpdateRoute"
+      ],
+      "upstream": "client.beta.threads.update"
+    },
+    {
       "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
       "method": "Create",
       "resource": "ChatCompletionsResource",
@@ -2395,6 +3609,90 @@
         "PinnedCompletionsCreateRoute"
       ],
       "upstream": "client.completions.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenContainersResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedContainersCreateRoute"
+      ],
+      "upstream": "client.containers.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenContainersResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedContainersDeleteRoute"
+      ],
+      "upstream": "client.containers.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenContainersFilesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedContainersFilesDeleteRoute"
+      ],
+      "upstream": "client.containers.files.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenContainersFilesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedContainersFilesListRoute"
+      ],
+      "upstream": "client.containers.files.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenContainersFilesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedContainersFilesRetrieveRoute"
+      ],
+      "upstream": "client.containers.files.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenContainersResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedContainersListRoute"
+      ],
+      "upstream": "client.containers.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenContainersResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedContainersRetrieveRoute"
+      ],
+      "upstream": "client.containers.retrieve"
     },
     {
       "limitations": "Native typed/raw/open loopback with source-derived projections and synthetic fields; bounded explicit dynamic nested representations, not full upstream assertion parity.",
@@ -2937,6 +4235,78 @@
       "upstream": "client.images.generate"
     },
     {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenLiveResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedLiveCreateRoute"
+      ],
+      "upstream": "client.live.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Accept",
+      "resource": "GenLiveSessionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedLiveSessionsAcceptRoute"
+      ],
+      "upstream": "client.live.sessions.accept"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Fork",
+      "resource": "GenLiveSessionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedLiveSessionsForkRoute"
+      ],
+      "upstream": "client.live.sessions.fork"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Hangup",
+      "resource": "GenLiveSessionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedLiveSessionsHangupRoute"
+      ],
+      "upstream": "client.live.sessions.hangup"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Refer",
+      "resource": "GenLiveSessionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedLiveSessionsReferRoute"
+      ],
+      "upstream": "client.live.sessions.refer"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Reject",
+      "resource": "GenLiveSessionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedLiveSessionsRejectRoute"
+      ],
+      "upstream": "client.live.sessions.reject"
+    },
+    {
       "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
       "method": "Delete",
       "resource": "ModelsResource",
@@ -2983,6 +4353,78 @@
         "ModerationsTextAndMultimodal"
       ],
       "upstream": "client.moderations.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Accept",
+      "resource": "GenRealtimeCallsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedRealtimeCallsAcceptRoute"
+      ],
+      "upstream": "client.realtime.calls.accept"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Hangup",
+      "resource": "GenRealtimeCallsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedRealtimeCallsHangupRoute"
+      ],
+      "upstream": "client.realtime.calls.hangup"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Refer",
+      "resource": "GenRealtimeCallsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedRealtimeCallsReferRoute"
+      ],
+      "upstream": "client.realtime.calls.refer"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Reject",
+      "resource": "GenRealtimeCallsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedRealtimeCallsRejectRoute"
+      ],
+      "upstream": "client.realtime.calls.reject"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenRealtimeClientSecretsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedRealtimeClientSecretsCreateRoute"
+      ],
+      "upstream": "client.realtime.client_secrets.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenRealtimeTranslationsClientSecretsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedRealtimeTranslationsClientSecretsCreateRoute"
+      ],
+      "upstream": "client.realtime.translations.client_secrets.create"
     },
     {
       "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
@@ -3091,6 +4533,90 @@
         "PinnedSafetyCasesRetrieveRoute"
       ],
       "upstream": "client.safety.cases.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenSkillsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedSkillsDeleteRoute"
+      ],
+      "upstream": "client.skills.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenSkillsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedSkillsListRoute"
+      ],
+      "upstream": "client.skills.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenSkillsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedSkillsRetrieveRoute"
+      ],
+      "upstream": "client.skills.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenSkillsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedSkillsUpdateRoute"
+      ],
+      "upstream": "client.skills.update"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenSkillsVersionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedSkillsVersionsDeleteRoute"
+      ],
+      "upstream": "client.skills.versions.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenSkillsVersionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedSkillsVersionsListRoute"
+      ],
+      "upstream": "client.skills.versions.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenSkillsVersionsResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedSkillsVersionsRetrieveRoute"
+      ],
+      "upstream": "client.skills.versions.retrieve"
     },
     {
       "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
@@ -3331,6 +4857,162 @@
         "VectorStoresSixRoutes"
       ],
       "upstream": "client.vector_stores.update"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenVideosResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedVideosDeleteRoute"
+      ],
+      "upstream": "client.videos.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "GetCharacter",
+      "resource": "GenVideosResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedVideosGetCharacterRoute"
+      ],
+      "upstream": "client.videos.get_character"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenVideosResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedVideosListRoute"
+      ],
+      "upstream": "client.videos.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Remix",
+      "resource": "GenVideosResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedVideosRemixRoute"
+      ],
+      "upstream": "client.videos.remix"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenVideosResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedVideosRetrieveRoute"
+      ],
+      "upstream": "client.videos.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Create",
+      "resource": "GenWebhooksResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedWebhooksCreateRoute"
+      ],
+      "upstream": "client.webhooks.create"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Delete",
+      "resource": "GenWebhooksResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedWebhooksDeleteRoute"
+      ],
+      "upstream": "client.webhooks.delete"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenWebhooksEventTypesResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedWebhooksEventTypesListRoute"
+      ],
+      "upstream": "client.webhooks.event_types.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "List",
+      "resource": "GenWebhooksResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedWebhooksListRoute"
+      ],
+      "upstream": "client.webhooks.list"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Retrieve",
+      "resource": "GenWebhooksResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedWebhooksRetrieveRoute"
+      ],
+      "upstream": "client.webhooks.retrieve"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "RotateSecret",
+      "resource": "GenWebhooksResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedWebhooksRotateSecretRoute"
+      ],
+      "upstream": "client.webhooks.rotate_secret"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Test",
+      "resource": "GenWebhooksResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedWebhooksTestRoute"
+      ],
+      "upstream": "client.webhooks.test"
+    },
+    {
+      "limitations": "Native source-derived JSON/empty direct, raw, owned-open with exact fixed headers and synthetic bounded shapes; managed tools/stream/runtime and full source assertions not established.",
+      "method": "Update",
+      "resource": "GenWebhooksResource",
+      "rustFile": "src/ExtraResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ExtraRouteTests.rs",
+      "tests": [
+        "PinnedWebhooksUpdateRoute"
+      ],
+      "upstream": "client.webhooks.update"
     }
   ]
 }

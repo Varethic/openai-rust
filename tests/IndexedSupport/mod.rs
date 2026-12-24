@@ -163,6 +163,20 @@ pub fn CheckEventWire(
 ) -> TestResult {
     CheckWireMode(record, method, path, query, body, beta, "text/event-stream")
 }
+#[allow(dead_code)] // Used by the extended transport-specific integration fixtures.
+pub fn CheckAdvancedWire(
+    record: Recorded,
+    method: &str,
+    path: &str,
+    query: Vec<(String, String)>,
+    body: Value,
+    beta: Option<String>,
+    mode: (&str, Option<String>),
+) -> TestResult {
+    let (accept, idempotency) = mode;
+    assert_eq!(record.headers.get("idempotency-key"), idempotency.as_ref());
+    CheckWireMode(record, method, path, query, body, beta, accept)
+}
 fn CheckWireMode(
     record: Recorded,
     method: &str,
@@ -185,6 +199,10 @@ fn CheckWireMode(
         Some(accept)
     );
     assert_eq!(record.headers.get("openai-beta"), beta.as_ref());
+    assert_eq!(
+        record.headers.get("x-stainless-lang").map(String::as_str),
+        Some("rust")
+    );
     if body.is_null() {
         assert!(record.body.is_empty());
     } else {

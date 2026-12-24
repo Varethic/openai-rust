@@ -2852,7 +2852,7 @@ pub struct GenSafetyAlertsRetrieveRequest {}
 pub struct GenSafetyCasesRetrieveRequest {}
 
 pub struct GenBetaResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaResponsesResource<'a> {
     client: &'a Client,

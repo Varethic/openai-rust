@@ -30,6 +30,8 @@ pub struct IndexedRequest<T> {
     betaFeatures: Option<String>,
     adminAuth: bool,
     neverRetry: bool,
+    fixedAccept: Option<&'static str>,
+    pinnedIdempotency: Option<String>,
     result: PhantomData<fn() -> T>,
 }
 
@@ -44,6 +46,8 @@ impl<T> Clone for IndexedRequest<T> {
             betaFeatures: self.betaFeatures.clone(),
             adminAuth: self.adminAuth,
             neverRetry: self.neverRetry,
+            fixedAccept: self.fixedAccept,
+            pinnedIdempotency: self.pinnedIdempotency.clone(),
             result: PhantomData,
         }
     }
@@ -89,7 +93,23 @@ impl<T> IndexedRequest<T> {
         self
     }
 
-    fn Options(&self) -> Result<RequestOptions, Error> {
+    pub(crate) fn FixedBeta(mut self, feature: &str) -> Self {
+        self.betaFeatures = Some(feature.to_owned());
+        self
+    }
+    pub(crate) fn FixedAccept(mut self, accept: &'static str) -> Self {
+        self.fixedAccept = Some(accept);
+        self
+    }
+    pub(crate) fn PinnedIdempotency(mut self, value: Option<String>) -> Result<Self, Error> {
+        if let Some(key) = &value {
+            let _ = RequestOptions::New().WithIdempotencyKey(key)?;
+        }
+        self.pinnedIdempotency = value;
+        Ok(self)
+    }
+
+    fn Options(&self, includeAccept: bool) -> Result<RequestOptions, Error> {
         let options = if self.adminAuth {
             self.options.clone().AdminAuthenticated()
         } else {
@@ -97,6 +117,20 @@ impl<T> IndexedRequest<T> {
         };
         let options = if self.neverRetry {
             options.WithMaxRetries(0)?
+        } else {
+            options
+        };
+        let options = if includeAccept {
+            if let Some(accept) = self.fixedAccept {
+                options.FixedAccept(accept)
+            } else {
+                options
+            }
+        } else {
+            options
+        };
+        let options = if let Some(key) = &self.pinnedIdempotency {
+            options.WithIdempotencyKey(key)?
         } else {
             options
         };
@@ -115,7 +149,7 @@ impl<T> IndexedRequest<T> {
                 &self.path,
                 &query,
                 self.body.as_ref(),
-                &self.Options()?,
+                &self.Options(true)?,
             )
             .await
     }
@@ -128,7 +162,7 @@ impl<T> IndexedRequest<T> {
                 &self.path,
                 &query,
                 self.body.as_ref(),
-                &self.Options()?,
+                &self.Options(true)?,
             )
             .await
     }
@@ -141,7 +175,7 @@ impl<T> IndexedRequest<T> {
                 &self.path,
                 &query,
                 self.body.as_ref(),
-                &self.Options()?,
+                &self.Options(false)?,
             )
             .await
     }
@@ -279,6 +313,11 @@ pub(crate) fn PrepareIndexed<T>(
                 "Unknown indexed path argument".into(),
             ));
         }
+        if value.is_empty() {
+            return Err(Error::InvalidRequest(format!(
+                "Expected a non-empty value for `{key}` but received ''"
+            )));
+        }
         path = path.replace(&placeholder, &EncodeSegment(value)?);
     }
     if path.contains(['{', '}']) {
@@ -352,6 +391,8 @@ pub(crate) fn PrepareIndexed<T>(
         betaFeatures,
         adminAuth: false,
         neverRetry: false,
+        fixedAccept: None,
+        pinnedIdempotency: None,
         result: PhantomData,
     })
 }

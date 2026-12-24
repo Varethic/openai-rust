@@ -245,7 +245,7 @@ def Audit(repo, api, types, behavior):
     sdkKeys=[key for key,row in testRefs.items() if row["scope"] not in ("example-app","python-repository-workflow")]
     sdkComplete=sum(reviewed.get(key,"").startswith("verified-") for key in sdkKeys)
     sdkApplicable=len(sdkKeys)-sum(reviewed.get(key)=="not-applicable" for key in sdkKeys)
-    return dict(pin=Pin,release=ledger["release"],routeBindings=len(bound),routeNames=len(expected),distinctBoundVerbPaths=len(pairs),
+    return dict(pin=Pin,release=ledger["release"],routeBindings=len(bound),routeNames=len(expected),missingRouteNames=sorted(set(expected)-bound),distinctBoundVerbPaths=len(pairs),
                 distinctVerbPaths=api["distinctVerbPaths"],helperMappings=len(helpers),helperInventory=len(allHelpers),
                 typeMappings=len(typeBound),typeMappingStatuses=dict(typeStatus),typeInventory=len(typeRefs),reviewedTestDefinitions=len(reviewed),testDefinitions=len(testRefs),
                 wholeDefinitionComplete=complete,wholeDefinitionApplicableOrUnknown=allApplicable,

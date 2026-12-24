@@ -26,12 +26,44 @@
       "upstream": "openai.types.CompletionUsage"
     },
     {
+      "canonical": "src/openai/types/container_create_response.py:ContainerCreateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenContainerCreateResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.ContainerCreateResponse"
+    },
+    {
+      "canonical": "src/openai/types/container_list_response.py:ContainerListResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenContainerListResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.ContainerListResponse"
+    },
+    {
+      "canonical": "src/openai/types/container_retrieve_response.py:ContainerRetrieveResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenContainerRetrieveResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.ContainerRetrieveResponse"
+    },
+    {
       "canonical": "src/openai/types/decision.py:Decision",
       "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
       "rustFile": "src/IndexedResources.rs",
       "rustType": "GenDecision",
       "status": "partial-structure",
       "upstream": "openai.types.Decision"
+    },
+    {
+      "canonical": "src/openai/types/deleted_skill.py:DeletedSkill",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenDeletedSkill",
+      "status": "declared-structure",
+      "upstream": "openai.types.DeletedSkill"
     },
     {
       "canonical": "src/openai/types/eval_create_response.py:EvalCreateResponse",
@@ -72,6 +104,46 @@
       "rustType": "GenEvalUpdateResponse",
       "status": "partial-structure",
       "upstream": "openai.types.EvalUpdateResponse"
+    },
+    {
+      "canonical": "src/openai/types/skill.py:Skill",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenSkill",
+      "status": "declared-structure",
+      "upstream": "openai.types.Skill"
+    },
+    {
+      "canonical": "src/openai/types/video.py:Video",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenVideo",
+      "status": "partial-structure",
+      "upstream": "openai.types.Video"
+    },
+    {
+      "canonical": "src/openai/types/video_create_error.py:VideoCreateError",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenVideoCreateError",
+      "status": "partial-structure",
+      "upstream": "openai.types.VideoCreateError"
+    },
+    {
+      "canonical": "src/openai/types/video_delete_response.py:VideoDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenVideoDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.VideoDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/video_get_character_response.py:VideoGetCharacterResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenVideoGetCharacterResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.VideoGetCharacterResponse"
     },
     {
       "canonical": "src/openai/types/admin/organization/admin_api_key.py:AdminAPIKey",
@@ -866,6 +938,102 @@
       "upstream": "openai.types.admin.organization.workload_identity_providers.FederationRuleDeleted"
     },
     {
+      "canonical": "src/openai/types/beta/agent.py:Agent",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.Agent"
+    },
+    {
+      "canonical": "src/openai/types/beta/agent_deleted.py:AgentDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.AgentDeleted"
+    },
+    {
+      "canonical": "src/openai/types/beta/agent_reasoning.py:AgentReasoning",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentReasoning",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.AgentReasoning"
+    },
+    {
+      "canonical": "src/openai/types/beta/agent_reasoning_param.py:AgentReasoningParam",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentReasoningParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.AgentReasoningParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/agent_session.py:AgentSession",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentSession",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.AgentSession"
+    },
+    {
+      "canonical": "src/openai/types/beta/agent_session_deleted.py:AgentSessionDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentSessionDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.AgentSessionDeleted"
+    },
+    {
+      "canonical": "src/openai/types/beta/agent_session_expiration.py:AgentSessionExpiration",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentSessionExpiration",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.AgentSessionExpiration"
+    },
+    {
+      "canonical": "src/openai/types/beta/agent_session_expiration_param.py:AgentSessionExpirationParam",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentSessionExpirationParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.AgentSessionExpirationParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/agent_text.py:AgentText",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentText",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.AgentText"
+    },
+    {
+      "canonical": "src/openai/types/beta/agent_text_param.py:AgentTextParam",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentTextParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.AgentTextParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/assistant.py:Assistant",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAssistant",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.Assistant"
+    },
+    {
+      "canonical": "src/openai/types/beta/assistant_deleted.py:AssistantDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAssistantDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.AssistantDeleted"
+    },
+    {
       "canonical": "src/openai/types/beta/beta_compacted_response.py:BetaCompactedResponse",
       "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
       "rustFile": "src/IndexedResources.rs",
@@ -914,6 +1082,398 @@
       "upstream": "openai.types.beta.BetaResponseUsage"
     },
     {
+      "canonical": "src/openai/types/beta/chatkit_workflow.py:ChatKitWorkflow",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatKitWorkflow",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.ChatKitWorkflow"
+    },
+    {
+      "canonical": "src/openai/types/beta/hosted_plugin.py:HostedPlugin",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaHostedPlugin",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.HostedPlugin"
+    },
+    {
+      "canonical": "src/openai/types/beta/hosted_plugin_param.py:HostedPluginParam",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaHostedPluginParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.HostedPluginParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/multi_agent_config.py:MultiAgentConfig",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaMultiAgentConfig",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.MultiAgentConfig"
+    },
+    {
+      "canonical": "src/openai/types/beta/multi_agent_config_param.py:MultiAgentConfigParam",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaMultiAgentConfigParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.MultiAgentConfigParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/session_turn_error.py:SessionTurnError",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaSessionTurnError",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.SessionTurnError"
+    },
+    {
+      "canonical": "src/openai/types/beta/setup_command_param.py:SetupCommandParam",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaSetupCommandParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.SetupCommandParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/subagent.py:Subagent",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaSubagent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.Subagent"
+    },
+    {
+      "canonical": "src/openai/types/beta/thread.py:Thread",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaThread",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.Thread"
+    },
+    {
+      "canonical": "src/openai/types/beta/thread_deleted.py:ThreadDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaThreadDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.ThreadDeleted"
+    },
+    {
+      "canonical": "src/openai/types/beta/token_usage.py:TokenUsage",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaTokenUsage",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.TokenUsage"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/automation_deleted.py:AutomationDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsAutomationDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.AutomationDeleted"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/environment_info.py:EnvironmentInfo",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsEnvironmentInfo",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.agents.EnvironmentInfo"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/history_store.py:HistoryStore",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsHistoryStore",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.HistoryStore"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/history_store_deleted.py:HistoryStoreDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsHistoryStoreDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.HistoryStoreDeleted"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/memory_store.py:MemoryStore",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsMemoryStore",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.MemoryStore"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/one_time_automation.py:OneTimeAutomation",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsOneTimeAutomation",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.agents.OneTimeAutomation"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/periodic_automation.py:PeriodicAutomation",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsPeriodicAutomation",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.agents.PeriodicAutomation"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/vault.py:Vault",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsVault",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.Vault"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/vault_deleted.py:VaultDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsVaultDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.VaultDeleted"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/automations/automation_invocation.py:AutomationInvocation",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsAutomationsAutomationInvocation",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.agents.automations.AutomationInvocation"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/environments/environment_file.py:EnvironmentFile",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsEnvironmentsEnvironmentFile",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.environments.EnvironmentFile"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/environments/environment_template.py:EnvironmentTemplate",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsEnvironmentsEnvironmentTemplate",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.agents.environments.EnvironmentTemplate"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/environments/environment_template_deleted.py:EnvironmentTemplateDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsEnvironmentsEnvironmentTemplateDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.environments.EnvironmentTemplateDeleted"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/memory_stores/memory_note.py:MemoryNote",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsMemoryStoresMemoryNote",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.memory_stores.MemoryNote"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/memory_stores/memory_note_deleted.py:MemoryNoteDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsMemoryStoresMemoryNoteDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.memory_stores.MemoryNoteDeleted"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/memory_stores/memory_note_metadata.py:MemoryNoteMetadata",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsMemoryStoresMemoryNoteMetadata",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.memory_stores.MemoryNoteMetadata"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/sessions/outcome_evaluation.py:OutcomeEvaluation",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsSessionsOutcomeEvaluation",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.sessions.OutcomeEvaluation"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/sessions/session_artifact.py:SessionArtifact",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsSessionsSessionArtifact",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.sessions.SessionArtifact"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/sessions/session_artifact_deleted.py:SessionArtifactDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsSessionsSessionArtifactDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.sessions.SessionArtifactDeleted"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/sessions/session_trace.py:SessionTrace",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsSessionsSessionTrace",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.agents.sessions.SessionTrace"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/sessions/turn.py:Turn",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsSessionsTurn",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.sessions.Turn"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/vaults/credential.py:Credential",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsVaultsCredential",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.agents.vaults.Credential"
+    },
+    {
+      "canonical": "src/openai/types/beta/agents/vaults/credential_deleted.py:CredentialDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaAgentsVaultsCredentialDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.agents.vaults.CredentialDeleted"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/chatkit_thread.py:ChatKitThread",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitChatKitThread",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.chatkit.ChatKitThread"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/chatkit_thread_assistant_message_item.py:ChatKitThreadAssistantMessageItem",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitChatKitThreadAssistantMessageItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.chatkit.ChatKitThreadAssistantMessageItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/chatkit_thread_user_message_item.py:ChatKitThreadUserMessageItem",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitChatKitThreadUserMessageItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.chatkit.ChatKitThreadUserMessageItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/chatkit_widget_item.py:ChatKitWidgetItem",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitChatKitWidgetItem",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.chatkit.ChatKitWidgetItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/chat_session.py:ChatSession",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitChatSession",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.chatkit.ChatSession"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/chat_session_automatic_thread_titling.py:ChatSessionAutomaticThreadTitling",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitChatSessionAutomaticThreadTitling",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.chatkit.ChatSessionAutomaticThreadTitling"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/chat_session_chatkit_configuration.py:ChatSessionChatKitConfiguration",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitChatSessionChatKitConfiguration",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.chatkit.ChatSessionChatKitConfiguration"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/chat_session_chatkit_configuration_param.py:ChatSessionChatKitConfigurationParam",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitChatSessionChatKitConfigurationParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.chatkit.ChatSessionChatKitConfigurationParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/chat_session_expires_after_param.py:ChatSessionExpiresAfterParam",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitChatSessionExpiresAfterParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.chatkit.ChatSessionExpiresAfterParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/chat_session_file_upload.py:ChatSessionFileUpload",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitChatSessionFileUpload",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.chatkit.ChatSessionFileUpload"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/chat_session_history.py:ChatSessionHistory",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitChatSessionHistory",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.chatkit.ChatSessionHistory"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/chat_session_rate_limits.py:ChatSessionRateLimits",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitChatSessionRateLimits",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.chatkit.ChatSessionRateLimits"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/chat_session_rate_limits_param.py:ChatSessionRateLimitsParam",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitChatSessionRateLimitsParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.chatkit.ChatSessionRateLimitsParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/chat_session_workflow_param.py:ChatSessionWorkflowParam",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitChatSessionWorkflowParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.chatkit.ChatSessionWorkflowParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/chatkit/thread_delete_response.py:ThreadDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaChatkitThreadDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.chatkit.ThreadDeleteResponse"
+    },
+    {
       "canonical": "src/openai/types/beta/responses/input_token_count_response.py:InputTokenCountResponse",
       "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
       "rustFile": "src/IndexedResources.rs",
@@ -922,12 +1482,60 @@
       "upstream": "openai.types.beta.responses.InputTokenCountResponse"
     },
     {
+      "canonical": "src/openai/types/beta/threads/message.py:Message",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaThreadsMessage",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.threads.Message"
+    },
+    {
+      "canonical": "src/openai/types/beta/threads/message_deleted.py:MessageDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaThreadsMessageDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.threads.MessageDeleted"
+    },
+    {
+      "canonical": "src/openai/types/beta/threads/run.py:Run",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaThreadsRun",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.threads.Run"
+    },
+    {
+      "canonical": "src/openai/types/beta/threads/runs/run_step.py:RunStep",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenBetaThreadsRunsRunStep",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.threads.runs.RunStep"
+    },
+    {
       "canonical": "src/openai/types/chat/chat_completion_stream_options_param.py:ChatCompletionStreamOptionsParam",
       "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
       "rustFile": "src/IndexedResources.rs",
       "rustType": "GenChatChatCompletionStreamOptionsParam",
       "status": "declared-structure",
       "upstream": "openai.types.chat.ChatCompletionStreamOptionsParam"
+    },
+    {
+      "canonical": "src/openai/types/containers/file_list_response.py:FileListResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenContainersFileListResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.containers.FileListResponse"
+    },
+    {
+      "canonical": "src/openai/types/containers/file_retrieve_response.py:FileRetrieveResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenContainersFileRetrieveResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.containers.FileRetrieveResponse"
     },
     {
       "canonical": "src/openai/types/conversations/conversation.py:Conversation",
@@ -1018,6 +1626,70 @@
       "upstream": "openai.types.evals.runs.OutputItemRetrieveResponse"
     },
     {
+      "canonical": "src/openai/types/live/live_create_response.py:LiveCreateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenLiveLiveCreateResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.live.LiveCreateResponse"
+    },
+    {
+      "canonical": "src/openai/types/live/media_session_config_param.py:MediaSessionConfigParam",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenLiveMediaSessionConfigParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.live.MediaSessionConfigParam"
+    },
+    {
+      "canonical": "src/openai/types/live/media_session_fork_config_param.py:MediaSessionForkConfigParam",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenLiveMediaSessionForkConfigParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.live.MediaSessionForkConfigParam"
+    },
+    {
+      "canonical": "src/openai/types/live/session_fork_response.py:SessionForkResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenLiveSessionForkResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.live.SessionForkResponse"
+    },
+    {
+      "canonical": "src/openai/types/realtime/client_secret_create_response.py:ClientSecretCreateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenRealtimeClientSecretCreateResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.realtime.ClientSecretCreateResponse"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_translation_client_secret_create_response.py:RealtimeTranslationClientSecretCreateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenRealtimeRealtimeTranslationClientSecretCreateResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.realtime.RealtimeTranslationClientSecretCreateResponse"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_translation_session.py:RealtimeTranslationSession",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenRealtimeRealtimeTranslationSession",
+      "status": "partial-structure",
+      "upstream": "openai.types.realtime.RealtimeTranslationSession"
+    },
+    {
+      "canonical": "src/openai/types/realtime/realtime_translation_session_create_request_param.py:RealtimeTranslationSessionCreateRequestParam",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenRealtimeRealtimeTranslationSessionCreateRequestParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.realtime.RealtimeTranslationSessionCreateRequestParam"
+    },
+    {
       "canonical": "src/openai/types/safety/safety_alert.py:SafetyAlert",
       "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
       "rustFile": "src/IndexedResources.rs",
@@ -1032,6 +1704,62 @@
       "rustType": "GenSafetySafetyCase",
       "status": "declared-structure",
       "upstream": "openai.types.safety.SafetyCase"
+    },
+    {
+      "canonical": "src/openai/types/skills/deleted_skill_version.py:DeletedSkillVersion",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenSkillsDeletedSkillVersion",
+      "status": "declared-structure",
+      "upstream": "openai.types.skills.DeletedSkillVersion"
+    },
+    {
+      "canonical": "src/openai/types/skills/skill_version.py:SkillVersion",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenSkillsSkillVersion",
+      "status": "declared-structure",
+      "upstream": "openai.types.skills.SkillVersion"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/deleted_webhook_endpoint.py:DeletedWebhookEndpoint",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenWebhooksDeletedWebhookEndpoint",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.DeletedWebhookEndpoint"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/webhook_endpoint.py:WebhookEndpoint",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenWebhooksWebhookEndpoint",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.WebhookEndpoint"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/webhook_endpoint_test_result.py:WebhookEndpointTestResult",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenWebhooksWebhookEndpointTestResult",
+      "status": "partial-structure",
+      "upstream": "openai.types.webhooks.WebhookEndpointTestResult"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/webhook_endpoint_with_secret.py:WebhookEndpointWithSecret",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenWebhooksWebhookEndpointWithSecret",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.WebhookEndpointWithSecret"
+    },
+    {
+      "canonical": "src/openai/types/webhooks/webhook_event_type_list.py:WebhookEventTypeList",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/ExtraResources.rs",
+      "rustType": "GenWebhooksWebhookEventTypeList",
+      "status": "declared-structure",
+      "upstream": "openai.types.webhooks.WebhookEventTypeList"
     }
   ]
 }

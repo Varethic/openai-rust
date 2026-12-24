@@ -12,6 +12,25 @@ from urllib.parse import parse_qsl, quote
 import AuditParity as audit
 
 Cohort=("client.conversations.","client.beta.responses.","client.evals.","client.completions.","client.decisions.","client.safety.")
+ExtraCohort=("client.beta.","client.containers.","client.content_provenance_checks.","client.live.","client.realtime.","client.skills.","client.videos.","client.webhooks.")
+ExtraExcluded={
+ "client.beta.agents.sessions.artifacts.content":"binary",
+ "client.beta.agents.sessions.events.stream":"SSE-only",
+ "client.containers.files.content.retrieve":"binary",
+ "client.containers.files.create":"multipart",
+ "client.content_provenance_checks.create":"multipart",
+ "client.live.sessions.download_recording":"binary",
+ "client.realtime.calls.create":"multipart/SDP",
+ "client.skills.content.retrieve":"binary",
+ "client.skills.create":"multipart",
+ "client.skills.versions.content.retrieve":"binary",
+ "client.skills.versions.create":"multipart",
+ "client.videos.create":"multipart",
+ "client.videos.create_character":"multipart",
+ "client.videos.download_content":"binary",
+ "client.videos.edit":"multipart",
+ "client.videos.extend":"multipart",
+}
 RustWords=set("as break const continue crate else enum extern false fn for if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while async await dyn abstract become box do final macro override priv typeof unsized virtual yield try gen".split())
 
 def Pascal(value):
@@ -258,7 +277,7 @@ class Graph:
             return f"IndexedList<{typ}>",dict(data=[sample],object="list"),False
         return typ,sample,exact
 
-def ExtractOperation(graph,row):
+def ExtractOperation(graph,row,extra=False):
     source=row["source"];name=row["upstream"].rsplit(".",1)[1]
     candidates=[]
     for cls in graph.Read(source).body:
@@ -270,6 +289,24 @@ def ExtractOperation(graph,row):
                     candidates.append((node,call))
     if len(candidates)!=1:raise ValueError("Ambiguous route dispatch: "+row["upstream"])
     node,call=candidates[0];kw={k.arg:k.value for k in call.keywords if k.arg}
+    fixedBeta=None;fixedAccept=None;pinnedIdempotency=False
+    if extra:
+        if "files" in kw or ast.unparse(kw.get("cast_to",ast.Constant(value=None))).endswith("HttpxBinaryResponseContent"):
+            raise ValueError("Special transport incorrectly selected "+row["upstream"])
+        if isinstance(kw.get("stream"),ast.Constant) and kw["stream"].value is True:raise ValueError("SSE-only transport selected")
+        for assignment in ast.walk(node):
+            if not isinstance(assignment,ast.Assign) or not any(Last(t)=="extra_headers" for t in assignment.targets):continue
+            if not isinstance(assignment.value,ast.Dict):raise ValueError("Unmapped header assignment")
+            for k,v in zip(assignment.value.keys,assignment.value.values):
+                if k is None:
+                    if isinstance(v,ast.Call) and Last(v.func)=="strip_not_given":
+                        if ast.unparse(v.args[0])!="{'Idempotency-Key': idempotency_key}":raise ValueError("Unmapped idempotency header")
+                        pinnedIdempotency=True
+                    continue
+                key=ast.literal_eval(k);value=ast.literal_eval(v)
+                if key=="OpenAI-Beta":fixedBeta=value
+                elif key=="Accept" and value=="*/*":fixedAccept=value
+                else:raise ValueError("Unmapped pinned header "+row["upstream"]+" "+key)
     pathNode=call.args[0]
     if isinstance(pathNode,ast.Call):pathNode=pathNode.args[0]
     path=ast.literal_eval(pathNode)
@@ -294,6 +331,12 @@ def ExtractOperation(graph,row):
                 if isinstance(classExpr,ast.IfExp):classExpr=classExpr.orelse
                 annotation=Last(classExpr)
         else:sourceExpr=expression
+        if extra and row["upstream"]=="client.beta.agents.sessions.create" and ast.unparse(sourceExpr)=="_runtime_context.body":
+            # Direct session create (no output_type or tool handlers): pinned
+            # prepare_session_create returns these body values unchanged.
+            prep=[c for c in ast.walk(node) if isinstance(c,ast.Call) and Last(c.func)=="prepare_session_create"]
+            if len(prep)!=1 or len(prep[0].args)<2:raise ValueError("Unmapped direct session body")
+            sourceExpr=prep[0].args[1]
         if not isinstance(sourceExpr,ast.Dict):raise ValueError("Unresolved request projection: "+row["upstream"])
         return [ast.literal_eval(k) for k in sourceExpr.keys],annotation
     bodyKeys,bodyType=fields(kw.get("body"));queryKeys,queryType=fields(query)
@@ -311,7 +354,7 @@ def ExtractOperation(graph,row):
         if result and not isinstance(result[1],ast.ClassDef):
             arms=UnionArms(result[1]); preferred=next((x for x in arms if Last(x).endswith("NonStreaming")),None)
             if preferred is not None:result=graph.Resolve(result[0],Last(preferred))
-        if result and not isinstance(result[1],ast.ClassDef) and row["upstream"]=="client.admin.organization.external_keys.create":
+        if result and not isinstance(result[1],ast.ClassDef) and row["upstream"] in ("client.admin.organization.external_keys.create","client.beta.agents.automations.create","client.beta.agents.environments.files.create"):
             # Pinned four different required-field sets. Preserve the specific
             # typed literal and required keys in each variant, rather than
             # pretending all keys are jointly required/optional.
@@ -320,10 +363,11 @@ def ExtractOperation(graph,row):
                 if not variant or not isinstance(variant[1],ast.ClassDef):raise ValueError("Missing external-key variant")
                 record=graph.Record(*variant,graph.depth)
                 record["strictInput"]=True
-                requestVariants.append((Pascal(variant[1].name.removeprefix("V1OrganizationExternalKeysPostRequest")),f"Box<{record['name']}>"))
+                variantName=Pascal(variant[1].name.removeprefix("V1OrganizationExternalKeysPostRequest")) if not extra else Pascal(record["sample"]["type"])
+                requestVariants.append((variantName,f"Box<{record['name']}>"))
                 variantSamples.append(record["sample"])
                 for key,value in graph.Fields(*variant).items():definitions.setdefault(key,value)
-            if len(requestVariants)!=4:raise ValueError("Expected four pinned external-key variants")
+            if len(requestVariants)!=(2 if extra else 4):raise ValueError("Unexpected pinned request variants")
             graph.unions[requestName]=requestVariants
         elif not result or not isinstance(result[1],ast.ClassDef):
             raise ValueError("Missing params shape: "+str((paramsFile,clsName)))
@@ -340,9 +384,17 @@ def ExtractOperation(graph,row):
         declared=dict(declared,wire="openai-beta",annotation=ast.parse("List[Literal[\"responses_multi_agent=v1\"]]",mode="eval").body,required=False)
         fields.append(graph.Field(paramsFile or source,declared,requestName,1))
         betaKey="openai-beta"
+    if pinnedIdempotency:
+        fields.append(graph.Field(source,dict(name="idempotency_key",wire="idempotency_key",annotation=ast.Name(id="str"),required=False,typed=True),requestName,1))
     byName={f["name"]:f for f in fields}
     bodyKeys=[byName[k]["wire"] for k in bodyKeys];queryKeys=[byName[k]["wire"] for k in queryKeys]
-    responseType,responseSample,responseExact=graph.Return(row["returnLinks"][0]["file"],row["returnLinks"][0]["name"]) if row["returnLinks"] else ("()",None,True)
+    if extra and not row["returnLinks"] and ast.unparse(node.returns)!="None":
+        # The API index misses the ChatKit thread-items' local named Data
+        # alias; resolve the actual source return annotation rather than
+        # treating that resource as an empty result.
+        responseType,responseSample,responseExact=graph.Return(source,ast.unparse(node.returns))
+    else:
+        responseType,responseSample,responseExact=graph.Return(row["returnLinks"][0]["file"],row["returnLinks"][0]["name"]) if row["returnLinks"] else ("()",None,True)
     sample=variantSamples[0] if requestVariants else {f["wire"]:f["sample"] for f in fields if f["wire"]!="stream"}
     if "stream" in byName:
         # The indexed regular method must stay in JSON mode; explicit native
@@ -363,13 +415,18 @@ def ExtractOperation(graph,row):
     if admin and (security is None or ast.literal_eval(security)!={"admin_api_key_auth":True}):
         raise ValueError("Unverified admin authentication: "+row["upstream"])
     special={}
+    if extra:
+        if security is None or ast.literal_eval(security)!={"bearer_auth":True}:raise ValueError("Unverified bearer authorization "+row["upstream"])
+        if fixedBeta:special["fixedBeta"]=fixedBeta
+        if fixedAccept:special["fixedAccept"]=fixedAccept
+        if pinnedIdempotency:special["pinnedIdempotency"]=True
     if admin:special["adminAuth"]=True
     if neverRetry:special["neverRetry"]=True
     if requestVariants:special.update(requestVariants=requestVariants,variantSamples=variantSamples,variantTests=["Pinned"+label+name+"Variant" for name,_ in requestVariants[1:]])
     return dict(**special,upstream=row["upstream"],source=source,method=method,group=group,operation=operation,paramsFile=paramsFile,requestName=requestName,
                 fields=fields,path=fixedPath,pathArgs=pathArgs,fixed=fixed,bodyKeys=bodyKeys,queryKeys=queryKeys,betaKey=betaKey,
                 responseType=responseType,responseSample=responseSample,responseExact=responseExact,sample=sample,pathValues=pathValues,
-                expectedPath="/v1"+expectedPath,expectedQuery=expectedQuery,expectedBody=expectedBody,expectedBeta=",".join(sample.get("openai-beta",[])) or None,
+                expectedPath="/v1"+expectedPath,expectedQuery=expectedQuery,expectedBody=expectedBody,expectedBeta=fixedBeta or ",".join(sample.get("openai-beta",[])) or None,
                 stream="stream" in bodyKeys+queryKeys and "stream" in kw,test="Pinned"+label+"Route")
 
 def RustFields(fields):
@@ -379,7 +436,7 @@ def RustFields(fields):
         lines.append(f'    pub {f["field"]}: {f["type"]},')
     return lines
 
-def Render(graph,ops,admin=False):
+def Render(graph,ops,admin=False,extra=False):
     lines=["// Deterministic source-derived bindings; see docs/IndexedRouteContracts.json.","use crate::{Client, Error, IndexedRequest, IndexedPage, RequiredNullable, SseStream};","use crate::Models::Optional;","use crate::IndexedRequestModule::{PrepareIndexed, IndexedRoute};","use reqwest::Method;","use serde::{Serialize,Deserialize};","use serde_json::Value;","use std::collections::BTreeMap;",""]
     for name,values in sorted(graph.enums.items()):
         lines += ["#[derive(Clone,Debug,PartialEq,Serialize,Deserialize)]",f"pub enum {name} {{"]+[line for var,value in values for line in [f"    #[serde(rename = {RustString(value)})]",f"    {var},"]]+["}",""]
@@ -398,11 +455,14 @@ def Render(graph,ops,admin=False):
     for group in list(groups):
         parts=group.split(".")
         groups.update(".".join(parts[:i]) for i in range(1,len(parts)))
+    if extra:lines+=["use crate::IndexedResources::GenBetaResource;"]
     for group in sorted(groups):
+        if extra and group=="beta":continue
         struct="Gen"+Pascal(group)+"Resource"
-        lines += [f"pub struct {struct}<'a> {{ client: &'a Client }}"]
+        visibility="pub(crate) " if group=="beta" else ""
+        lines += [f"pub struct {struct}<'a> {{ {visibility}client: &'a Client }}"]
     lines += ["impl Client {"]
-    for group in sorted(g for g in groups if "." not in g):
+    for group in sorted(g for g in groups if "." not in g and not (extra and g=="beta")):
         lines += [f"    pub fn {Pascal(group)}(&self)->Gen{Pascal(group)}Resource<'_> {{ Gen{Pascal(group)}Resource {{client:self}} }}"]
     lines+=["}",""]
     for group in sorted(groups):
@@ -423,11 +483,18 @@ def Render(graph,ops,admin=False):
             params='serde_json::to_value(params)?' if op["fields"] else 'serde_json::json!({})'
             prepare=f'IndexedRoute {{method:Method::{op["method"]},path:{RustString(op["path"])},pathArgs:&[{args}],fixedQuery:&[{fixed}],bodyKeys:&[{body}],queryKeys:&[{query}],betaKey:{beta}}}'
             lines+= [f"    pub fn Prepare{name}(&self{sig})->Result<IndexedRequest<{result}>,Error> {{",
-                      f"        let values={params};"]
+                      f"        let {'mut ' if op.get('pinnedIdempotency') else ''}values={params};"]
+            if op.get("pinnedIdempotency"):
+                lines+=['        let idempotency=values.as_object_mut().ok_or_else(||Error::InvalidRequest("Expected parameters".into()))?.remove("idempotency_key").map(serde_json::from_value::<Option<String>>).transpose()?.flatten();']
             if op["stream"]:
                 lines += ['        if values.get("stream").and_then(Value::as_bool)==Some(true){return Err(Error::InvalidRequest("Use the streaming operation".into()));}']
             adminAuth=".map(IndexedRequest::AdminAuthenticated)" if admin else ""
             if op.get("neverRetry"):adminAuth+=".map(IndexedRequest::NeverRetry)"
+            if op.get("fixedBeta"):adminAuth+=f".map(|plan|plan.FixedBeta({RustString(op['fixedBeta'])}))"
+            if op.get("fixedAccept"):adminAuth+=f".map(|plan|plan.FixedAccept({RustString(op['fixedAccept'])}))"
+            if op.get("pinnedIdempotency"):
+                if op["stream"]:raise ValueError("Streaming idempotency requires explicit adapter")
+                adminAuth+=".and_then(|plan|plan.PinnedIdempotency(idempotency))"
             lines += [f"        PrepareIndexed({prepare},values){adminAuth}","    }",
                       f"    pub async fn {name}(&self{sig})->Result<{result},Error> {{",
                       f"        self.Prepare{name}({callargs})?.Send(self.client).await","    }"]
@@ -438,25 +505,26 @@ def Render(graph,ops,admin=False):
                            f"        PrepareIndexed::<{result}>({prepare},values){adminAuth}?.OpenEvents(self.client).await","    }"]
         lines+=["}",""]
     source="\n".join(lines)
-    if admin:
-        source=source.replace("docs/IndexedRouteContracts.json","docs/AdminRouteContracts.json")
+    if admin or extra:
+        source=source.replace("docs/IndexedRouteContracts.json","docs/ExtraRouteContracts.json" if extra else "docs/AdminRouteContracts.json")
         # Admin records can carry newly issued credentials or key metadata;
         # Debug intentionally never renders sensitive wire fields.
         names=re.findall(r"(?m)^#\[derive\(Clone,Debug,PartialEq,Serialize,Deserialize\)\]\n(?:#\[serde\([^\n]+\)\]\n)?pub (?:struct|enum) (\w+)",source)
         source=source.replace("#[derive(Clone,Debug,PartialEq,Serialize,Deserialize)]","#[derive(Clone,PartialEq,Serialize,Deserialize)]")
         source+="\n"+"\n".join(f"""impl std::fmt::Debug for {name} {{ fn fmt(&self, out:&mut std::fmt::Formatter<'_>)->std::fmt::Result {{ out.write_str("{name} {{ .. }}") }} }}""" for name in names)
-        source=source.replace("IndexedPage, RequiredNullable, SseStream","IndexedPage, IndexedNextPage, IndexedList, RequiredNullable")
+        source=source.replace("IndexedPage, RequiredNullable, SseStream","IndexedPage, IndexedNextPage, IndexedList, RequiredNullable"+(", SseStream" if extra else ""))
         # Only imports actually used outside the header.
         for ident in ("IndexedPage","IndexedNextPage","IndexedList","RequiredNullable","SseStream","Optional","BTreeMap"):
             if len(re.findall(r"\b"+ident+r"\b",source))==1:
                 source=source.replace(", "+ident,"").replace("use crate::Models::"+ident+";\n","").replace("use std::collections::"+ident+";\n","")
     return source
 
-def RenderTests(ops,admin=False):
+def RenderTests(ops,admin=False,extra=False):
     lines=["// Generated native loopback route/request/response tests.","#[path=\"IndexedSupport/mod.rs\"] mod IndexedSupport;","use IndexedSupport::*;","use openai::IndexedResources::*;","use serde_json::Value;",""]
-    if admin:
-        lines=[line.replace("openai::IndexedResources", "openai::AdminResources").replace('#[path="IndexedSupport/mod.rs"]','#[allow(dead_code)] #[path="IndexedSupport/mod.rs"]') for line in lines]
-        lines+=['#[path="IndexedSupport/AdminChecks.rs"] mod AdminChecks;']
+    if admin or extra:
+        lines=[line.replace("openai::IndexedResources", "openai::ExtraResources" if extra else "openai::AdminResources").replace('#[path="IndexedSupport/mod.rs"]','#[allow(dead_code)] #[path="IndexedSupport/mod.rs"]') for line in lines]
+        if admin:lines+=['#[path="IndexedSupport/AdminChecks.rs"] mod AdminChecks;']
+        if extra:lines+=['#[path="IndexedSupport/ExtraChecks.rs"] mod ExtraChecks;']
     else:lines+=['#[path="IndexedSupport/Streams.rs"] mod Streams;']
     for op in ops:
         name=Pascal(op["operation"]);resource="client."+".".join(Pascal(g)+"()" for g in op["group"].split("."))
@@ -466,27 +534,31 @@ def RenderTests(ops,admin=False):
         arg=pathargs+params
         response=Raw(op["responseSample"])
         isEmpty=op["responseType"]=="()"
+        def wire(body,beta):
+            tail=f",({RustString(op.get('fixedAccept','application/json'))},serde_json::from_str::<Option<String>>({Raw(op['sample'].get('idempotency_key'))})?)" if extra else ""
+            check="CheckAdvancedWire" if extra else "CheckWire"
+            return f"    {check}(mock.Finish()?,{RustString(op['method'])},{RustString(op['expectedPath'])},serde_json::from_str({Raw(op['expectedQuery'])})?,serde_json::from_str({Raw(body)})?,{beta}{tail})?;"
         lines += [f'#[tokio::test]',f'async fn {op["test"]}()->TestResult {{']
         if op["fields"]:lines += [f"    let params:{op['requestName']}=serde_json::from_str({Raw(op['sample'])})?;"]
         lines += [f"    let response=if {str(isEmpty).lower()} {{\"\"}}else{{{response}}};",
                   "    let mock=Mock::New(response)?;let client=mock.Client()?;",
                   f"    {'' if isEmpty else 'let actual='}{resource}.{name}({arg}).await?;",
                   f"    CheckDecoded(serde_json::to_value({'()' if isEmpty else 'actual'})?,serde_json::from_str::<Value>({response})?)?;",
-                  f"    CheckWire(mock.Finish()?,{RustString(op['method'])},{RustString(op['expectedPath'])},serde_json::from_str({Raw(op['expectedQuery'])})?,serde_json::from_str({Raw(op['expectedBody'])})?,serde_json::from_str::<Option<String>>({Raw(op['expectedBeta'])})?)?;",
+                  wire(op["expectedBody"],f'serde_json::from_str::<Option<String>>({Raw(op["expectedBeta"])})?'),
                   "    let mock=Mock::New(response)?;let client=mock.Client()?;",
                   f"    let prepared={resource}.Prepare{name}({arg})?;",
                   "    let raw=prepared.SendRaw(&client).await?;assert_eq!(raw.Body(),response.as_bytes());",
-                  f"    CheckWire(mock.Finish()?,{RustString(op['method'])},{RustString(op['expectedPath'])},serde_json::from_str({Raw(op['expectedQuery'])})?,serde_json::from_str({Raw(op['expectedBody'])})?,serde_json::from_str::<Option<String>>({Raw(op['expectedBeta'])})?)?;",
+                  wire(op["expectedBody"],f'serde_json::from_str::<Option<String>>({Raw(op["expectedBeta"])})?'),
                   "    let mock=Mock::New(response)?;let client=mock.Client()?;",
                   "    let mut body=prepared.OpenRaw(&client).await?;let mut bytes=vec![];while let Some(part)=body.Next().await?{bytes.extend(part);}",
                   "    assert_eq!(bytes,response.as_bytes());assert!(body.IsClosed());",
-                  f"    CheckWire(mock.Finish()?,{RustString(op['method'])},{RustString(op['expectedPath'])},serde_json::from_str({Raw(op['expectedQuery'])})?,serde_json::from_str({Raw(op['expectedBody'])})?,serde_json::from_str::<Option<String>>({Raw(op['expectedBeta'])})?)?;",
+                  wire(op["expectedBody"],f'serde_json::from_str::<Option<String>>({Raw(op["expectedBeta"])})?'),
                   "    Ok(())","}",""]
         for sample,test in zip(op.get("variantSamples",[])[1:],op.get("variantTests",[])):
             lines += [f'#[tokio::test]',f'async fn {test}()->TestResult {{',f"    let params:{op['requestName']}=serde_json::from_str({Raw(sample)})?;",
                       f"    let mock=Mock::New({response})?; let client=mock.Client()?;",
                       f"    let actual={resource}.{name}({arg}).await?;",f"    CheckDecoded(serde_json::to_value(actual)?,serde_json::from_str::<Value>({response})?)?;",
-                      f"    CheckWire(mock.Finish()?,{RustString(op['method'])},{RustString(op['expectedPath'])},serde_json::from_str({Raw(op['expectedQuery'])})?,serde_json::from_str({Raw(sample)})?,None)?;",
+                      wire(sample,f'serde_json::from_str::<Option<String>>({Raw(op["expectedBeta"])})?' if extra else "None"),
                       "    Ok(())","}",""]
     source="\n".join(lines)
     if admin:source=source.replace("mock.Client()?", 'mock.ClientWith(openai::Config::AdminOnly("fixture")?)?')
@@ -496,14 +568,15 @@ def CleanField(field):
     return {k:v for k,v in field.items() if k!="annotation"}
 
 def Main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--depth",type=int,default=1);p.add_argument("--cohort",choices=("initial","admin"),default="initial");p.add_argument("--check",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--depth",type=int,default=1);p.add_argument("--cohort",choices=("initial","admin","extra"),default="initial");p.add_argument("--check",action="store_true");a=p.parse_args()
     if audit.Sha(a.upstream_archive.read_bytes())!=audit.ArchiveSha:raise ValueError("Wrong pinned archive SHA")
     source=json.loads((a.repo/"docs/ApiInventory.json").read_text(encoding="utf-8"))
     with tarfile.open(a.upstream_archive) as tar:
-        admin=a.cohort=="admin"
-        cohort=("client.admin.",) if admin else Cohort
-        graph=Graph(tar,a.depth);ops=[ExtractOperation(graph,r) for r in source["routes"] if r["upstream"].startswith(cohort)]
-    if len(ops)!=(167 if admin else 31):raise ValueError(f"Unexpected indexed cohort {len(ops)}")
+        admin=a.cohort=="admin";extra=a.cohort=="extra"
+        cohort=("client.admin.",) if admin else ExtraCohort if extra else Cohort
+        graph=Graph(tar,a.depth)
+        ops=[ExtractOperation(graph,r,extra) for r in source["routes"] if r["upstream"].startswith(cohort) and (not extra or (not r["upstream"].startswith("client.beta.responses.") and r["upstream"] not in ExtraExcluded))]
+    if len(ops)!=(167 if admin else 140 if extra else 31):raise ValueError(f"Unexpected indexed cohort {len(ops)}")
     typeInventory=json.loads((a.repo/"docs/TypeInventory.json").read_text(encoding="utf-8"))
     with tarfile.open(a.upstream_archive) as tar:
         graph.tar=tar
@@ -525,8 +598,9 @@ def Main():
     def FormatRust(source):
         completed=subprocess.run(["rustfmt","--edition","2024","--emit","stdout","--config","skip_children=true"],input=source.encode(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,cwd=a.repo)
         return completed.stdout.decode().replace("\r\n","\n")
-    prefix="Admin" if admin else "Indexed"
-    files={f"src/{prefix}Resources.rs":FormatRust(Render(graph,ops,admin)),f"tests/{prefix}RouteTests.rs":FormatRust(RenderTests(ops,admin)),f"docs/{prefix}RouteContracts.json":audit.Json(manifest)}
+    if extra:manifest["excludedSpecialTransport"]=ExtraExcluded
+    prefix="Admin" if admin else "Extra" if extra else "Indexed"
+    files={f"src/{prefix}Resources.rs":FormatRust(Render(graph,ops,admin,extra)),f"tests/{prefix}RouteTests.rs":FormatRust(RenderTests(ops,admin,extra)),f"docs/{prefix}RouteContracts.json":audit.Json(manifest)}
     for rel,text in files.items():
         path=a.repo/rel
         if a.check:
