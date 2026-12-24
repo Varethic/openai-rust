@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.1
+
+- Add 524 actual native positive source-literal fixtures from pinned generated tests (2,420 source definitions), plus one exact JSON numeric semantics regression. Every fixture performs actual typed, raw-buffered and owned-open SDK calls over local loopback with independently generated exact wire assertions.
+- Reconcile four actual source-qualified nested Agent compaction aliases to the declared wire key; fixture comparison accepts mathematically identical safe JSON integer/float literals (1 and 1.0) but never rounded larger integer values, mismatched booleans, absent/null or different fields. No production result or dependency behavior is altered.
+- Whole-definition evidence adds 1,284 verified native alternates and 1,136 partial source definitions; 750 explicitly unrendered. Total ledger 1,731 verified alternate +1,157 partial among 6,078 SDK-facing source test definitions (28.4798% scoped floor only, not overall semantic parity). Python warnings, unmodeled response shapes and runtime reflection are not credited.
+- Verified Windows check/fmt/strict Clippy, 1,314/1,314 actual native tests and 3/3 compile-only examples; pinned inventory, exact source-cohort, path, positive, webhook and special-route checkers pass. Build uses process-only debug symbol suppression to preserve disk space, not disabled assertions. No live calls, CI or dependency changes.
+
 ## 0.9.0
 
 - Add seven vector-store file and file-batch upload/poll helpers and two video poll/create-and-poll helpers. Use actual SDK requests, bounded native concurrent upload with confirmed ordered part IDs, no attach after any failure, stage-specific options, explicit terminal status and retry/deadline behavior; never execute remote tools or automatically cancel remote work.

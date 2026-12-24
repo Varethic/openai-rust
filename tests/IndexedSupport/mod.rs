@@ -155,7 +155,15 @@ pub fn CheckWire(
     body: Value,
     beta: Option<String>,
 ) -> TestResult {
-    CheckWireMode(record, method, path, query, body, beta, "application/json")
+    CheckWireMode(
+        record,
+        method,
+        path,
+        query,
+        body,
+        beta,
+        ("application/json", false),
+    )
 }
 pub fn CheckEventWire(
     record: Recorded,
@@ -165,7 +173,15 @@ pub fn CheckEventWire(
     body: Value,
     beta: Option<String>,
 ) -> TestResult {
-    CheckWireMode(record, method, path, query, body, beta, "text/event-stream")
+    CheckWireMode(
+        record,
+        method,
+        path,
+        query,
+        body,
+        beta,
+        ("text/event-stream", false),
+    )
 }
 #[allow(dead_code)] // Used by the extended transport-specific integration fixtures.
 pub fn CheckAdvancedWire(
@@ -179,7 +195,7 @@ pub fn CheckAdvancedWire(
 ) -> TestResult {
     let (accept, idempotency) = mode;
     assert_eq!(record.headers.get("idempotency-key"), idempotency.as_ref());
-    CheckWireMode(record, method, path, query, body, beta, accept)
+    CheckWireMode(record, method, path, query, body, beta, (accept, false))
 }
 fn CheckWireMode(
     record: Recorded,
@@ -188,8 +204,9 @@ fn CheckWireMode(
     query: Vec<(String, String)>,
     body: Value,
     beta: Option<String>,
-    accept: &str,
+    mode: (&str, bool),
 ) -> TestResult {
+    let (accept, numeric_literals) = mode;
     let url = reqwest::Url::parse(&format!("http://fixture{}", record.target))?;
     assert_eq!(record.method, method);
     assert_eq!(url.path(), path);
@@ -210,9 +227,67 @@ fn CheckWireMode(
     if body.is_null() {
         assert!(record.body.is_empty());
     } else {
-        assert_eq!(serde_json::from_slice::<Value>(&record.body)?, body);
+        let actual = serde_json::from_slice::<Value>(&record.body)?;
+        if numeric_literals {
+            assert!(
+                PinnedWireEqual(&actual, &body),
+                "Source literal JSON mismatch: {actual:?} vs {body:?}"
+            );
+        } else {
+            assert_eq!(actual, body);
+        }
     }
     Ok(())
+}
+
+#[allow(dead_code)] // Pinned literal source matrix only.
+pub fn CheckPinnedWire(
+    record: Recorded,
+    method: &str,
+    path: &str,
+    query: Vec<(String, String)>,
+    body: Value,
+    beta: Option<String>,
+    mode: (&str, Option<String>),
+) -> TestResult {
+    let (accept, idempotency) = mode;
+    assert_eq!(record.headers.get("idempotency-key"), idempotency.as_ref());
+    CheckWireMode(record, method, path, query, body, beta, (accept, true))
+}
+
+// JSON numbers 1 and 1.0 are the same mathematical value. Never compare
+// two distinct integers via f64 or equate rounded integers outside IEEE safe range.
+pub fn PinnedWireEqual(a: &Value, b: &Value) -> bool {
+    if a == b {
+        return true;
+    }
+    match (a, b) {
+        (Value::Object(a), Value::Object(b)) => {
+            a.len() == b.len()
+                && a.iter()
+                    .all(|(key, x)| b.get(key).is_some_and(|y| PinnedWireEqual(x, y)))
+        }
+        (Value::Array(a), Value::Array(b)) => {
+            a.len() == b.len() && a.iter().zip(b).all(|(x, y)| PinnedWireEqual(x, y))
+        }
+        (Value::Number(a), Value::Number(b)) => {
+            let (integer, float) = if a.is_f64() && !b.is_f64() {
+                (b, a)
+            } else if b.is_f64() && !a.is_f64() {
+                (a, b)
+            } else {
+                return false;
+            };
+            let exact = integer
+                .as_i64()
+                .map(i128::from)
+                .or_else(|| integer.as_u64().map(i128::from));
+            exact.is_some_and(|n| {
+                n.unsigned_abs() <= 9_007_199_254_740_992 && float.as_f64() == Some(n as f64)
+            })
+        }
+        _ => false,
+    }
 }
 
 pub fn CheckDecoded(actual: Value, expected: Value) -> TestResult {
