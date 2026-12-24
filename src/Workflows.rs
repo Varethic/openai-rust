@@ -43,8 +43,8 @@ impl PollOptions {
         }
         Ok(())
     }
-    fn Headers(&self) -> Result<RequestOptions, Error> {
-        let mut headers = RequestOptions::New().WithHeader("X-Stainless-Poll-Helper", "true")?;
+    fn Headers(&self, base: RequestOptions) -> Result<RequestOptions, Error> {
+        let mut headers = base.WithHeader("X-Stainless-Poll-Helper", "true")?;
         if let Some(interval) = self.interval {
             headers = headers.WithHeader(
                 "X-Stainless-Custom-Poll-Interval",
@@ -88,9 +88,23 @@ pub(crate) async fn PollRaw<T: DeserializeOwned>(
     options: PollOptions,
     pending: impl Fn(&T) -> bool,
 ) -> Result<T, Error> {
+    PollRawWithOptions(client, path, options, RequestOptions::New(), |value| {
+        Ok(pending(value))
+    })
+    .await
+}
+/// Shared bounded native poll engine, retaining validated caller header/timeout
+/// overrides and allowing per-response identity validation before the next GET.
+pub(crate) async fn PollRawWithOptions<T: DeserializeOwned>(
+    client: &Client,
+    path: &str,
+    options: PollOptions,
+    request: RequestOptions,
+    pending: impl Fn(&T) -> Result<bool, Error>,
+) -> Result<T, Error> {
     options.Validate()?;
     let deadline = options.maxWait.map(|wait| Instant::now() + wait);
-    let headers = options.Headers()?;
+    let headers = options.Headers(request)?;
     let mut interval = options.interval;
     for attempt in 0..options.maxAttempts {
         CheckWait(deadline)?;
@@ -98,7 +112,7 @@ pub(crate) async fn PollRaw<T: DeserializeOwned>(
             .RequestRawWithOptions(Method::GET, path, &[], None, &headers)
             .await?;
         let value: T = raw.Parse()?;
-        if !pending(&value) {
+        if !pending(&value)? {
             return Ok(value);
         }
         let remaining = CheckWait(deadline)?;

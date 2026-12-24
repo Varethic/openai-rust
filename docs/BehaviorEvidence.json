@@ -25211,6 +25211,19 @@
       "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestAsyncSessions::test_method_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse309CD93C70664F0E"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestAsyncSessions::test_method_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
       "fixtures": [
         {
@@ -25222,6 +25235,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestAsyncSessions::test_method_create_with_all_params_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse8E121E810F589D6C"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestAsyncSessions::test_method_create_with_all_params_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
@@ -25354,6 +25380,19 @@
       "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestAsyncSessions::test_raw_response_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse309CD93C70664F0E"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestAsyncSessions::test_raw_response_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
       "fixtures": [
         {
@@ -25417,6 +25456,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestAsyncSessions::test_streaming_response_create_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse309CD93C70664F0E"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestAsyncSessions::test_streaming_response_create_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
@@ -25484,6 +25536,19 @@
       "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestSessions::test_method_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse309CD93C70664F0E"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestSessions::test_method_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
       "fixtures": [
         {
@@ -25495,6 +25560,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestSessions::test_method_create_with_all_params_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse8E121E810F589D6C"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestSessions::test_method_create_with_all_params_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
@@ -25627,6 +25705,19 @@
       "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestSessions::test_raw_response_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse309CD93C70664F0E"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestSessions::test_raw_response_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
       "fixtures": [
         {
@@ -25690,6 +25781,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestSessions::test_streaming_response_create_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse309CD93C70664F0E"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/agents/test_sessions.py::TestSessions::test_streaming_response_create_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
@@ -28875,6 +28979,19 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_method_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSseDB21A83B739DA140"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_method_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
       "fixtures": [
         {
@@ -28886,6 +29003,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_method_create_with_all_params_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse03D11188278F5208"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_method_create_with_all_params_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: unit.",
@@ -28927,6 +29057,19 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_method_retrieve_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSseC58219F12D6F02D7"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_method_retrieve_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
       "fixtures": [
         {
@@ -28938,6 +29081,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_method_retrieve_with_all_params_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse829D8E27CADCE78A"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_method_retrieve_with_all_params_overload_2"
     },
     {
       "evidence": "Every literal source empty-ID call reproduced through raw prepared-plan preflight and actual awaited typed resource. Exact field-qualified diagnostic(s): response_id. No HTTP dispatch.",
@@ -29018,6 +29174,19 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSseDB21A83B739DA140"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: unit.",
       "fixtures": [
         {
@@ -29042,6 +29211,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_retrieve_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSseC58219F12D6F02D7"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_retrieve_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
@@ -29083,6 +29265,19 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSseDB21A83B739DA140"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: unit.",
       "fixtures": [
         {
@@ -29107,6 +29302,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_retrieve_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSseC58219F12D6F02D7"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_retrieve_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
@@ -29174,6 +29382,19 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_method_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSseDB21A83B739DA140"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_method_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
       "fixtures": [
         {
@@ -29185,6 +29406,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_method_create_with_all_params_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse03D11188278F5208"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_method_create_with_all_params_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: unit.",
@@ -29226,6 +29460,19 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_method_retrieve_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSseC58219F12D6F02D7"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_method_retrieve_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
       "fixtures": [
         {
@@ -29237,6 +29484,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_method_retrieve_with_all_params_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse829D8E27CADCE78A"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_method_retrieve_with_all_params_overload_2"
     },
     {
       "evidence": "Every literal source empty-ID call reproduced through raw prepared-plan preflight and actual awaited typed resource. Exact field-qualified diagnostic(s): response_id. No HTTP dispatch.",
@@ -29317,6 +29577,19 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSseDB21A83B739DA140"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: unit.",
       "fixtures": [
         {
@@ -29341,6 +29614,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_retrieve_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSseC58219F12D6F02D7"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_retrieve_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
@@ -29382,6 +29668,19 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSseDB21A83B739DA140"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: unit.",
       "fixtures": [
         {
@@ -29406,6 +29705,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_retrieve_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSseC58219F12D6F02D7"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_retrieve_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
@@ -29434,6 +29746,19 @@
       "upstream": "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_method_create_and_run_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse36C14321B2F9D248"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_method_create_and_run_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
       "fixtures": [
         {
@@ -29445,6 +29770,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_method_create_and_run_with_all_params_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse1750467F85A23726"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_method_create_and_run_with_all_params_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
@@ -29538,6 +29876,19 @@
       "upstream": "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_raw_response_create_and_run_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse36C14321B2F9D248"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_raw_response_create_and_run_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
       "fixtures": [
         {
@@ -29601,6 +29952,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_streaming_response_create_and_run_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse36C14321B2F9D248"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_streaming_response_create_and_run_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
@@ -29668,6 +30032,19 @@
       "upstream": "tests/api_resources/beta/test_threads.py::TestThreads::test_method_create_and_run_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse36C14321B2F9D248"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_threads.py::TestThreads::test_method_create_and_run_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
       "fixtures": [
         {
@@ -29679,6 +30056,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/test_threads.py::TestThreads::test_method_create_and_run_with_all_params_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse1750467F85A23726"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_threads.py::TestThreads::test_method_create_and_run_with_all_params_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
@@ -29772,6 +30162,19 @@
       "upstream": "tests/api_resources/beta/test_threads.py::TestThreads::test_raw_response_create_and_run_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse36C14321B2F9D248"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_threads.py::TestThreads::test_raw_response_create_and_run_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
       "fixtures": [
         {
@@ -29835,6 +30238,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/test_threads.py::TestThreads::test_streaming_response_create_and_run_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse36C14321B2F9D248"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/test_threads.py::TestThreads::test_streaming_response_create_and_run_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
@@ -30578,6 +30994,19 @@
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse21ACAC76F7366489"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
       "fixtures": [
         {
@@ -30589,6 +31018,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_create_with_all_params_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse282F4D10919D22BC"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_create_with_all_params_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
@@ -30641,6 +31083,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_submit_tool_outputs_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse040C43200DD30801"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_submit_tool_outputs_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
@@ -30708,6 +31163,19 @@
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_raw_response_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse21ACAC76F7366489"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_raw_response_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
       "fixtures": [
         {
@@ -30745,6 +31213,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_raw_response_submit_tool_outputs_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse040C43200DD30801"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_raw_response_submit_tool_outputs_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
@@ -30786,6 +31267,19 @@
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_streaming_response_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse21ACAC76F7366489"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_streaming_response_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
       "fixtures": [
         {
@@ -30823,6 +31317,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_streaming_response_submit_tool_outputs_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse040C43200DD30801"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_streaming_response_submit_tool_outputs_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
@@ -30864,6 +31371,19 @@
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse21ACAC76F7366489"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
       "fixtures": [
         {
@@ -30875,6 +31395,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_create_with_all_params_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse282F4D10919D22BC"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_create_with_all_params_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
@@ -30927,6 +31460,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_submit_tool_outputs_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse040C43200DD30801"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_submit_tool_outputs_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
@@ -30994,6 +31540,19 @@
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_raw_response_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse21ACAC76F7366489"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_raw_response_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
       "fixtures": [
         {
@@ -31031,6 +31590,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_raw_response_submit_tool_outputs_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse040C43200DD30801"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_raw_response_submit_tool_outputs_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
@@ -31072,6 +31644,19 @@
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_streaming_response_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse21ACAC76F7366489"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_streaming_response_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
       "fixtures": [
         {
@@ -31109,6 +31694,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_streaming_response_submit_tool_outputs_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse040C43200DD30801"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_streaming_response_submit_tool_outputs_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
@@ -34461,6 +35059,19 @@
       "upstream": "tests/api_resources/test_completions.py::TestAsyncCompletions::test_method_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse4EA17B71CDE3A76B"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/test_completions.py::TestAsyncCompletions::test_method_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
       "fixtures": [
         {
@@ -34472,6 +35083,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/test_completions.py::TestAsyncCompletions::test_method_create_with_all_params_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSseD160B7C2F7F1C22B"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/test_completions.py::TestAsyncCompletions::test_method_create_with_all_params_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
@@ -34487,6 +35111,19 @@
       "upstream": "tests/api_resources/test_completions.py::TestAsyncCompletions::test_raw_response_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse4EA17B71CDE3A76B"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/test_completions.py::TestAsyncCompletions::test_raw_response_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
       "fixtures": [
         {
@@ -34498,6 +35135,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/test_completions.py::TestAsyncCompletions::test_streaming_response_create_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse4EA17B71CDE3A76B"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/test_completions.py::TestAsyncCompletions::test_streaming_response_create_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
@@ -34513,6 +35163,19 @@
       "upstream": "tests/api_resources/test_completions.py::TestCompletions::test_method_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse4EA17B71CDE3A76B"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/test_completions.py::TestCompletions::test_method_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
       "fixtures": [
         {
@@ -34524,6 +35187,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/test_completions.py::TestCompletions::test_method_create_with_all_params_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSseD160B7C2F7F1C22B"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/test_completions.py::TestCompletions::test_method_create_with_all_params_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
@@ -34539,6 +35215,19 @@
       "upstream": "tests/api_resources/test_completions.py::TestCompletions::test_raw_response_create_overload_1"
     },
     {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse4EA17B71CDE3A76B"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/test_completions.py::TestCompletions::test_raw_response_create_overload_2"
+    },
+    {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: closure, language, typed.",
       "fixtures": [
         {
@@ -34550,6 +35239,19 @@
       "status": "partial",
       "transport": "native-windows-loopback-http; no upstream execution or credentials",
       "upstream": "tests/api_resources/test_completions.py::TestCompletions::test_streaming_response_create_overload_1"
+    },
+    {
+      "evidence": "Actual native source-literal SSE method with exact path, JSON/query, beta/Accept/auth/language/idempotency wire assertions; reader is initially open, receives synthetic event and closes.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseCases.rs",
+          "test": "PinnedSse4EA17B71CDE3A76B"
+        }
+      ],
+      "limitations": "Native typed owned SSE replaces Python sync/async Stream identity and separate response-wrapper/context mechanics. Synthetic event data verifies ownership and exact literal HTTP request, not exhaustive event types. Partial source assertions left: pytest.warns.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/api_resources/test_completions.py::TestCompletions::test_streaming_response_create_overload_2"
     },
     {
       "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
@@ -37930,6 +38632,201 @@
       "status": "partial",
       "transport": "native-windows-loopback-http",
       "upstream": "tests/lib/responses/test_responses.py::test_stream_validates_known_tags_and_preserves_incomplete_events"
+    },
+    {
+      "evidence": "Actual paginated turn/path selection plus ordered opaque content read to caller-owned writer.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "AgentArtifactsScopedTurnPathAcrossPagesAndBinaryOwnership"
+        }
+      ],
+      "limitations": "No automatic file open or all source options.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/streaming/agents/test_artifacts.py::test_exact_turn_artifact_pagination_streaming_and_options"
+    },
+    {
+      "evidence": "Actual duplicate exact path refusal before content; no implicit destination.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "AgentArtifactsScopedTurnPathAcrossPagesAndBinaryOwnership"
+        }
+      ],
+      "limitations": "Missing/nonexistent source variant not separately reproduced.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/streaming/agents/test_artifacts.py::test_missing_or_ambiguous_artifact_does_not_open_destination"
+    },
+    {
+      "evidence": "Exact matching artifact, native binary octet-stream Accept and null-containing bytes to caller writer.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "AgentArtifactsScopedTurnPathAcrossPagesAndBinaryOwnership"
+        }
+      ],
+      "limitations": "Source full raw response wrapper and extra header/query/body options not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/streaming/agents/test_artifacts.py::test_native_binary_content_matches_exact_turn_and_preserves_options"
+    },
+    {
+      "evidence": "Actual explicit per-call shared idempotency key rejected before batch upload.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "AgentFilesPrepareAndStageThroughRealLoopbackAndFailureProgress"
+        }
+      ],
+      "limitations": "Client default header/key configuration not yet implemented.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/streaming/agents/test_files.py::test_client_default_idempotency_key_is_rejected_for_batch"
+    },
+    {
+      "evidence": "Actual synthetic directory explicit glob selection, dedup and blocked unsafe/private selections; code rejects symlinks/reparse points.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "AgentDirectoryExplicitPatternsTrustedSnapshotAndPreparedUpload"
+        }
+      ],
+      "limitations": "Only literal/*/?/** syntax; no adversarial filesystem race, actual symlink fixture or all source path variants.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/streaming/agents/test_files.py::test_directory_selection_and_symlink_preflight"
+    },
+    {
+      "evidence": "Exact empty environment ID, source filename/bytes/path; field-qualified validation failure before upload.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "PinnedAgentInvalidDestinationsAndEmptyEnvironmentNoDispatch"
+        }
+      ],
+      "limitations": "Typed native error replaces Python ValueError; no network.",
+      "status": "verified-alternate",
+      "transport": "native-windows-preflight-no-network",
+      "upstream": "tests/lib/streaming/agents/test_files.py::test_empty_environment_id_fails_before_upload"
+    },
+    {
+      "evidence": "All eleven exact pinned invalid destination values rejected at validation stage, zero confirmed uploads, native owned file bytes.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "PinnedAgentInvalidDestinationsAndEmptyEnvironmentNoDispatch"
+        }
+      ],
+      "limitations": "Typed InvalidRequest/Validate replaces Python ValueError; explicit owned bytes replace local file handle; all source destination guards exercised.",
+      "status": "verified-alternate",
+      "transport": "native-windows-preflight-no-network",
+      "upstream": "tests/lib/streaming/agents/test_files.py::test_invalid_hosted_destination_fails_before_upload"
+    },
+    {
+      "evidence": "Actual upload then stage-failure; confirmed upload ID retained, no remote cancel.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "AgentStageFailureRetainsUploadIdAndDoesNotCancel"
+        }
+      ],
+      "limitations": "Source file-like tuple, callback and all dispatch option variants not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/streaming/agents/test_files.py::test_live_staging_and_failure_ownership"
+    },
+    {
+      "evidence": "Two source-equal file snapshots /workspace/a and /workspace/b; second upload fails, confirmed file_1 and first path retained; both requests POST.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "AgentFilesPrepareAndStageThroughRealLoopbackAndFailureProgress"
+        }
+      ],
+      "limitations": "Native explicit owned bytes replace same local file object, stage failure supplies typed progress instead of Python exception attributes.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/streaming/agents/test_files.py::test_partial_upload_ownership_is_available"
+    },
+    {
+      "evidence": "Actual ordered user_data upload and typed prepared path mapping.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "AgentFilesPrepareAndStageThroughRealLoopbackAndFailureProgress"
+        }
+      ],
+      "limitations": "Explicit bytes; source all header/query/body/timeout overrides and file handle not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/streaming/agents/test_files.py::test_prepare_uploads_selected_files_and_preserves_options"
+    },
+    {
+      "evidence": "Actual idle GET then SSE subscription before POST, explicit input/key, beta and closure.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "AgentTurnSubscribesBeforeSubmitDeduplicatesAndObservesOwnCompletedTurn"
+        }
+      ],
+      "limitations": "Full caller header/query/timeout/mock extension matrix not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/streaming/agents/test_streams.py::test_input_order_and_options"
+    },
+    {
+      "evidence": "Actual matching session_test status in_progress, Hello input, field-specific idle rejection; exactly one GET, no subscription or input submission.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "PinnedAgentRequiresIdleSessionBeforeSubscription"
+        }
+      ],
+      "limitations": "Typed Rust error and actual async transport alternate the Python sync/async backend.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/streaming/agents/test_streams.py::test_requires_idle_session"
+    },
+    {
+      "evidence": "Actual stale/subagent/dedup/top-level completed and idle state sequence.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "AgentTurnSubscribesBeforeSubmitDeduplicatesAndObservesOwnCompletedTurn"
+        }
+      ],
+      "limitations": "Source failed/cancelled terminal variants and all exact read counts not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/streaming/agents/test_streams.py::test_target_turn_and_idle"
+    },
+    {
+      "evidence": "All four native owned stream factory entrypoints; actual typed run, raw event, final state and SSE close.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "AssistantsFourManagedStreamHelpersOwnRunAndClose"
+        }
+      ],
+      "limitations": "Python deferred context manager, user event handlers and all extra query/body/header/timeout variants not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/test_assistants_helper_contracts.py::test_assistant_stream_factory_preserves_request_and_cleanup"
+    },
+    {
+      "evidence": "All six source terminal statuses and native matched thread/run, bounded poll and header checks.",
+      "fixtures": [
+        {
+          "file": "tests/WorkflowTests.rs",
+          "test": "AssistantsThreadCreateRunAndPollUsesReturnedThreadAndTerminalStates"
+        }
+      ],
+      "limitations": "Full 6x3 sleep/hint matrix, caller beta/query/body and Python mock identity not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/test_assistants_helper_contracts.py::test_run_poll_http_options_and_terminal_states"
     },
     {
       "evidence": "Actual pending response with long poll hint is deadline-capped and dispatches no new retrieval.",

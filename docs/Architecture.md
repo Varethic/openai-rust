@@ -25,6 +25,8 @@ The library publishes one crate, `openai`, with resource accessor methods on a c
 
 - CommonPublicTypes provides strict source-qualified DTOs, literal enums, non-lossy union decoding, required-null/omitted-nonnull distinctions and explicit raw extension boundaries. IndexedRequest.DecodeAs retypes an unchanged credential-free wire plan.
 
+- AssistantWorkflows, AgentFiles and AgentTurns add bounded source-specific poll/stream helpers, preflighted explicit file snapshots and confirmed partial staging ownership, paged exact session/turn/path artifact reads, then an actual subscribe-before-submit Agent turn state machine. Tools and output writers are caller-controlled; no automatic remote tool invocation or file overwrite.
+
 - Workflows provides explicitly bounded native vector/video polling and upload/attach orchestration. The first server interval is latched, creation-only options stay at creation, deadline accounting starts at poll, and structured concurrent uploads keep ordered confirmed IDs without detached workers or automatic remote cancellation.
 
 The transport uses the crates.io packages recorded in Cargo.lock: reqwest with rustls, serde/serde_json, Tokio, futures-util, httpdate and base64. All resolved registry entries have Cargo checksums. The SDK does not implement TLS cryptography itself.

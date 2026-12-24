@@ -67,4 +67,7 @@ pub mod Webhook;
 pub mod WebhookTypes;
 pub mod Workflows;
 pub use OmittableModule::Omittable;
+pub mod AgentFiles;
+pub mod AgentTurns;
+pub mod AssistantWorkflows;
 pub mod CommonPublicTypes;

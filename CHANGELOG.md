@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0
+
+- Add the remaining thirteen indexed helper name bindings, completing 30/30 partial helper mappings. Deprecated Assistants eight native helpers include bounded polling with six source terminal states, identity checks and fixed beta, explicit create/submit and owned typed-run SSE. Agents five helpers provide explicit selected snapshot upload/preparation/stage with confirmed IDs and all preflight checks, bounded directory selection without following symlinks/reparse points, scoped paginated artifact selection and caller-owned binary writer, and idle retrieve/subscription-before-input with idempotent explicit key, deduplicated own turn observation. No automatic tool execution, implicit file overwrite, unbounded loops or Python callback/context identity.
+- Add thirteen source-literal native SSE fixtures for all 54 previously excluded ordinary explicit-SSE source definitions; 24 verified whole native alternates, 30 partial source warnings/assertions. Four additional exact Agent helper source definitions verified alternates including all eleven invalid hosted destination cases, empty environment, idle preflight and partial upload ownership; eleven specialized cases partial. Total 1,764 whole native alternate and 1,205 partial /6,078 SDK-facing (29.0227% scoped floor only). No change to 429 named routes or 402/1,252 source-qualified structural mappings.
+- Verified Windows check/fmt/strict Clippy, 1,493/1,493 native and 3/3 docs, exact pinned inventories and all source generation checks. Actual local subscribe-before-submit, staged upload failures, caller-owned binary downloads, directory snapshot and all workflow fixtures. No new dependencies, live calls, credentials, CI or force push.
+
 ## 0.10.0
 
 - Add explicit typed Chat/Responses structured-output Parse and owned Stream helpers; bounded local strict JSON schema normalization, caller-implemented schema trait, strict named function arguments, typed Chat length/content-filter finish errors with a redacted Debug and explicit snapshot, indexed fragment merge and final result collection. Responses only parse final-answer or legacy phase text, preserve independently parsed parts, match exact namespaces, preserve raw unknown items and normalize nullable output in an opt-in loose projection. No automatic schema reflection, callbacks, remote tools or reconnect.

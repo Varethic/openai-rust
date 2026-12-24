@@ -106,7 +106,7 @@ impl FileCreateRequest {
         }
     }
 
-    fn Multipart(self) -> Result<MultipartBody, Error> {
+    pub(crate) fn Multipart(self) -> Result<MultipartBody, Error> {
         let mut body = MultipartBody::New().WithText("purpose", self.purpose.AsStr())?;
         if let Some(expiry) = self.expiresAfter {
             body = body

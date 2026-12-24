@@ -1,6 +1,165 @@
 {
   "helpers": [
     {
+      "limitations": "Explicit caller-owned immutable file bytes; all preflight before upload, bounded selected path/byte handling, confirmed file IDs and stage errors. No Python file-handle identity, arbitrary glob syntax, unseen symlink races, client default query/body overrides or automatic cleanup of remote files.",
+      "method": "Prepare",
+      "resource": "GenBetaAgentsEnvironmentsFilesResource",
+      "rustFile": "src/AgentFiles.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "AgentFilesPrepareAndStageThroughRealLoopbackAndFailureProgress",
+        "PinnedAgentInvalidDestinationsAndEmptyEnvironmentNoDispatch"
+      ],
+      "upstream": "client.beta.agents.environments.files.prepare"
+    },
+    {
+      "limitations": "Explicit caller-owned immutable file bytes; all preflight before upload, bounded selected path/byte handling, confirmed file IDs and stage errors. No Python file-handle identity, arbitrary glob syntax, unseen symlink races, client default query/body overrides or automatic cleanup of remote files.",
+      "method": "PrepareDirectory",
+      "resource": "GenBetaAgentsEnvironmentsFilesResource",
+      "rustFile": "src/AgentFiles.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "AgentDirectoryExplicitPatternsTrustedSnapshotAndPreparedUpload"
+      ],
+      "upstream": "client.beta.agents.environments.files.prepare_directory"
+    },
+    {
+      "limitations": "Explicit caller-owned immutable file bytes; all preflight before upload, bounded selected path/byte handling, confirmed file IDs and stage errors. No Python file-handle identity, arbitrary glob syntax, unseen symlink races, client default query/body overrides or automatic cleanup of remote files.",
+      "method": "Upload",
+      "resource": "GenBetaAgentsEnvironmentsFilesResource",
+      "rustFile": "src/AgentFiles.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "AgentFilesPrepareAndStageThroughRealLoopbackAndFailureProgress",
+        "AgentStageFailureRetainsUploadIdAndDoesNotCancel"
+      ],
+      "upstream": "client.beta.agents.environments.files.upload"
+    },
+    {
+      "limitations": "Exact session/turn/path bounded pagination, duplicate refusal, actual binary content and explicit caller-owned writer; no automatic path overwrite or Python response/context identity.",
+      "method": "ForResult",
+      "resource": "GenBetaAgentsSessionsArtifactsResource",
+      "rustFile": "src/AgentTurns.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "AgentArtifactsScopedTurnPathAcrossPagesAndBinaryOwnership"
+      ],
+      "upstream": "client.beta.agents.sessions.artifacts.for_result"
+    },
+    {
+      "limitations": "Actual idle retrieval, subscribe-before-input with explicit idempotency key, owned local SSE, recent-event dedup and own top-level turn/idle completion. Raw bounded event observation; no automatic tool/handler callbacks, typed final answer collector, reconnect or unbounded event cache.",
+      "method": "Stream",
+      "resource": "GenBetaAgentsSessionsResource",
+      "rustFile": "src/AgentTurns.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "AgentTurnSubscribesBeforeSubmitDeduplicatesAndObservesOwnCompletedTurn",
+        "PinnedAgentRequiresIdleSessionBeforeSubscription"
+      ],
+      "upstream": "client.beta.agents.sessions.stream"
+    },
+    {
+      "limitations": "Actual bounded poll, source terminal status and first interval hint, fixed beta and helper headers, explicit RequestOptions; source Python unbounded loops, all caller beta/header/query/body overrides, mock hooks and runtime identity differ.",
+      "method": "CreateAndRunPoll",
+      "resource": "GenBetaThreadsResource",
+      "rustFile": "src/AssistantWorkflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "AssistantsThreadCreateRunAndPollUsesReturnedThreadAndTerminalStates"
+      ],
+      "upstream": "client.beta.threads.create_and_run_poll"
+    },
+    {
+      "limitations": "Owned native named SSE with typed run and raw other events, explicit collection/close; no automatic event-handler dispatch, lazy Python context manager, all extra body/query options or complete step/message event models.",
+      "method": "ManagedCreateAndRunStream",
+      "resource": "GenBetaThreadsResource",
+      "rustFile": "src/AssistantWorkflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "AssistantsFourManagedStreamHelpersOwnRunAndClose"
+      ],
+      "upstream": "client.beta.threads.create_and_run_stream"
+    },
+    {
+      "limitations": "Actual bounded poll, source terminal status and first interval hint, fixed beta and helper headers, explicit RequestOptions; source Python unbounded loops, all caller beta/header/query/body overrides, mock hooks and runtime identity differ.",
+      "method": "CreateAndPoll",
+      "resource": "GenBetaThreadsRunsResource",
+      "rustFile": "src/AssistantWorkflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "AssistantsCreatePollAndSubmitStopsAtRequiresAction"
+      ],
+      "upstream": "client.beta.threads.runs.create_and_poll"
+    },
+    {
+      "limitations": "Owned native named SSE with typed run and raw other events, explicit collection/close; no automatic event-handler dispatch, lazy Python context manager, all extra body/query options or complete step/message event models.",
+      "method": "CreateAndStream",
+      "resource": "GenBetaThreadsRunsResource",
+      "rustFile": "src/AssistantWorkflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "AssistantsFourManagedStreamHelpersOwnRunAndClose"
+      ],
+      "upstream": "client.beta.threads.runs.create_and_stream"
+    },
+    {
+      "limitations": "Actual bounded poll, source terminal status and first interval hint, fixed beta and helper headers, explicit RequestOptions; source Python unbounded loops, all caller beta/header/query/body overrides, mock hooks and runtime identity differ.",
+      "method": "Poll",
+      "resource": "GenBetaThreadsRunsResource",
+      "rustFile": "src/AssistantWorkflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "AssistantsThreadCreateRunAndPollUsesReturnedThreadAndTerminalStates"
+      ],
+      "upstream": "client.beta.threads.runs.poll"
+    },
+    {
+      "limitations": "Owned native named SSE with typed run and raw other events, explicit collection/close; no automatic event-handler dispatch, lazy Python context manager, all extra body/query options or complete step/message event models.",
+      "method": "Stream",
+      "resource": "GenBetaThreadsRunsResource",
+      "rustFile": "src/AssistantWorkflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "AssistantsFourManagedStreamHelpersOwnRunAndClose"
+      ],
+      "upstream": "client.beta.threads.runs.stream"
+    },
+    {
+      "limitations": "Actual bounded poll, source terminal status and first interval hint, fixed beta and helper headers, explicit RequestOptions; source Python unbounded loops, all caller beta/header/query/body overrides, mock hooks and runtime identity differ.",
+      "method": "SubmitToolOutputsAndPoll",
+      "resource": "GenBetaThreadsRunsResource",
+      "rustFile": "src/AssistantWorkflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "AssistantsCreatePollAndSubmitStopsAtRequiresAction"
+      ],
+      "upstream": "client.beta.threads.runs.submit_tool_outputs_and_poll"
+    },
+    {
+      "limitations": "Owned native named SSE with typed run and raw other events, explicit collection/close; no automatic event-handler dispatch, lazy Python context manager, all extra body/query options or complete step/message event models.",
+      "method": "SubmitToolOutputsManagedStream",
+      "resource": "GenBetaThreadsRunsResource",
+      "rustFile": "src/AssistantWorkflows.rs",
+      "status": "partial",
+      "testFile": "tests/WorkflowTests.rs",
+      "tests": [
+        "AssistantsFourManagedStreamHelpersOwnRunAndClose"
+      ],
+      "upstream": "client.beta.threads.runs.submit_tool_outputs_stream"
+    },
+    {
       "limitations": "Explicit caller schema trait, bounded normalization and typed strict function argument decode, no Python reflection/Pydantic/warning identity or automatic tool execution.",
       "method": "Parse",
       "resource": "ChatCompletionsResource",
@@ -224,7 +383,7 @@
     }
   ],
   "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
-  "release": "0.10.0",
+  "release": "0.11.0",
   "routes": [
     {
       "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",

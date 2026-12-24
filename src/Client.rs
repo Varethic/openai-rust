@@ -169,6 +169,9 @@ impl RequestOptions {
     }
 
     // A stable caller-supplied key explicitly enables retrying mutations.
+    pub fn HasIdempotencyKey(&self) -> bool {
+        self.idempotencyKey.is_some()
+    }
     pub fn WithIdempotencyKey(mut self, key: &str) -> Result<Self, Error> {
         let mut value = CheckedHeader(key, "idempotency key")?;
         value.set_sensitive(true);
@@ -421,6 +424,13 @@ impl Client {
         self.config.BaseUrl()
     }
 
+    pub(crate) fn ValidateMultipart(
+        &self,
+        body: &MultipartBody,
+        options: &RequestOptions,
+    ) -> Result<(), Error> {
+        body.Validate(options.UploadLimit(&self.config))
+    }
     pub fn MaxUploadBytes(&self) -> usize {
         self.config.maxUploadBytes
     }
