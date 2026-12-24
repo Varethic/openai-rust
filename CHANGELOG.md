@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0
+
+- Add explicit typed Chat/Responses structured-output Parse and owned Stream helpers; bounded local strict JSON schema normalization, caller-implemented schema trait, strict named function arguments, typed Chat length/content-filter finish errors with a redacted Debug and explicit snapshot, indexed fragment merge and final result collection. Responses only parse final-answer or legacy phase text, preserve independently parsed parts, match exact namespaces, preserve raw unknown items and normalize nullable output in an opt-in loose projection. No automatic schema reflection, callbacks, remote tools or reconnect.
+- Add strict Common public graph from the pinned source: 142 public indexed references, 270 records, 322 finite string enums, 37 unions, 43 alias bindings, 147 explicit nested dynamic paths. Use actual declared aliases, Pydantic FieldInfo requiredness, inherited source field origins, required-null/optional-null/omitted-nonnull distinction and conservative non-lossy source-order union selection. Strict request records reject unknown keys, response records preserve extras; separate permissive original models remain available. Add credential-free IndexedRequest.DecodeAs and an actual public route consumer. Total indexed mapping 402/1,252 (241 declared,140 partial,21 alternate).
+- Seventeen indexed helper mappings (partial). Five additional whole native-alternate source definitions and seven partial; 1,736 whole +1,164 partial of 6,078 SDK-facing source definitions (28.5620% scoped floor, not overall parity). The same 6,422 source IDs and module scopes were independently verified against the Blood reference inventory; no Blood applicability exemptions inherited.
+- Verified Windows check/fmt/strict Clippy, 1,470/1,470 native tests and 3/3 compile-only documentation examples, exact all source/cohort regeneration checks and pinned route inventory. No new dependencies, live calls, CI or external tools executed.
+
 ## 0.9.1
 
 - Add 524 actual native positive source-literal fixtures from pinned generated tests (2,420 source definitions), plus one exact JSON numeric semantics regression. Every fixture performs actual typed, raw-buffered and owned-open SDK calls over local loopback with independently generated exact wire assertions.

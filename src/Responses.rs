@@ -389,7 +389,7 @@ impl ResponseCreateRequest {
         }
     }
 
-    fn Body(&self, streaming: bool) -> Result<Value, Error> {
+    pub(crate) fn Body(&self, streaming: bool) -> Result<Value, Error> {
         if self
             .model
             .as_deref()
@@ -746,7 +746,7 @@ impl ResponseStreamEvent {
 }
 
 pub struct ResponsesResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 
 impl Client {

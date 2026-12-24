@@ -88,10 +88,37 @@ impl fmt::Debug for ApiError {
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ChatFinishReason {
+    Length,
+    ContentFilter,
+}
+pub struct ChatFinishFailure {
+    pub reason: ChatFinishReason,
+    snapshot: serde_json::Value,
+}
+impl ChatFinishFailure {
+    pub(crate) fn New(reason: ChatFinishReason, snapshot: serde_json::Value) -> Self {
+        Self { reason, snapshot }
+    }
+    /// Explicit opt-in access to the provider completion or partial stream snapshot.
+    pub fn Snapshot(&self) -> &serde_json::Value {
+        &self.snapshot
+    }
+}
+impl fmt::Debug for ChatFinishFailure {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        out.debug_struct("ChatFinishFailure")
+            .field("reason", &self.reason)
+            .finish_non_exhaustive()
+    }
+}
+
 #[derive(Debug)]
 pub enum Error {
     InvalidRequest(String),
     InvalidResponse(&'static str),
+    ChatFinish(Box<ChatFinishFailure>),
     Transport(TransportKind),
     Api(Box<ApiError>),
     Json {
@@ -142,6 +169,11 @@ impl fmt::Display for Error {
         match self {
             Self::InvalidRequest(message) => write!(out, "{message}"),
             Self::InvalidResponse(message) => write!(out, "Invalid API response: {message}"),
+            Self::ChatFinish(failure) => write!(
+                out,
+                "Structured chat ended without a parseable completion: {:?}",
+                failure.reason
+            ),
             Self::Transport(kind) => write!(out, "HTTP transport failed: {kind:?}"),
             Self::Api(error) => write!(
                 out,

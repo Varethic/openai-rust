@@ -78,6 +78,23 @@ impl<T> IndexedRequest<T> {
         self.body.as_ref()
     }
 
+    /// Preserve the exact credential-free wire plan and choose a different
+    /// caller-selected Serde response model. No request fields are changed.
+    pub fn DecodeAs<U>(self) -> IndexedRequest<U> {
+        IndexedRequest {
+            method: self.method,
+            path: self.path,
+            query: self.query,
+            body: self.body,
+            options: self.options,
+            betaFeatures: self.betaFeatures,
+            adminAuth: self.adminAuth,
+            neverRetry: self.neverRetry,
+            fixedAccept: self.fixedAccept,
+            pinnedIdempotency: self.pinnedIdempotency,
+            result: PhantomData,
+        }
+    }
     pub fn WithOptions(mut self, options: RequestOptions) -> Self {
         self.options = options;
         self

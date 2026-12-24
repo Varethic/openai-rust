@@ -1,0 +1,11 @@
+# Explicit structured output and managed streams
+
+The native SDK implements explicit caller-supplied JSON schemas, not Python/Pydantic reflection.
+
+Implement `openai::Structured::OpenAIJsonSchema` with `JsonSchema() -> serde_json::Value` and `SchemaName() -> &'static str` on a Serde-deserializable result model. Call `client.ChatCompletions().Parse::<T>(&request, SchemaLimits::default(), RequestOptions::New())` or `client.Responses().Parse::<T>(...)`. The actual public integration fixtures in `tests/StructuredTests.rs` demonstrate the exact API.
+
+The normalizer recursively applies required properties, additionalProperties, nested definitions/items/anyOf/allOf, removes null defaults, inlines local references with siblings, and conditionally converts provably disjoint nested tagged oneOf branches. It never fetches references. Explicit node, depth, byte and reference-expansion bounds reject unsafe/failing schema inputs. Property order is canonical native JSON object order, not Python insertion order.
+
+Chat validates strict function tools before direct parse; tool-only ParseTools does not parse plain message text. Typed arguments are returned to the caller, never executed. Length/content_filter produce a typed ChatFinish error with redacted Debug and explicitly accessible completion/snapshot. Managed Stream pulls typed chunks, merges indexed tool fragments including duplicate indices in the initial chunk, retains fields, and requires a completed choice set plus [DONE]. Explicit close releases the owned response. Unknown indexed gaps, malformed input and missing terminal events fail safely. Per-delta partial JSON, all logprob/content event callbacks, nonstrict managed-stream behavior, Python context-manager/specialized Pydantic dataclass behavior and automatic tool execution are not complete.
+
+Responses supports independent final-answer/legacy missing/null-phase output text, exact namespaced strict functions, typed final response, explicit loose JSON and independently reusable raw-preserving output projection. Incomplete/failed terminal events remain visible but do not invent a completed final response. The caller explicitly owns the stream and any tool invocation. Reconnect, complete intermediate event snapshots, partial typed parsing and hosted/eager tools are unresolved. All fixtures use synthetic local HTTP only.

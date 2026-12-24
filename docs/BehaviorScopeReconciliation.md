@@ -1,0 +1,7 @@
+# Shared pinned source-definition inventory
+
+Read-only comparison with the independent Blood SDK v0.20 source-scope audit (ledger SHA in BehaviorScopeReconciliation.json) reran its AST inventory and module-scope classifier against the same SHA-pinned openai-python archive and compared exact IDs. All 6,422 source definition identities match; neither set has extra IDs, and every module scope classified identically.
+
+Both have 6,078 SDK-facing source test definitions (3,793 resource generated, 1,351 library, 934 crosscutting), 236 example application and 108 Python repository workflow definitions. Blood's independently reviewed 29 not-applicable source IDs yield 6,049 applicable-or-unknown. Rust does not inherit those decisions and currently retains all 6,078 as applicable-or-unknown. A source definition is not a parameter-expanded test row. Native Rust fixture execution, alternate behavior evidence, source-only obligations and ordinary route/type binding counts remain separate.
+
+The exact differing Blood-specific N/A IDs are recorded for review, not exclusion in Rust. Mixed portable assertions matter: the pinned deepcopy assertion helper checks value equality as well as identity; the Bedrock legacy subclass case also checks copied credentials and base URL. Rust retains portable obligations until independently reviewed and verified. No claim of shared runtime behavior or overall 1:1 percentage follows from matching inventories.

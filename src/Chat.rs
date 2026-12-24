@@ -374,7 +374,7 @@ impl ChatCompletionCreateRequest {
         }
     }
 
-    fn Body(&self, streaming: bool) -> Result<Value, Error> {
+    pub(crate) fn Body(&self, streaming: bool) -> Result<Value, Error> {
         if self.model.trim().is_empty() || self.messages.is_empty() {
             return Err(Error::InvalidRequest(
                 "Model and messages must not be empty".into(),
@@ -618,7 +618,7 @@ impl ChatListQuery {
 }
 
 pub struct ChatCompletionsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 
 impl Client {

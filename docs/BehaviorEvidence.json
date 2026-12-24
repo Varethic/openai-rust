@@ -37776,6 +37776,162 @@
       "upstream": "tests/api_resources/webhooks/test_event_types.py::TestEventTypes::test_streaming_response_list"
     },
     {
+      "evidence": "Actual Chat parse with source model, weather input, max_tokens=1, source-equivalent length terminal response; typed finish reason and retained explicit snapshot verified.",
+      "fixtures": [
+        {
+          "file": "tests/StructuredTests.rs",
+          "test": "PinnedChatNonStrictPreflightAndLengthFailure"
+        }
+      ],
+      "limitations": "Native ChatFinishReason::Length replaces Python LengthFinishReasonError, Serde explicit schema instead of Pydantic reflection.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/chat/test_completions.py::test_parse_max_tokens_reached"
+    },
+    {
+      "evidence": "Exact source request tool get_weather with omitted strict, empty messages and empty parameters; actual typed parse rejects on the pinned diagnostic before network.",
+      "fixtures": [
+        {
+          "file": "tests/StructuredTests.rs",
+          "test": "PinnedChatNonStrictPreflightAndLengthFailure"
+        }
+      ],
+      "limitations": "Native InvalidRequest instead of Python ValueError; pure predispatch validation, no live call.",
+      "status": "verified-alternate",
+      "transport": "native-windows-preflight-no-network",
+      "upstream": "tests/lib/chat/test_completions.py::test_parse_non_strict_tools"
+    },
+    {
+      "evidence": "Multiple choice native typed location parse, refusal and strict function arguments.",
+      "fixtures": [
+        {
+          "file": "tests/StructuredTests.rs",
+          "test": "PinnedChatTypedMultipleChoicesRefusalStrictArgumentsAndHelperHeader"
+        }
+      ],
+      "limitations": "Different synthetic content/choice matrix and explicit schema trait; Pydantic snapshot not replicated.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/chat/test_completions.py::test_parse_pydantic_model_multiple_choices"
+    },
+    {
+      "evidence": "Refusal text preserved with parsed result absent.",
+      "fixtures": [
+        {
+          "file": "tests/StructuredTests.rs",
+          "test": "PinnedChatTypedMultipleChoicesRefusalStrictArgumentsAndHelperHeader"
+        }
+      ],
+      "limitations": "Source-specific full Pydantic snapshot not reproduced; neutral synthetic refusal.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/chat/test_completions.py::test_parse_pydantic_model_refusal"
+    },
+    {
+      "evidence": "Strict declared function tool and decoded JSON arguments through actual typed SDK.",
+      "fixtures": [
+        {
+          "file": "tests/StructuredTests.rs",
+          "test": "PinnedChatTypedMultipleChoicesRefusalStrictArgumentsAndHelperHeader"
+        }
+      ],
+      "limitations": "Source tool-only response exact snapshot not fully reproduced.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/chat/test_completions.py::test_parse_strict_tools"
+    },
+    {
+      "evidence": "Actual native SSE accrues duplicate tool index ID/name/argument fragments and decodes typed function arguments.",
+      "fixtures": [
+        {
+          "file": "tests/StructuredTests.rs",
+          "test": "ChatManagedStreamDuplicateInitialToolIndexFragmentsAndUsage"
+        }
+      ],
+      "limitations": "No Python per-delta parsed argument events or complete source snapshots.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/chat/test_completions_streaming.py::test_parse_pydantic_tool"
+    },
+    {
+      "evidence": "Actual merged message preserves extension fields and concatenated fragments, usage and tool state.",
+      "fixtures": [
+        {
+          "file": "tests/StructuredTests.rs",
+          "test": "ChatManagedStreamDuplicateInitialToolIndexFragmentsAndUsage"
+        }
+      ],
+      "limitations": "Exact all source fixture payloads and field-set introspection not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/chat/test_completions_streaming.py::test_stream_message_updates_keep_previous_values_and_extra_fields"
+    },
+    {
+      "evidence": "Typed raw chunks include obfuscation; accumulated projected completion omits it, explicit raw access remains.",
+      "fixtures": [
+        {
+          "file": "tests/StructuredTests.rs",
+          "test": "ChatManagedStreamDuplicateInitialToolIndexFragmentsAndUsage"
+        }
+      ],
+      "limitations": "Not every source event/callback snapshot; no Python runtime identity.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/chat/test_completions_streaming.py::test_stream_obfuscation_stays_on_raw_chunks"
+    },
+    {
+      "evidence": "All six source literal parameter sets (mixed/all null, missing, strings, empty string/content) through actual Responses/CreateLoose loopback, exact provider raw JSON unchanged before/after null-safe concatenation.",
+      "fixtures": [
+        {
+          "file": "tests/StructuredTests.rs",
+          "test": "PinnedResponseNullableOutputAllSixSourceCases"
+        }
+      ],
+      "limitations": "Native async HTTP and opt-in loose raw projection replace Python sync/async loose models; all portable source values and request source inputs reproduced.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/responses/test_responses.py::test_output_text_with_nullable_content"
+    },
+    {
+      "evidence": "Both exact pinned program/program_output literal objects preserved by output projection.",
+      "fixtures": [
+        {
+          "file": "tests/StructuredTests.rs",
+          "test": "PinnedResponseProgramItemsExactBothVariantsAndNullOutput"
+        }
+      ],
+      "limitations": "Native raw-preserving projection replaces unchecked Pydantic object construction.",
+      "status": "verified-alternate",
+      "transport": "native-windows-pure-codec",
+      "upstream": "tests/lib/responses/test_responses.py::test_parse_response_preserves_program_items"
+    },
+    {
+      "evidence": "Exact minimal raw response output:null yields an empty output projection without fabricating typed required fields.",
+      "fixtures": [
+        {
+          "file": "tests/StructuredTests.rs",
+          "test": "PinnedResponseProgramItemsExactBothVariantsAndNullOutput"
+        }
+      ],
+      "limitations": "Explicit native loose projection replaces unchecked Python Response construction.",
+      "status": "verified-alternate",
+      "transport": "native-windows-pure-codec",
+      "upstream": "tests/lib/responses/test_responses.py::test_parse_response_with_null_output"
+    },
+    {
+      "evidence": "Actual known completed/incomplete/failed terminal events decode and close; only completed exposes final typed result.",
+      "fixtures": [
+        {
+          "file": "tests/StructuredTests.rs",
+          "test": "ResponseManagedStreamCompletedOnlyAndClosed"
+        }
+      ],
+      "limitations": "No exhaustive known event union validation or intermediate output accumulator.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http",
+      "upstream": "tests/lib/responses/test_responses.py::test_stream_validates_known_tags_and_preserves_incomplete_events"
+    },
+    {
       "evidence": "Actual pending response with long poll hint is deadline-capped and dispatches no new retrieval.",
       "fixtures": [
         {

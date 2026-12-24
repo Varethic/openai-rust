@@ -21,6 +21,10 @@ The library publishes one crate, `openai`, with resource accessor methods on a c
 
 - Webhook and WebhookTypes implement offline verification with the pinned HMAC-SHA256 signed bytes, raw/prefixed secret, original timestamp and replay bounds. Ring and subtle were already checksum-locked and are now direct dependencies for HMAC and constant-time comparison. Explicit verified typed/raw decode is separate from outbound HTTP.
 
+- Structured, StructuredChat and StructuredResponses provide explicit caller-provided schema/Serde traits, bounded recursive strict schema transformations, typed finish errors with redacted Debug and opt-in snapshot, strict function matching, independent final-answer output parts, and owned managed SSE. No tool callbacks/execution or reflection is implied.
+
+- CommonPublicTypes provides strict source-qualified DTOs, literal enums, non-lossy union decoding, required-null/omitted-nonnull distinctions and explicit raw extension boundaries. IndexedRequest.DecodeAs retypes an unchanged credential-free wire plan.
+
 - Workflows provides explicitly bounded native vector/video polling and upload/attach orchestration. The first server interval is latched, creation-only options stay at creation, deadline accounting starts at poll, and structured concurrent uploads keep ordered confirmed IDs without detached workers or automatic remote cancellation.
 
 The transport uses the crates.io packages recorded in Cargo.lock: reqwest with rustls, serde/serde_json, Tokio, futures-util, httpdate and base64. All resolved registry entries have Cargo checksums. The SDK does not implement TLS cryptography itself.

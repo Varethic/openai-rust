@@ -1,14 +1,30 @@
 {
   "helpers": [
     {
-      "limitations": "Raw native SSE; no managed parsed completion stream lifecycle.",
-      "method": "CreateStream",
+      "limitations": "Explicit caller schema trait, bounded normalization and typed strict function argument decode, no Python reflection/Pydantic/warning identity or automatic tool execution.",
+      "method": "Parse",
       "resource": "ChatCompletionsResource",
-      "rustFile": "src/Chat.rs",
+      "rustFile": "src/StructuredChat.rs",
       "status": "partial",
-      "testFile": "tests/ResourceTests.rs",
+      "testFile": "tests/StructuredTests.rs",
       "tests": [
-        "ChatStreamTypedChunksAndDone"
+        "PinnedChatTypedMultipleChoicesRefusalStrictArgumentsAndHelperHeader",
+        "PinnedChatNonStrictPreflightAndLengthFailure",
+        "ParseToolsDoesNotParsePlainTextAndPreservesUnknownTool"
+      ],
+      "upstream": "client.chat.completions.parse"
+    },
+    {
+      "limitations": "Explicit caller schema trait, bounded normalization and typed strict function argument decode, no Python reflection/Pydantic/warning identity or automatic tool execution. Typed chunk pull, raw indexed delta snapshots and terminal final typed result; per-delta partial JSON and non-strict stream helpers not yet supported.",
+      "method": "Stream",
+      "resource": "ChatCompletionsResource",
+      "rustFile": "src/StructuredChat.rs",
+      "status": "partial",
+      "testFile": "tests/StructuredTests.rs",
+      "tests": [
+        "ChatManagedStreamDuplicateInitialToolIndexFragmentsAndUsage",
+        "ManagedChatRejectsEofBeforeDoneAndCloses",
+        "ChatAccumulatorRejectsSparseIndexAndPreservesPreviousSnapshot"
       ],
       "upstream": "client.chat.completions.stream"
     },
@@ -25,14 +41,28 @@
       "upstream": "client.files.wait_for_processing"
     },
     {
-      "limitations": "Raw native SSE, no managed parsed response stream lifecycle.",
-      "method": "CreateStream",
+      "limitations": "Explicit caller schema, final-answer/legacy-phase independent output parsing, namespace-matched strict function arguments, raw-preserving output projection. No Pydantic reflection, automatic tool execution or every event-specific parse.",
+      "method": "Parse",
       "resource": "ResponsesResource",
-      "rustFile": "src/Responses.rs",
+      "rustFile": "src/StructuredResponses.rs",
       "status": "partial",
-      "testFile": "tests/ResourceTests.rs",
+      "testFile": "tests/StructuredTests.rs",
       "tests": [
-        "ResponsesCreateAndResumeStream"
+        "ResponseStructuredPhaseNamespaceAndRawPreservation",
+        "PinnedResponseProgramItemsExactBothVariantsAndNullOutput",
+        "PinnedResponseNullableOutputAllSixSourceCases"
+      ],
+      "upstream": "client.responses.parse"
+    },
+    {
+      "limitations": "Explicit caller schema, final-answer/legacy-phase independent output parsing, namespace-matched strict function arguments, raw-preserving output projection. No Pydantic reflection, automatic tool execution or every event-specific parse. Owned incremental SSE and completed-only final response; no automatic reconnect or output-only event accumulator.",
+      "method": "Stream",
+      "resource": "ResponsesResource",
+      "rustFile": "src/StructuredResponses.rs",
+      "status": "partial",
+      "testFile": "tests/StructuredTests.rs",
+      "tests": [
+        "ResponseManagedStreamCompletedOnlyAndClosed"
       ],
       "upstream": "client.responses.stream"
     },
@@ -194,7 +224,7 @@
     }
   ],
   "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
-  "release": "0.9.1",
+  "release": "0.10.0",
   "routes": [
     {
       "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",

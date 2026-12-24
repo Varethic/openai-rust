@@ -22,7 +22,9 @@ pub(crate) use ClientModule::EncodeSegment;
 pub use ClientModule::{Client, RawResponse, RequestOptions};
 pub use ConcurrencyModule::RunBounded;
 pub use ConfigModule::Config;
-pub use ErrorModule::{ApiError, ApiErrorBody, ApiErrorKind, Error, TransportKind};
+pub use ErrorModule::{
+    ApiError, ApiErrorBody, ApiErrorKind, ChatFinishFailure, ChatFinishReason, Error, TransportKind,
+};
 pub use MultipartModule::MultipartBody;
 pub use PaginationModule::PageCursor;
 pub use StreamingModule::{SseEvent, SseStream};
@@ -55,7 +57,14 @@ pub use IndexedRequestModule::{
 pub mod AdminResources;
 pub mod ExtraResources;
 pub mod IndexedResources;
+#[path = "Omittable.rs"]
+mod OmittableModule;
 pub mod SpecialResources;
+pub mod Structured;
+pub mod StructuredChat;
+pub mod StructuredResponses;
 pub mod Webhook;
 pub mod WebhookTypes;
 pub mod Workflows;
+pub use OmittableModule::Omittable;
+pub mod CommonPublicTypes;
