@@ -1,0 +1,18 @@
+[package]
+name = "openai-rust-types-realtime"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "Internal source-qualified model cohort for openai-rust"
+repository = "https://github.com/Varethic/openai-rust"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+openai-rust-wire = { path = "../shared", version = "=0.1.0" }
+
+[lints.rust]
+non_snake_case = "allow"
+non_upper_case_globals = "allow"
+unsafe_code = "forbid"

@@ -1,25 +1,11 @@
 use crate::{BinaryStream, Client, EncodeSegment, Error, RawResponse, RequestOptions, SseStream};
 use reqwest::Method;
 use serde::de::DeserializeOwned;
-use serde::{Deserialize, Deserializer, Serialize};
+use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use std::{collections::BTreeMap, fmt, marker::PhantomData};
 
-#[derive(Clone, Debug, PartialEq, Serialize)]
-#[serde(transparent)]
-pub struct RequiredNullable<T>(pub Option<T>);
-
-impl<'de, T: DeserializeOwned> Deserialize<'de> for RequiredNullable<T> {
-    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = Value::deserialize(deserializer)?;
-        if value.is_null() {
-            return Ok(Self(None));
-        }
-        serde_json::from_value::<T>(value)
-            .map(|value| Self(Some(value)))
-            .map_err(serde::de::Error::custom)
-    }
-}
+pub use openai_rust_wire::RequiredNullable;
 
 pub struct IndexedRequest<T> {
     method: Method,

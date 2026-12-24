@@ -43,5 +43,6 @@
     "openai.types.vector_stores.VectorStoreFileBatch",
     "openai.types.vector_stores.VectorStoreFileDeleted",
     "openai.types.webhooks.WebhookEndpointList"
-  ]
+  ],
+  "rustFile": "crates/PublicCommon/src/DataPublic1Types.rs"
 }

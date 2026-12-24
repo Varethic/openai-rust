@@ -103,5 +103,6 @@
     "openai.types.realtime.ResponseContentPartDoneEvent",
     "openai.types.realtime.ResponseCreateEvent",
     "openai.types.realtime.ResponseCreatedEvent"
-  ]
+  ],
+  "rustFile": "crates/PublicRealtime/src/RealtimePublic1Types.rs"
 }

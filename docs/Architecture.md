@@ -1,6 +1,6 @@
 # Architecture
 
-The library publishes one crate, `openai`, with resource accessor methods on a cloneable async Client.
+The public SDK library remains `openai` (Cargo package `openai-rust`), with resource accessor methods on a cloneable async Client. Internal generated model cohorts are compiled as separate versioned workspace dependencies and re-exported under the same module paths. A shared wire crate owns the identical Optional, Omittable and RequiredNullable types used by both resource and strict model code. See [workspace organization](Workspace.md).
 
 - Config validates credentials, HTTPS/loopback base URL, metadata, retries, deadlines and byte limits. RequestOptions restricts reserved headers and makes mutation replay opt-in. Providers add explicit origin-scoped Azure API-key/bearer, Bedrock bearer and Vertex bearer. Only the configured provider owns authentication; callback refresh occurs each attempt within remaining request deadline, with redacted failures and no redirects/ambient discovery.
 - Client owns the reqwest connection pool. It separates request construction, status classification, raw response buffering, typed Serde decoding and transfer ownership.

@@ -4,7 +4,7 @@ An independent, asynchronous OpenAI-compatible SDK written in Rust. It is not an
 
 ## Current scope
 
-Version 0.13.0 extends the foundational implementation, **not complete Python SDK parity**.
+Version 0.13.1 preserves the 0.13.0 public API and separates generated model compilation into internal workspace crates. Existing consumers continue to depend on `openai-rust` and import `openai`. **Not complete Python SDK parity.**
 
 - Models: list, retrieve, delete.
 - Responses: create, retrieve, delete, cancel, compact, list input items, count input tokens; create and retrieve SSE.

@@ -1,0 +1,16 @@
+openai-rust
+An independently developed OpenAI-compatible API client in Rust for Varethic.
+
+This SDK uses the public interface and documentation of OpenAI's official Python
+SDK (https://github.com/openai/openai-python) as a reference, pinned at commit
+3e432ed070623e8b2ea7e131d06b297ca0d36b73. OpenAI and contributors to
+openai-python are credited for their original Apache 2.0 licensed project.
+This Rust implementation is independent and is not the official OpenAI SDK.
+It is not affiliated with or endorsed by OpenAI. No copyright in OpenAI's
+original software or trademarks is claimed.
+
+The root LICENSE contains the Apache License, Version 2.0, retained from the
+referenced upstream project. The dependencies recorded in Cargo.lock are
+separate software with their own licenses. They are not relicensed by this
+project. Neither the notices nor the SDK's name imply endorsement or grant
+trademark rights.

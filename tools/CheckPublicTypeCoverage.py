@@ -17,7 +17,7 @@ def Main():
         for contract in sorted(docs.glob("*Public*TypeContracts.json")):
             data=J(contract);name=data["cohort"]
             if data["pin"]!=audit.Pin or data["archiveSha256"]!=audit.ArchiveSha:raise ValueError("Contract pin drift")
-            config=docs/(name+"Cohort.json");refs=J(config)["references"]
+            config=docs/(name+"Cohort.json");settings=J(config);refs=settings["references"];sourceFile=generate.SourceFile(settings)
             maps={row["upstream"]:row for row in data["publicTypeMappings"]}
             unresolved={row["upstream"]:row for row in data["unreconciled"]}
             if set(refs)!=set(maps)|set(unresolved) or set(maps)&set(unresolved) or len(refs)!=len(set(refs)):raise ValueError("Cohort set mismatch "+name)
@@ -25,7 +25,7 @@ def Main():
             seen|=set(refs)
             fixtures={f["upstream"]:f for f in data["fixtures"]}
             if set(fixtures)!=set(maps):raise ValueError("Fixture map mismatch")
-            source=(a.repo/"src"/(name+"Types.rs")).read_text(encoding="utf8")
+            source=audit.ReadRepoSource(a.repo,sourceFile,"src",allowModelCrates=True)
             tests=(a.repo/"tests"/(name+"TypeTests.rs")).read_text(encoding="utf8")
             for ref,row in maps.items():
                 canonical,symbol=row["canonical"].rsplit(":",1)
@@ -43,7 +43,7 @@ def Main():
                 if not re.search(r"\bpub\s+(?:struct|enum|type)\s+"+re.escape(native)+r"\b",source):raise ValueError("Rust binding missing "+ref)
                 if not re.search(r"\bfn\s+"+re.escape(fixture)+r"\s*\(",tests):raise ValueError("Native fixture missing "+ref)
                 published=ledger.get(ref)
-                if not published or any(published.get(k)!=row[k] for k in ("upstream","canonical","rustType","status")) or published["rustFile"]!="src/"+name+"Types.rs":
+                if not published or any(published.get(k)!=row[k] for k in ("upstream","canonical","rustType","status")) or published["rustFile"]!=sourceFile:
                     raise ValueError("Published mapping drift "+ref)
                 states[row["status"]]+=1
             for ref in unresolved:

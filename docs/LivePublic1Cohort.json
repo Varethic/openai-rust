@@ -79,5 +79,6 @@
     "openai.types.live.SpeechEagerness",
     "openai.types.live.ThinkingAppendEvent",
     "openai.types.live.ThinkingAppendedEvent"
-  ]
+  ],
+  "rustFile": "crates/PublicRealtime/src/LivePublic1Types.rs"
 }

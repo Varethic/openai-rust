@@ -1,49 +1,12 @@
 use crate::{Client, EncodeSegment, Error};
 use reqwest::Method;
-use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::BTreeMap;
 
 pub type Metadata = BTreeMap<String, String>;
 
-#[derive(Clone, Debug, PartialEq, Eq, Default)]
-pub enum Optional<T> {
-    #[default]
-    Missing,
-    Null,
-    Value(T),
-}
-
-impl<T> Optional<T> {
-    pub fn IsMissing(&self) -> bool {
-        matches!(self, Self::Missing)
-    }
-
-    pub fn AsValue(&self) -> Option<&T> {
-        match self {
-            Self::Value(value) => Some(value),
-            _ => None,
-        }
-    }
-}
-
-impl<T: Serialize> Serialize for Optional<T> {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        match self {
-            Self::Missing | Self::Null => serializer.serialize_none(),
-            Self::Value(value) => value.serialize(serializer),
-        }
-    }
-}
-
-impl<'de, T: Deserialize<'de>> Deserialize<'de> for Optional<T> {
-    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        Ok(match Option::<T>::deserialize(deserializer)? {
-            Some(value) => Self::Value(value),
-            None => Self::Null,
-        })
-    }
-}
+pub use openai_rust_wire::Optional;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]

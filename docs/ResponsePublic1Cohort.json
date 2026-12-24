@@ -103,5 +103,6 @@
     "openai.types.responses.ResponseFunctionShellToolCall",
     "openai.types.responses.ResponseFunctionShellToolCallOutput",
     "openai.types.responses.ResponseFunctionToolCall"
-  ]
+  ],
+  "rustFile": "crates/PublicResponseOne/src/ResponsePublic1Types.rs"
 }

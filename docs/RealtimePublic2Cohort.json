@@ -19,5 +19,6 @@
     "openai.types.realtime.SessionCreatedEvent",
     "openai.types.realtime.SessionUpdateEvent",
     "openai.types.realtime.SessionUpdatedEvent"
-  ]
+  ],
+  "rustFile": "crates/PublicRealtime/src/RealtimePublic2Types.rs"
 }

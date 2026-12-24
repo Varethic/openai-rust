@@ -120,6 +120,15 @@ class StrictGraph(g.Graph):
             value["attrs"].insert(1,'skip_serializing_if = "Omittable::IsMissing"')
         return value
 
+def SourceFile(config):
+    name=config["name"]
+    if not re.fullmatch("[A-Za-z][A-Za-z0-9]*",name):raise ValueError("Invalid cohort module name")
+    default=f"src/{name}Types.rs"
+    path=config.get("rustFile",default)
+    if path!=default and not re.fullmatch(r"crates/[A-Za-z][A-Za-z0-9]*/src/"+re.escape(name)+r"Types\.rs",path):
+        raise ValueError("Invalid cohort model source path")
+    return path
+
 def Generate(repo,archive,cohort):
     if audit.Sha(archive.read_bytes())!=audit.ArchiveSha:raise ValueError("Pin mismatch")
     config=json.loads(cohort.read_text(encoding="utf8"))
@@ -230,7 +239,7 @@ def Generate(repo,archive,cohort):
         manifest=dict(pin=audit.Pin,archiveSha256=audit.ArchiveSha,cohort=name,depth=graph.depth,publicTypeMappings=public,unreconciled=unresolved,fixtures=checks,recordCount=len(graph.records),enumCount=len(graph.enums),unionCount=len(graph.unions),aliasCount=len(aliases),dynamicFallbacks=graph.fallback,records=[dict(canonical=r["file"]+":"+r["canonical"],rustType=r["name"],fields=[g.CleanField(f) for f in r["fields"]]) for r in sorted(graph.records.values(),key=lambda r:r["name"])])
     def fmt(text):
         return subprocess.run(["rustfmt","--edition","2024","--emit","stdout","--config","skip_children=true"],cwd=repo,input=text.encode(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True).stdout.decode().replace("\r\n","\n")
-    return {f"src/{name}Types.rs":fmt(source),f"tests/{name}TypeTests.rs":fmt("\n".join(tests)),f"docs/{name}TypeContracts.json":audit.Json(manifest)},manifest
+    return {SourceFile(config):fmt(source),f"tests/{name}TypeTests.rs":fmt("\n".join(tests)),f"docs/{name}TypeContracts.json":audit.Json(manifest)},manifest
 
 def Main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--cohort",type=Path,required=True);p.add_argument("--check",action="store_true");a=p.parse_args()

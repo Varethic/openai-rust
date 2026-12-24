@@ -103,5 +103,6 @@
     "openai.types.responses.ResponseVideoReadCallInput",
     "openai.types.responses.ResponseVideoReadCallOutput",
     "openai.types.responses.ResponseVideoReadCallOutputInput"
-  ]
+  ],
+  "rustFile": "crates/PublicResponseTwo/src/ResponsePublic2Types.rs"
 }

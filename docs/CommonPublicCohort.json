@@ -1,7 +1,7 @@
 {
-  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
-  "name": "CommonPublic",
   "depth": 2,
+  "name": "CommonPublic",
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
   "references": [
     "openai.types.AllModels",
     "openai.types.AudioModel",
@@ -145,5 +145,6 @@
     "openai.types.conversations.TextContent",
     "openai.types.skills.SkillVersionList",
     "openai.types.uploads.UploadPart"
-  ]
+  ],
+  "rustFile": "crates/PublicCommon/src/CommonPublicTypes.rs"
 }

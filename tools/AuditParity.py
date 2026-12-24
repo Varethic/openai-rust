@@ -170,13 +170,22 @@ def Bootstrap(api):
         dict(upstream="client.responses.stream",rustFile="src/Responses.rs",resource="ResponsesResource",method="CreateStream",testFile="tests/ResourceTests.rs",tests=["ResponsesCreateAndResumeStream"],status="partial",limitations="Raw native SSE, no managed parsed response stream lifecycle."),
     ])
 
-def ReadRepoSource(repo, name, directory):
+def ReadRepoSource(repo, name, directory, allowModelCrates=False):
     rel=Path(name)
-    if rel.is_absolute() or ".." in rel.parts or not rel.parts or rel.parts[0]!=directory:
+    if rel.is_absolute() or ".." in rel.parts or not rel.parts:
+        raise ValueError("Outside permitted source directory")
+    if rel.parts[0]==directory:
+        sourceRoot=repo/directory
+    elif (allowModelCrates and directory=="src" and len(rel.parts)==4
+          and rel.parts[0]=="crates" and rel.parts[2]=="src"
+          and re.fullmatch("[A-Za-z][A-Za-z0-9]*",rel.parts[1])
+          and re.fullmatch(r"[A-Za-z][A-Za-z0-9]*Types\.rs",rel.name)):
+        sourceRoot=repo/"crates"/rel.parts[1]/"src"
+    else:
         raise ValueError("Outside permitted source directory")
     path=(repo/rel).resolve()
-    root=(repo/directory).resolve()
-    if not path.is_relative_to(root) or path.suffix!=".rs":
+    root=sourceRoot.resolve()
+    if not root.is_relative_to(repo.resolve()) or not path.is_relative_to(root) or path.suffix!=".rs":
         raise ValueError("Outside permitted Rust source directory")
     return path.read_text(encoding="utf-8")
 
@@ -215,7 +224,7 @@ def Audit(repo, api, types, behavior):
     for row in typeLedger["rows"]:
         if row["upstream"] not in typeRefs or row["upstream"] in typeBound:
             raise ValueError("Invalid or duplicate type binding: "+row["upstream"])
-        source=ReadRepoSource(repo,row["rustFile"],"src")
+        source=ReadRepoSource(repo,row["rustFile"],"src",allowModelCrates=True)
         if not re.search(r"\bpub\s+(?:struct|enum|type)\s+"+re.escape(row["rustType"])+r"\b",source):
             raise ValueError("Missing Rust type: "+row["rustType"])
         if row["status"] not in ("declared-structure","partial-structure","alternate-structure"):

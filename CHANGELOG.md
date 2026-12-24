@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.1
+
+- Separate eight strict public model modules into five internal model crates and one shared Serde field-presence crate. Preserve exact generated source bytes, all `openai::<Cohort>Types` imports, `Optional`/`Omittable`/`RequiredNullable` type identity, license and versioned package metadata. No new external dependency, operation, helper, type mapping or behavior coverage credit.
+- Update deterministic type audit paths and document offline workspace packaging. Exact source audit and all eight cohort regeneration checks pass; all 170 locked external dependency identities unchanged. Windows full workspace check, fmt, strict Clippy, 2,174/2,174 native tests and 3/3 compile-only documentation tests; independent root-package consumer 12/12 native, including identical shared field types and a real loopback strict-model request. All seven local Cargo package archives compile under offline locked workspace package verification, root resolving the six internal dependencies from the staged local registry; exact license and normalized versioned dependencies. No registry publication or remote registry readiness claim.
+
 ## 0.13.0
 
 - Add 63 explicit, source-qualified `Client::StrictStable()` ordinary plan alternates for existing manual HTTP routes. Native typed/raw/open ownership through actual endpoint calls and 94 source-literal +41 pure-path fixtures audit 442 positive and 68 negative pinned definitions previously unrendered by original generator; 208 positive whole,234 partial (four prior partial rows merged),68 negative whole. Preserve all 429 named/427 verb-path bindings and 30 partial helper names; no double-counted aliases or extra indexed routes. Twelve special transports/normalizers remain on existing resource adapters.

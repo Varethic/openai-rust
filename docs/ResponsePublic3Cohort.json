@@ -32,5 +32,6 @@
     "openai.types.responses.ToolUpdateEntry",
     "openai.types.responses.WebSearchPreviewTool",
     "openai.types.responses.WebSearchTool"
-  ]
+  ],
+  "rustFile": "crates/PublicResponseThree/src/ResponsePublic3Types.rs"
 }
