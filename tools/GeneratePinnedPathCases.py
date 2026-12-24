@@ -52,10 +52,11 @@ def CallsFor(node):
         rows.append((pattern.group(1),match.value,name,call))
     return rows or None
 
-def Generate(repo,archive,*,strictStable=False,strictContracts=None):
+def Generate(repo,archive,*,strictStable=False,strictContracts=None,warningPaths=False):
     if audit.Sha(archive.read_bytes())!=audit.ArchiveSha:raise ValueError("Pin mismatch")
     routes={}
-    prefixes=("StrictStable",) if strictStable else ("Indexed","Admin","Extra")
+    if warningPaths and strictStable:raise ValueError("Choose one path matrix")
+    prefixes=("Indexed","Admin","Extra","StrictStable") if warningPaths else ("StrictStable",) if strictStable else ("Indexed","Admin","Extra")
     for prefix in prefixes:
         contract=strictContracts if strictStable and strictContracts else repo/f"docs/{prefix}RouteContracts.json"
         for op in json.loads(contract.read_text(encoding="utf8"))["operations"]:
@@ -64,6 +65,9 @@ def Generate(repo,archive,*,strictStable=False,strictContracts=None):
     candidates={r["upstream"]:r for r in behavior if r["scope"]=="generated-resource" and "::test_path_params_" in r["upstream"]}
     if strictStable:
         prior={row["upstream"] for row in json.loads((repo/"docs/PinnedEmptyPathCases.json").read_text(encoding="utf8"))["unrendered"]}
+        candidates={key:row for key,row in candidates.items() if key in prior}
+    if warningPaths:
+        prior={row["upstream"] for row in json.loads((repo/"docs/PinnedStrictStablePathCases.json").read_text(encoding="utf8"))["unrendered"] if row["reason"]=="Not purely literal empty-ID diagnostic"}
         candidates={key:row for key,row in candidates.items() if key in prior}
     eligible={};unrendered={};groups={}
     with tarfile.open(archive) as tar:
@@ -74,6 +78,9 @@ def Generate(repo,archive,*,strictStable=False,strictContracts=None):
                 if f not in trees:trees[f]=ast.parse(tar.extractfile(audit.Prefix+f).read().decode())
                 _,className,test=key.split("::")
                 n=next(n for cls in trees[f].body if isinstance(cls,ast.ClassDef) and cls.name==className for n in cls.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) and n.name==test)
+                if warningPaths:
+                    if len(n.body)!=1 or not isinstance(n.body[0],(ast.With,ast.AsyncWith)) or len(n.body[0].items)!=1 or ast.unparse(n.body[0].items[0].context_expr)!="pytest.warns(DeprecationWarning)":raise ValueError("Not exact deprecation-wrapper and path assertions")
+                    n.body=n.body[0].body
                 calls=CallsFor(n)
                 if not calls:raise ValueError("Not purely literal empty-ID diagnostic")
                 rendered=[]
@@ -106,10 +113,10 @@ def Generate(repo,archive,*,strictStable=False,strictContracts=None):
         lines.append("use openai::StrictStableResources as StrictStable;")
     names={}
     for identifier,r in sorted(groups.items()):
-        op=routes[r["route"]];test=("PinnedStrictStablePath" if strictStable else "PinnedEmptyPath")+identifier.upper();names[identifier]=test
+        op=routes[r["route"]];test=("PinnedWarningPath" if warningPaths else "PinnedStrictStablePath" if strictStable else "PinnedEmptyPath")+identifier.upper();names[identifier]=test
         module=op["module"].removesuffix("Resources")
         name=g.Pascal(op["operation"])
-        resource=("client.StrictStable()." if strictStable else "client.")+".".join(g.Pascal(x)+"()" for x in op["group"].split("."))
+        resource=("client.StrictStable()." if module=="StrictStable" else "client.")+".".join(g.Pascal(x)+"()" for x in op["group"].split("."))
         arg=", ".join(g.RustString(r["pathValues"][k]) for k in op["pathArgs"])
         lines+=[f"#[tokio::test] async fn {test}()->TestResult {{"]
         constructor='Config::AdminOnly("fixture")?' if module=="Admin" else 'Config::New("fixture")?'
@@ -120,6 +127,9 @@ def Generate(repo,archive,*,strictStable=False,strictContracts=None):
         diagnostic=g.RustString(r["diagnostic"])
         lines+=[f"assert!(matches!({resource}.Prepare{name}({arg}),Err(Error::InvalidRequest(message)) if message=={diagnostic}));",
                 f"assert!(matches!({resource}.{name}({arg}).await,Err(Error::InvalidRequest(message)) if message=={diagnostic}));","Ok(())","}"]
+    if warningPaths:
+        body="\n".join(lines);lines=[line for line in lines if not any(line.startswith("use openai::"+p+"Resources as ") and not re.search(r"\b"+p+r"::Gen",body) for p in ("Indexed","Admin","Extra"))]
+        if "StrictStable::Gen" in body:lines.append("use openai::StrictStableResources as StrictStable;")
     result=subprocess.run(["rustfmt","--edition","2024","--emit","stdout","--config","skip_children=true"],cwd=repo,input="\n".join(lines).encode(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True)
     source=result.stdout.decode().replace("\r\n","\n")
     manifest=dict(pin=audit.Pin,archiveSha256=audit.ArchiveSha,eligible=[dict(upstream=key,tests=[names[i] for i in identifiers]) for key,identifiers in sorted(eligible.items())],
@@ -127,9 +137,9 @@ def Generate(repo,archive,*,strictStable=False,strictContracts=None):
         caveat="Candidates only until exact native gate passes; no credit for omitted or non-pure source assertions.")
     return source,manifest
 def Main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--check",action="store_true");p.add_argument("--strict-stable",action="store_true");p.add_argument("--strict-contracts",type=Path);p.add_argument("--output",type=Path);a=p.parse_args()
-    source,manifest=Generate(a.repo,a.upstream_archive,strictStable=a.strict_stable,strictContracts=a.strict_contracts)
-    stem="PinnedStrictStablePath" if a.strict_stable else "PinnedEmptyPath"
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--check",action="store_true");p.add_argument("--strict-stable",action="store_true");p.add_argument("--warning-paths",action="store_true");p.add_argument("--strict-contracts",type=Path);p.add_argument("--output",type=Path);a=p.parse_args()
+    source,manifest=Generate(a.repo,a.upstream_archive,strictStable=a.strict_stable,strictContracts=a.strict_contracts,warningPaths=a.warning_paths)
+    stem="PinnedWarningPath" if a.warning_paths else "PinnedStrictStablePath" if a.strict_stable else "PinnedEmptyPath"
     files={f"tests/{stem}Tests.rs":source,f"docs/{stem}Cases.json":audit.Json(manifest)};out=a.output or a.repo
     for p,value in files.items():
         path=out/p

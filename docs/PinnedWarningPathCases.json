@@ -1,0 +1,1264 @@
+{
+  "archiveSha256": "8835c08e1bc2499fbe74a81007f5397e16e669eecaf14c44a65d225e0cea8949",
+  "cases": [
+    {
+      "diagnostic": "Expected a non-empty value for `eval_id` but received ''",
+      "field": "eval_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": "",
+        "run_id": "run_id"
+      },
+      "route": "client.evals.runs.retrieve",
+      "test": "PinnedWarningPath0345185FA680C1AE"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `run_id` but received ''",
+      "field": "run_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": "eval_id",
+        "output_item_id": "output_item_id",
+        "run_id": ""
+      },
+      "route": "client.evals.runs.output_items.retrieve",
+      "test": "PinnedWarningPath1264E17117FEE813"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `message_id` but received ''",
+      "field": "message_id",
+      "params": {},
+      "pathValues": {
+        "message_id": "",
+        "thread_id": "thread_id"
+      },
+      "route": "client.beta.threads.messages.retrieve",
+      "test": "PinnedWarningPath127B5E4CCE07EE9E"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `eval_id` but received ''",
+      "field": "eval_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": ""
+      },
+      "route": "client.evals.delete",
+      "test": "PinnedWarningPath179F2CCC52D5C214"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `fine_tuning_job_id` but received ''",
+      "field": "fine_tuning_job_id",
+      "params": {},
+      "pathValues": {
+        "fine_tuning_job_id": ""
+      },
+      "route": "client.fine_tuning.jobs.checkpoints.list",
+      "test": "PinnedWarningPath18D1B3FE179B3381"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `video_id` but received ''",
+      "field": "video_id",
+      "params": {},
+      "pathValues": {
+        "video_id": ""
+      },
+      "route": "client.videos.retrieve",
+      "test": "PinnedWarningPath192CE9DCF219F64D"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `run_id` but received ''",
+      "field": "run_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": "eval_id",
+        "run_id": ""
+      },
+      "route": "client.evals.runs.cancel",
+      "test": "PinnedWarningPath1E53BB427359C9B9"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `eval_id` but received ''",
+      "field": "eval_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": "",
+        "run_id": "run_id"
+      },
+      "route": "client.evals.runs.output_items.list",
+      "test": "PinnedWarningPath2656A7BCCF490B82"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `permission_id` but received ''",
+      "field": "permission_id",
+      "params": {},
+      "pathValues": {
+        "fine_tuned_model_checkpoint": "ft:gpt-4.1-mini-2025-04-14:org:weather:B7R9VjQd",
+        "permission_id": ""
+      },
+      "route": "client.fine_tuning.checkpoints.permissions.delete",
+      "test": "PinnedWarningPath2D934F254CF8415E"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {},
+      "pathValues": {
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.messages.list",
+      "test": "PinnedWarningPath2EF03F5BDAF998AD"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `eval_id` but received ''",
+      "field": "eval_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": ""
+      },
+      "route": "client.evals.runs.list",
+      "test": "PinnedWarningPath3472107C298C2B44"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `eval_id` but received ''",
+      "field": "eval_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": "",
+        "run_id": "run_id"
+      },
+      "route": "client.evals.runs.delete",
+      "test": "PinnedWarningPath371267685AB7FA4D"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {
+        "tool_outputs": [
+          {}
+        ]
+      },
+      "pathValues": {
+        "run_id": "run_id",
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.runs.submit_tool_outputs",
+      "test": "PinnedWarningPath40D08136B726BED6"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `run_id` but received ''",
+      "field": "run_id",
+      "params": {},
+      "pathValues": {
+        "run_id": "",
+        "thread_id": "thread_id"
+      },
+      "route": "client.beta.threads.runs.cancel",
+      "test": "PinnedWarningPath41E993E048766123"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `fine_tuned_model_checkpoint` but received ''",
+      "field": "fine_tuned_model_checkpoint",
+      "params": {},
+      "pathValues": {
+        "fine_tuned_model_checkpoint": "",
+        "permission_id": "cp_zc4Q7MP6XxulcVzj4MZdwsAB"
+      },
+      "route": "client.fine_tuning.checkpoints.permissions.delete",
+      "test": "PinnedWarningPath44B6FF1686E32237"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `assistant_id` but received ''",
+      "field": "assistant_id",
+      "params": {},
+      "pathValues": {
+        "assistant_id": ""
+      },
+      "route": "client.beta.assistants.update",
+      "test": "PinnedWarningPath49131A7E900FDEBA"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `eval_id` but received ''",
+      "field": "eval_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": ""
+      },
+      "route": "client.evals.retrieve",
+      "test": "PinnedWarningPath50B582C892C435C0"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `video_id` but received ''",
+      "field": "video_id",
+      "params": {},
+      "pathValues": {
+        "video_id": ""
+      },
+      "route": "client.videos.delete",
+      "test": "PinnedWarningPath56F3153ADD35F836"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {},
+      "pathValues": {
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.delete",
+      "test": "PinnedWarningPath57CDBA58CFD4FC5D"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `fine_tuning_job_id` but received ''",
+      "field": "fine_tuning_job_id",
+      "params": {},
+      "pathValues": {
+        "fine_tuning_job_id": ""
+      },
+      "route": "client.fine_tuning.jobs.retrieve",
+      "test": "PinnedWarningPath73C6E86CA414CB1F"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `run_id` but received ''",
+      "field": "run_id",
+      "params": {},
+      "pathValues": {
+        "run_id": "",
+        "step_id": "step_id",
+        "thread_id": "thread_id"
+      },
+      "route": "client.beta.threads.runs.steps.retrieve",
+      "test": "PinnedWarningPath78EDFCD85B8E48EB"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {
+        "assistant_id": "assistant_id"
+      },
+      "pathValues": {
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.runs.create",
+      "test": "PinnedWarningPath79A009B6B8BD5B34"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {},
+      "pathValues": {
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.update",
+      "test": "PinnedWarningPath7F3D66F571973F15"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `eval_id` but received ''",
+      "field": "eval_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": "",
+        "output_item_id": "output_item_id",
+        "run_id": "run_id"
+      },
+      "route": "client.evals.runs.output_items.retrieve",
+      "test": "PinnedWarningPath831D2EA190AF66A2"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `run_id` but received ''",
+      "field": "run_id",
+      "params": {
+        "tool_outputs": [
+          {}
+        ]
+      },
+      "pathValues": {
+        "run_id": "",
+        "thread_id": "thread_id"
+      },
+      "route": "client.beta.threads.runs.submit_tool_outputs",
+      "test": "PinnedWarningPath86A4C863DACEBFD7"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {},
+      "pathValues": {
+        "run_id": "run_id",
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.runs.update",
+      "test": "PinnedWarningPath9172239129594AD6"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `fine_tuning_job_id` but received ''",
+      "field": "fine_tuning_job_id",
+      "params": {},
+      "pathValues": {
+        "fine_tuning_job_id": ""
+      },
+      "route": "client.fine_tuning.jobs.cancel",
+      "test": "PinnedWarningPath9294C384081F7633"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `video_id` but received ''",
+      "field": "video_id",
+      "params": {
+        "prompt": "x"
+      },
+      "pathValues": {
+        "video_id": ""
+      },
+      "route": "client.videos.remix",
+      "test": "PinnedWarningPathA2333B0A47FB02C9"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {},
+      "pathValues": {
+        "run_id": "run_id",
+        "step_id": "step_id",
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.runs.steps.retrieve",
+      "test": "PinnedWarningPathA2FA64C899532C1B"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `run_id` but received ''",
+      "field": "run_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": "eval_id",
+        "run_id": ""
+      },
+      "route": "client.evals.runs.delete",
+      "test": "PinnedWarningPathA364611011B9278B"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `run_id` but received ''",
+      "field": "run_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": "eval_id",
+        "run_id": ""
+      },
+      "route": "client.evals.runs.retrieve",
+      "test": "PinnedWarningPathA3C8D30315E9A475"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `output_item_id` but received ''",
+      "field": "output_item_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": "eval_id",
+        "output_item_id": "",
+        "run_id": "run_id"
+      },
+      "route": "client.evals.runs.output_items.retrieve",
+      "test": "PinnedWarningPathAE63E874A91B4083"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {},
+      "pathValues": {
+        "run_id": "run_id",
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.runs.retrieve",
+      "test": "PinnedWarningPathB2111B48C894864B"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `run_id` but received ''",
+      "field": "run_id",
+      "params": {},
+      "pathValues": {
+        "run_id": "",
+        "thread_id": "thread_id"
+      },
+      "route": "client.beta.threads.runs.steps.list",
+      "test": "PinnedWarningPathB57321CE4E7A20D1"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `assistant_id` but received ''",
+      "field": "assistant_id",
+      "params": {},
+      "pathValues": {
+        "assistant_id": ""
+      },
+      "route": "client.beta.assistants.delete",
+      "test": "PinnedWarningPathC97B4D04FDC3112F"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {},
+      "pathValues": {
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.retrieve",
+      "test": "PinnedWarningPathCC8C52762EB00AEF"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `fine_tuned_model_checkpoint` but received ''",
+      "field": "fine_tuned_model_checkpoint",
+      "params": {},
+      "pathValues": {
+        "fine_tuned_model_checkpoint": ""
+      },
+      "route": "client.fine_tuning.checkpoints.permissions.retrieve",
+      "test": "PinnedWarningPathCD22D91317B55D39"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `fine_tuning_job_id` but received ''",
+      "field": "fine_tuning_job_id",
+      "params": {},
+      "pathValues": {
+        "fine_tuning_job_id": ""
+      },
+      "route": "client.fine_tuning.jobs.resume",
+      "test": "PinnedWarningPathCF326D6F5063F66B"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {},
+      "pathValues": {
+        "run_id": "run_id",
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.runs.steps.list",
+      "test": "PinnedWarningPathCFA1C9060D8BC0DF"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `step_id` but received ''",
+      "field": "step_id",
+      "params": {},
+      "pathValues": {
+        "run_id": "run_id",
+        "step_id": "",
+        "thread_id": "thread_id"
+      },
+      "route": "client.beta.threads.runs.steps.retrieve",
+      "test": "PinnedWarningPathCFAD5D3496CB50AD"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {},
+      "pathValues": {
+        "message_id": "message_id",
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.messages.update",
+      "test": "PinnedWarningPathD10CD694B79FC334"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `fine_tuning_job_id` but received ''",
+      "field": "fine_tuning_job_id",
+      "params": {},
+      "pathValues": {
+        "fine_tuning_job_id": ""
+      },
+      "route": "client.fine_tuning.jobs.pause",
+      "test": "PinnedWarningPathD7FFF96FD1F44BD0"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {
+        "content": "string",
+        "role": "user"
+      },
+      "pathValues": {
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.messages.create",
+      "test": "PinnedWarningPathD907EFB19882900C"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `character_id` but received ''",
+      "field": "character_id",
+      "params": {},
+      "pathValues": {
+        "character_id": ""
+      },
+      "route": "client.videos.get_character",
+      "test": "PinnedWarningPathD91E3A8F2A294085"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {},
+      "pathValues": {
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.runs.list",
+      "test": "PinnedWarningPathDB106FF48D1AD0BB"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `fine_tuned_model_checkpoint` but received ''",
+      "field": "fine_tuned_model_checkpoint",
+      "params": {
+        "project_ids": [
+          "string"
+        ]
+      },
+      "pathValues": {
+        "fine_tuned_model_checkpoint": ""
+      },
+      "route": "client.fine_tuning.checkpoints.permissions.create",
+      "test": "PinnedWarningPathDB1720BA218474BA"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `run_id` but received ''",
+      "field": "run_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": "eval_id",
+        "run_id": ""
+      },
+      "route": "client.evals.runs.output_items.list",
+      "test": "PinnedWarningPathDEB23305FC6C6382"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `assistant_id` but received ''",
+      "field": "assistant_id",
+      "params": {},
+      "pathValues": {
+        "assistant_id": ""
+      },
+      "route": "client.beta.assistants.retrieve",
+      "test": "PinnedWarningPathE5E1D8D8F011FAB7"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `run_id` but received ''",
+      "field": "run_id",
+      "params": {},
+      "pathValues": {
+        "run_id": "",
+        "thread_id": "thread_id"
+      },
+      "route": "client.beta.threads.runs.retrieve",
+      "test": "PinnedWarningPathE91793DB3215C046"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `fine_tuned_model_checkpoint` but received ''",
+      "field": "fine_tuned_model_checkpoint",
+      "params": {},
+      "pathValues": {
+        "fine_tuned_model_checkpoint": ""
+      },
+      "route": "client.fine_tuning.checkpoints.permissions.list",
+      "test": "PinnedWarningPathE955A8DEAE1094FD"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `run_id` but received ''",
+      "field": "run_id",
+      "params": {},
+      "pathValues": {
+        "run_id": "",
+        "thread_id": "thread_id"
+      },
+      "route": "client.beta.threads.runs.update",
+      "test": "PinnedWarningPathF23610C895496DFF"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {},
+      "pathValues": {
+        "message_id": "message_id",
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.messages.delete",
+      "test": "PinnedWarningPathF25B2D86746DEE7F"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `message_id` but received ''",
+      "field": "message_id",
+      "params": {},
+      "pathValues": {
+        "message_id": "",
+        "thread_id": "thread_id"
+      },
+      "route": "client.beta.threads.messages.delete",
+      "test": "PinnedWarningPathF36B0E0098B88C8C"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `message_id` but received ''",
+      "field": "message_id",
+      "params": {},
+      "pathValues": {
+        "message_id": "",
+        "thread_id": "thread_id"
+      },
+      "route": "client.beta.threads.messages.update",
+      "test": "PinnedWarningPathF668FB454A5FFECA"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {},
+      "pathValues": {
+        "run_id": "run_id",
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.runs.cancel",
+      "test": "PinnedWarningPathF88C046D003DADD2"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `fine_tuning_job_id` but received ''",
+      "field": "fine_tuning_job_id",
+      "params": {},
+      "pathValues": {
+        "fine_tuning_job_id": ""
+      },
+      "route": "client.fine_tuning.jobs.list_events",
+      "test": "PinnedWarningPathF9C90CA4C8815B03"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `eval_id` but received ''",
+      "field": "eval_id",
+      "params": {
+        "data_source": {
+          "source": {
+            "content": [
+              {
+                "item": {
+                  "foo": "bar"
+                }
+              }
+            ],
+            "type": "file_content"
+          },
+          "type": "jsonl"
+        }
+      },
+      "pathValues": {
+        "eval_id": ""
+      },
+      "route": "client.evals.runs.create",
+      "test": "PinnedWarningPathFC12FB2454CFFB0D"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `eval_id` but received ''",
+      "field": "eval_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": "",
+        "run_id": "run_id"
+      },
+      "route": "client.evals.runs.cancel",
+      "test": "PinnedWarningPathFCA925B10B855490"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `eval_id` but received ''",
+      "field": "eval_id",
+      "params": {},
+      "pathValues": {
+        "eval_id": ""
+      },
+      "route": "client.evals.update",
+      "test": "PinnedWarningPathFDEDD31CE84870CD"
+    },
+    {
+      "diagnostic": "Expected a non-empty value for `thread_id` but received ''",
+      "field": "thread_id",
+      "params": {},
+      "pathValues": {
+        "message_id": "message_id",
+        "thread_id": ""
+      },
+      "route": "client.beta.threads.messages.retrieve",
+      "test": "PinnedWarningPathFE93F742114E7EF7"
+    }
+  ],
+  "caveat": "Candidates only until exact native gate passes; no credit for omitted or non-pure source assertions.",
+  "eligible": [
+    {
+      "tests": [
+        "PinnedWarningPathC97B4D04FDC3112F"
+      ],
+      "upstream": "tests/api_resources/beta/test_assistants.py::TestAssistants::test_path_params_delete"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathE5E1D8D8F011FAB7"
+      ],
+      "upstream": "tests/api_resources/beta/test_assistants.py::TestAssistants::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath49131A7E900FDEBA"
+      ],
+      "upstream": "tests/api_resources/beta/test_assistants.py::TestAssistants::test_path_params_update"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathC97B4D04FDC3112F"
+      ],
+      "upstream": "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_path_params_delete"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathE5E1D8D8F011FAB7"
+      ],
+      "upstream": "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath49131A7E900FDEBA"
+      ],
+      "upstream": "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_path_params_update"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath57CDBA58CFD4FC5D"
+      ],
+      "upstream": "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_path_params_delete"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathCC8C52762EB00AEF"
+      ],
+      "upstream": "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath7F3D66F571973F15"
+      ],
+      "upstream": "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_path_params_update"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath57CDBA58CFD4FC5D"
+      ],
+      "upstream": "tests/api_resources/beta/test_threads.py::TestThreads::test_path_params_delete"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathCC8C52762EB00AEF"
+      ],
+      "upstream": "tests/api_resources/beta/test_threads.py::TestThreads::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath7F3D66F571973F15"
+      ],
+      "upstream": "tests/api_resources/beta/test_threads.py::TestThreads::test_path_params_update"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathCFA1C9060D8BC0DF",
+        "PinnedWarningPathB57321CE4E7A20D1"
+      ],
+      "upstream": "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_path_params_list"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathA2FA64C899532C1B",
+        "PinnedWarningPath78EDFCD85B8E48EB",
+        "PinnedWarningPathCFAD5D3496CB50AD"
+      ],
+      "upstream": "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathCFA1C9060D8BC0DF",
+        "PinnedWarningPathB57321CE4E7A20D1"
+      ],
+      "upstream": "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_path_params_list"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathA2FA64C899532C1B",
+        "PinnedWarningPath78EDFCD85B8E48EB",
+        "PinnedWarningPathCFAD5D3496CB50AD"
+      ],
+      "upstream": "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathD907EFB19882900C"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_path_params_create"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathF25B2D86746DEE7F",
+        "PinnedWarningPathF36B0E0098B88C8C"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_path_params_delete"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath2EF03F5BDAF998AD"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_path_params_list"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathFE93F742114E7EF7",
+        "PinnedWarningPath127B5E4CCE07EE9E"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathD10CD694B79FC334",
+        "PinnedWarningPathF668FB454A5FFECA"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_path_params_update"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathD907EFB19882900C"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_path_params_create"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathF25B2D86746DEE7F",
+        "PinnedWarningPathF36B0E0098B88C8C"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_path_params_delete"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath2EF03F5BDAF998AD"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_path_params_list"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathFE93F742114E7EF7",
+        "PinnedWarningPath127B5E4CCE07EE9E"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathD10CD694B79FC334",
+        "PinnedWarningPathF668FB454A5FFECA"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_path_params_update"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathF88C046D003DADD2",
+        "PinnedWarningPath41E993E048766123"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_cancel"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath79A009B6B8BD5B34"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_create_overload_1"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathDB106FF48D1AD0BB"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_list"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathB2111B48C894864B",
+        "PinnedWarningPathE91793DB3215C046"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath40D08136B726BED6",
+        "PinnedWarningPath86A4C863DACEBFD7"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_submit_tool_outputs_overload_1"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath9172239129594AD6",
+        "PinnedWarningPathF23610C895496DFF"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_update"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathF88C046D003DADD2",
+        "PinnedWarningPath41E993E048766123"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_cancel"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath79A009B6B8BD5B34"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_create_overload_1"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathDB106FF48D1AD0BB"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_list"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathB2111B48C894864B",
+        "PinnedWarningPathE91793DB3215C046"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath40D08136B726BED6",
+        "PinnedWarningPath86A4C863DACEBFD7"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_submit_tool_outputs_overload_1"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath9172239129594AD6",
+        "PinnedWarningPathF23610C895496DFF"
+      ],
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_update"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath2656A7BCCF490B82",
+        "PinnedWarningPathDEB23305FC6C6382"
+      ],
+      "upstream": "tests/api_resources/evals/runs/test_output_items.py::TestAsyncOutputItems::test_path_params_list"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath831D2EA190AF66A2",
+        "PinnedWarningPath1264E17117FEE813",
+        "PinnedWarningPathAE63E874A91B4083"
+      ],
+      "upstream": "tests/api_resources/evals/runs/test_output_items.py::TestAsyncOutputItems::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath2656A7BCCF490B82",
+        "PinnedWarningPathDEB23305FC6C6382"
+      ],
+      "upstream": "tests/api_resources/evals/runs/test_output_items.py::TestOutputItems::test_path_params_list"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath831D2EA190AF66A2",
+        "PinnedWarningPath1264E17117FEE813",
+        "PinnedWarningPathAE63E874A91B4083"
+      ],
+      "upstream": "tests/api_resources/evals/runs/test_output_items.py::TestOutputItems::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathFCA925B10B855490",
+        "PinnedWarningPath1E53BB427359C9B9"
+      ],
+      "upstream": "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_path_params_cancel"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathFC12FB2454CFFB0D"
+      ],
+      "upstream": "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_path_params_create"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath371267685AB7FA4D",
+        "PinnedWarningPathA364611011B9278B"
+      ],
+      "upstream": "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_path_params_delete"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath3472107C298C2B44"
+      ],
+      "upstream": "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_path_params_list"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath0345185FA680C1AE",
+        "PinnedWarningPathA3C8D30315E9A475"
+      ],
+      "upstream": "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathFCA925B10B855490",
+        "PinnedWarningPath1E53BB427359C9B9"
+      ],
+      "upstream": "tests/api_resources/evals/test_runs.py::TestRuns::test_path_params_cancel"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathFC12FB2454CFFB0D"
+      ],
+      "upstream": "tests/api_resources/evals/test_runs.py::TestRuns::test_path_params_create"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath371267685AB7FA4D",
+        "PinnedWarningPathA364611011B9278B"
+      ],
+      "upstream": "tests/api_resources/evals/test_runs.py::TestRuns::test_path_params_delete"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath3472107C298C2B44"
+      ],
+      "upstream": "tests/api_resources/evals/test_runs.py::TestRuns::test_path_params_list"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath0345185FA680C1AE",
+        "PinnedWarningPathA3C8D30315E9A475"
+      ],
+      "upstream": "tests/api_resources/evals/test_runs.py::TestRuns::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathDB1720BA218474BA"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_path_params_create"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath44B6FF1686E32237",
+        "PinnedWarningPath2D934F254CF8415E"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_path_params_delete"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathE955A8DEAE1094FD"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_path_params_list"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathCD22D91317B55D39"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathDB1720BA218474BA"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_path_params_create"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath44B6FF1686E32237",
+        "PinnedWarningPath2D934F254CF8415E"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_path_params_delete"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathE955A8DEAE1094FD"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_path_params_list"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathCD22D91317B55D39"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath18D1B3FE179B3381"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/jobs/test_checkpoints.py::TestAsyncCheckpoints::test_path_params_list"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath18D1B3FE179B3381"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/jobs/test_checkpoints.py::TestCheckpoints::test_path_params_list"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath9294C384081F7633"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_path_params_cancel"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathF9C90CA4C8815B03"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_path_params_list_events"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathD7FFF96FD1F44BD0"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_path_params_pause"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathCF326D6F5063F66B"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_path_params_resume"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath73C6E86CA414CB1F"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath9294C384081F7633"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_path_params_cancel"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathF9C90CA4C8815B03"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_path_params_list_events"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathD7FFF96FD1F44BD0"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_path_params_pause"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathCF326D6F5063F66B"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_path_params_resume"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath73C6E86CA414CB1F"
+      ],
+      "upstream": "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath179F2CCC52D5C214"
+      ],
+      "upstream": "tests/api_resources/test_evals.py::TestAsyncEvals::test_path_params_delete"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath50B582C892C435C0"
+      ],
+      "upstream": "tests/api_resources/test_evals.py::TestAsyncEvals::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathFDEDD31CE84870CD"
+      ],
+      "upstream": "tests/api_resources/test_evals.py::TestAsyncEvals::test_path_params_update"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath179F2CCC52D5C214"
+      ],
+      "upstream": "tests/api_resources/test_evals.py::TestEvals::test_path_params_delete"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath50B582C892C435C0"
+      ],
+      "upstream": "tests/api_resources/test_evals.py::TestEvals::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathFDEDD31CE84870CD"
+      ],
+      "upstream": "tests/api_resources/test_evals.py::TestEvals::test_path_params_update"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath56F3153ADD35F836"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_path_params_delete"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathD91E3A8F2A294085"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_path_params_get_character"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathA2333B0A47FB02C9"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_path_params_remix"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath192CE9DCF219F64D"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_path_params_retrieve"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath56F3153ADD35F836"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_path_params_delete"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathD91E3A8F2A294085"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_path_params_get_character"
+    },
+    {
+      "tests": [
+        "PinnedWarningPathA2333B0A47FB02C9"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_path_params_remix"
+    },
+    {
+      "tests": [
+        "PinnedWarningPath192CE9DCF219F64D"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_path_params_retrieve"
+    }
+  ],
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "unrendered": [
+    {
+      "reason": "Explicit stream path requires separate adapter",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_create_overload_2"
+    },
+    {
+      "reason": "Explicit stream path requires separate adapter",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_submit_tool_outputs_overload_2"
+    },
+    {
+      "reason": "Explicit stream path requires separate adapter",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_create_overload_2"
+    },
+    {
+      "reason": "Explicit stream path requires separate adapter",
+      "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_submit_tool_outputs_overload_2"
+    },
+    {
+      "reason": "Route lacks generated typed plan",
+      "upstream": "tests/api_resources/test_files.py::TestAsyncFiles::test_path_params_retrieve_content"
+    },
+    {
+      "reason": "Route lacks generated typed plan",
+      "upstream": "tests/api_resources/test_files.py::TestFiles::test_path_params_retrieve_content"
+    },
+    {
+      "reason": "Route lacks generated typed plan",
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_path_params_download_content"
+    },
+    {
+      "reason": "Route lacks generated typed plan",
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_path_params_download_content"
+    }
+  ]
+}

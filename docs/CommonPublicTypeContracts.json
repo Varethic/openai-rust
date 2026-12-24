@@ -4640,6 +4640,7 @@
         },
         {
           "arguments": "fixture",
+          "async": true,
           "call_id": "fixture",
           "caller": {
             "fixture": true
@@ -4901,6 +4902,7 @@
           "type": "custom_tool_call_output"
         },
         {
+          "async": true,
           "call_id": "fixture",
           "caller": {
             "fixture": true
@@ -21873,6 +21875,24 @@
       "canonical": "src/openai/types/responses/response_custom_tool_call_param.py:ResponseCustomToolCallParam",
       "fields": [
         {
+          "annotationText": "bool",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Omittable::IsMissing\"",
+            "rename = \"async\""
+          ],
+          "exact": true,
+          "field": "wireAsync",
+          "name": "async",
+          "nullable": false,
+          "origin": "src/openai/types/responses/response_custom_tool_call_param.py",
+          "required": false,
+          "sample": true,
+          "type": "Omittable<bool>",
+          "typed": true,
+          "wire": "async"
+        },
+        {
           "annotationText": "str",
           "attrs": [
             "rename = \"call_id\""
@@ -21885,7 +21905,7 @@
           "required": true,
           "sample": "fixture",
           "type": "String",
-          "typed": false,
+          "typed": true,
           "wire": "call_id"
         },
         {
@@ -21899,7 +21919,7 @@
           "required": true,
           "sample": "fixture",
           "type": "String",
-          "typed": false,
+          "typed": true,
           "wire": "input"
         },
         {
@@ -21913,7 +21933,7 @@
           "required": true,
           "sample": "fixture",
           "type": "String",
-          "typed": false,
+          "typed": true,
           "wire": "name"
         },
         {
@@ -21929,51 +21949,60 @@
           "required": true,
           "sample": "custom_tool_call",
           "type": "GenResponsesResponseCustomToolCallParamTypeLiteral",
-          "typed": false,
+          "typed": true,
           "wire": "type"
         },
         {
           "annotationText": "str",
-          "attrs": [],
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Omittable::IsMissing\""
+          ],
           "exact": true,
           "field": "id",
           "name": "id",
           "nullable": false,
           "origin": "src/openai/types/responses/response_custom_tool_call_param.py",
-          "required": true,
+          "required": false,
           "sample": "fixture",
-          "type": "String",
-          "typed": false,
+          "type": "Omittable<String>",
+          "typed": true,
           "wire": "id"
         },
         {
           "annotationText": "Optional[Caller]",
-          "attrs": [],
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
           "exact": false,
           "field": "caller",
           "name": "caller",
           "nullable": true,
           "origin": "src/openai/types/responses/response_custom_tool_call_param.py",
-          "required": true,
+          "required": false,
           "sample": {
             "fixture": true
           },
-          "type": "RequiredNullable<Value>",
-          "typed": false,
+          "type": "Optional<Value>",
+          "typed": true,
           "wire": "caller"
         },
         {
           "annotationText": "str",
-          "attrs": [],
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Omittable::IsMissing\""
+          ],
           "exact": true,
           "field": "namespace",
           "name": "namespace",
           "nullable": false,
           "origin": "src/openai/types/responses/response_custom_tool_call_param.py",
-          "required": true,
+          "required": false,
           "sample": "fixture",
-          "type": "String",
-          "typed": false,
+          "type": "Omittable<String>",
+          "typed": true,
           "wire": "namespace"
         }
       ],
@@ -23146,6 +23175,24 @@
       "canonical": "src/openai/types/responses/response_function_tool_call_param.py:ResponseFunctionToolCallParam",
       "fields": [
         {
+          "annotationText": "bool",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Omittable::IsMissing\"",
+            "rename = \"async\""
+          ],
+          "exact": true,
+          "field": "wireAsync",
+          "name": "async",
+          "nullable": false,
+          "origin": "src/openai/types/responses/response_function_tool_call_param.py",
+          "required": false,
+          "sample": true,
+          "type": "Omittable<bool>",
+          "typed": true,
+          "wire": "async"
+        },
+        {
           "annotationText": "str",
           "attrs": [],
           "exact": true,
@@ -23156,7 +23203,7 @@
           "required": true,
           "sample": "fixture",
           "type": "String",
-          "typed": false,
+          "typed": true,
           "wire": "arguments"
         },
         {
@@ -23172,7 +23219,7 @@
           "required": true,
           "sample": "fixture",
           "type": "String",
-          "typed": false,
+          "typed": true,
           "wire": "call_id"
         },
         {
@@ -23186,7 +23233,7 @@
           "required": true,
           "sample": "fixture",
           "type": "String",
-          "typed": false,
+          "typed": true,
           "wire": "name"
         },
         {
@@ -23202,65 +23249,77 @@
           "required": true,
           "sample": "function_call",
           "type": "GenResponsesResponseFunctionToolCallParamTypeLiteral",
-          "typed": false,
+          "typed": true,
           "wire": "type"
         },
         {
           "annotationText": "str",
-          "attrs": [],
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Omittable::IsMissing\""
+          ],
           "exact": true,
           "field": "id",
           "name": "id",
           "nullable": false,
           "origin": "src/openai/types/responses/response_function_tool_call_param.py",
-          "required": true,
+          "required": false,
           "sample": "fixture",
-          "type": "String",
-          "typed": false,
+          "type": "Omittable<String>",
+          "typed": true,
           "wire": "id"
         },
         {
           "annotationText": "Optional[Caller]",
-          "attrs": [],
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\""
+          ],
           "exact": false,
           "field": "caller",
           "name": "caller",
           "nullable": true,
           "origin": "src/openai/types/responses/response_function_tool_call_param.py",
-          "required": true,
+          "required": false,
           "sample": {
             "fixture": true
           },
-          "type": "RequiredNullable<Value>",
-          "typed": false,
+          "type": "Optional<Value>",
+          "typed": true,
           "wire": "caller"
         },
         {
           "annotationText": "str",
-          "attrs": [],
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Omittable::IsMissing\""
+          ],
           "exact": true,
           "field": "namespace",
           "name": "namespace",
           "nullable": false,
           "origin": "src/openai/types/responses/response_function_tool_call_param.py",
-          "required": true,
+          "required": false,
           "sample": "fixture",
-          "type": "String",
-          "typed": false,
+          "type": "Omittable<String>",
+          "typed": true,
           "wire": "namespace"
         },
         {
           "annotationText": "Literal['in_progress', 'completed', 'incomplete']",
-          "attrs": [],
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Omittable::IsMissing\""
+          ],
           "exact": true,
           "field": "status",
           "name": "status",
           "nullable": false,
           "origin": "src/openai/types/responses/response_function_tool_call_param.py",
-          "required": true,
+          "required": false,
           "sample": "in_progress",
-          "type": "GenResponsesResponseFunctionToolCallParamStatusLiteral",
-          "typed": false,
+          "type": "Omittable<GenResponsesResponseFunctionToolCallParamStatusLiteral>",
+          "typed": true,
           "wire": "status"
         }
       ],

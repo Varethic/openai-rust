@@ -1,0 +1,1071 @@
+{
+  "archiveSha256": "8835c08e1bc2499fbe74a81007f5397e16e669eecaf14c44a65d225e0cea8949",
+  "cases": [
+    {
+      "accept": "text/event-stream",
+      "beta": null,
+      "case": "4d01b1e529231283",
+      "expectedBody": {
+        "audio": {
+          "format": "wav",
+          "voice": "alloy"
+        },
+        "frequency_penalty": -2,
+        "function_call": "none",
+        "functions": [
+          {
+            "description": "description",
+            "name": "name",
+            "parameters": {
+              "foo": "bar"
+            }
+          }
+        ],
+        "logit_bias": {
+          "foo": 0
+        },
+        "logprobs": true,
+        "max_completion_tokens": 0,
+        "max_tokens": 0,
+        "messages": [
+          {
+            "content": "Say hello in one sentence.",
+            "name": "name",
+            "role": "user"
+          }
+        ],
+        "metadata": {
+          "foo": "string"
+        },
+        "modalities": [
+          "text"
+        ],
+        "model": "gpt-6.2-sol",
+        "moderation": {
+          "model": "model",
+          "policy": {
+            "input": {
+              "mode": "score"
+            },
+            "output": {
+              "mode": "score"
+            }
+          }
+        },
+        "n": 1,
+        "parallel_tool_calls": true,
+        "prediction": {
+          "content": "string",
+          "type": "content"
+        },
+        "presence_penalty": -2,
+        "prompt_cache_key": "prompt-cache-key-1234",
+        "prompt_cache_options": {
+          "mode": "implicit",
+          "ttl": "30m"
+        },
+        "prompt_cache_retention": "in_memory",
+        "reasoning_effort": "none",
+        "response_format": {
+          "type": "text"
+        },
+        "safety_identifier": "safety-identifier-1234",
+        "seed": -9007199254740991,
+        "service_tier": "auto",
+        "stop": "\n",
+        "store": true,
+        "stream": true,
+        "stream_options": {
+          "include_obfuscation": true,
+          "include_usage": true
+        },
+        "temperature": 1,
+        "tool_choice": "none",
+        "tools": [
+          {
+            "function": {
+              "description": "description",
+              "name": "name",
+              "parameters": {
+                "foo": "bar"
+              },
+              "strict": true
+            },
+            "type": "function"
+          }
+        ],
+        "top_logprobs": 0,
+        "top_p": 1,
+        "user": "user-1234",
+        "verbosity": "low",
+        "web_search_options": {
+          "search_context_size": "low",
+          "user_location": {
+            "approximate": {
+              "city": "city",
+              "country": "country",
+              "region": "region",
+              "timezone": "timezone"
+            },
+            "type": "approximate"
+          }
+        }
+      },
+      "expectedPath": "/v1/chat/completions",
+      "expectedQuery": [],
+      "idempotency": null,
+      "params": {
+        "audio": {
+          "format": "wav",
+          "voice": "alloy"
+        },
+        "frequency_penalty": -2,
+        "function_call": "none",
+        "functions": [
+          {
+            "description": "description",
+            "name": "name",
+            "parameters": {
+              "foo": "bar"
+            }
+          }
+        ],
+        "logit_bias": {
+          "foo": 0
+        },
+        "logprobs": true,
+        "max_completion_tokens": 0,
+        "max_tokens": 0,
+        "messages": [
+          {
+            "content": "Say hello in one sentence.",
+            "name": "name",
+            "role": "user"
+          }
+        ],
+        "metadata": {
+          "foo": "string"
+        },
+        "modalities": [
+          "text"
+        ],
+        "model": "gpt-6.2-sol",
+        "moderation": {
+          "model": "model",
+          "policy": {
+            "input": {
+              "mode": "score"
+            },
+            "output": {
+              "mode": "score"
+            }
+          }
+        },
+        "n": 1,
+        "parallel_tool_calls": true,
+        "prediction": {
+          "content": "string",
+          "type": "content"
+        },
+        "presence_penalty": -2,
+        "prompt_cache_key": "prompt-cache-key-1234",
+        "prompt_cache_options": {
+          "mode": "implicit",
+          "ttl": "30m"
+        },
+        "prompt_cache_retention": "in_memory",
+        "reasoning_effort": "none",
+        "response_format": {
+          "type": "text"
+        },
+        "safety_identifier": "safety-identifier-1234",
+        "seed": -9007199254740991,
+        "service_tier": "auto",
+        "stop": "\n",
+        "store": true,
+        "stream": true,
+        "stream_options": {
+          "include_obfuscation": true,
+          "include_usage": true
+        },
+        "temperature": 1,
+        "tool_choice": "none",
+        "tools": [
+          {
+            "function": {
+              "description": "description",
+              "name": "name",
+              "parameters": {
+                "foo": "bar"
+              },
+              "strict": true
+            },
+            "type": "function"
+          }
+        ],
+        "top_logprobs": 0,
+        "top_p": 1,
+        "user": "user-1234",
+        "verbosity": "low",
+        "web_search_options": {
+          "search_context_size": "low",
+          "user_location": {
+            "approximate": {
+              "city": "city",
+              "country": "country",
+              "region": "region",
+              "timezone": "timezone"
+            },
+            "type": "approximate"
+          }
+        }
+      },
+      "pathValues": {},
+      "route": "client.chat.completions.create",
+      "test": "PinnedStrictStableSse4D01B1E529231283"
+    },
+    {
+      "accept": "text/event-stream",
+      "beta": null,
+      "case": "6116ce4ada4654ff",
+      "expectedBody": null,
+      "expectedPath": "/v1/responses/resp_677efb5139a88190b512bc3fef8e535d",
+      "expectedQuery": [
+        [
+          "include",
+          "file_search_call.results"
+        ],
+        [
+          "include_obfuscation",
+          "true"
+        ],
+        [
+          "starting_after",
+          "0"
+        ],
+        [
+          "stream",
+          "true"
+        ]
+      ],
+      "idempotency": null,
+      "params": {
+        "include": [
+          "file_search_call.results"
+        ],
+        "include_obfuscation": true,
+        "starting_after": 0,
+        "stream": true
+      },
+      "pathValues": {
+        "response_id": "resp_677efb5139a88190b512bc3fef8e535d"
+      },
+      "route": "client.responses.retrieve",
+      "test": "PinnedStrictStableSse6116CE4ADA4654FF"
+    },
+    {
+      "accept": "text/event-stream",
+      "beta": null,
+      "case": "6c25e0e6f58928be",
+      "expectedBody": {
+        "background": "transparent",
+        "complexity": "low",
+        "frame_count": 2,
+        "frame_duration_ms": 20,
+        "model": "gpt-image-2.6-flare",
+        "moderation": "low",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "partial_images": 1,
+        "prompt": "A cute baby sea otter",
+        "quality": "medium",
+        "response_format": "url",
+        "safety_identifier": "user-1234",
+        "size": "1024x1024",
+        "stream": true,
+        "style": "vivid",
+        "svg": {
+          "model": "x",
+          "reasoning": {
+            "effort": "none"
+          }
+        },
+        "user": "user-1234"
+      },
+      "expectedPath": "/v1/images/generations",
+      "expectedQuery": [],
+      "idempotency": null,
+      "params": {
+        "background": "transparent",
+        "complexity": "low",
+        "frame_count": 2,
+        "frame_duration_ms": 20,
+        "model": "gpt-image-2.6-flare",
+        "moderation": "low",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "partial_images": 1,
+        "prompt": "A cute baby sea otter",
+        "quality": "medium",
+        "response_format": "url",
+        "safety_identifier": "user-1234",
+        "size": "1024x1024",
+        "stream": true,
+        "style": "vivid",
+        "svg": {
+          "model": "x",
+          "reasoning": {
+            "effort": "none"
+          }
+        },
+        "user": "user-1234"
+      },
+      "pathValues": {},
+      "route": "client.images.generate",
+      "test": "PinnedStrictStableSse6C25E0E6F58928BE"
+    },
+    {
+      "accept": "text/event-stream",
+      "beta": null,
+      "case": "6ef5dd9332371cdf",
+      "expectedBody": {
+        "messages": [
+          {
+            "content": "Say hello in one sentence.",
+            "role": "user"
+          }
+        ],
+        "model": "gpt-6.2-sol",
+        "stream": true
+      },
+      "expectedPath": "/v1/chat/completions",
+      "expectedQuery": [],
+      "idempotency": null,
+      "params": {
+        "messages": [
+          {
+            "content": "Say hello in one sentence.",
+            "role": "user"
+          }
+        ],
+        "model": "gpt-6.2-sol",
+        "stream": true
+      },
+      "pathValues": {},
+      "route": "client.chat.completions.create",
+      "test": "PinnedStrictStableSse6EF5DD9332371CDF"
+    },
+    {
+      "accept": "text/event-stream",
+      "beta": null,
+      "case": "74d0c2005c5ed18b",
+      "expectedBody": null,
+      "expectedPath": "/v1/responses/resp_677efb5139a88190b512bc3fef8e535d",
+      "expectedQuery": [
+        [
+          "stream",
+          "true"
+        ]
+      ],
+      "idempotency": null,
+      "params": {
+        "stream": true
+      },
+      "pathValues": {
+        "response_id": "resp_677efb5139a88190b512bc3fef8e535d"
+      },
+      "route": "client.responses.retrieve",
+      "test": "PinnedStrictStableSse74D0C2005C5ED18B"
+    },
+    {
+      "accept": "text/event-stream",
+      "beta": null,
+      "case": "c043849b548f975d",
+      "expectedBody": {
+        "prompt": "A cute baby sea otter",
+        "stream": true
+      },
+      "expectedPath": "/v1/images/generations",
+      "expectedQuery": [],
+      "idempotency": null,
+      "params": {
+        "prompt": "A cute baby sea otter",
+        "stream": true
+      },
+      "pathValues": {},
+      "route": "client.images.generate",
+      "test": "PinnedStrictStableSseC043849B548F975D"
+    },
+    {
+      "accept": "text/event-stream",
+      "beta": null,
+      "case": "e87c534300ae3055",
+      "expectedBody": {
+        "input": "Write a one-sentence bedtime story about a unicorn.",
+        "model": "gpt-6.2-sol",
+        "stream": true
+      },
+      "expectedPath": "/v1/responses",
+      "expectedQuery": [],
+      "idempotency": null,
+      "params": {
+        "input": "Write a one-sentence bedtime story about a unicorn.",
+        "model": "gpt-6.2-sol",
+        "stream": true
+      },
+      "pathValues": {},
+      "route": "client.responses.create",
+      "test": "PinnedStrictStableSseE87C534300AE3055"
+    },
+    {
+      "accept": "text/event-stream",
+      "beta": null,
+      "case": "f8c88d8b06c1b8e0",
+      "expectedBody": {
+        "access_programs": {
+          "cyber": "standard"
+        },
+        "background": true,
+        "background_options": {
+          "completion_window": "soonest",
+          "continuation_id": "continuation_id"
+        },
+        "context_management": [
+          {
+            "compact_threshold": 1000,
+            "type": "compaction"
+          }
+        ],
+        "conversation": "string",
+        "image": {
+          "context_compression": "auto"
+        },
+        "include": [
+          "file_search_call.results"
+        ],
+        "input": "Write a one-sentence bedtime story about a unicorn.",
+        "instructions": "instructions",
+        "max_output_tokens": 16,
+        "max_tool_calls": 0,
+        "metadata": {
+          "foo": "string"
+        },
+        "model": "gpt-6.2-sol",
+        "moderation": {
+          "model": "model",
+          "policy": {
+            "input": {
+              "mode": "score"
+            },
+            "output": {
+              "mode": "score"
+            }
+          }
+        },
+        "parallel_tool_calls": true,
+        "previous_response_id": "previous_response_id",
+        "prompt": {
+          "id": "id",
+          "variables": {
+            "foo": "string"
+          },
+          "version": "version"
+        },
+        "prompt_cache_key": "prompt-cache-key-1234",
+        "prompt_cache_options": {
+          "comparison_response_id": "resp_123",
+          "mode": "implicit",
+          "prewarm": true,
+          "ttl": "30m"
+        },
+        "prompt_cache_retention": "in_memory",
+        "reasoning": {
+          "context": "auto",
+          "effort": "none",
+          "experimental": {
+            "persistent": {
+              "deadline": "24h"
+            }
+          },
+          "generate_summary": "auto",
+          "mode": "standard",
+          "summary": "auto"
+        },
+        "safety_identifier": "safety-identifier-1234",
+        "service_tier": "auto",
+        "storage_routing": {
+          "routing_key": "x"
+        },
+        "store": true,
+        "stream": true,
+        "stream_options": {
+          "include_obfuscation": true
+        },
+        "temperature": 1,
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "low"
+        },
+        "tool_choice": "none",
+        "tools": [
+          {
+            "allowed_callers": [
+              "direct"
+            ],
+            "async": true,
+            "defer_loading": true,
+            "description": "description",
+            "name": "name",
+            "output_schema": {
+              "foo": "bar"
+            },
+            "parameters": {
+              "foo": "bar"
+            },
+            "strict": true,
+            "type": "function"
+          }
+        ],
+        "top_logprobs": 0,
+        "top_p": 1,
+        "truncation": "auto",
+        "user": "user-1234"
+      },
+      "expectedPath": "/v1/responses",
+      "expectedQuery": [],
+      "idempotency": null,
+      "params": {
+        "access_programs": {
+          "cyber": "standard"
+        },
+        "background": true,
+        "background_options": {
+          "completion_window": "soonest",
+          "continuation_id": "continuation_id"
+        },
+        "context_management": [
+          {
+            "compact_threshold": 1000,
+            "type": "compaction"
+          }
+        ],
+        "conversation": "string",
+        "image": {
+          "context_compression": "auto"
+        },
+        "include": [
+          "file_search_call.results"
+        ],
+        "input": "Write a one-sentence bedtime story about a unicorn.",
+        "instructions": "instructions",
+        "max_output_tokens": 16,
+        "max_tool_calls": 0,
+        "metadata": {
+          "foo": "string"
+        },
+        "model": "gpt-6.2-sol",
+        "moderation": {
+          "model": "model",
+          "policy": {
+            "input": {
+              "mode": "score"
+            },
+            "output": {
+              "mode": "score"
+            }
+          }
+        },
+        "parallel_tool_calls": true,
+        "previous_response_id": "previous_response_id",
+        "prompt": {
+          "id": "id",
+          "variables": {
+            "foo": "string"
+          },
+          "version": "version"
+        },
+        "prompt_cache_key": "prompt-cache-key-1234",
+        "prompt_cache_options": {
+          "comparison_response_id": "resp_123",
+          "mode": "implicit",
+          "prewarm": true,
+          "ttl": "30m"
+        },
+        "prompt_cache_retention": "in_memory",
+        "reasoning": {
+          "context": "auto",
+          "effort": "none",
+          "experimental": {
+            "persistent": {
+              "deadline": "24h"
+            }
+          },
+          "generate_summary": "auto",
+          "mode": "standard",
+          "summary": "auto"
+        },
+        "safety_identifier": "safety-identifier-1234",
+        "service_tier": "auto",
+        "storage_routing": {
+          "routing_key": "x"
+        },
+        "store": true,
+        "stream": true,
+        "stream_options": {
+          "include_obfuscation": true
+        },
+        "temperature": 1,
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "low"
+        },
+        "tool_choice": "none",
+        "tools": [
+          {
+            "allowed_callers": [
+              "direct"
+            ],
+            "async": true,
+            "defer_loading": true,
+            "description": "description",
+            "name": "name",
+            "output_schema": {
+              "foo": "bar"
+            },
+            "parameters": {
+              "foo": "bar"
+            },
+            "strict": true,
+            "type": "function"
+          }
+        ],
+        "top_logprobs": 0,
+        "top_p": 1,
+        "truncation": "auto",
+        "user": "user-1234"
+      },
+      "pathValues": {},
+      "route": "client.responses.create",
+      "test": "PinnedStrictStableSseF8C88D8B06C1B8E0"
+    }
+  ],
+  "caveat": "Actual typed Rust owned SSE reader, exact source literal request and close assertions; Python separate raw/stream wrappers and deprecation warnings not presumed equivalent. Synthetic event proves ownership/lifecycle, not event model shape.",
+  "eligible": [
+    {
+      "boolCompleteCandidate": true,
+      "case": "6ef5dd9332371cdf",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse6EF5DD9332371CDF",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/chat/test_completions.py::TestAsyncCompletions::test_method_create_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "4d01b1e529231283",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse4D01B1E529231283",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/chat/test_completions.py::TestAsyncCompletions::test_method_create_with_all_params_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "6ef5dd9332371cdf",
+      "mode": "raw",
+      "observed": [
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse6EF5DD9332371CDF",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/chat/test_completions.py::TestAsyncCompletions::test_raw_response_create_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "6ef5dd9332371cdf",
+      "mode": "open",
+      "observed": [
+        "closure",
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse6EF5DD9332371CDF",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/chat/test_completions.py::TestAsyncCompletions::test_streaming_response_create_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "6ef5dd9332371cdf",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse6EF5DD9332371CDF",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/chat/test_completions.py::TestCompletions::test_method_create_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "4d01b1e529231283",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse4D01B1E529231283",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/chat/test_completions.py::TestCompletions::test_method_create_with_all_params_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "6ef5dd9332371cdf",
+      "mode": "raw",
+      "observed": [
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse6EF5DD9332371CDF",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/chat/test_completions.py::TestCompletions::test_raw_response_create_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "6ef5dd9332371cdf",
+      "mode": "open",
+      "observed": [
+        "closure",
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse6EF5DD9332371CDF",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/chat/test_completions.py::TestCompletions::test_streaming_response_create_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "c043849b548f975d",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSseC043849B548F975D",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_method_generate_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "6c25e0e6f58928be",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse6C25E0E6F58928BE",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_method_generate_with_all_params_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "c043849b548f975d",
+      "mode": "raw",
+      "observed": [
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSseC043849B548F975D",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_raw_response_generate_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "c043849b548f975d",
+      "mode": "open",
+      "observed": [
+        "closure",
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSseC043849B548F975D",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_streaming_response_generate_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "c043849b548f975d",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSseC043849B548F975D",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_images.py::TestImages::test_method_generate_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "6c25e0e6f58928be",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse6C25E0E6F58928BE",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_images.py::TestImages::test_method_generate_with_all_params_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "c043849b548f975d",
+      "mode": "raw",
+      "observed": [
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSseC043849B548F975D",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_images.py::TestImages::test_raw_response_generate_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "c043849b548f975d",
+      "mode": "open",
+      "observed": [
+        "closure",
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSseC043849B548F975D",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_images.py::TestImages::test_streaming_response_generate_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "e87c534300ae3055",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSseE87C534300AE3055",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_method_create_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "f8c88d8b06c1b8e0",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSseF8C88D8B06C1B8E0",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_method_create_with_all_params_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "74d0c2005c5ed18b",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse74D0C2005C5ED18B",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_method_retrieve_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "6116ce4ada4654ff",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse6116CE4ADA4654FF",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_method_retrieve_with_all_params_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "e87c534300ae3055",
+      "mode": "raw",
+      "observed": [
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSseE87C534300AE3055",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_raw_response_create_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "74d0c2005c5ed18b",
+      "mode": "raw",
+      "observed": [
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse74D0C2005C5ED18B",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_raw_response_retrieve_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "e87c534300ae3055",
+      "mode": "open",
+      "observed": [
+        "closure",
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSseE87C534300AE3055",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_streaming_response_create_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "74d0c2005c5ed18b",
+      "mode": "open",
+      "observed": [
+        "closure",
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse74D0C2005C5ED18B",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_streaming_response_retrieve_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "e87c534300ae3055",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSseE87C534300AE3055",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_method_create_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "f8c88d8b06c1b8e0",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSseF8C88D8B06C1B8E0",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_method_create_with_all_params_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "74d0c2005c5ed18b",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse74D0C2005C5ED18B",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_method_retrieve_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "6116ce4ada4654ff",
+      "mode": "direct",
+      "observed": [
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse6116CE4ADA4654FF",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_method_retrieve_with_all_params_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "e87c534300ae3055",
+      "mode": "raw",
+      "observed": [
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSseE87C534300AE3055",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_raw_response_create_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "74d0c2005c5ed18b",
+      "mode": "raw",
+      "observed": [
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse74D0C2005C5ED18B",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_raw_response_retrieve_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "e87c534300ae3055",
+      "mode": "open",
+      "observed": [
+        "closure",
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSseE87C534300AE3055",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_streaming_response_create_overload_2"
+    },
+    {
+      "boolCompleteCandidate": true,
+      "case": "74d0c2005c5ed18b",
+      "mode": "open",
+      "observed": [
+        "closure",
+        "language",
+        "owned SSE"
+      ],
+      "test": "PinnedStrictStableSse74D0C2005C5ED18B",
+      "testFile": "tests/PinnedStrictStableSseCases.rs",
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_streaming_response_retrieve_overload_2"
+    }
+  ],
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "unrendered": []
+}

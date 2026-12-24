@@ -75,6 +75,7 @@ pub use openai_rust_types_common::DataPublic1Types;
 pub use openai_rust_types_realtime::LivePublic1Types;
 pub mod Providers;
 pub mod QueryString;
+pub use openai_rust_types_beta_one::{BetaPublic1Types, BetaPublic4Types};
 pub use openai_rust_types_realtime::RealtimePublic1Types;
 pub use openai_rust_types_realtime::RealtimePublic2Types;
 pub use openai_rust_types_responses_one::ResponsePublic1Types;

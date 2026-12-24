@@ -9,13 +9,16 @@ import GenerateIndexedResources as g
 import GeneratePinnedPathCases as paths
 import GeneratePinnedOrdinaryCases as ordinary
 
-def Generate(repo,archive):
+def Generate(repo,archive,*,strictStable=False):
     if audit.Sha(archive.read_bytes())!=audit.ArchiveSha:raise ValueError("Pin mismatch")
     routes={}
-    for prefix in ("Indexed","Admin","Extra"):
+    prefixes=("StrictStable",) if strictStable else ("Indexed","Admin","Extra")
+    stem="PinnedStrictStableSseCases" if strictStable else "PinnedSseCases"
+    for prefix in prefixes:
         for op in json.loads((repo/f"docs/{prefix}RouteContracts.json").read_text(encoding="utf8"))["operations"]:
             routes[op["upstream"]]=dict(op,module=prefix+"Resources")
-    eligible={r["upstream"] for r in json.loads((repo/"docs/PinnedOrdinaryCases.json").read_text(encoding="utf8"))["unrendered"] if r["reason"]=="Explicit SSE source variant separately reviewed"}
+    ordinaryManifest="PinnedStrictStableCases.json" if strictStable else "PinnedOrdinaryCases.json"
+    eligible={r["upstream"] for r in json.loads((repo/"docs"/ordinaryManifest).read_text(encoding="utf8"))["unrendered"] if r["reason"]=="Explicit SSE source variant separately reviewed"}
     methods={
         "client.beta.agents.sessions.create":"CreateStream",
         "client.beta.responses.create":"CreateStream",
@@ -25,6 +28,7 @@ def Generate(repo,archive):
         "client.beta.threads.runs.submit_tool_outputs":"SubmitToolOutputsStream",
         "client.completions.create":"CreateStream",
     }
+    if strictStable:methods={name:g.Pascal(op["operation"])+"Stream" for name,op in routes.items() if op["stream"]}
     cases={};rows=[];unrendered=[]
     with tarfile.open(archive) as tar:
         graph=g.Graph(tar,1);trees={};signatures={}
@@ -67,12 +71,13 @@ def Generate(repo,archive):
                 rows.append(dict(upstream=key,case=identity,mode=ordinary.Mode(call),observed=sorted(set(observed)),unmapped=sorted(set(unknown)),boolCompleteCandidate=not unknown))
             except (ValueError,KeyError,StopIteration,TypeError,SyntaxError) as exc:unrendered.append(dict(upstream=key,reason=str(exc)))
     lines=['#[allow(dead_code)]#[path="IndexedSupport/mod.rs"]mod IndexedSupport;','use IndexedSupport::*;','use openai::IndexedResources as Indexed;','use openai::ExtraResources as Extra;','use openai::SseStream;','use serde_json::{Value,json};']
+    if strictStable:lines=[x for x in lines if not x.startswith(("use openai::IndexedResources as", "use openai::ExtraResources as"))]+["use openai::StrictStableResources as StrictStable;"]
     for identity,row in sorted(cases.items()):
         op=routes[row["route"]];prefix=op["module"].removesuffix("Resources")
-        method=methods[row["route"]];resource="client."+".".join(g.Pascal(k)+"()" for k in op["group"].split("."))
+        method=methods[row["route"]];resource=("client.StrictStable()." if strictStable else "client.")+".".join(g.Pascal(k)+"()" for k in op["group"].split("."))
         arg=", ".join(g.RustString(row["pathValues"][k]) for k in op["pathArgs"])
         if op["fields"]:arg+=(", " if arg else "")+"&params"
-        test="PinnedSse"+identity.upper();row["test"]=test
+        test=("PinnedStrictStableSse" if strictStable else "PinnedSse")+identity.upper();row["test"]=test
         lines+=[f"#[tokio::test]async fn {test}()->TestResult {{",
             f"let params:{prefix}::{op['requestName']}=serde_json::from_str({g.Raw(row['params'])})?;",
             'let fixture=format!("data: {}\\r\\n\\r\\ndata: [DONE]\\r\\n\\r\\n",json!({"fixture":true}));let mock=Mock::Sse(&fixture)?;let client=mock.Client()?;',
@@ -80,18 +85,18 @@ def Generate(repo,archive):
             'assert!(!stream.IsClosed());assert_eq!(stream.NextJson::<Value>().await?,Some(json!({"fixture":true})));stream.Close();assert!(stream.IsClosed());',
             f"CheckPinnedWire(mock.Finish()?,{g.RustString(op['method'])},{g.RustString(row['expectedPath'])},serde_json::from_str({g.Raw(row['expectedQuery'])})?,serde_json::from_str({g.Raw(row['expectedBody'])})?,serde_json::from_str({g.Raw(row['beta'])})?,(\"text/event-stream\",serde_json::from_str({g.Raw(row['idempotency'])})?))?;",
             "Ok(())","}"]
-    for row in rows:row["test"]=cases[row["case"]]["test"];row["testFile"]="tests/PinnedSseCases.rs"
+    for row in rows:row["test"]=cases[row["case"]]["test"];row["testFile"]=f"tests/{stem}.rs"
     fmt=subprocess.run(["rustfmt","--edition","2024","--emit","stdout","--config","skip_children=true"],input="\n".join(lines).encode(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,cwd=repo).stdout.decode().replace("\r\n","\n")
     manifest=dict(pin=audit.Pin,archiveSha256=audit.ArchiveSha,eligible=rows,cases=[dict(case=key,**value) for key,value in sorted(cases.items())],unrendered=unrendered,caveat="Actual typed Rust owned SSE reader, exact source literal request and close assertions; Python separate raw/stream wrappers and deprecation warnings not presumed equivalent. Synthetic event proves ownership/lifecycle, not event model shape.")
-    return {"tests/PinnedSseCases.rs":fmt,"docs/PinnedSseCases.json":audit.Json(manifest)},manifest
+    return {f"tests/{stem}.rs":fmt,f"docs/{stem}.json":audit.Json(manifest)},manifest
 
 def Main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);parser.add_argument("--upstream-archive",type=Path,required=True);parser.add_argument("--check",action="store_true");args=parser.parse_args()
-    files,m=Generate(args.repo,args.upstream_archive)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);parser.add_argument("--upstream-archive",type=Path,required=True);parser.add_argument("--check",action="store_true");parser.add_argument("--strict-stable",action="store_true");parser.add_argument("--output",type=Path);args=parser.parse_args()
+    files,m=Generate(args.repo,args.upstream_archive,strictStable=args.strict_stable);out=args.output or args.repo
     for name,value in files.items():
-        target=args.repo/name
+        target=out/name
         if args.check:
             if target.read_bytes()!=value.encode():raise ValueError("SSE drift "+name)
-        else:target.write_bytes(value.encode())
+        else:target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(value.encode())
     print("SSE source definitions",len(m["eligible"]),"native cases",len(m["cases"]),"whole candidates",sum(row["boolCompleteCandidate"] for row in m["eligible"]),"unrendered",len(m["unrendered"]))
 if __name__=="__main__":Main()

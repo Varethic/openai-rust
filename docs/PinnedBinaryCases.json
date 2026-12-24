@@ -1,0 +1,1373 @@
+{
+  "archiveSha256": "8835c08e1bc2499fbe74a81007f5397e16e669eecaf14c44a65d225e0cea8949",
+  "cases": [
+    {
+      "case": "01ea8dea664b1135",
+      "diagnostic": "Expected a non-empty value for `skill_id` but received ''",
+      "field": "skill_id",
+      "pathValues": {
+        "skill_id": "",
+        "version": "version"
+      },
+      "route": "client.skills.versions.content.retrieve",
+      "test": "PinnedBinary01EA8DEA664B1135",
+      "variant": null
+    },
+    {
+      "case": "0475ca29bdaf2289",
+      "diagnostic": "Expected a non-empty value for `artifact_id` but received ''",
+      "field": "artifact_id",
+      "pathValues": {
+        "artifact_id": "",
+        "session_id": "session_id"
+      },
+      "route": "client.beta.agents.sessions.artifacts.content",
+      "test": "PinnedBinary0475CA29BDAF2289",
+      "variant": null
+    },
+    {
+      "accept": "application/binary",
+      "beta": null,
+      "case": "11e60f9168c6f936",
+      "expectedPath": "/v1/containers/container_id/files/file_id/content",
+      "fixture": {
+        "foo": "bar"
+      },
+      "pathValues": {
+        "container_id": "container_id",
+        "file_id": "file_id"
+      },
+      "query": [],
+      "route": "client.containers.files.content.retrieve",
+      "test": "PinnedBinary11E60F9168C6F936",
+      "variant": null
+    },
+    {
+      "accept": "application/binary",
+      "beta": null,
+      "case": "1cdffb12a05a0a2c",
+      "expectedPath": "/v1/live/sessions/live_SQ/content",
+      "fixture": {
+        "foo": "bar"
+      },
+      "pathValues": {
+        "session_id": "live_SQ"
+      },
+      "query": [],
+      "route": "client.live.sessions.download_recording",
+      "test": "PinnedBinary1CDFFB12A05A0A2C",
+      "variant": null
+    },
+    {
+      "case": "2d820498f9236e1e",
+      "diagnostic": "Expected a non-empty value for `skill_id` but received ''",
+      "field": "skill_id",
+      "pathValues": {
+        "skill_id": ""
+      },
+      "route": "client.skills.content.retrieve",
+      "test": "PinnedBinary2D820498F9236E1E",
+      "variant": null
+    },
+    {
+      "accept": "application/binary",
+      "beta": null,
+      "case": "5c2dff18f28330c1",
+      "expectedPath": "/v1/videos/video_123/content",
+      "fixture": {
+        "foo": "bar"
+      },
+      "pathValues": {
+        "video_id": "video_123"
+      },
+      "query": [
+        [
+          "variant",
+          "video"
+        ]
+      ],
+      "route": "client.videos.download_content",
+      "test": "PinnedBinary5C2DFF18F28330C1",
+      "variant": "video"
+    },
+    {
+      "case": "5f6431d3ea68ffc4",
+      "diagnostic": "Expected a non-empty value for `container_id` but received ''",
+      "field": "container_id",
+      "pathValues": {
+        "container_id": "",
+        "file_id": "file_id"
+      },
+      "route": "client.containers.files.content.retrieve",
+      "test": "PinnedBinary5F6431D3EA68FFC4",
+      "variant": null
+    },
+    {
+      "accept": "application/binary",
+      "beta": null,
+      "case": "687dd647c470146c",
+      "expectedPath": "/v1/videos/video_123/content",
+      "fixture": {
+        "foo": "bar"
+      },
+      "pathValues": {
+        "video_id": "video_123"
+      },
+      "query": [],
+      "route": "client.videos.download_content",
+      "test": "PinnedBinary687DD647C470146C",
+      "variant": null
+    },
+    {
+      "accept": "application/binary",
+      "beta": null,
+      "case": "734d4a4c89d966f0",
+      "expectedPath": "/v1/files/file_id/content",
+      "fixture": {
+        "foo": "bar"
+      },
+      "pathValues": {
+        "file_id": "file_id"
+      },
+      "query": [],
+      "route": "client.files.content",
+      "test": "PinnedBinary734D4A4C89D966F0",
+      "variant": null
+    },
+    {
+      "case": "83205433d7cf07f4",
+      "diagnostic": "Expected a non-empty value for `file_id` but received ''",
+      "field": "file_id",
+      "pathValues": {
+        "container_id": "container_id",
+        "file_id": ""
+      },
+      "route": "client.containers.files.content.retrieve",
+      "test": "PinnedBinary83205433D7CF07F4",
+      "variant": null
+    },
+    {
+      "case": "83a154e67b62bf52",
+      "diagnostic": "Expected a non-empty value for `file_id` but received ''",
+      "field": "file_id",
+      "pathValues": {
+        "file_id": ""
+      },
+      "route": "client.files.content",
+      "test": "PinnedBinary83A154E67B62BF52",
+      "variant": null
+    },
+    {
+      "case": "985204e4651c855a",
+      "diagnostic": "Expected a non-empty value for `video_id` but received ''",
+      "field": "video_id",
+      "pathValues": {
+        "video_id": ""
+      },
+      "route": "client.videos.download_content",
+      "test": "PinnedBinary985204E4651C855A",
+      "variant": null
+    },
+    {
+      "accept": "application/binary",
+      "beta": null,
+      "case": "9a1ed622e004751e",
+      "expectedPath": "/v1/skills/skill_123/versions/version/content",
+      "fixture": {
+        "foo": "bar"
+      },
+      "pathValues": {
+        "skill_id": "skill_123",
+        "version": "version"
+      },
+      "query": [],
+      "route": "client.skills.versions.content.retrieve",
+      "test": "PinnedBinary9A1ED622E004751E",
+      "variant": null
+    },
+    {
+      "case": "a737d97734c1df2b",
+      "diagnostic": "Expected a non-empty value for `session_id` but received ''",
+      "field": "session_id",
+      "pathValues": {
+        "artifact_id": "artifact_id",
+        "session_id": ""
+      },
+      "route": "client.beta.agents.sessions.artifacts.content",
+      "test": "PinnedBinaryA737D97734C1DF2B",
+      "variant": null
+    },
+    {
+      "accept": "application/binary",
+      "beta": null,
+      "case": "ae4a3b32c9a44b32",
+      "expectedPath": "/v1/skills/skill_123/content",
+      "fixture": {
+        "foo": "bar"
+      },
+      "pathValues": {
+        "skill_id": "skill_123"
+      },
+      "query": [],
+      "route": "client.skills.content.retrieve",
+      "test": "PinnedBinaryAE4A3B32C9A44B32",
+      "variant": null
+    },
+    {
+      "case": "c05551e8198074b8",
+      "diagnostic": "Expected a non-empty value for `version` but received ''",
+      "field": "version",
+      "pathValues": {
+        "skill_id": "skill_123",
+        "version": ""
+      },
+      "route": "client.skills.versions.content.retrieve",
+      "test": "PinnedBinaryC05551E8198074B8",
+      "variant": null
+    },
+    {
+      "accept": "application/json",
+      "beta": null,
+      "case": "c347faa334e92bf5",
+      "expectedPath": "/v1/files/file_id/content",
+      "fixture": "fixture legacy content",
+      "pathValues": {
+        "file_id": "file_id"
+      },
+      "query": [],
+      "route": "client.files.retrieve_content",
+      "test": "PinnedBinaryC347FAA334E92BF5",
+      "variant": null
+    },
+    {
+      "case": "c47f93d9d8ab7271",
+      "diagnostic": "Expected a non-empty value for `file_id` but received ''",
+      "field": "file_id",
+      "pathValues": {
+        "file_id": ""
+      },
+      "route": "client.files.retrieve_content",
+      "test": "PinnedBinaryC47F93D9D8AB7271",
+      "variant": null
+    },
+    {
+      "case": "cd4524cc5dd5a10b",
+      "diagnostic": "Expected a non-empty value for `session_id` but received ''",
+      "field": "session_id",
+      "pathValues": {
+        "session_id": ""
+      },
+      "route": "client.live.sessions.download_recording",
+      "test": "PinnedBinaryCD4524CC5DD5A10B",
+      "variant": null
+    },
+    {
+      "accept": "application/octet-stream",
+      "beta": "agents=v1",
+      "case": "f2484d9164ea72ff",
+      "expectedPath": "/v1/agents/sessions/session_id/artifacts/artifact_id/content",
+      "fixture": {
+        "foo": "bar"
+      },
+      "pathValues": {
+        "artifact_id": "artifact_id",
+        "session_id": "session_id"
+      },
+      "query": [],
+      "route": "client.beta.agents.sessions.artifacts.content",
+      "test": "PinnedBinaryF2484D9164EA72FF",
+      "variant": null
+    }
+  ],
+  "caveat": "Native fixtures must execute before credit. Legacy Python deprecation warnings/charset behavior remain partial. Actual binary response bytes, JSON decode, typed/raw/open ownership and field-specific path guards use public native resource entrypoints.",
+  "eligible": [
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "f2484d9164ea72ff"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinaryF2484D9164EA72FF"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/beta/agents/sessions/test_artifacts.py::TestArtifacts::test_method_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "a737d97734c1df2b",
+        "0475ca29bdaf2289"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinaryA737D97734C1DF2B",
+        "PinnedBinary0475CA29BDAF2289"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/beta/agents/sessions/test_artifacts.py::TestArtifacts::test_path_params_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "f2484d9164ea72ff"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinaryF2484D9164EA72FF"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/beta/agents/sessions/test_artifacts.py::TestArtifacts::test_raw_response_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "f2484d9164ea72ff"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinaryF2484D9164EA72FF"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/beta/agents/sessions/test_artifacts.py::TestArtifacts::test_streaming_response_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "f2484d9164ea72ff"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinaryF2484D9164EA72FF"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/beta/agents/sessions/test_artifacts.py::TestAsyncArtifacts::test_method_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "a737d97734c1df2b",
+        "0475ca29bdaf2289"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinaryA737D97734C1DF2B",
+        "PinnedBinary0475CA29BDAF2289"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/beta/agents/sessions/test_artifacts.py::TestAsyncArtifacts::test_path_params_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "f2484d9164ea72ff"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinaryF2484D9164EA72FF"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/beta/agents/sessions/test_artifacts.py::TestAsyncArtifacts::test_raw_response_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "f2484d9164ea72ff"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinaryF2484D9164EA72FF"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/beta/agents/sessions/test_artifacts.py::TestAsyncArtifacts::test_streaming_response_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "11e60f9168c6f936"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinary11E60F9168C6F936"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/containers/files/test_content.py::TestAsyncContent::test_method_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "5f6431d3ea68ffc4",
+        "83205433d7cf07f4"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinary5F6431D3EA68FFC4",
+        "PinnedBinary83205433D7CF07F4"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/containers/files/test_content.py::TestAsyncContent::test_path_params_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "11e60f9168c6f936"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary11E60F9168C6F936"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/containers/files/test_content.py::TestAsyncContent::test_raw_response_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "11e60f9168c6f936"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary11E60F9168C6F936"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/containers/files/test_content.py::TestAsyncContent::test_streaming_response_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "11e60f9168c6f936"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinary11E60F9168C6F936"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/containers/files/test_content.py::TestContent::test_method_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "5f6431d3ea68ffc4",
+        "83205433d7cf07f4"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinary5F6431D3EA68FFC4",
+        "PinnedBinary83205433D7CF07F4"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/containers/files/test_content.py::TestContent::test_path_params_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "11e60f9168c6f936"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary11E60F9168C6F936"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/containers/files/test_content.py::TestContent::test_raw_response_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "11e60f9168c6f936"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary11E60F9168C6F936"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/containers/files/test_content.py::TestContent::test_streaming_response_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "1cdffb12a05a0a2c"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinary1CDFFB12A05A0A2C"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/live/test_sessions.py::TestAsyncSessions::test_method_download_recording",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "cd4524cc5dd5a10b"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinaryCD4524CC5DD5A10B"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/live/test_sessions.py::TestAsyncSessions::test_path_params_download_recording",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "1cdffb12a05a0a2c"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary1CDFFB12A05A0A2C"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/live/test_sessions.py::TestAsyncSessions::test_raw_response_download_recording",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "1cdffb12a05a0a2c"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary1CDFFB12A05A0A2C"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/live/test_sessions.py::TestAsyncSessions::test_streaming_response_download_recording",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "1cdffb12a05a0a2c"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinary1CDFFB12A05A0A2C"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/live/test_sessions.py::TestSessions::test_method_download_recording",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "cd4524cc5dd5a10b"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinaryCD4524CC5DD5A10B"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/live/test_sessions.py::TestSessions::test_path_params_download_recording",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "1cdffb12a05a0a2c"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary1CDFFB12A05A0A2C"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/live/test_sessions.py::TestSessions::test_raw_response_download_recording",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "1cdffb12a05a0a2c"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary1CDFFB12A05A0A2C"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/live/test_sessions.py::TestSessions::test_streaming_response_download_recording",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "ae4a3b32c9a44b32"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinaryAE4A3B32C9A44B32"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/test_content.py::TestAsyncContent::test_method_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "2d820498f9236e1e"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinary2D820498F9236E1E"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/test_content.py::TestAsyncContent::test_path_params_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "ae4a3b32c9a44b32"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinaryAE4A3B32C9A44B32"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/test_content.py::TestAsyncContent::test_raw_response_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "ae4a3b32c9a44b32"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinaryAE4A3B32C9A44B32"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/test_content.py::TestAsyncContent::test_streaming_response_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "ae4a3b32c9a44b32"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinaryAE4A3B32C9A44B32"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/test_content.py::TestContent::test_method_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "2d820498f9236e1e"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinary2D820498F9236E1E"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/test_content.py::TestContent::test_path_params_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "ae4a3b32c9a44b32"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinaryAE4A3B32C9A44B32"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/test_content.py::TestContent::test_raw_response_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "ae4a3b32c9a44b32"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinaryAE4A3B32C9A44B32"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/test_content.py::TestContent::test_streaming_response_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "9a1ed622e004751e"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinary9A1ED622E004751E"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/versions/test_content.py::TestAsyncContent::test_method_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "01ea8dea664b1135",
+        "c05551e8198074b8"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinary01EA8DEA664B1135",
+        "PinnedBinaryC05551E8198074B8"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/versions/test_content.py::TestAsyncContent::test_path_params_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "9a1ed622e004751e"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary9A1ED622E004751E"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/versions/test_content.py::TestAsyncContent::test_raw_response_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "9a1ed622e004751e"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary9A1ED622E004751E"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/versions/test_content.py::TestAsyncContent::test_streaming_response_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "9a1ed622e004751e"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinary9A1ED622E004751E"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/versions/test_content.py::TestContent::test_method_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "01ea8dea664b1135",
+        "c05551e8198074b8"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinary01EA8DEA664B1135",
+        "PinnedBinaryC05551E8198074B8"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/versions/test_content.py::TestContent::test_path_params_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "9a1ed622e004751e"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary9A1ED622E004751E"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/versions/test_content.py::TestContent::test_raw_response_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "9a1ed622e004751e"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary9A1ED622E004751E"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/skills/versions/test_content.py::TestContent::test_streaming_response_retrieve",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "734d4a4c89d966f0"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinary734D4A4C89D966F0"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_files.py::TestAsyncFiles::test_method_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "c347faa334e92bf5"
+      ],
+      "observed": [
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinaryC347FAA334E92BF5"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_files.py::TestAsyncFiles::test_method_retrieve_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "83a154e67b62bf52"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinary83A154E67B62BF52"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_files.py::TestAsyncFiles::test_path_params_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "c47f93d9d8ab7271"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinaryC47F93D9D8AB7271"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_files.py::TestAsyncFiles::test_path_params_retrieve_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "734d4a4c89d966f0"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary734D4A4C89D966F0"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_files.py::TestAsyncFiles::test_raw_response_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "c347faa334e92bf5"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinaryC347FAA334E92BF5"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_files.py::TestAsyncFiles::test_raw_response_retrieve_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "734d4a4c89d966f0"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary734D4A4C89D966F0"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_files.py::TestAsyncFiles::test_streaming_response_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "c347faa334e92bf5"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinaryC347FAA334E92BF5"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_files.py::TestAsyncFiles::test_streaming_response_retrieve_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "734d4a4c89d966f0"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinary734D4A4C89D966F0"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_files.py::TestFiles::test_method_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "c347faa334e92bf5"
+      ],
+      "observed": [
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinaryC347FAA334E92BF5"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_files.py::TestFiles::test_method_retrieve_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "83a154e67b62bf52"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinary83A154E67B62BF52"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_files.py::TestFiles::test_path_params_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "c47f93d9d8ab7271"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinaryC47F93D9D8AB7271"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_files.py::TestFiles::test_path_params_retrieve_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "734d4a4c89d966f0"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary734D4A4C89D966F0"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_files.py::TestFiles::test_raw_response_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "c347faa334e92bf5"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinaryC347FAA334E92BF5"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_files.py::TestFiles::test_raw_response_retrieve_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": true,
+      "cases": [
+        "734d4a4c89d966f0"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary734D4A4C89D966F0"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_files.py::TestFiles::test_streaming_response_content",
+      "warning": false
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "c347faa334e92bf5"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinaryC347FAA334E92BF5"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_files.py::TestFiles::test_streaming_response_retrieve_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "687dd647c470146c"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinary687DD647C470146C"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_download_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "5c2dff18f28330c1"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinary5C2DFF18F28330C1"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_download_content_with_all_params",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "985204e4651c855a"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinary985204E4651C855A"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_path_params_download_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "687dd647c470146c"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary687DD647C470146C"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_download_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "687dd647c470146c"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary687DD647C470146C"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_download_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "687dd647c470146c"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinary687DD647C470146C"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_method_download_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "5c2dff18f28330c1"
+      ],
+      "observed": [
+        "binary JSON decode",
+        "native binary ownership"
+      ],
+      "tests": [
+        "PinnedBinary5C2DFF18F28330C1"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_method_download_content_with_all_params",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "985204e4651c855a"
+      ],
+      "observed": [],
+      "tests": [
+        "PinnedBinary985204E4651C855A"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_path_params_download_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "687dd647c470146c"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary687DD647C470146C"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_raw_response_download_content",
+      "warning": true
+    },
+    {
+      "boolCompleteCandidate": false,
+      "cases": [
+        "687dd647c470146c"
+      ],
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "tests": [
+        "PinnedBinary687DD647C470146C"
+      ],
+      "unmapped": [
+        "pytest.warns"
+      ],
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_download_content",
+      "warning": true
+    }
+  ],
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "unrendered": []
+}

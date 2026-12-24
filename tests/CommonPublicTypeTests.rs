@@ -1564,7 +1564,7 @@ fn PublicCommonPublicShape7206933D2A762202() {
         &[],
     );
     Check::<PublicConversationsConversationInputItemParam>(
-        r#"{"arguments":"fixture","call_id":"fixture","name":"fixture","type":"function_call","id":"fixture","caller":{"fixture":true},"namespace":"fixture","status":"in_progress"}"#,
+        r#"{"async":true,"arguments":"fixture","call_id":"fixture","name":"fixture","type":"function_call","id":"fixture","caller":{"fixture":true},"namespace":"fixture","status":"in_progress"}"#,
         &[],
         &[],
         &[],
@@ -1704,7 +1704,7 @@ fn PublicCommonPublicShape7206933D2A762202() {
         &[],
     );
     Check::<PublicConversationsConversationInputItemParam>(
-        r#"{"call_id":"fixture","input":"fixture","name":"fixture","type":"custom_tool_call","id":"fixture","caller":{"fixture":true},"namespace":"fixture"}"#,
+        r#"{"async":true,"call_id":"fixture","input":"fixture","name":"fixture","type":"custom_tool_call","id":"fixture","caller":{"fixture":true},"namespace":"fixture"}"#,
         &[],
         &[],
         &[],

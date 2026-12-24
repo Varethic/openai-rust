@@ -840,7 +840,7 @@ fn PublicResponsePublic1Shape91C000A99536B147() {
         &[],
     );
     Check::<PublicResponsesResponseContextInputItemParam>(
-        r#"{"arguments":"fixture","call_id":"fixture","name":"fixture","type":"function_call","id":"fixture","caller":{"fixture":true},"namespace":"fixture","status":"in_progress"}"#,
+        r#"{"async":true,"arguments":"fixture","call_id":"fixture","name":"fixture","type":"function_call","id":"fixture","caller":{"fixture":true},"namespace":"fixture","status":"in_progress"}"#,
         &[],
         &[],
         &[],
@@ -1015,7 +1015,7 @@ fn PublicResponsePublic1Shape91C000A99536B147() {
         &[],
     );
     Check::<PublicResponsesResponseContextInputItemParam>(
-        r#"{"call_id":"fixture","input":"fixture","name":"fixture","type":"custom_tool_call","id":"fixture","caller":{"fixture":true},"namespace":"fixture"}"#,
+        r#"{"async":true,"call_id":"fixture","input":"fixture","name":"fixture","type":"custom_tool_call","id":"fixture","caller":{"fixture":true},"namespace":"fixture"}"#,
         &[],
         &[],
         &[],
@@ -1060,7 +1060,7 @@ fn PublicResponsePublic1Shape91C000A99536B147() {
 #[test]
 fn PublicResponsePublic1ShapeE782334B80595FD3() {
     Check::<PublicResponsesResponseContextToolParam>(
-        r#"{"name":"fixture","parameters":{"fixture":{"fixture":true}},"strict":true,"type":"function","allowed_callers":["direct"],"defer_loading":true,"description":"fixture","output_schema":{"fixture":{"fixture":true}}}"#,
+        r#"{"async":true,"name":"fixture","parameters":{"fixture":{"fixture":true}},"strict":true,"type":"function","allowed_callers":["direct"],"defer_loading":true,"description":"fixture","output_schema":{"fixture":{"fixture":true}}}"#,
         &[],
         &[],
         &[],
@@ -1132,7 +1132,7 @@ fn PublicResponsePublic1ShapeE782334B80595FD3() {
         &[],
     );
     Check::<PublicResponsesResponseContextToolParam>(
-        r#"{"name":"fixture","type":"custom","allowed_callers":["direct"],"defer_loading":true,"description":"fixture","format":{"fixture":true}}"#,
+        r#"{"async":true,"name":"fixture","type":"custom","allowed_callers":["direct"],"defer_loading":true,"description":"fixture","format":{"fixture":true}}"#,
         &[],
         &[],
         &[],

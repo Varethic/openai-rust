@@ -654,11 +654,12 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "openai-rust"
-version = "0.13.1"
+version = "0.14.0"
 dependencies = [
  "base64",
  "futures-util",
  "httpdate",
+ "openai-rust-types-beta-one",
  "openai-rust-types-common",
  "openai-rust-types-realtime",
  "openai-rust-types-responses-one",
@@ -685,8 +686,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "openai-rust-types-common"
+name = "openai-rust-types-beta-one"
 version = "0.1.0"
+dependencies = [
+ "openai-rust-wire",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "openai-rust-types-common"
+version = "0.2.0"
 dependencies = [
  "openai-rust-wire",
  "serde",
@@ -704,7 +714,7 @@ dependencies = [
 
 [[package]]
 name = "openai-rust-types-responses-one"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "openai-rust-wire",
  "serde",

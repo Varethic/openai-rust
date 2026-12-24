@@ -136,3 +136,17 @@ async fn StrictPublicModelDecodesRealPreparedRoute() -> TestResult {
     );
     Ok(())
 }
+
+#[test]
+fn BetaPublic1PublicModule() -> TestResult {
+    Check::<openai::BetaPublic1Types::GenBetaAgentBrowserAuthenticationCancelParam>(
+        r#"{"action":"cancel","type":"browser_authentication"}"#,
+    )
+}
+
+#[test]
+fn BetaPublic4PublicModule() -> TestResult {
+    Check::<openai::BetaPublic4Types::GenBetaHostedEnvironmentFileID>(
+        r#"{"file_id":"fixture","id":"fixture","path":"fixture","size_bytes":1,"type":"file_id"}"#,
+    )
+}

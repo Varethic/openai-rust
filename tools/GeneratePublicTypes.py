@@ -11,6 +11,20 @@ from pathlib import Path
 import AuditParity as audit
 import GenerateIndexedResources as g
 
+def IsFunctionalTypedDict(node):
+    return isinstance(node,ast.Call) and g.Last(node.func)=="TypedDict" and len(node.args)>=2 and isinstance(node.args[1],ast.Dict)
+
+def FunctionalTypedDictFields(file,node):
+    if not IsFunctionalTypedDict(node):raise ValueError("Not a supported functional TypedDict")
+    total=next((bool(k.value.value) for k in node.keywords if k.arg=="total" and isinstance(k.value,ast.Constant)),True)
+    result={}
+    for key,ann in zip(node.args[1].keys,node.args[1].values):
+        if not isinstance(key,ast.Constant) or not isinstance(key.value,str):raise ValueError("Nonliteral functional TypedDict key")
+        flag=g.Last(ann.value) if isinstance(ann,ast.Subscript) else ""
+        required=True if flag=="Required" else False if flag=="NotRequired" else total
+        result[key.value]=dict(name=key.value,wire=key.value,annotation=g.Unwrap(ann),required=required,typed=True,origin=file)
+    return result
+
 class StrictGraph(g.Graph):
     def ClassUnionArms(self,file,node,seen=frozenset()):
         arms=g.UnionArms(node)
@@ -57,6 +71,7 @@ class StrictGraph(g.Graph):
         if "BaseModel" in kinds:return False
         for base in node.bases:
             resolved=self.Resolve(file,g.Last(base))
+            if resolved and IsFunctionalTypedDict(resolved[1]):return True
             if resolved and isinstance(resolved[1],ast.ClassDef):
                 return self.IsTyped(*resolved,seen|{key})
         return False
@@ -66,6 +81,7 @@ class StrictGraph(g.Graph):
             if g.Last(base) in ("TypedDict","BaseModel","Generic"):continue
             resolved=self.Resolve(file,g.Last(base))
             if resolved and isinstance(resolved[1],ast.ClassDef):fields.update(self.Fields(*resolved))
+            elif resolved and IsFunctionalTypedDict(resolved[1]):fields.update(FunctionalTypedDictFields(*resolved))
         typed=self.IsTyped(file,node)
         total=next((bool(k.value.value) for k in node.keywords if k.arg=="total" and isinstance(k.value,ast.Constant)),True)
         for item in node.body:

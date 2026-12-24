@@ -7461,18 +7461,26 @@ pub struct GenResponsesResponseCustomToolCallOutputParam {
 }
 
 #[derive(Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct GenResponsesResponseCustomToolCallParam {
+    #[serde(
+        default,
+        skip_serializing_if = "Omittable::IsMissing",
+        rename = "async"
+    )]
+    pub wireAsync: Omittable<bool>,
     #[serde(rename = "call_id")]
     pub callId: String,
     pub input: String,
     pub name: String,
     #[serde(rename = "type")]
     pub wireType: GenResponsesResponseCustomToolCallParamTypeLiteral,
-    pub id: String,
-    pub caller: RequiredNullable<Value>,
-    pub namespace: String,
-    #[serde(flatten)]
-    pub additional: BTreeMap<String, Value>,
+    #[serde(default, skip_serializing_if = "Omittable::IsMissing")]
+    pub id: Omittable<String>,
+    #[serde(default, skip_serializing_if = "Optional::IsMissing")]
+    pub caller: Optional<Value>,
+    #[serde(default, skip_serializing_if = "Omittable::IsMissing")]
+    pub namespace: Omittable<String>,
 }
 
 #[derive(Clone, PartialEq, Serialize, Deserialize)]
@@ -7687,19 +7695,28 @@ pub struct GenResponsesResponseFunctionToolCallOutputItem {
 }
 
 #[derive(Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct GenResponsesResponseFunctionToolCallParam {
+    #[serde(
+        default,
+        skip_serializing_if = "Omittable::IsMissing",
+        rename = "async"
+    )]
+    pub wireAsync: Omittable<bool>,
     pub arguments: String,
     #[serde(rename = "call_id")]
     pub callId: String,
     pub name: String,
     #[serde(rename = "type")]
     pub wireType: GenResponsesResponseFunctionToolCallParamTypeLiteral,
-    pub id: String,
-    pub caller: RequiredNullable<Value>,
-    pub namespace: String,
-    pub status: GenResponsesResponseFunctionToolCallParamStatusLiteral,
-    #[serde(flatten)]
-    pub additional: BTreeMap<String, Value>,
+    #[serde(default, skip_serializing_if = "Omittable::IsMissing")]
+    pub id: Omittable<String>,
+    #[serde(default, skip_serializing_if = "Optional::IsMissing")]
+    pub caller: Optional<Value>,
+    #[serde(default, skip_serializing_if = "Omittable::IsMissing")]
+    pub namespace: Omittable<String>,
+    #[serde(default, skip_serializing_if = "Omittable::IsMissing")]
+    pub status: Omittable<GenResponsesResponseFunctionToolCallParamStatusLiteral>,
 }
 
 #[derive(Clone, PartialEq, Serialize, Deserialize)]

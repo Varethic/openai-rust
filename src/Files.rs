@@ -1,6 +1,7 @@
 use crate::Models::{BorrowPairs, CursorPage, CursorQuery, Identified};
 use crate::{
-    BinaryStream, Client, EncodeSegment, Error, MultipartBody, RawResponse, TransportKind,
+    BinaryStream, Client, EncodeSegment, Error, MultipartBody, RawResponse, RequestOptions,
+    TransportKind,
 };
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
@@ -10,6 +11,14 @@ use std::fmt;
 use std::time::Duration;
 use tokio::time::{Instant, sleep_until, timeout_at};
 
+fn FileId(id: &str) -> Result<String, Error> {
+    if id.is_empty() {
+        return Err(Error::InvalidRequest(
+            "Expected a non-empty value for `file_id` but received ''".into(),
+        ));
+    }
+    EncodeSegment(id)
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum FilePurpose {
     #[serde(rename = "assistants")]
@@ -218,7 +227,7 @@ impl FilesResource<'_> {
     }
 
     pub async fn Retrieve(&self, id: &str) -> Result<FileObject, Error> {
-        let path = format!("files/{}", EncodeSegment(id)?);
+        let path = format!("files/{}", FileId(id)?);
         self.client.Request(Method::GET, &path, &[], None).await
     }
 
@@ -230,30 +239,41 @@ impl FilesResource<'_> {
     }
 
     pub async fn Delete(&self, id: &str) -> Result<FileDeleted, Error> {
-        let path = format!("files/{}", EncodeSegment(id)?);
+        let path = format!("files/{}", FileId(id)?);
         self.client.Request(Method::DELETE, &path, &[], None).await
     }
 
     pub async fn Content(&self, id: &str) -> Result<RawResponse, Error> {
-        let path = format!("files/{}/content", EncodeSegment(id)?);
+        let path = format!("files/{}/content", FileId(id)?);
         self.client
             .RequestBinary(Method::GET, &path, &[], None)
             .await
     }
 
     pub async fn OpenContent(&self, id: &str) -> Result<BinaryStream, Error> {
-        let path = format!("files/{}/content", EncodeSegment(id)?);
+        let path = format!("files/{}/content", FileId(id)?);
         self.client.OpenBinary(Method::GET, &path, &[], None).await
     }
 
     #[deprecated(note = "Use Content or OpenContent for byte-accurate file data")]
     pub async fn RetrieveContent(&self, id: &str) -> Result<String, Error> {
-        let path = format!("files/{}/content", EncodeSegment(id)?);
-        let content = self
-            .client
-            .RequestRaw(Method::GET, &path, &[], None)
-            .await?;
+        let content = self.LegacyContentRaw(id).await?;
         Ok(String::from_utf8_lossy(content.Body()).into_owned())
+    }
+    async fn LegacyContentRaw(&self, id: &str) -> Result<RawResponse, Error> {
+        let path = format!("files/{}/content", FileId(id)?);
+        self.client.RequestRaw(Method::GET, &path, &[], None).await
+    }
+    #[deprecated(note = "Use Content or OpenContent for byte-accurate file data")]
+    pub async fn RetrieveContentRaw(&self, id: &str) -> Result<RawResponse, Error> {
+        self.LegacyContentRaw(id).await
+    }
+    #[deprecated(note = "Use Content or OpenContent for byte-accurate file data")]
+    pub async fn OpenRetrieveContent(&self, id: &str) -> Result<BinaryStream, Error> {
+        let path = format!("files/{}/content", FileId(id)?);
+        self.client
+            .OpenRawWithOptions(Method::GET, &path, &[], None, &RequestOptions::New())
+            .await
     }
 
     pub async fn WaitForProcessing(
@@ -268,7 +288,7 @@ impl FilesResource<'_> {
         {
             return Err(Error::InvalidRequest("Invalid file polling bounds".into()));
         }
-        EncodeSegment(id)?;
+        FileId(id)?;
         let deadline = Instant::now()
             .checked_add(options.maxWait)
             .ok_or_else(|| Error::InvalidRequest("Invalid file processing deadline".into()))?;

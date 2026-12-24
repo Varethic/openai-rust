@@ -4,7 +4,7 @@ An independent, asynchronous OpenAI-compatible SDK written in Rust. It is not an
 
 ## Current scope
 
-Version 0.13.1 preserves the 0.13.0 public API and separates generated model compilation into internal workspace crates. Existing consumers continue to depend on `openai-rust` and import `openai`. **Not complete Python SDK parity.**
+Version 0.14.0 extends the internal workspace with two pinned Beta public model cohorts, corrected inherited wire fields and additional exact source-literal transport fixtures. Existing consumers continue to depend on `openai-rust` and import `openai`. **Not complete Python SDK parity.**
 
 - Models: list, retrieve, delete.
 - Responses: create, retrieve, delete, cancel, compact, list input items, count input tokens; create and retrieve SSE.
@@ -25,7 +25,7 @@ Version 0.13.1 preserves the 0.13.0 public API and separates generated model com
 - All 30 indexed helper names now have explicit native partial mappings, including eight legacy Assistants compatibility helpers (hosted API sunset August 26, 2026; use [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses) for new integrations) and Agents file selection, upload staging, scoped binary artifacts and subscribe-before-submit owned turn SSE. Automatic tool handlers, full raw/typed event state and Python-specific semantics are not complete.
 - Optional `Client::StrictStable()` typed ordinary request/result plans for 63 existing manual routes, source-literal native raw/open coverage and ordered [structured query serialization](docs/StrictStable.md). Existing ergonomic resource bindings remain; no additional indexed route names.
 - Async authenticated HTTPS transport using reqwest and rustls, explicit config, bounded response bodies, typed errors with raw diagnostic bytes, explicit request options, cursor safeguards, bounded futures, guarded multipart and owned binary streams.
-- Typed common requests and responses, sender-side missing/null/value distinction, selected dynamic extension values, and raw response access. 863 of 1,252 indexed source-qualified public type references are mapped, not complete field/runtime parity.
+- Typed common requests and responses, sender-side missing/null/value distinction, selected dynamic extension values, and raw response access. 1,052 of 1,252 indexed source-qualified public type references are mapped, not complete field/runtime parity.
 - Explicit Azure API-key/bearer, Bedrock bearer, and Vertex bearer configurations with origin-bound credentials, validated endpoint paths and cooperative asynchronous token refresh. See [provider compatibility](docs/Providers.md); no automatic AWS/Google credential discovery, SigV4, workload identity or live provider claim.
 
 ## Use from another Rust crate

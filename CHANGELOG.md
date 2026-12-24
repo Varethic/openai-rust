@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14.0
+
+- Add two strict source-qualified Beta model cohorts (189 indexed refs) under a new internal model crate; cumulative 1,052/1,252 (545 declared,463 partial,44 alternate). Correct functional TypedDict reserved-key inheritance for optional non-null wire `async` fields; existing Common and first Responses internal packages increment to 0.2.0. Eight dedicated codec/presence fixtures across existing and new generated records.
+- Add 8 exact strict-stable SSE, 60 warning-wrapped predispatch path, 20 binary/raw/open and 2 Agent session SSE literal fixtures, mapping 194 exact pinned source test definitions. 90 additional whole native alternates (two previous partial upgraded) and net 102 partial rows; warning lifecycle and runtime identity remain explicit differences. Scope: 2,148 verified whole and 1,552 partial of 6,078 SDK-facing definitions (35.3406% scoped evidence floor only). No new named HTTP or helper bindings.
+- Verified Windows workspace fmt, offline locked all-target check and strict Clippy, 529 focused tests followed by 2,461/2,461 full native regressions and 3/3 compile-only documentation tests. Independent locked root-package consumer 14/14 native and clean strict lint, including both new public modules and exact shared types. All ten generated cohorts and prior/new exact source inventories regenerated and audited; all 170 external locked registry identities unchanged. No live credentials, CI or registry publication.
+
+- Verified all eight local Cargo package archives with actual offline locked workspace package compilation (5m09s); the root resolves its seven internal dependencies in Cargo's temporary staged local registry. Archive member bytes, license/NOTICE, normalized dependency versions and all 170 external registry identities audited; no registry publication or remote registry readiness claim.
+
 ## 0.13.1
 
 - Separate eight strict public model modules into five internal model crates and one shared Serde field-presence crate. Preserve exact generated source bytes, all `openai::<Cohort>Types` imports, `Optional`/`Omittable`/`RequiredNullable` type identity, license and versioned package metadata. No new external dependency, operation, helper, type mapping or behavior coverage credit.
