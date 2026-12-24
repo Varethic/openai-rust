@@ -15,6 +15,7 @@ use tokio::time::Instant;
 #[derive(Clone, Default)]
 pub struct RequestOptions {
     headers: HeaderMap,
+    adminAuth: bool,
     timeout: Option<Duration>,
     maxRetries: Option<u32>,
     idempotencyKey: Option<HeaderValue>,
@@ -38,6 +39,11 @@ impl fmt::Debug for RequestOptions {
 impl RequestOptions {
     pub fn New() -> Self {
         Self::default()
+    }
+
+    pub(crate) fn AdminAuthenticated(mut self) -> Self {
+        self.adminAuth = true;
+        self
     }
 
     pub fn WithHeader(mut self, name: &str, value: &str) -> Result<Self, Error> {
@@ -432,7 +438,17 @@ impl Client {
             0
         };
         let mut authorization = b"Bearer ".to_vec();
-        authorization.extend_from_slice(self.config.apiKey.as_bytes());
+        let key = if options.adminAuth {
+            self.config.adminKey.as_ref().ok_or_else(|| {
+                Error::InvalidRequest("Admin API key required for this resource".into())
+            })?
+        } else {
+            self.config
+                .apiKey
+                .as_ref()
+                .ok_or_else(|| Error::InvalidRequest("API key required for this resource".into()))?
+        };
+        authorization.extend_from_slice(key.as_bytes());
         let mut authorization = HeaderValue::from_bytes(&authorization)
             .map_err(|_| Error::InvalidRequest("Invalid authorization".into()))?;
         authorization.set_sensitive(true);

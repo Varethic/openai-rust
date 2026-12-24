@@ -51,8 +51,2015 @@
     }
   ],
   "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
-  "release": "0.4.0",
+  "release": "0.5.0",
   "routes": [
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationAdminApiKeysResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationAdminApiKeysCreateRoute"
+      ],
+      "upstream": "client.admin.organization.admin_api_keys.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationAdminApiKeysResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationAdminApiKeysDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.admin_api_keys.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationAdminApiKeysResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationAdminApiKeysListRoute"
+      ],
+      "upstream": "client.admin.organization.admin_api_keys.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationAdminApiKeysResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationAdminApiKeysRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.admin_api_keys.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationAuditLogsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationAuditLogsListRoute"
+      ],
+      "upstream": "client.admin.organization.audit_logs.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Activate",
+      "resource": "GenAdminOrganizationCertificatesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationCertificatesActivateRoute"
+      ],
+      "upstream": "client.admin.organization.certificates.activate"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationCertificatesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationCertificatesCreateRoute"
+      ],
+      "upstream": "client.admin.organization.certificates.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Deactivate",
+      "resource": "GenAdminOrganizationCertificatesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationCertificatesDeactivateRoute"
+      ],
+      "upstream": "client.admin.organization.certificates.deactivate"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationCertificatesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationCertificatesDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.certificates.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationCertificatesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationCertificatesListRoute"
+      ],
+      "upstream": "client.admin.organization.certificates.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationCertificatesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationCertificatesRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.certificates.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationCertificatesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationCertificatesUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.certificates.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationDataRetentionResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationDataRetentionRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.data_retention.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationDataRetentionResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationDataRetentionUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.data_retention.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationExternalKeysResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationExternalKeysCreateRoute",
+        "PinnedAdminOrganizationExternalKeysCreateGcpVariant",
+        "PinnedAdminOrganizationExternalKeysCreateAzureVariant",
+        "PinnedAdminOrganizationExternalKeysCreateOciVariant"
+      ],
+      "upstream": "client.admin.organization.external_keys.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationExternalKeysResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationExternalKeysDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.external_keys.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationExternalKeysResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationExternalKeysListRoute"
+      ],
+      "upstream": "client.admin.organization.external_keys.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationExternalKeysResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationExternalKeysRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.external_keys.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Validate",
+      "resource": "GenAdminOrganizationExternalKeysResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationExternalKeysValidateRoute"
+      ],
+      "upstream": "client.admin.organization.external_keys.validate"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationExternalStorageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationExternalStorageCreateRoute"
+      ],
+      "upstream": "client.admin.organization.external_storage.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationExternalStorageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationExternalStorageDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.external_storage.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationExternalStorageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationExternalStorageListRoute"
+      ],
+      "upstream": "client.admin.organization.external_storage.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationExternalStorageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationExternalStorageRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.external_storage.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Validate",
+      "resource": "GenAdminOrganizationExternalStorageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationExternalStorageValidateRoute"
+      ],
+      "upstream": "client.admin.organization.external_storage.validate"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationGroupsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationGroupsCreateRoute"
+      ],
+      "upstream": "client.admin.organization.groups.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationGroupsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationGroupsDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.groups.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationGroupsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationGroupsListRoute"
+      ],
+      "upstream": "client.admin.organization.groups.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationGroupsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationGroupsRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.groups.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationGroupsRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationGroupsRolesCreateRoute"
+      ],
+      "upstream": "client.admin.organization.groups.roles.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationGroupsRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationGroupsRolesDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.groups.roles.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationGroupsRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationGroupsRolesListRoute"
+      ],
+      "upstream": "client.admin.organization.groups.roles.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationGroupsRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationGroupsRolesRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.groups.roles.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationGroupsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationGroupsUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.groups.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationGroupsUsersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationGroupsUsersCreateRoute"
+      ],
+      "upstream": "client.admin.organization.groups.users.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationGroupsUsersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationGroupsUsersDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.groups.users.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationGroupsUsersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationGroupsUsersListRoute"
+      ],
+      "upstream": "client.admin.organization.groups.users.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationGroupsUsersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationGroupsUsersRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.groups.users.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationHealthAlertRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationHealthAlertRulesCreateRoute"
+      ],
+      "upstream": "client.admin.organization.health.alert_rules.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationHealthAlertRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationHealthAlertRulesDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.health.alert_rules.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationHealthAlertRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationHealthAlertRulesListRoute"
+      ],
+      "upstream": "client.admin.organization.health.alert_rules.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationHealthAlertRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationHealthAlertRulesRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.health.alert_rules.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationHealthAlertRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationHealthAlertRulesUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.health.alert_rules.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationHealthAlertsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationHealthAlertsRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.health.alerts.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationInvitesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationInvitesCreateRoute"
+      ],
+      "upstream": "client.admin.organization.invites.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationInvitesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationInvitesDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.invites.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationInvitesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationInvitesListRoute"
+      ],
+      "upstream": "client.admin.organization.invites.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationInvitesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationInvitesRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.invites.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationProjectsApiKeysResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsApiKeysDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.projects.api_keys.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationProjectsApiKeysResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsApiKeysListRoute"
+      ],
+      "upstream": "client.admin.organization.projects.api_keys.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsApiKeysResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsApiKeysRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.api_keys.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationProjectsApiKeysResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsApiKeysUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.api_keys.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Archive",
+      "resource": "GenAdminOrganizationProjectsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsArchiveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.archive"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Activate",
+      "resource": "GenAdminOrganizationProjectsCertificatesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsCertificatesActivateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.certificates.activate"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Deactivate",
+      "resource": "GenAdminOrganizationProjectsCertificatesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsCertificatesDeactivateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.certificates.deactivate"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationProjectsCertificatesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsCertificatesListRoute"
+      ],
+      "upstream": "client.admin.organization.projects.certificates.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationProjectsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsCreateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsDataRetentionResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsDataRetentionRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.data_retention.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationProjectsDataRetentionResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsDataRetentionUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.data_retention.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationProjectsGroupsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsGroupsCreateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.groups.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationProjectsGroupsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsGroupsDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.projects.groups.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationProjectsGroupsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsGroupsListRoute"
+      ],
+      "upstream": "client.admin.organization.projects.groups.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsGroupsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsGroupsRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.groups.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationProjectsGroupsRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsGroupsRolesCreateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.groups.roles.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationProjectsGroupsRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsGroupsRolesDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.projects.groups.roles.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationProjectsGroupsRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsGroupsRolesListRoute"
+      ],
+      "upstream": "client.admin.organization.projects.groups.roles.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsGroupsRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsGroupsRolesRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.groups.roles.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationProjectsHealthAlertRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsHealthAlertRulesCreateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.health.alert_rules.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationProjectsHealthAlertRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsHealthAlertRulesDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.projects.health.alert_rules.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationProjectsHealthAlertRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsHealthAlertRulesListRoute"
+      ],
+      "upstream": "client.admin.organization.projects.health.alert_rules.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsHealthAlertRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsHealthAlertRulesRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.health.alert_rules.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationProjectsHealthAlertRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsHealthAlertRulesUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.health.alert_rules.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsHealthAlertsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsHealthAlertsRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.health.alerts.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsHostedToolPermissionsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsHostedToolPermissionsRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.hosted_tool_permissions.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationProjectsHostedToolPermissionsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsHostedToolPermissionsUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.hosted_tool_permissions.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationProjectsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsListRoute"
+      ],
+      "upstream": "client.admin.organization.projects.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationProjectsModelPermissionsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsModelPermissionsDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.projects.model_permissions.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsModelPermissionsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsModelPermissionsRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.model_permissions.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationProjectsModelPermissionsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsModelPermissionsUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.model_permissions.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "ListRateLimits",
+      "resource": "GenAdminOrganizationProjectsRateLimitsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsRateLimitsListRateLimitsRoute"
+      ],
+      "upstream": "client.admin.organization.projects.rate_limits.list_rate_limits"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "UpdateRateLimit",
+      "resource": "GenAdminOrganizationProjectsRateLimitsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsRateLimitsUpdateRateLimitRoute"
+      ],
+      "upstream": "client.admin.organization.projects.rate_limits.update_rate_limit"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationProjectsRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsRolesCreateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.roles.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationProjectsRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsRolesDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.projects.roles.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationProjectsRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsRolesListRoute"
+      ],
+      "upstream": "client.admin.organization.projects.roles.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsRolesRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.roles.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationProjectsRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsRolesUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.roles.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationProjectsServiceAccountsApiKeysResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsServiceAccountsApiKeysCreateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.service_accounts.api_keys.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationProjectsServiceAccountsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsServiceAccountsCreateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.service_accounts.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationProjectsServiceAccountsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsServiceAccountsDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.projects.service_accounts.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationProjectsServiceAccountsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsServiceAccountsListRoute"
+      ],
+      "upstream": "client.admin.organization.projects.service_accounts.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsServiceAccountsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsServiceAccountsRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.service_accounts.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationProjectsServiceAccountsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsServiceAccountsUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.service_accounts.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsServiceTierSettingsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsServiceTierSettingsRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.service_tier_settings.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationProjectsServiceTierSettingsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsServiceTierSettingsUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.service_tier_settings.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationProjectsSpendAlertsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsSpendAlertsCreateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.spend_alerts.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationProjectsSpendAlertsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsSpendAlertsDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.projects.spend_alerts.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationProjectsSpendAlertsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsSpendAlertsListRoute"
+      ],
+      "upstream": "client.admin.organization.projects.spend_alerts.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsSpendAlertsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsSpendAlertsRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.spend_alerts.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationProjectsSpendAlertsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsSpendAlertsUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.spend_alerts.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationProjectsSpendLimitResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsSpendLimitDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.projects.spend_limit.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsSpendLimitResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsSpendLimitRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.spend_limit.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationProjectsSpendLimitResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsSpendLimitUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.spend_limit.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsTextWatermarkingResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsTextWatermarkingRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.text_watermarking.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationProjectsTextWatermarkingResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsTextWatermarkingUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.text_watermarking.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationProjectsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationProjectsUsersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsUsersCreateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.users.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationProjectsUsersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsUsersDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.projects.users.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationProjectsUsersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsUsersListRoute"
+      ],
+      "upstream": "client.admin.organization.projects.users.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsUsersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsUsersRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.users.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationProjectsUsersRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsUsersRolesCreateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.users.roles.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationProjectsUsersRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsUsersRolesDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.projects.users.roles.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationProjectsUsersRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsUsersRolesListRoute"
+      ],
+      "upstream": "client.admin.organization.projects.users.roles.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationProjectsUsersRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsUsersRolesRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.projects.users.roles.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationProjectsUsersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationProjectsUsersUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.projects.users.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationRolesCreateRoute"
+      ],
+      "upstream": "client.admin.organization.roles.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationRolesDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.roles.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationRolesListRoute"
+      ],
+      "upstream": "client.admin.organization.roles.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationRolesRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.roles.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationRolesUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.roles.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationSpendAlertsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationSpendAlertsCreateRoute"
+      ],
+      "upstream": "client.admin.organization.spend_alerts.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationSpendAlertsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationSpendAlertsDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.spend_alerts.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationSpendAlertsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationSpendAlertsListRoute"
+      ],
+      "upstream": "client.admin.organization.spend_alerts.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationSpendAlertsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationSpendAlertsRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.spend_alerts.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationSpendAlertsResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationSpendAlertsUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.spend_alerts.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationSpendLimitResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationSpendLimitDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.spend_limit.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationSpendLimitResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationSpendLimitRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.spend_limit.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationSpendLimitResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationSpendLimitUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.spend_limit.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationTextWatermarkingResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationTextWatermarkingRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.text_watermarking.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationTextWatermarkingResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationTextWatermarkingUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.text_watermarking.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "AudioSpeeches",
+      "resource": "GenAdminOrganizationUsageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsageAudioSpeechesRoute"
+      ],
+      "upstream": "client.admin.organization.usage.audio_speeches"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "AudioTranscriptions",
+      "resource": "GenAdminOrganizationUsageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsageAudioTranscriptionsRoute"
+      ],
+      "upstream": "client.admin.organization.usage.audio_transcriptions"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "CodeInterpreterSessions",
+      "resource": "GenAdminOrganizationUsageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsageCodeInterpreterSessionsRoute"
+      ],
+      "upstream": "client.admin.organization.usage.code_interpreter_sessions"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Completions",
+      "resource": "GenAdminOrganizationUsageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsageCompletionsRoute"
+      ],
+      "upstream": "client.admin.organization.usage.completions"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Costs",
+      "resource": "GenAdminOrganizationUsageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsageCostsRoute"
+      ],
+      "upstream": "client.admin.organization.usage.costs"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Decisions",
+      "resource": "GenAdminOrganizationUsageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsageDecisionsRoute"
+      ],
+      "upstream": "client.admin.organization.usage.decisions"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Embeddings",
+      "resource": "GenAdminOrganizationUsageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsageEmbeddingsRoute"
+      ],
+      "upstream": "client.admin.organization.usage.embeddings"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "FileSearchCalls",
+      "resource": "GenAdminOrganizationUsageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsageFileSearchCallsRoute"
+      ],
+      "upstream": "client.admin.organization.usage.file_search_calls"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Images",
+      "resource": "GenAdminOrganizationUsageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsageImagesRoute"
+      ],
+      "upstream": "client.admin.organization.usage.images"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Moderations",
+      "resource": "GenAdminOrganizationUsageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsageModerationsRoute"
+      ],
+      "upstream": "client.admin.organization.usage.moderations"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "VectorStores",
+      "resource": "GenAdminOrganizationUsageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsageVectorStoresRoute"
+      ],
+      "upstream": "client.admin.organization.usage.vector_stores"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "WebSearchCalls",
+      "resource": "GenAdminOrganizationUsageResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsageWebSearchCallsRoute"
+      ],
+      "upstream": "client.admin.organization.usage.web_search_calls"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationUsersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsersDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.users.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationUsersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsersListRoute"
+      ],
+      "upstream": "client.admin.organization.users.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationUsersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsersRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.users.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationUsersRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsersRolesCreateRoute"
+      ],
+      "upstream": "client.admin.organization.users.roles.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationUsersRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsersRolesDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.users.roles.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationUsersRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsersRolesListRoute"
+      ],
+      "upstream": "client.admin.organization.users.roles.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationUsersRolesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsersRolesRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.users.roles.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationUsersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationUsersUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.users.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationWebhooksResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWebhooksCreateRoute"
+      ],
+      "upstream": "client.admin.organization.webhooks.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationWebhooksResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWebhooksDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.webhooks.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationWebhooksEventTypesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWebhooksEventTypesListRoute"
+      ],
+      "upstream": "client.admin.organization.webhooks.event_types.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationWebhooksResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWebhooksListRoute"
+      ],
+      "upstream": "client.admin.organization.webhooks.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationWebhooksResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWebhooksRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.webhooks.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "RotateSecret",
+      "resource": "GenAdminOrganizationWebhooksResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWebhooksRotateSecretRoute"
+      ],
+      "upstream": "client.admin.organization.webhooks.rotate_secret"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Test",
+      "resource": "GenAdminOrganizationWebhooksResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWebhooksTestRoute"
+      ],
+      "upstream": "client.admin.organization.webhooks.test"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationWebhooksResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWebhooksUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.webhooks.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationWorkloadIdentityProvidersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWorkloadIdentityProvidersCreateRoute"
+      ],
+      "upstream": "client.admin.organization.workload_identity_providers.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationWorkloadIdentityProvidersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWorkloadIdentityProvidersDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.workload_identity_providers.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Create",
+      "resource": "GenAdminOrganizationWorkloadIdentityProvidersFederationRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWorkloadIdentityProvidersFederationRulesCreateRoute"
+      ],
+      "upstream": "client.admin.organization.workload_identity_providers.federation_rules.create"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Delete",
+      "resource": "GenAdminOrganizationWorkloadIdentityProvidersFederationRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWorkloadIdentityProvidersFederationRulesDeleteRoute"
+      ],
+      "upstream": "client.admin.organization.workload_identity_providers.federation_rules.delete"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationWorkloadIdentityProvidersFederationRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWorkloadIdentityProvidersFederationRulesListRoute"
+      ],
+      "upstream": "client.admin.organization.workload_identity_providers.federation_rules.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationWorkloadIdentityProvidersFederationRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWorkloadIdentityProvidersFederationRulesRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.workload_identity_providers.federation_rules.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationWorkloadIdentityProvidersFederationRulesResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWorkloadIdentityProvidersFederationRulesUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.workload_identity_providers.federation_rules.update"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "List",
+      "resource": "GenAdminOrganizationWorkloadIdentityProvidersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWorkloadIdentityProvidersListRoute"
+      ],
+      "upstream": "client.admin.organization.workload_identity_providers.list"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Retrieve",
+      "resource": "GenAdminOrganizationWorkloadIdentityProvidersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWorkloadIdentityProvidersRetrieveRoute"
+      ],
+      "upstream": "client.admin.organization.workload_identity_providers.retrieve"
+    },
+    {
+      "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",
+      "method": "Update",
+      "resource": "GenAdminOrganizationWorkloadIdentityProvidersResource",
+      "rustFile": "src/AdminResources.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/AdminRouteTests.rs",
+      "tests": [
+        "PinnedAdminOrganizationWorkloadIdentityProvidersUpdateRoute"
+      ],
+      "upstream": "client.admin.organization.workload_identity_providers.update"
+    },
     {
       "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
       "method": "Create",

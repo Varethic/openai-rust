@@ -4,7 +4,7 @@ An independent, asynchronous OpenAI-compatible SDK written in Rust. It is not an
 
 ## Current scope
 
-Version 0.4.0 extends the foundational implementation, **not complete Python SDK parity**.
+Version 0.5.0 extends the foundational implementation, **not complete Python SDK parity**.
 
 - Models: list, retrieve, delete.
 - Responses: create, retrieve, delete, cancel, compact, list input items, count input tokens; create and retrieve SSE.
@@ -18,6 +18,7 @@ Version 0.4.0 extends the foundational implementation, **not complete Python SDK
 - Vector Stores: store CRUD/search, files CRUD/content, file batch create/retrieve/cancel/list files (16 named operations).
 - Fine-Tuning: jobs and checkpoints, checkpoint permissions, two explicitly deprecated alpha grader operations (14 named operations, 13 verb/path pairs).
 - Conversations, beta Responses, Evals, legacy Completions, Decisions and Safety: 31 additional named operations, source-derived typed JSON plans, raw/open response access, and beta/legacy SSE where applicable. Bounded nested annotations still use explicit JSON values.
+- Administration: all 167 indexed method bindings for organization/project configuration, usage, credentials, webhooks and access management. Explicit dedicated administrator credential required. Generated admin DTO debug output redacts values; all tests use synthetic loopback data.
 - Async authenticated HTTPS transport using reqwest and rustls, explicit config, bounded response bodies, typed errors with raw diagnostic bytes, explicit request options, cursor safeguards, bounded futures, guarded multipart and owned binary streams.
 - Typed common requests and responses, sender-side missing/null/value distinction, selected dynamic extension values, and raw response access.
 
@@ -45,7 +46,7 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-Set the API key explicitly through `Config::New` or `OPENAI_API_KEY` in the application's environment. `Config::FromEnvironment` also reads `OPENAI_BASE_URL`, `OPENAI_ORG_ID`, and `OPENAI_PROJECT_ID`. It never reads a dotenv file. Do not commit secrets.
+Set the API key explicitly through `Config::New` or `OPENAI_API_KEY` in the application's environment. `Config::FromEnvironment` also reads `OPENAI_BASE_URL`, `OPENAI_ORG_ID`, and `OPENAI_PROJECT_ID`. An administration-only configuration uses `Config::AdminOnly`; both credentials can be supplied with `WithAdminKey`, and explicit environment loading also recognizes `OPENAI_ADMIN_KEY`. The SDK never substitutes one credential class for the other and never reads a dotenv file. Do not commit secrets.
 
 ```rust,no_run
 use openai::{Client, Error};

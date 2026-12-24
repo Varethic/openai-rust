@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+- Add all 167 pinned administration method bindings, with distinct typed AWS/GCP/Azure/OCI external-key creation variants. Audited total: 273 indexed names / 271 distinct verb-path pairs.
+- Add an explicit separate administration credential slot, admin-only and dual configuration, environment recognition of OPENAI_ADMIN_KEY, and preflight rejection when the required credential class is absent. Credentials never silently fall through. Generated administration DTOs and shared indexed pages redact payload values from Debug.
+- Preserve pinned next cursor and token page contracts. Webhook create, rotate-secret and test explicitly disable mutation replay even with caller-supplied retry/idempotency options, following pinned request options.
+- Add a deterministic administration cohort of 268 bounded source records, 244 finite string enums, 11 unions and 74 explicit dynamic fallback paths. Reconcile 99 additional public indexed types (66 declared structures, 33 partial); total129 (75 declared,54 partial). No full semantic type claim.
+- Verified Windows check/fmt/strict Clippy, 289/289 native tests, 3/3 compile-only examples, both exact generator checks and pinned inventory audit. 174 administration tests include every indexed route, three additional external-key variants, credential isolation/redaction, no-replay, token-cursor semantics and invalid variants. Synthetic local fixtures only; no live administrator action or credentials.
+
 ## 0.4.0
 
 - Add 31 named bindings across Conversations (8), beta Responses (7), Evals (12), legacy Completions (1), Decisions (1) and Safety (2). The audited total is 106 indexed method names / 104 distinct verb-path pairs.

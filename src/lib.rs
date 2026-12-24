@@ -48,6 +48,9 @@ pub mod VectorStores;
 
 #[path = "IndexedRequest.rs"]
 mod IndexedRequestModule;
-pub use IndexedRequestModule::{IndexedList, IndexedPage, IndexedRequest, RequiredNullable};
+pub use IndexedRequestModule::{
+    IndexedList, IndexedNextPage, IndexedPage, IndexedRequest, RequiredNullable,
+};
 
+pub mod AdminResources;
 pub mod IndexedResources;

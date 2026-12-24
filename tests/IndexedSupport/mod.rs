@@ -76,12 +76,20 @@ fn ReadRequest(stream: &mut TcpStream) -> Result<Recorded, String> {
 
 impl Mock {
     pub fn New(response: &str) -> Result<Self, Box<dyn StdError>> {
-        Self::WithMime(response, "application/json")
+        Self::WithMime(response, "application/json", None)
     }
     pub fn Sse(response: &str) -> Result<Self, Box<dyn StdError>> {
-        Self::WithMime(response, "text/event-stream")
+        Self::WithMime(response, "text/event-stream", None)
     }
-    fn WithMime(response: &str, mime: &'static str) -> Result<Self, Box<dyn StdError>> {
+    #[allow(dead_code)] // Exercised in administration-specific fixtures.
+    pub fn Status(response: &str, status: &'static str) -> Result<Self, Box<dyn StdError>> {
+        Self::WithMime(response, "application/json", Some(status))
+    }
+    fn WithMime(
+        response: &str,
+        mime: &'static str,
+        status: Option<&'static str>,
+    ) -> Result<Self, Box<dyn StdError>> {
         let listener = TcpListener::bind(("127.0.0.1", 0))?;
         let address = listener.local_addr()?;
         listener.set_nonblocking(true)?;
@@ -104,12 +112,12 @@ impl Mock {
             stream
                 .set_write_timeout(Some(Duration::from_secs(5)))
                 .map_err(|error| error.to_string())?;
-            let status = if response.is_empty() {
+            let status = status.unwrap_or(if response.is_empty() {
                 "204 No Content"
             } else {
                 "200 OK"
-            };
-            write!(stream,"HTTP/1.1 {status}\r\nContent-Type: {mime}\r\nX-Request-ID: fixture\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",response.len()).map_err(|error|error.to_string())?;
+            });
+            write!(stream,"HTTP/1.1 {status}\r\nContent-Type: {mime}\r\nRetry-After: 0\r\nX-Request-ID: fixture\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",response.len()).map_err(|error|error.to_string())?;
             stream
                 .write_all(response.as_bytes())
                 .map_err(|error| error.to_string())?;
@@ -122,11 +130,10 @@ impl Mock {
         })
     }
     pub fn Client(&self) -> Result<Client, Error> {
-        Client::New(
-            Config::New("fixture")?
-                .WithBaseUrl(&self.url)?
-                .WithMaxRetries(0)?,
-        )
+        self.ClientWith(Config::New("fixture")?)
+    }
+    pub fn ClientWith(&self, config: Config) -> Result<Client, Error> {
+        Client::New(config.WithBaseUrl(&self.url)?.WithMaxRetries(0)?)
     }
     pub fn Finish(self) -> Result<Recorded, Box<dyn StdError>> {
         self.worker
@@ -205,5 +212,3 @@ pub fn CheckDecoded(actual: Value, expected: Value) -> TestResult {
     );
     Ok(())
 }
-
-mod Streams;

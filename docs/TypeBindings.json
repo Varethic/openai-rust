@@ -74,6 +74,798 @@
       "upstream": "openai.types.EvalUpdateResponse"
     },
     {
+      "canonical": "src/openai/types/admin/organization/admin_api_key.py:AdminAPIKey",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationAdminAPIKey",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.AdminAPIKey"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/admin_api_key_create_response.py:AdminAPIKeyCreateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationAdminAPIKeyCreateResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.AdminAPIKeyCreateResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/admin_api_key_delete_response.py:AdminAPIKeyDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationAdminAPIKeyDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.AdminAPIKeyDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/audit_log_list_response.py:AuditLogListResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationAuditLogListResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.AuditLogListResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/certificate.py:Certificate",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationCertificate",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.Certificate"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/certificate_activate_response.py:CertificateActivateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationCertificateActivateResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.CertificateActivateResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/certificate_deactivate_response.py:CertificateDeactivateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationCertificateDeactivateResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.CertificateDeactivateResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/certificate_delete_response.py:CertificateDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationCertificateDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.CertificateDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/certificate_list_response.py:CertificateListResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationCertificateListResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.CertificateListResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/external_key.py:ExternalKey",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationExternalKey",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.ExternalKey"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/external_key_validate_response.py:ExternalKeyValidateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationExternalKeyValidateResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.ExternalKeyValidateResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/external_storage_configuration.py:ExternalStorageConfiguration",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationExternalStorageConfiguration",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.ExternalStorageConfiguration"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/external_storage_deleted.py:ExternalStorageDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationExternalStorageDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.ExternalStorageDeleted"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/group.py:Group",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationGroup",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.Group"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/group_delete_response.py:GroupDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationGroupDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.GroupDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/group_update_response.py:GroupUpdateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationGroupUpdateResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.GroupUpdateResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/invite.py:Invite",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationInvite",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.Invite"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/invite_delete_response.py:InviteDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationInviteDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.InviteDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/organization_data_retention.py:OrganizationDataRetention",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationOrganizationDataRetention",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.OrganizationDataRetention"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/organization_spend_alert.py:OrganizationSpendAlert",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationOrganizationSpendAlert",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.OrganizationSpendAlert"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/organization_spend_alert_deleted.py:OrganizationSpendAlertDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationOrganizationSpendAlertDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.OrganizationSpendAlertDeleted"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/organization_spend_limit.py:OrganizationSpendLimit",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationOrganizationSpendLimit",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.OrganizationSpendLimit"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/organization_spend_limit_deleted.py:OrganizationSpendLimitDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationOrganizationSpendLimitDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.OrganizationSpendLimitDeleted"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/organization_text_watermarking.py:OrganizationTextWatermarking",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationOrganizationTextWatermarking",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.OrganizationTextWatermarking"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/organization_user.py:OrganizationUser",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationOrganizationUser",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.OrganizationUser"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/organization_webhook_deletion.py:OrganizationWebhookDeletion",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationOrganizationWebhookDeletion",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.OrganizationWebhookDeletion"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/organization_webhook_endpoint.py:OrganizationWebhookEndpoint",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationOrganizationWebhookEndpoint",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.OrganizationWebhookEndpoint"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/organization_webhook_endpoint_with_secret.py:OrganizationWebhookEndpointWithSecret",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationOrganizationWebhookEndpointWithSecret",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.OrganizationWebhookEndpointWithSecret"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/organization_webhook_event_type_list.py:OrganizationWebhookEventTypeList",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationOrganizationWebhookEventTypeList",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.OrganizationWebhookEventTypeList"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/organization_webhook_test_result.py:OrganizationWebhookTestResult",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationOrganizationWebhookTestResult",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.OrganizationWebhookTestResult"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/project.py:Project",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProject",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.Project"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/project_api_key_spend_limit.py:ProjectAPIKeySpendLimit",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectAPIKeySpendLimit",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.ProjectAPIKeySpendLimit"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/role.py:Role",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationRole",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.Role"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/role_delete_response.py:RoleDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationRoleDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.RoleDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/usage_audio_speeches_response.py:UsageAudioSpeechesResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsageAudioSpeechesResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.UsageAudioSpeechesResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/usage_audio_transcriptions_response.py:UsageAudioTranscriptionsResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsageAudioTranscriptionsResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.UsageAudioTranscriptionsResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/usage_code_interpreter_sessions_response.py:UsageCodeInterpreterSessionsResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsageCodeInterpreterSessionsResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.UsageCodeInterpreterSessionsResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/usage_completions_response.py:UsageCompletionsResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsageCompletionsResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.UsageCompletionsResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/usage_costs_response.py:UsageCostsResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsageCostsResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.UsageCostsResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/usage_decisions_response.py:UsageDecisionsResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsageDecisionsResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.UsageDecisionsResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/usage_embeddings_response.py:UsageEmbeddingsResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsageEmbeddingsResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.UsageEmbeddingsResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/usage_file_search_calls_response.py:UsageFileSearchCallsResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsageFileSearchCallsResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.UsageFileSearchCallsResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/usage_images_response.py:UsageImagesResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsageImagesResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.UsageImagesResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/usage_moderations_response.py:UsageModerationsResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsageModerationsResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.UsageModerationsResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/usage_vector_stores_response.py:UsageVectorStoresResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsageVectorStoresResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.UsageVectorStoresResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/usage_web_search_calls_response.py:UsageWebSearchCallsResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsageWebSearchCallsResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.UsageWebSearchCallsResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/user_delete_response.py:UserDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUserDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.UserDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/workload_identity_provider.py:WorkloadIdentityProvider",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationWorkloadIdentityProvider",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.WorkloadIdentityProvider"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/workload_identity_provider_deleted.py:WorkloadIdentityProviderDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationWorkloadIdentityProviderDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.WorkloadIdentityProviderDeleted"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/groups/organization_group_user.py:OrganizationGroupUser",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationGroupsOrganizationGroupUser",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.groups.OrganizationGroupUser"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/groups/role_create_response.py:RoleCreateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationGroupsRoleCreateResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.groups.RoleCreateResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/groups/role_delete_response.py:RoleDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationGroupsRoleDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.groups.RoleDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/groups/role_list_response.py:RoleListResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationGroupsRoleListResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.groups.RoleListResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/groups/role_retrieve_response.py:RoleRetrieveResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationGroupsRoleRetrieveResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.groups.RoleRetrieveResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/groups/user_create_response.py:UserCreateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationGroupsUserCreateResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.groups.UserCreateResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/groups/user_delete_response.py:UserDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationGroupsUserDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.groups.UserDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/groups/user_retrieve_response.py:UserRetrieveResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationGroupsUserRetrieveResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.groups.UserRetrieveResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/health/deleted_health_alert_rule.py:DeletedHealthAlertRule",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationHealthDeletedHealthAlertRule",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.health.DeletedHealthAlertRule"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/health/health_alert.py:HealthAlert",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationHealthHealthAlert",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.health.HealthAlert"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/health/health_alert_rule.py:HealthAlertRule",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationHealthHealthAlertRule",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.health.HealthAlertRule"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/api_key_delete_response.py:APIKeyDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsAPIKeyDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.APIKeyDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/certificate_activate_response.py:CertificateActivateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsCertificateActivateResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.CertificateActivateResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/certificate_deactivate_response.py:CertificateDeactivateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsCertificateDeactivateResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.CertificateDeactivateResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/certificate_list_response.py:CertificateListResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsCertificateListResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.CertificateListResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/group_delete_response.py:GroupDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsGroupDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.GroupDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_api_key.py:ProjectAPIKey",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectAPIKey",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectAPIKey"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_data_retention.py:ProjectDataRetention",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectDataRetention",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectDataRetention"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_group.py:ProjectGroup",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectGroup",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectGroup"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_hosted_tool_permissions.py:ProjectHostedToolPermissions",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectHostedToolPermissions",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectHostedToolPermissions"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_model_permissions.py:ProjectModelPermissions",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectModelPermissions",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectModelPermissions"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_model_permissions_deleted.py:ProjectModelPermissionsDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectModelPermissionsDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectModelPermissionsDeleted"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_rate_limit.py:ProjectRateLimit",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectRateLimit",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectRateLimit"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_service_account.py:ProjectServiceAccount",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectServiceAccount",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectServiceAccount"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_service_tier_settings.py:ProjectServiceTierSettings",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectServiceTierSettings",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectServiceTierSettings"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_spend_alert.py:ProjectSpendAlert",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectSpendAlert",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectSpendAlert"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_spend_alert_deleted.py:ProjectSpendAlertDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectSpendAlertDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectSpendAlertDeleted"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_spend_limit.py:ProjectSpendLimit",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectSpendLimit",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectSpendLimit"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_spend_limit_deleted.py:ProjectSpendLimitDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectSpendLimitDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectSpendLimitDeleted"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_text_watermarking.py:ProjectTextWatermarking",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectTextWatermarking",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectTextWatermarking"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/project_user.py:ProjectUser",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsProjectUser",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ProjectUser"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/role_delete_response.py:RoleDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsRoleDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.RoleDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/service_account_create_response.py:ServiceAccountCreateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsServiceAccountCreateResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ServiceAccountCreateResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/service_account_delete_response.py:ServiceAccountDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsServiceAccountDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.ServiceAccountDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/user_delete_response.py:UserDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsUserDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.UserDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/groups/role_create_response.py:RoleCreateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsGroupsRoleCreateResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.groups.RoleCreateResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/groups/role_delete_response.py:RoleDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsGroupsRoleDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.groups.RoleDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/groups/role_list_response.py:RoleListResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsGroupsRoleListResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.projects.groups.RoleListResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/groups/role_retrieve_response.py:RoleRetrieveResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsGroupsRoleRetrieveResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.projects.groups.RoleRetrieveResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/service_accounts/api_key_create_response.py:APIKeyCreateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsServiceAccountsAPIKeyCreateResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.service_accounts.APIKeyCreateResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/users/role_create_response.py:RoleCreateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsUsersRoleCreateResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.projects.users.RoleCreateResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/users/role_delete_response.py:RoleDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsUsersRoleDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.projects.users.RoleDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/users/role_list_response.py:RoleListResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsUsersRoleListResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.projects.users.RoleListResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/projects/users/role_retrieve_response.py:RoleRetrieveResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationProjectsUsersRoleRetrieveResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.projects.users.RoleRetrieveResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/users/role_create_response.py:RoleCreateResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsersRoleCreateResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.users.RoleCreateResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/users/role_delete_response.py:RoleDeleteResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsersRoleDeleteResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.users.RoleDeleteResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/users/role_list_response.py:RoleListResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsersRoleListResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.users.RoleListResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/users/role_retrieve_response.py:RoleRetrieveResponse",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationUsersRoleRetrieveResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.users.RoleRetrieveResponse"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/workload_identity_providers/federation_rule.py:FederationRule",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationWorkloadIdentityProvidersFederationRule",
+      "status": "partial-structure",
+      "upstream": "openai.types.admin.organization.workload_identity_providers.FederationRule"
+    },
+    {
+      "canonical": "src/openai/types/admin/organization/workload_identity_providers/federation_rule_deleted.py:FederationRuleDeleted",
+      "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
+      "rustFile": "src/AdminResources.rs",
+      "rustType": "GenAdminOrganizationWorkloadIdentityProvidersFederationRuleDeleted",
+      "status": "declared-structure",
+      "upstream": "openai.types.admin.organization.workload_identity_providers.FederationRuleDeleted"
+    },
+    {
       "canonical": "src/openai/types/beta/beta_compacted_response.py:BetaCompactedResponse",
       "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
       "rustFile": "src/IndexedResources.rs",

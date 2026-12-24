@@ -4,7 +4,8 @@ use std::{fmt, time::Duration};
 
 #[derive(Clone)]
 pub struct Config {
-    pub(crate) apiKey: HeaderValue,
+    pub(crate) apiKey: Option<HeaderValue>,
+    pub(crate) adminKey: Option<HeaderValue>,
     pub(crate) baseUrl: Url,
     pub(crate) organization: Option<HeaderValue>,
     pub(crate) project: Option<HeaderValue>,
@@ -20,6 +21,7 @@ impl fmt::Debug for Config {
     fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
         out.debug_struct("Config")
             .field("apiKey", &"[redacted]")
+            .field("adminKey", &"[redacted]")
             .field("baseUrl", &self.baseUrl.origin().ascii_serialization())
             .field("timeout", &self.timeout)
             .field("maxRetries", &self.maxRetries)
@@ -76,19 +78,46 @@ pub(crate) fn ParseBaseUrl(value: &str) -> Result<Url, Error> {
     Ok(url)
 }
 
+fn Credential(key: &str, label: &str) -> Result<HeaderValue, Error> {
+    let mut header = CheckedHeader(key, label)?;
+    if key
+        .bytes()
+        .any(|b| b.is_ascii_whitespace() || !b.is_ascii())
+    {
+        return Err(Error::InvalidRequest(format!("Invalid {label}")));
+    }
+    header.set_sensitive(true);
+    Ok(header)
+}
+
 impl Config {
     pub fn New(apiKey: impl Into<String>) -> Result<Self, Error> {
-        let key = apiKey.into();
-        let mut header = CheckedHeader(&key, "API key")?;
-        if key
-            .bytes()
-            .any(|b| b.is_ascii_whitespace() || !b.is_ascii())
-        {
-            return Err(Error::InvalidRequest("Invalid API key".into()));
+        Self::WithCredentials(Some(Credential(&apiKey.into(), "API key")?), None)
+    }
+
+    /// Explicitly construct an administration-only client configuration.
+    /// The admin credential cannot be used by normal resource requests.
+    pub fn AdminOnly(adminKey: &str) -> Result<Self, Error> {
+        Self::WithCredentials(None, Some(Credential(adminKey, "admin API key")?))
+    }
+
+    pub fn WithAdminKey(mut self, adminKey: &str) -> Result<Self, Error> {
+        self.adminKey = Some(Credential(adminKey, "admin API key")?);
+        Ok(self)
+    }
+
+    fn WithCredentials(
+        apiKey: Option<HeaderValue>,
+        adminKey: Option<HeaderValue>,
+    ) -> Result<Self, Error> {
+        if apiKey.is_none() && adminKey.is_none() {
+            return Err(Error::InvalidRequest(
+                "API key or admin API key required".into(),
+            ));
         }
-        header.set_sensitive(true);
         Ok(Self {
-            apiKey: header,
+            apiKey,
+            adminKey,
             baseUrl: ParseBaseUrl("https://api.openai.com/v1")?,
             organization: None,
             project: None,
@@ -103,9 +132,19 @@ impl Config {
 
     // Environment lookup is explicit; it never opens a dotenv file.
     pub fn FromEnvironment() -> Result<Self, Error> {
-        let apiKey = std::env::var("OPENAI_API_KEY")
-            .map_err(|_| Error::InvalidRequest("OPENAI_API_KEY is required".into()))?;
-        let mut config = Self::New(apiKey)?;
+        fn OptionalCredential(name: &str) -> Result<Option<HeaderValue>, Error> {
+            match std::env::var(name) {
+                Ok(value) => Credential(&value, name).map(Some),
+                Err(std::env::VarError::NotPresent) => Ok(None),
+                Err(std::env::VarError::NotUnicode(_)) => {
+                    Err(Error::InvalidRequest(format!("Invalid {name}")))
+                }
+            }
+        }
+        let mut config = Self::WithCredentials(
+            OptionalCredential("OPENAI_API_KEY")?,
+            OptionalCredential("OPENAI_ADMIN_KEY")?,
+        )?;
         for (name, apply) in [
             (
                 "OPENAI_BASE_URL",

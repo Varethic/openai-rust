@@ -13,4 +13,6 @@ The library publishes one crate, `openai`, with resource accessor methods on a c
 
 - IndexedRequest and IndexedResources provide credential-free source-derived typed plans for the new JSON families, explicit bounded wire projection, raw/open/event transfer, and distinct cursor contracts. The deterministic AST generator records canonical types, dynamic fallbacks, body/query placement and actual fixture identities.
 
+- AdminResources is a separately generated source cohort. Config keeps separate sensitive ordinary/admin credential slots; source-derived admin plans enforce admin authorization after per-call options, and three pinned webhook actions forcibly disable retry. Debug output for generated admin data and shared indexed pages is redacted. Next cursor and token page continuation use the correct query key.
+
 The transport uses the crates.io packages recorded in Cargo.lock: reqwest with rustls, serde/serde_json, Tokio, futures-util, httpdate and base64. All resolved registry entries have Cargo checksums. The SDK does not implement TLS cryptography itself.

@@ -5,6 +5,8 @@ use IndexedSupport::*;
 use openai::IndexedResources::*;
 use serde_json::Value;
 
+#[path = "IndexedSupport/Streams.rs"]
+mod Streams;
 #[tokio::test]
 async fn PinnedBetaResponsesCancelRoute() -> TestResult {
     let params: GenBetaResponsesCancelRequest =

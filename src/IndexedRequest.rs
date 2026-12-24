@@ -28,6 +28,8 @@ pub struct IndexedRequest<T> {
     body: Option<Value>,
     options: RequestOptions,
     betaFeatures: Option<String>,
+    adminAuth: bool,
+    neverRetry: bool,
     result: PhantomData<fn() -> T>,
 }
 
@@ -40,6 +42,8 @@ impl<T> Clone for IndexedRequest<T> {
             body: self.body.clone(),
             options: self.options.clone(),
             betaFeatures: self.betaFeatures.clone(),
+            adminAuth: self.adminAuth,
+            neverRetry: self.neverRetry,
             result: PhantomData,
         }
     }
@@ -75,11 +79,31 @@ impl<T> IndexedRequest<T> {
         self
     }
 
+    pub(crate) fn AdminAuthenticated(mut self) -> Self {
+        self.adminAuth = true;
+        self
+    }
+
+    pub(crate) fn NeverRetry(mut self) -> Self {
+        self.neverRetry = true;
+        self
+    }
+
     fn Options(&self) -> Result<RequestOptions, Error> {
-        if let Some(features) = &self.betaFeatures {
-            self.options.clone().WithHeader("OpenAI-Beta", features)
+        let options = if self.adminAuth {
+            self.options.clone().AdminAuthenticated()
         } else {
-            Ok(self.options.clone())
+            self.options.clone()
+        };
+        let options = if self.neverRetry {
+            options.WithMaxRetries(0)?
+        } else {
+            options
+        };
+        if let Some(features) = &self.betaFeatures {
+            options.WithHeader("OpenAI-Beta", features)
+        } else {
+            Ok(options)
         }
     }
 
@@ -129,7 +153,7 @@ impl<T: DeserializeOwned> IndexedRequest<T> {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, PartialEq, Serialize, Deserialize)]
 pub struct IndexedPage<T, const Opaque: bool> {
     pub data: Vec<T>,
     #[serde(default)]
@@ -169,7 +193,34 @@ impl<T: Serialize, const Opaque: bool> IndexedPage<T, Opaque> {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+/// Pinned NextCursorPage (after) and TokenPage (page) use a response token,
+/// not a resource ID. A token-page explicit has_more can continue even when
+/// data is empty, unlike ordinary cursor pages.
+#[derive(Clone, PartialEq, Serialize, Deserialize)]
+pub struct IndexedNextPage<T, const Token: bool> {
+    pub data: Vec<T>,
+    #[serde(rename = "has_more", default)]
+    pub hasMore: Option<bool>,
+    #[serde(default)]
+    pub next: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+impl<T, const Token: bool> IndexedNextPage<T, Token> {
+    pub fn NextQuery(&self) -> Option<(&'static str, String)> {
+        if self.hasMore == Some(false)
+            || (self.data.is_empty() && (!Token || self.hasMore != Some(true)))
+        {
+            return None;
+        }
+        self.next
+            .as_ref()
+            .filter(|value| !value.is_empty())
+            .map(|value| (if Token { "page" } else { "after" }, value.clone()))
+    }
+}
+
+#[derive(Clone, PartialEq, Serialize, Deserialize)]
 pub struct IndexedList<T> {
     pub data: Vec<T>,
     #[serde(default)]
@@ -299,8 +350,34 @@ pub(crate) fn PrepareIndexed<T>(
         body,
         options: RequestOptions::default(),
         betaFeatures,
+        adminAuth: false,
+        neverRetry: false,
         result: PhantomData,
     })
+}
+
+impl<T, const Opaque: bool> fmt::Debug for IndexedPage<T, Opaque> {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        out.debug_struct("IndexedPage")
+            .field("itemCount", &self.data.len())
+            .finish_non_exhaustive()
+    }
+}
+
+impl<T, const Token: bool> fmt::Debug for IndexedNextPage<T, Token> {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        out.debug_struct("IndexedNextPage")
+            .field("itemCount", &self.data.len())
+            .finish_non_exhaustive()
+    }
+}
+
+impl<T> fmt::Debug for IndexedList<T> {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        out.debug_struct("IndexedList")
+            .field("itemCount", &self.data.len())
+            .finish_non_exhaustive()
+    }
 }
 
 #[cfg(test)]
