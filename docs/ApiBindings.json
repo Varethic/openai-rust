@@ -112,14 +112,17 @@
       "upstream": "client.beta.threads.runs.create_and_stream"
     },
     {
-      "limitations": "Actual bounded poll, source terminal status and first interval hint, fixed beta and helper headers, explicit RequestOptions; source Python unbounded loops, all caller beta/header/query/body overrides, mock hooks and runtime identity differ.",
+      "limitations": "Legacy compatibility only: bounded actual native Poll and observed delay/query overload; all 18 terminal/interval wire cases, caller header/query precedence, no GET body or submit, typed required-action payload. Python per-read timeout, mock/async/context identity and hosted availability differ; hosted Assistants API retired.",
       "method": "Poll",
       "resource": "GenBetaThreadsRunsResource",
       "rustFile": "src/AssistantWorkflows.rs",
       "status": "partial",
       "testFile": "tests/WorkflowTests.rs",
       "tests": [
-        "AssistantsThreadCreateRunAndPollUsesReturnedThreadAndTerminalStates"
+        "AssistantsThreadCreateRunAndPollUsesReturnedThreadAndTerminalStates",
+        "LegacyRunsPollRequiresActionReturnsPayloadAndExactlyOneObservedSleep",
+        "LegacyRunsPollLatchesFirstHintFallbackAndExplicitInterval",
+        "PinnedLegacyRunPollAllTerminalAndIntervalCasesPreserveCallerWire"
       ],
       "upstream": "client.beta.threads.runs.poll"
     },
@@ -383,7 +386,7 @@
     }
   ],
   "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
-  "release": "0.12.0",
+  "release": "0.13.0",
   "routes": [
     {
       "limitations": "Native admin-only synthetic typed/raw/open loopback, exact fixed administration authentication; depth-bounded dynamic nested shapes, not full upstream assertion parity.",

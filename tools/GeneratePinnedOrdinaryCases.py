@@ -64,14 +64,21 @@ def Assertions(node):
     for dec in node.decorator_list:
         if ("skip" in ast.unparse(dec) or "xfail" in ast.unparse(dec)):unmapped.append(ast.unparse(dec))
     return sorted(set(observed)),sorted(set(unmapped))
-def Generate(repo,archive):
+def Generate(repo,archive,*,strictStable=False,strictContracts=None):
     if audit.Sha(archive.read_bytes())!=audit.ArchiveSha:raise ValueError("Pin mismatch")
     routes={}
-    for prefix in ("Indexed","Admin","Extra"):
-        for op in json.loads((repo/f"docs/{prefix}RouteContracts.json").read_text(encoding="utf8"))["operations"]:
+    prefixes=("StrictStable",) if strictStable else ("Indexed","Admin","Extra")
+    fileStem="PinnedStrictStableCases" if strictStable else "PinnedOrdinaryCases"
+    testStem="PinnedStrictStable" if strictStable else "PinnedOrdinary"
+    for prefix in prefixes:
+        contract=strictContracts if strictStable and strictContracts else repo/f"docs/{prefix}RouteContracts.json"
+        for op in json.loads(contract.read_text(encoding="utf8"))["operations"]:
             routes[op["upstream"]]=dict(op,module=prefix+"Resources")
     behavior=json.loads((repo/"docs/BehaviorInventory.json").read_text(encoding="utf8"))["tests"]
     candidates={r["upstream"]:r for r in behavior if r["scope"]=="generated-resource" and any(part in r["upstream"] for part in ("::test_method_","::test_raw_response_","::test_streaming_response_"))}
+    if strictStable:
+        previouslyUnrendered={row["upstream"] for row in json.loads((repo/"docs/PinnedOrdinaryCases.json").read_text(encoding="utf8"))["unrendered"]}
+        candidates={key:row for key,row in candidates.items() if key in previouslyUnrendered}
     cases={};eligible={};unrendered={}
     with tarfile.open(archive) as tar:
         graph=g.Graph(tar,1);trees={};signatures={}
@@ -115,9 +122,9 @@ def Generate(repo,archive):
     # Shard deterministically to bound native monomorphization/link load.
     shards=[[] for _ in range(4)];mapping={}
     for index,(identifier,r) in enumerate(sorted(cases.items())):
-        op=routes[r["route"]]; shard=index%4;test="PinnedOrdinary"+identifier.upper()
+        op=routes[r["route"]]; shard=index%4;test=testStem+identifier.upper()
         namespace=op["module"].removesuffix("Resources")
-        name=g.Pascal(op["operation"]);resource="client."+".".join(g.Pascal(x)+"()" for x in op["group"].split("."))
+        name=g.Pascal(op["operation"]);resource=("client.StrictStable()." if strictStable else "client.")+".".join(g.Pascal(x)+"()" for x in op["group"].split("."))
         arg=", ".join(g.RustString(r["pathValues"][k]) for k in op["pathArgs"])
         lines=[f"#[tokio::test] async fn {test}()->TestResult {{"]
         constructor='openai::Config::AdminOnly("fixture")?' if namespace=="Admin" else 'openai::Config::New("fixture")?'
@@ -143,28 +150,34 @@ def Generate(repo,archive):
                 fx,"let mut body=plan.OpenRaw(&client).await?;assert!(!body.IsClosed());let mut bytes=vec![];while let Some(part)=body.Next().await?{bytes.extend(part);}",
                 "assert_eq!(bytes,response.as_bytes());assert!(body.IsClosed());",streamDecode,checkDecode,wire(),"Ok(())","}"]
         shards[shard]+=lines
-        mapping[identifier]=dict(test=test,testFile=f"tests/PinnedOrdinaryCases{shard+1}.rs")
+        mapping[identifier]=dict(test=test,testFile=f"tests/{fileStem}{shard+1}.rs")
     files={}
     prefix=['#[allow(dead_code)]#[path="IndexedSupport/mod.rs"]mod IndexedSupport;','use IndexedSupport::*;','use openai::IndexedResources as Indexed;','use openai::AdminResources as Admin;','use openai::ExtraResources as Extra;','use openai::{IndexedPage,IndexedNextPage,IndexedList};','use serde_json::Value;']
+    if strictStable:
+        prefix=[x for x in prefix if not any(x.startswith("use openai::"+p+"Resources as") for p in ("Indexed","Admin","Extra"))]
+        prefix.append("use openai::StrictStableResources as StrictStable;")
     def fmt(text):return subprocess.run(["rustfmt","--edition","2024","--emit","stdout","--config","skip_children=true"],cwd=repo,input=text.encode(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True).stdout.decode().replace("\r\n","\n")
-    shards[0].append(r'#[test]fn PinnedOrdinaryExactJsonNumberComparison(){use serde_json::json;assert!(PinnedWireEqual(&json!({"x":[1,-2,0]}),&json!({"x":[1.0,-2.0,0.0]})));assert!(!PinnedWireEqual(&json!(9007199254740993u64),&json!(9007199254740992.0)));assert!(!PinnedWireEqual(&json!(true),&json!(1)));assert!(!PinnedWireEqual(&json!({"x":null}),&json!({})));}')
+    if not strictStable:shards[0].append(r'#[test]fn PinnedOrdinaryExactJsonNumberComparison(){use serde_json::json;assert!(PinnedWireEqual(&json!({"x":[1,-2,0]}),&json!({"x":[1.0,-2.0,0.0]})));assert!(!PinnedWireEqual(&json!(9007199254740993u64),&json!(9007199254740992.0)));assert!(!PinnedWireEqual(&json!(true),&json!(1)));assert!(!PinnedWireEqual(&json!({"x":null}),&json!({})));}')
     for index,lines in enumerate(shards):
         body="\n".join(lines)
         imports=[x for x in prefix if not x.startswith("use openai::{")]
+        if strictStable and not re.search(r"\bValue\b",body):imports=[x for x in imports if x!="use serde_json::Value;"]
         pageTypes=[kind for kind in ("IndexedPage","IndexedNextPage","IndexedList") if re.search(r"\b"+kind+r"\b",body)]
         if pageTypes:imports.append("use openai::{"+",".join(pageTypes)+"};")
-        files[f"tests/PinnedOrdinaryCases{index+1}.rs"]=fmt("\n".join(imports+lines))
+        files[f"tests/{fileStem}{index+1}.rs"]=fmt("\n".join(imports+lines))
     manifest=dict(pin=audit.Pin,archiveSha256=audit.ArchiveSha,eligible=[dict(upstream=key,**entry,**mapping[entry["case"]]) for key,entry in sorted(eligible.items())],cases=[dict(**r,**mapping[key]) for key,r in sorted(cases.items())],
         unrendered=[dict(upstream=key,reason=reason) for key,reason in sorted(unrendered.items())],caveat="Candidate source literal coverage, not released behavior evidence. Only actual passed fixture cases may count. Whole-definition candidate requires modeled output and every portable source assertion; synthetic provider responses, Python-specific modes and source wire differences are disclosed.")
-    files["docs/PinnedOrdinaryCases.json"]=audit.Json(manifest)
+    files[f"docs/{fileStem}.json"]=audit.Json(manifest)
     return files,manifest
 def Main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--check",action="store_true");a=p.parse_args()
-    files,m=Generate(a.repo,a.upstream_archive)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--check",action="store_true");p.add_argument("--strict-stable",action="store_true");p.add_argument("--strict-contracts",type=Path);p.add_argument("--output",type=Path);a=p.parse_args()
+    files,m=Generate(a.repo,a.upstream_archive,strictStable=a.strict_stable,strictContracts=a.strict_contracts)
+    out=a.output or a.repo
     for rel,value in files.items():
-        path=a.repo/rel
+        path=out/rel
         if a.check:
             if path.read_bytes()!=value.encode():raise ValueError("Pinned ordinary case drift "+rel)
-        else:path.write_bytes(value.encode())
+        else:
+            path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(value.encode())
     print("Candidate literal source defs",len(m["eligible"]),"unique native cases",len(m["cases"]),"whole-definition candidates",sum(x["boolCompleteCandidate"] for x in m["eligible"]),"unrendered",len(m["unrendered"]))
 if __name__=="__main__":Main()

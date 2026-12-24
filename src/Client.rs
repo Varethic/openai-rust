@@ -90,6 +90,13 @@ impl RequestOptions {
         Ok(self)
     }
 
+    pub(crate) fn WithDefaultHeader(self, name: &str, value: &str) -> Result<Self, Error> {
+        if self.headers.contains_key(name) {
+            Ok(self)
+        } else {
+            self.WithHeader(name, value)
+        }
+    }
     pub fn WithTimeout(mut self, timeout: Duration) -> Result<Self, Error> {
         if timeout.is_zero() || timeout > Duration::from_secs(86400) {
             return Err(Error::InvalidRequest("Invalid per-request timeout".into()));

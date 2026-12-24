@@ -8,10 +8,10 @@ use crate::{
     Client, EncodeSegment, Error,
     Models::Optional,
     RequestOptions, SseStream,
-    Workflows::{PollOptions, PollRawWithOptions},
+    Workflows::{PollOptions, PollRawObserved},
 };
 use serde_json::Value;
-use std::fmt;
+use std::{fmt, time::Duration};
 
 fn RunPending(run: &GenBetaThreadsRun) -> bool {
     matches!(
@@ -36,16 +36,35 @@ async fn PollRun(
     poll: PollOptions,
     options: RequestOptions,
 ) -> Result<GenBetaThreadsRun, Error> {
+    PollRunObserved(client, threadId, runId, &[], poll, options, |_| {}).await
+}
+async fn PollRunObserved(
+    client: &Client,
+    threadId: &str,
+    runId: &str,
+    query: &[(&str, &str)],
+    poll: PollOptions,
+    options: RequestOptions,
+    onDelay: impl FnMut(Duration),
+) -> Result<GenBetaThreadsRun, Error> {
     let path = format!(
         "threads/{}/runs/{}",
         EncodeSegment(threadId)?,
         EncodeSegment(runId)?
     );
-    let options = options.WithHeader("OpenAI-Beta", "assistants=v2")?;
-    let run = PollRawWithOptions(client, &path, poll, options, |run| {
-        RunIdentity(run, threadId, Some(runId))?;
-        Ok(RunPending(run))
-    })
+    let options = options.WithDefaultHeader("OpenAI-Beta", "assistants=v2")?;
+    let run = PollRawObserved(
+        client,
+        &path,
+        query,
+        poll,
+        options,
+        |run| {
+            RunIdentity(run, threadId, Some(runId))?;
+            Ok(RunPending(run))
+        },
+        onDelay,
+    )
     .await?;
     RunIdentity(&run, threadId, Some(runId))?;
     Ok(run)
@@ -60,6 +79,32 @@ impl GenBetaThreadsRunsResource<'_> {
         options: RequestOptions,
     ) -> Result<GenBetaThreadsRun, Error> {
         PollRun(self.client, threadId, runId, poll, options).await
+    }
+    /// Observe the actual bounded sleep before each pending Run retrieval.
+    /// The callback receives only a duration, never credentials or payload.
+    pub async fn PollObserved(
+        &self,
+        threadId: &str,
+        runId: &str,
+        poll: PollOptions,
+        options: RequestOptions,
+        onDelay: impl FnMut(Duration),
+    ) -> Result<GenBetaThreadsRun, Error> {
+        self.PollObservedWithQuery(threadId, runId, &[], poll, options, onDelay)
+            .await
+    }
+    /// Preserve explicit caller query and safe header overrides on every
+    /// legacy poll retrieval. No GET body or implicit submission occurs.
+    pub async fn PollObservedWithQuery(
+        &self,
+        threadId: &str,
+        runId: &str,
+        query: &[(&str, &str)],
+        poll: PollOptions,
+        options: RequestOptions,
+        onDelay: impl FnMut(Duration),
+    ) -> Result<GenBetaThreadsRun, Error> {
+        PollRunObserved(self.client, threadId, runId, query, poll, options, onDelay).await
     }
     pub async fn CreateAndPoll(
         &self,

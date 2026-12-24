@@ -4674,6 +4674,1838 @@
       "upstream": "openai.types.realtime.SessionUpdatedEvent"
     },
     {
+      "canonical": "src/openai/types/responses/apply_patch_tool.py:ApplyPatchTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesApplyPatchTool",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ApplyPatchTool"
+    },
+    {
+      "canonical": "src/openai/types/responses/clock_tool.py:ClockTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesClockTool",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ClockTool"
+    },
+    {
+      "canonical": "src/openai/types/responses/compacted_response.py:CompactedResponse",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesCompactedResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.CompactedResponse"
+    },
+    {
+      "canonical": "src/openai/types/responses/computer_action.py:ComputerAction",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "PublicResponsesComputerAction",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ComputerAction"
+    },
+    {
+      "canonical": "src/openai/types/responses/computer_action_list.py:ComputerActionList",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "PublicResponsesComputerActionList",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ComputerActionList"
+    },
+    {
+      "canonical": "src/openai/types/responses/computer_tool.py:ComputerTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesComputerTool",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ComputerTool"
+    },
+    {
+      "canonical": "src/openai/types/responses/computer_use_preview_tool.py:ComputerUsePreviewTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesComputerUsePreviewTool",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ComputerUsePreviewTool"
+    },
+    {
+      "canonical": "src/openai/types/responses/container_auto.py:ContainerAuto",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesContainerAuto",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ContainerAuto"
+    },
+    {
+      "canonical": "src/openai/types/responses/container_network_policy_allowlist.py:ContainerNetworkPolicyAllowlist",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesContainerNetworkPolicyAllowlist",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ContainerNetworkPolicyAllowlist"
+    },
+    {
+      "canonical": "src/openai/types/responses/container_network_policy_disabled.py:ContainerNetworkPolicyDisabled",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesContainerNetworkPolicyDisabled",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ContainerNetworkPolicyDisabled"
+    },
+    {
+      "canonical": "src/openai/types/responses/container_network_policy_domain_secret.py:ContainerNetworkPolicyDomainSecret",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesContainerNetworkPolicyDomainSecret",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ContainerNetworkPolicyDomainSecret"
+    },
+    {
+      "canonical": "src/openai/types/responses/container_reference.py:ContainerReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesContainerReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ContainerReference"
+    },
+    {
+      "canonical": "src/openai/types/responses/custom_tool.py:CustomTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesCustomTool",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.CustomTool"
+    },
+    {
+      "canonical": "src/openai/types/responses/custom_tool_reference.py:CustomToolReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesCustomToolReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.CustomToolReference"
+    },
+    {
+      "canonical": "src/openai/types/responses/easy_input_message.py:EasyInputMessage",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesEasyInputMessage",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.EasyInputMessage"
+    },
+    {
+      "canonical": "src/openai/types/responses/file_search_tool.py:FileSearchTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesFileSearchTool",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.FileSearchTool"
+    },
+    {
+      "canonical": "src/openai/types/responses/function_shell_tool.py:FunctionShellTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesFunctionShellTool",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.FunctionShellTool"
+    },
+    {
+      "canonical": "src/openai/types/responses/function_tool.py:FunctionTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesFunctionTool",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.FunctionTool"
+    },
+    {
+      "canonical": "src/openai/types/responses/function_tool_reference.py:FunctionToolReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesFunctionToolReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.FunctionToolReference"
+    },
+    {
+      "canonical": "src/openai/types/responses/hosted_tool_reference.py:HostedToolReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesHostedToolReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.HostedToolReference"
+    },
+    {
+      "canonical": "src/openai/types/responses/image_detail.py:ImageDetail",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "PublicResponsesImageDetail",
+      "status": "alternate-structure",
+      "upstream": "openai.types.responses.ImageDetail"
+    },
+    {
+      "canonical": "src/openai/types/responses/incremental_tool_update.py:IncrementalToolUpdate",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesIncrementalToolUpdate",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.IncrementalToolUpdate"
+    },
+    {
+      "canonical": "src/openai/types/responses/inline_skill.py:InlineSkill",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesInlineSkill",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.InlineSkill"
+    },
+    {
+      "canonical": "src/openai/types/responses/inline_skill_source.py:InlineSkillSource",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesInlineSkillSource",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.InlineSkillSource"
+    },
+    {
+      "canonical": "src/openai/types/responses/input_token_count_response.py:InputTokenCountResponse",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesInputTokenCountResponse",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.InputTokenCountResponse"
+    },
+    {
+      "canonical": "src/openai/types/responses/local_environment.py:LocalEnvironment",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesLocalEnvironment",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.LocalEnvironment"
+    },
+    {
+      "canonical": "src/openai/types/responses/local_skill.py:LocalSkill",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesLocalSkill",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.LocalSkill"
+    },
+    {
+      "canonical": "src/openai/types/responses/mcp_tool_call_error.py:McpToolCallError",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "PublicResponsesMcpToolCallError",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.McpToolCallError"
+    },
+    {
+      "canonical": "src/openai/types/responses/mcp_tool_reference.py:McpToolReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesMcpToolReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.McpToolReference"
+    },
+    {
+      "canonical": "src/openai/types/responses/namespace_tool.py:NamespaceTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesNamespaceTool",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.NamespaceTool"
+    },
+    {
+      "canonical": "src/openai/types/responses/namespace_tool_reference.py:NamespaceToolReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesNamespaceToolReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.NamespaceToolReference"
+    },
+    {
+      "canonical": "src/openai/types/responses/replace_tool_update.py:ReplaceToolUpdate",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesReplaceToolUpdate",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ReplaceToolUpdate"
+    },
+    {
+      "canonical": "src/openai/types/responses/replay_tool.py:ReplayTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "PublicResponsesReplayTool",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ReplayTool"
+    },
+    {
+      "canonical": "src/openai/types/responses/response.py:Response",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponse",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.Response"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_apply_patch_tool_call.py:ResponseApplyPatchToolCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseApplyPatchToolCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseApplyPatchToolCall"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_apply_patch_tool_call_output.py:ResponseApplyPatchToolCallOutput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseApplyPatchToolCallOutput",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseApplyPatchToolCallOutput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_audio_delta_event.py:ResponseAudioDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseAudioDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseAudioDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_audio_done_event.py:ResponseAudioDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseAudioDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseAudioDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_audio_transcript_delta_event.py:ResponseAudioTranscriptDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseAudioTranscriptDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseAudioTranscriptDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_audio_transcript_done_event.py:ResponseAudioTranscriptDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseAudioTranscriptDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseAudioTranscriptDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_client_video_reference.py:ResponseClientVideoReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseClientVideoReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseClientVideoReference"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_clock_call.py:ResponseClockCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseClockCall",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseClockCall"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_clock_call_output.py:ResponseClockCallOutput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseClockCallOutput",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseClockCallOutput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_clock_call_output_param.py:ResponseClockCallOutputParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseClockCallOutputParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseClockCallOutputParam"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_clock_call_param.py:ResponseClockCallParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseClockCallParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseClockCallParam"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_code_interpreter_call_code_delta_event.py:ResponseCodeInterpreterCallCodeDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCodeInterpreterCallCodeDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseCodeInterpreterCallCodeDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_code_interpreter_call_code_done_event.py:ResponseCodeInterpreterCallCodeDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCodeInterpreterCallCodeDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseCodeInterpreterCallCodeDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_code_interpreter_call_completed_event.py:ResponseCodeInterpreterCallCompletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCodeInterpreterCallCompletedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseCodeInterpreterCallCompletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_code_interpreter_call_in_progress_event.py:ResponseCodeInterpreterCallInProgressEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCodeInterpreterCallInProgressEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseCodeInterpreterCallInProgressEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_code_interpreter_call_interpreting_event.py:ResponseCodeInterpreterCallInterpretingEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCodeInterpreterCallInterpretingEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseCodeInterpreterCallInterpretingEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_code_interpreter_tool_call.py:ResponseCodeInterpreterToolCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCodeInterpreterToolCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseCodeInterpreterToolCall"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_compaction_compacting_event.py:ResponseCompactionCompactingEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCompactionCompactingEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseCompactionCompactingEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_compaction_item.py:ResponseCompactionItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCompactionItem",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseCompactionItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_compaction_item_param.py:ResponseCompactionItemParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCompactionItemParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseCompactionItemParam"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_completed_event.py:ResponseCompletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCompletedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseCompletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_computer_tool_call.py:ResponseComputerToolCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseComputerToolCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseComputerToolCall"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_computer_tool_call_output_item.py:ResponseComputerToolCallOutputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseComputerToolCallOutputItem",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseComputerToolCallOutputItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_computer_tool_call_output_screenshot.py:ResponseComputerToolCallOutputScreenshot",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseComputerToolCallOutputScreenshot",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseComputerToolCallOutputScreenshot"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_configuration_update_item.py:ResponseConfigurationUpdateItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseConfigurationUpdateItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseConfigurationUpdateItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_configuration_update_item_param.py:ResponseConfigurationUpdateItemParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseConfigurationUpdateItemParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseConfigurationUpdateItemParam"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_container_reference.py:ResponseContainerReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseContainerReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseContainerReference"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_content_part_added_event.py:ResponseContentPartAddedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseContentPartAddedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseContentPartAddedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_content_part_buffer_append_event.py:ResponseContentPartBufferAppendEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseContentPartBufferAppendEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseContentPartBufferAppendEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_content_part_buffer_appended_event.py:ResponseContentPartBufferAppendedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseContentPartBufferAppendedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseContentPartBufferAppendedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_content_part_buffer_audio.py:ResponseContentPartBufferAudio",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseContentPartBufferAudio",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseContentPartBufferAudio"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_content_part_buffer_create_event.py:ResponseContentPartBufferCreateEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseContentPartBufferCreateEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseContentPartBufferCreateEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_content_part_buffer_created_event.py:ResponseContentPartBufferCreatedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseContentPartBufferCreatedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseContentPartBufferCreatedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_content_part_buffer_delete_event.py:ResponseContentPartBufferDeleteEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseContentPartBufferDeleteEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseContentPartBufferDeleteEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_content_part_buffer_deleted_event.py:ResponseContentPartBufferDeletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseContentPartBufferDeletedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseContentPartBufferDeletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_content_part_buffer_reference.py:ResponseContentPartBufferReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseContentPartBufferReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseContentPartBufferReference"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_content_part_done_event.py:ResponseContentPartDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseContentPartDoneEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseContentPartDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_context_input_item_param.py:ResponseContextInputItemParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "PublicResponsesResponseContextInputItemParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseContextInputItemParam"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_context_tool_param.py:ResponseContextToolParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "PublicResponsesResponseContextToolParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseContextToolParam"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_conversation_param.py:ResponseConversationParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseConversationParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseConversationParam"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_created_event.py:ResponseCreatedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCreatedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseCreatedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_current_time_reminder.py:ResponseCurrentTimeReminder",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCurrentTimeReminder",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseCurrentTimeReminder"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_current_time_reminder_param.py:ResponseCurrentTimeReminderParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCurrentTimeReminderParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseCurrentTimeReminderParam"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_custom_tool_call.py:ResponseCustomToolCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCustomToolCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseCustomToolCall"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_custom_tool_call_input_delta_event.py:ResponseCustomToolCallInputDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCustomToolCallInputDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseCustomToolCallInputDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_custom_tool_call_input_done_event.py:ResponseCustomToolCallInputDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCustomToolCallInputDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseCustomToolCallInputDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_custom_tool_call_item.py:ResponseCustomToolCallItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCustomToolCallItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseCustomToolCallItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_custom_tool_call_output.py:ResponseCustomToolCallOutput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCustomToolCallOutput",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseCustomToolCallOutput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_custom_tool_call_output_item.py:ResponseCustomToolCallOutputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseCustomToolCallOutputItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseCustomToolCallOutputItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_error.py:ResponseError",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseError",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseError"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_error_event.py:ResponseErrorEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseErrorEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseErrorEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_failed_event.py:ResponseFailedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseFailedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseFailedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_file_search_call_completed_event.py:ResponseFileSearchCallCompletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseFileSearchCallCompletedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseFileSearchCallCompletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_file_search_call_in_progress_event.py:ResponseFileSearchCallInProgressEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseFileSearchCallInProgressEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseFileSearchCallInProgressEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_file_search_call_searching_event.py:ResponseFileSearchCallSearchingEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseFileSearchCallSearchingEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseFileSearchCallSearchingEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_file_search_tool_call.py:ResponseFileSearchToolCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseFileSearchToolCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseFileSearchToolCall"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_format_text_config.py:ResponseFormatTextConfig",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "PublicResponsesResponseFormatTextConfig",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseFormatTextConfig"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_format_text_json_schema_config.py:ResponseFormatTextJSONSchemaConfig",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseFormatTextJSONSchemaConfig",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseFormatTextJSONSchemaConfig"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_function_call_arguments_delta_event.py:ResponseFunctionCallArgumentsDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseFunctionCallArgumentsDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseFunctionCallArgumentsDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_function_call_arguments_done_event.py:ResponseFunctionCallArgumentsDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseFunctionCallArgumentsDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseFunctionCallArgumentsDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_function_call_output_item.py:ResponseFunctionCallOutputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "PublicResponsesResponseFunctionCallOutputItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseFunctionCallOutputItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_function_call_output_item_list.py:ResponseFunctionCallOutputItemList",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "PublicResponsesResponseFunctionCallOutputItemList",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseFunctionCallOutputItemList"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_function_shell_call_output_content.py:ResponseFunctionShellCallOutputContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseFunctionShellCallOutputContent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseFunctionShellCallOutputContent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_function_shell_tool_call.py:ResponseFunctionShellToolCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseFunctionShellToolCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseFunctionShellToolCall"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_function_shell_tool_call_output.py:ResponseFunctionShellToolCallOutput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseFunctionShellToolCallOutput",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseFunctionShellToolCallOutput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_function_tool_call.py:ResponseFunctionToolCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic1Types.rs",
+      "rustType": "GenResponsesResponseFunctionToolCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseFunctionToolCall"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_function_tool_call_item.py:ResponseFunctionToolCallItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseFunctionToolCallItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseFunctionToolCallItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_function_tool_call_output_item.py:ResponseFunctionToolCallOutputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseFunctionToolCallOutputItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseFunctionToolCallOutputItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_function_web_search.py:ResponseFunctionWebSearch",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseFunctionWebSearch",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseFunctionWebSearch"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_hosted_video_reference.py:ResponseHostedVideoReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseHostedVideoReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseHostedVideoReference"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_image_gen_call_completed_event.py:ResponseImageGenCallCompletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseImageGenCallCompletedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseImageGenCallCompletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_image_gen_call_generating_event.py:ResponseImageGenCallGeneratingEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseImageGenCallGeneratingEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseImageGenCallGeneratingEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_image_gen_call_in_progress_event.py:ResponseImageGenCallInProgressEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseImageGenCallInProgressEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseImageGenCallInProgressEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_image_gen_call_partial_image_event.py:ResponseImageGenCallPartialImageEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseImageGenCallPartialImageEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseImageGenCallPartialImageEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_in_progress_event.py:ResponseInProgressEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseInProgressEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseInProgressEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_includable.py:ResponseIncludable",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseIncludable",
+      "status": "alternate-structure",
+      "upstream": "openai.types.responses.ResponseIncludable"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_incomplete_event.py:ResponseIncompleteEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseIncompleteEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseIncompleteEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input.py:ResponseInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseInput",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseInput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_audio.py:ResponseInputAudio",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseInputAudio",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseInputAudio"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_audio_content.py:ResponseInputAudioContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseInputAudioContent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseInputAudioContent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_audio_file.py:ResponseInputAudioFile",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseInputAudioFile",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseInputAudioFile"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_audio_format.py:ResponseInputAudioFormat",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseInputAudioFormat",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseInputAudioFormat"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_audio_url.py:ResponseInputAudioURL",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseInputAudioURL",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseInputAudioURL"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_content.py:ResponseInputContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseInputContent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseInputContent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_file.py:ResponseInputFile",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseInputFile",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseInputFile"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_file_content.py:ResponseInputFileContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseInputFileContent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseInputFileContent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_image.py:ResponseInputImage",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseInputImage",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseInputImage"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_image_content.py:ResponseInputImageContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseInputImageContent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseInputImageContent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_item.py:ResponseInputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseInputItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseInputItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_message_content_list.py:ResponseInputMessageContentList",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseInputMessageContentList",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseInputMessageContentList"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_message_item.py:ResponseInputMessageItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseInputMessageItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseInputMessageItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_text.py:ResponseInputText",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseInputText",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseInputText"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_input_text_content.py:ResponseInputTextContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseInputTextContent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseInputTextContent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_item.py:ResponseItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_item_list.py:ResponseItemList",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseItemList",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseItemList"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_local_environment.py:ResponseLocalEnvironment",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseLocalEnvironment",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseLocalEnvironment"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_mcp_call_arguments_delta_event.py:ResponseMcpCallArgumentsDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseMcpCallArgumentsDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseMcpCallArgumentsDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_mcp_call_arguments_done_event.py:ResponseMcpCallArgumentsDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseMcpCallArgumentsDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseMcpCallArgumentsDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_mcp_call_completed_event.py:ResponseMcpCallCompletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseMcpCallCompletedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseMcpCallCompletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_mcp_call_failed_event.py:ResponseMcpCallFailedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseMcpCallFailedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseMcpCallFailedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_mcp_call_in_progress_event.py:ResponseMcpCallInProgressEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseMcpCallInProgressEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseMcpCallInProgressEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_mcp_list_tools_completed_event.py:ResponseMcpListToolsCompletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseMcpListToolsCompletedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseMcpListToolsCompletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_mcp_list_tools_failed_event.py:ResponseMcpListToolsFailedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseMcpListToolsFailedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseMcpListToolsFailedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_mcp_list_tools_in_progress_event.py:ResponseMcpListToolsInProgressEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseMcpListToolsInProgressEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseMcpListToolsInProgressEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_media_user_message.py:ResponseMediaUserMessage",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseMediaUserMessage",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseMediaUserMessage"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_output_item.py:ResponseOutputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseOutputItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseOutputItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_output_item_added_event.py:ResponseOutputItemAddedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseOutputItemAddedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseOutputItemAddedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_output_item_done_event.py:ResponseOutputItemDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseOutputItemDoneEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseOutputItemDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_output_message.py:ResponseOutputMessage",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseOutputMessage",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseOutputMessage"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_output_refusal.py:ResponseOutputRefusal",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseOutputRefusal",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseOutputRefusal"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_output_text.py:ResponseOutputText",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseOutputText",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseOutputText"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_output_text_annotation_added_event.py:ResponseOutputTextAnnotationAddedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseOutputTextAnnotationAddedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseOutputTextAnnotationAddedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_prompt.py:ResponsePrompt",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponsePrompt",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponsePrompt"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_queued_event.py:ResponseQueuedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseQueuedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseQueuedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_reasoning_deadline.py:ResponseReasoningDeadline",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseReasoningDeadline",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseReasoningDeadline"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_reasoning_deadline_param.py:ResponseReasoningDeadlineParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseReasoningDeadlineParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseReasoningDeadlineParam"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_reasoning_item.py:ResponseReasoningItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseReasoningItem",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseReasoningItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_reasoning_summary_part_added_event.py:ResponseReasoningSummaryPartAddedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseReasoningSummaryPartAddedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseReasoningSummaryPartAddedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_reasoning_summary_part_done_event.py:ResponseReasoningSummaryPartDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseReasoningSummaryPartDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseReasoningSummaryPartDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_reasoning_summary_text_delta_event.py:ResponseReasoningSummaryTextDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseReasoningSummaryTextDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseReasoningSummaryTextDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_reasoning_summary_text_done_event.py:ResponseReasoningSummaryTextDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseReasoningSummaryTextDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseReasoningSummaryTextDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_reasoning_text_delta_event.py:ResponseReasoningTextDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseReasoningTextDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseReasoningTextDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_reasoning_text_done_event.py:ResponseReasoningTextDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseReasoningTextDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseReasoningTextDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_refusal_delta_event.py:ResponseRefusalDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseRefusalDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseRefusalDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_refusal_done_event.py:ResponseRefusalDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseRefusalDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseRefusalDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_returned_input_audio.py:ResponseReturnedInputAudio",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseReturnedInputAudio",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseReturnedInputAudio"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_returned_input_content.py:ResponseReturnedInputContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseReturnedInputContent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseReturnedInputContent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_returned_video_reference.py:ResponseReturnedVideoReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseReturnedVideoReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseReturnedVideoReference"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_shell_call_command_added_event.py:ResponseShellCallCommandAddedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseShellCallCommandAddedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseShellCallCommandAddedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_shell_call_command_delta_event.py:ResponseShellCallCommandDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseShellCallCommandDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseShellCallCommandDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_shell_call_command_done_event.py:ResponseShellCallCommandDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseShellCallCommandDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseShellCallCommandDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_shell_call_output_content_delta_event.py:ResponseShellCallOutputContentDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseShellCallOutputContentDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseShellCallOutputContentDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_shell_call_output_content_done_event.py:ResponseShellCallOutputContentDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseShellCallOutputContentDoneEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseShellCallOutputContentDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_status.py:ResponseStatus",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseStatus",
+      "status": "alternate-structure",
+      "upstream": "openai.types.responses.ResponseStatus"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_steer_accepted_event.py:ResponseSteerAcceptedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseSteerAcceptedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseSteerAcceptedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_steer_error_code.py:ResponseSteerErrorCode",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseSteerErrorCode",
+      "status": "alternate-structure",
+      "upstream": "openai.types.responses.ResponseSteerErrorCode"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_steer_event.py:ResponseSteerEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseSteerEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseSteerEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_steer_failed_event.py:ResponseSteerFailedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseSteerFailedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseSteerFailedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_steer_input.py:ResponseSteerInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseSteerInput",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseSteerInput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_steer_input_content.py:ResponseSteerInputContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseSteerInputContent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseSteerInputContent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_steer_pending_event.py:ResponseSteerPendingEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseSteerPendingEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseSteerPendingEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_steer_pending_reason.py:ResponseSteerPendingReason",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseSteerPendingReason",
+      "status": "alternate-structure",
+      "upstream": "openai.types.responses.ResponseSteerPendingReason"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_steer_required_input.py:ResponseSteerRequiredInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseSteerRequiredInput",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseSteerRequiredInput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_stream_event.py:ResponseStreamEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseStreamEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseStreamEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_text_config.py:ResponseTextConfig",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseTextConfig",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseTextConfig"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_text_delta_event.py:ResponseTextDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseTextDeltaEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseTextDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_text_done_event.py:ResponseTextDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseTextDoneEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseTextDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_tool_audio.py:ResponseToolAudio",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseToolAudio",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseToolAudio"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_tool_search_call.py:ResponseToolSearchCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseToolSearchCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseToolSearchCall"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_tool_search_output_item.py:ResponseToolSearchOutputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseToolSearchOutputItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseToolSearchOutputItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_tool_search_output_item_param.py:ResponseToolSearchOutputItemParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseToolSearchOutputItemParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseToolSearchOutputItemParam"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_usage.py:ResponseUsage",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseUsage",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseUsage"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_user_input_content.py:ResponseUserInputContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "PublicResponsesResponseUserInputContent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseUserInputContent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_video_frame_options.py:ResponseVideoFrameOptions",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseVideoFrameOptions",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseVideoFrameOptions"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_video_media.py:ResponseVideoMedia",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseVideoMedia",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseVideoMedia"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_video_media_input.py:ResponseVideoMediaInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseVideoMediaInput",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseVideoMediaInput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_video_metadata.py:ResponseVideoMetadata",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseVideoMetadata",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseVideoMetadata"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_video_metadata_call.py:ResponseVideoMetadataCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseVideoMetadataCall",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseVideoMetadataCall"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_video_metadata_call_input.py:ResponseVideoMetadataCallInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseVideoMetadataCallInput",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseVideoMetadataCallInput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_video_metadata_call_output.py:ResponseVideoMetadataCallOutput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseVideoMetadataCallOutput",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseVideoMetadataCallOutput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_video_metadata_call_output_input.py:ResponseVideoMetadataCallOutputInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseVideoMetadataCallOutputInput",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseVideoMetadataCallOutputInput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_video_metadata_input.py:ResponseVideoMetadataInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseVideoMetadataInput",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseVideoMetadataInput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_video_read_call.py:ResponseVideoReadCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseVideoReadCall",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseVideoReadCall"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_video_read_call_input.py:ResponseVideoReadCallInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseVideoReadCallInput",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseVideoReadCallInput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_video_read_call_output.py:ResponseVideoReadCallOutput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseVideoReadCallOutput",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseVideoReadCallOutput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_video_read_call_output_input.py:ResponseVideoReadCallOutputInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic2Types.rs",
+      "rustType": "GenResponsesResponseVideoReadCallOutputInput",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseVideoReadCallOutputInput"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_video_read_tool.py:ResponseVideoReadTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesResponseVideoReadTool",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseVideoReadTool"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_web_search_call_completed_event.py:ResponseWebSearchCallCompletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesResponseWebSearchCallCompletedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseWebSearchCallCompletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_web_search_call_in_progress_event.py:ResponseWebSearchCallInProgressEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesResponseWebSearchCallInProgressEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseWebSearchCallInProgressEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_web_search_call_searching_event.py:ResponseWebSearchCallSearchingEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesResponseWebSearchCallSearchingEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ResponseWebSearchCallSearchingEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_websocket_input_item.py:ResponseWebsocketInputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "PublicResponsesResponseWebsocketInputItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseWebsocketInputItem"
+    },
+    {
+      "canonical": "src/openai/types/responses/response_websocket_user_message.py:ResponseWebsocketUserMessage",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesResponseWebsocketUserMessage",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponseWebsocketUserMessage"
+    },
+    {
+      "canonical": "src/openai/types/responses/responses_client_event.py:ResponsesClientEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "PublicResponsesResponsesClientEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponsesClientEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/responses_server_event.py:ResponsesServerEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "PublicResponsesResponsesServerEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ResponsesServerEvent"
+    },
+    {
+      "canonical": "src/openai/types/responses/service_tier.py:ServiceTier",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "PublicResponsesServiceTier",
+      "status": "alternate-structure",
+      "upstream": "openai.types.responses.ServiceTier"
+    },
+    {
+      "canonical": "src/openai/types/responses/skill_reference.py:SkillReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesSkillReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.SkillReference"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool.py:Tool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "PublicResponsesTool",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.Tool"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_choice_allowed.py:ToolChoiceAllowed",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesToolChoiceAllowed",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ToolChoiceAllowed"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_choice_apply_patch.py:ToolChoiceApplyPatch",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesToolChoiceApplyPatch",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ToolChoiceApplyPatch"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_choice_custom.py:ToolChoiceCustom",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesToolChoiceCustom",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ToolChoiceCustom"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_choice_function.py:ToolChoiceFunction",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesToolChoiceFunction",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ToolChoiceFunction"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_choice_mcp.py:ToolChoiceMcp",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesToolChoiceMcp",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ToolChoiceMcp"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_choice_options.py:ToolChoiceOptions",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "PublicResponsesToolChoiceOptions",
+      "status": "alternate-structure",
+      "upstream": "openai.types.responses.ToolChoiceOptions"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_choice_shell.py:ToolChoiceShell",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesToolChoiceShell",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ToolChoiceShell"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_choice_types.py:ToolChoiceTypes",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesToolChoiceTypes",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.ToolChoiceTypes"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_definition.py:ToolDefinition",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "PublicResponsesToolDefinition",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ToolDefinition"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_definition_entry.py:ToolDefinitionEntry",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesToolDefinitionEntry",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ToolDefinitionEntry"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_reference.py:ToolReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "PublicResponsesToolReference",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ToolReference"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_reference_entry.py:ToolReferenceEntry",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesToolReferenceEntry",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ToolReferenceEntry"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_search_output_namespace_tool.py:ToolSearchOutputNamespaceTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesToolSearchOutputNamespaceTool",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ToolSearchOutputNamespaceTool"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_search_tool.py:ToolSearchTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesToolSearchTool",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ToolSearchTool"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_update.py:ToolUpdate",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "PublicResponsesToolUpdate",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ToolUpdate"
+    },
+    {
+      "canonical": "src/openai/types/responses/tool_update_entry.py:ToolUpdateEntry",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "PublicResponsesToolUpdateEntry",
+      "status": "partial-structure",
+      "upstream": "openai.types.responses.ToolUpdateEntry"
+    },
+    {
+      "canonical": "src/openai/types/responses/web_search_preview_tool.py:WebSearchPreviewTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesWebSearchPreviewTool",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.WebSearchPreviewTool"
+    },
+    {
+      "canonical": "src/openai/types/responses/web_search_tool.py:WebSearchTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "src/ResponsePublic3Types.rs",
+      "rustType": "GenResponsesWebSearchTool",
+      "status": "declared-structure",
+      "upstream": "openai.types.responses.WebSearchTool"
+    },
+    {
       "canonical": "src/openai/types/safety/safety_alert.py:SafetyAlert",
       "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
       "rustFile": "src/IndexedResources.rs",

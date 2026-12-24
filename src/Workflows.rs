@@ -44,7 +44,7 @@ impl PollOptions {
         Ok(())
     }
     fn Headers(&self, base: RequestOptions) -> Result<RequestOptions, Error> {
-        let mut headers = base.WithHeader("X-Stainless-Poll-Helper", "true")?;
+        let mut headers = base.WithDefaultHeader("X-Stainless-Poll-Helper", "true")?;
         if let Some(interval) = self.interval {
             headers = headers.WithHeader(
                 "X-Stainless-Custom-Poll-Interval",
@@ -102,6 +102,20 @@ pub(crate) async fn PollRawWithOptions<T: DeserializeOwned>(
     request: RequestOptions,
     pending: impl Fn(&T) -> Result<bool, Error>,
 ) -> Result<T, Error> {
+    PollRawObserved(client, path, &[], options, request, pending, |_| {}).await
+}
+
+/// Shared engine with a caller-controlled, synchronous delay observer.
+/// The same actual sleep still happens; observation cannot choose or bypass it.
+pub(crate) async fn PollRawObserved<T: DeserializeOwned>(
+    client: &Client,
+    path: &str,
+    query: &[(&str, &str)],
+    options: PollOptions,
+    request: RequestOptions,
+    pending: impl Fn(&T) -> Result<bool, Error>,
+    mut onDelay: impl FnMut(Duration),
+) -> Result<T, Error> {
     options.Validate()?;
     let deadline = options.maxWait.map(|wait| Instant::now() + wait);
     let headers = options.Headers(request)?;
@@ -109,7 +123,7 @@ pub(crate) async fn PollRawWithOptions<T: DeserializeOwned>(
     for attempt in 0..options.maxAttempts {
         CheckWait(deadline)?;
         let raw = client
-            .RequestRawWithOptions(Method::GET, path, &[], None, &headers)
+            .RequestRawWithOptions(Method::GET, path, query, None, &headers)
             .await?;
         let value: T = raw.Parse()?;
         if !pending(&value)? {
@@ -128,6 +142,7 @@ pub(crate) async fn PollRawWithOptions<T: DeserializeOwned>(
             }
         };
         let delay = remaining.map_or(delay, |remain| delay.min(remain));
+        onDelay(delay);
         sleep(delay).await;
     }
     Err(Error::Pagination("Polling attempt limit reached"))

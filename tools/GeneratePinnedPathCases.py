@@ -52,14 +52,19 @@ def CallsFor(node):
         rows.append((pattern.group(1),match.value,name,call))
     return rows or None
 
-def Generate(repo,archive):
+def Generate(repo,archive,*,strictStable=False,strictContracts=None):
     if audit.Sha(archive.read_bytes())!=audit.ArchiveSha:raise ValueError("Pin mismatch")
     routes={}
-    for prefix in ("Indexed","Admin","Extra"):
-        for op in json.loads((repo/f"docs/{prefix}RouteContracts.json").read_text())["operations"]:
+    prefixes=("StrictStable",) if strictStable else ("Indexed","Admin","Extra")
+    for prefix in prefixes:
+        contract=strictContracts if strictStable and strictContracts else repo/f"docs/{prefix}RouteContracts.json"
+        for op in json.loads(contract.read_text(encoding="utf8"))["operations"]:
             routes[op["upstream"]]=dict(op,module=prefix+"Resources")
     behavior=json.loads((repo/"docs/BehaviorInventory.json").read_text())["tests"]
     candidates={r["upstream"]:r for r in behavior if r["scope"]=="generated-resource" and "::test_path_params_" in r["upstream"]}
+    if strictStable:
+        prior={row["upstream"] for row in json.loads((repo/"docs/PinnedEmptyPathCases.json").read_text(encoding="utf8"))["unrendered"]}
+        candidates={key:row for key,row in candidates.items() if key in prior}
     eligible={};unrendered={};groups={}
     with tarfile.open(archive) as tar:
         graph=g.Graph(tar,1);trees={};signatures={}
@@ -96,12 +101,15 @@ def Generate(repo,archive):
             except (ValueError,KeyError,StopIteration,SyntaxError) as error:
                 unrendered[key]=str(error)
     lines=["// Source-literal predispatch negative cases. No provider network.","use openai::{Client,Config,Error};","use openai::IndexedResources as Indexed;","use openai::AdminResources as Admin;","use openai::ExtraResources as Extra;","type TestResult=Result<(),Box<dyn std::error::Error>>;"]
+    if strictStable:
+        lines=[line for line in lines if not any(line.startswith("use openai::"+p+"Resources as") for p in ("Indexed","Admin","Extra"))]
+        lines.append("use openai::StrictStableResources as StrictStable;")
     names={}
     for identifier,r in sorted(groups.items()):
-        op=routes[r["route"]];test="PinnedEmptyPath"+identifier.upper();names[identifier]=test
+        op=routes[r["route"]];test=("PinnedStrictStablePath" if strictStable else "PinnedEmptyPath")+identifier.upper();names[identifier]=test
         module=op["module"].removesuffix("Resources")
         name=g.Pascal(op["operation"])
-        resource="client."+".".join(g.Pascal(x)+"()" for x in op["group"].split("."))
+        resource=("client.StrictStable()." if strictStable else "client.")+".".join(g.Pascal(x)+"()" for x in op["group"].split("."))
         arg=", ".join(g.RustString(r["pathValues"][k]) for k in op["pathArgs"])
         lines+=[f"#[tokio::test] async fn {test}()->TestResult {{"]
         constructor='Config::AdminOnly("fixture")?' if module=="Admin" else 'Config::New("fixture")?'
@@ -119,12 +127,15 @@ def Generate(repo,archive):
         caveat="Candidates only until exact native gate passes; no credit for omitted or non-pure source assertions.")
     return source,manifest
 def Main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--check",action="store_true");a=p.parse_args()
-    source,manifest=Generate(a.repo,a.upstream_archive);files={"tests/PinnedEmptyPathTests.rs":source,"docs/PinnedEmptyPathCases.json":audit.Json(manifest)}
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--check",action="store_true");p.add_argument("--strict-stable",action="store_true");p.add_argument("--strict-contracts",type=Path);p.add_argument("--output",type=Path);a=p.parse_args()
+    source,manifest=Generate(a.repo,a.upstream_archive,strictStable=a.strict_stable,strictContracts=a.strict_contracts)
+    stem="PinnedStrictStablePath" if a.strict_stable else "PinnedEmptyPath"
+    files={f"tests/{stem}Tests.rs":source,f"docs/{stem}Cases.json":audit.Json(manifest)};out=a.output or a.repo
     for p,value in files.items():
-        path=a.repo/p
+        path=out/p
         if a.check:
             if path.read_bytes()!=value.encode():raise ValueError("Source path-case drift "+p)
-        else:path.write_bytes(value.encode())
+        else:
+            path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(value.encode())
     print("Pure exact upstream path definitions",len(manifest["eligible"]),"unique native cases",len(manifest["cases"]),"explicit unrendered",len(manifest["unrendered"]))
 if __name__=="__main__":Main()

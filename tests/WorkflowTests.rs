@@ -1496,3 +1496,193 @@ async fn PinnedAgentRequiresIdleSessionBeforeSubscription() -> TestResult {
     assert_eq!(record.target, "/v1/agents/sessions/session_test");
     Ok(())
 }
+
+#[tokio::test]
+async fn LegacyRunsPollRequiresActionReturnsPayloadAndExactlyOneObservedSleep() -> TestResult {
+    use openai::ExtraResources::GenBetaThreadsRunStatusLiteral;
+    let mut terminal = AssistantRun("thread_fixture", "run_fixture", "requires_action");
+    let action = json!({"type":"submit_tool_outputs","submit_tool_outputs":{"tool_calls":[{"id":"call_fixture","type":"function","function":{"name":"lookup","arguments":"{}"}}]}});
+    terminal["required_action"] = action.clone();
+    let seq = Sequence::New(
+        vec![
+            Reply::Json(AssistantRun("thread_fixture", "run_fixture", "in_progress")).Hint(25),
+            Reply::Json(terminal.clone()).Hint(5000),
+        ],
+        0,
+    )?;
+    let client = seq.Client()?;
+    let mut durations = vec![];
+    let result = client
+        .Beta()
+        .Threads()
+        .Runs()
+        .PollObserved(
+            "thread_fixture",
+            "run_fixture",
+            PollOptions {
+                interval: None,
+                maxWait: Some(Duration::from_secs(3)),
+                maxAttempts: 3,
+            },
+            RequestOptions::New(),
+            |delay| durations.push(delay),
+        )
+        .await?;
+    assert_eq!(
+        result.status,
+        GenBetaThreadsRunStatusLiteral::RequiresAction
+    );
+    assert_eq!(serde_json::to_value(result)?["required_action"], action);
+    assert_eq!(durations, [Duration::from_millis(25)]);
+    let records = seq.Finish()?;
+    assert_eq!(records.len(), 2);
+    for record in records {
+        CheckPoll(&record, "/v1/threads/thread_fixture/runs/run_fixture", None);
+        assert_eq!(
+            record.headers.get("openai-beta").map(String::as_str),
+            Some("assistants=v2")
+        );
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn LegacyRunsPollLatchesFirstHintFallbackAndExplicitInterval() -> TestResult {
+    for (first, second, interval, expected) in [
+        (Some(5), Some(5000), None, 5),
+        (None, Some(5), None, 1000),
+        (
+            Some(86_400_001),
+            Some(5000),
+            Some(Duration::from_millis(7)),
+            7,
+        ),
+    ] {
+        let pending = |hint: Option<u64>| {
+            let mut reply =
+                Reply::Json(AssistantRun("thread_fixture", "run_fixture", "in_progress"));
+            reply.hint = hint;
+            reply
+        };
+        let seq = Sequence::New(
+            vec![
+                pending(first),
+                pending(second),
+                Reply::Json(AssistantRun("thread_fixture", "run_fixture", "completed")),
+            ],
+            0,
+        )?;
+        let client = seq.Client()?;
+        let mut durations = vec![];
+        let result = client
+            .Beta()
+            .Threads()
+            .Runs()
+            .PollObserved(
+                "thread_fixture",
+                "run_fixture",
+                PollOptions {
+                    interval,
+                    maxWait: Some(Duration::from_secs(4)),
+                    maxAttempts: 4,
+                },
+                RequestOptions::New(),
+                |delay| durations.push(delay),
+            )
+            .await?;
+        assert_eq!(serde_json::to_value(result)?["status"], "completed");
+        assert_eq!(durations, [Duration::from_millis(expected); 2]);
+        let records = seq.Finish()?;
+        assert_eq!(records.len(), 3);
+        for record in records {
+            CheckPoll(
+                &record,
+                "/v1/threads/thread_fixture/runs/run_fixture",
+                interval.map(|_| "7"),
+            );
+        }
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn PinnedLegacyRunPollAllTerminalAndIntervalCasesPreserveCallerWire() -> TestResult {
+    for terminal in [
+        "requires_action",
+        "cancelled",
+        "completed",
+        "failed",
+        "expired",
+        "incomplete",
+    ] {
+        for (hint, interval, expected) in [
+            (None, None, 1000),
+            (Some(125), None, 125),
+            (Some(125), Some(Duration::from_millis(275)), 275),
+        ] {
+            let mut first = Reply::Json(AssistantRun(
+                "thread-synthetic",
+                "run-synthetic",
+                "in_progress",
+            ));
+            first.hint = hint;
+            let mut last = Reply::Json(AssistantRun("thread-synthetic", "run-synthetic", terminal));
+            last.hint = hint;
+            let fixture = Sequence::New(vec![first, last], 0)?;
+            let client = fixture.Client()?;
+            let options = RequestOptions::New()
+                .WithHeader("OpenAI-Beta", "caller-beta")?
+                .WithHeader("X-Stainless-Poll-Helper", "caller")?
+                .WithTimeout(Duration::from_millis(4500))?;
+            let mut durations = vec![];
+            let result = client
+                .Beta()
+                .Threads()
+                .Runs()
+                .PollObservedWithQuery(
+                    "thread-synthetic",
+                    "run-synthetic",
+                    &[("probe", "yes")],
+                    PollOptions {
+                        interval,
+                        maxWait: Some(Duration::from_secs(5)),
+                        maxAttempts: 3,
+                    },
+                    options,
+                    |delay| durations.push(delay),
+                )
+                .await?;
+            assert_eq!(serde_json::to_value(result)?["status"], terminal);
+            assert_eq!(durations, [Duration::from_millis(expected)]);
+            let records = fixture.Finish()?;
+            assert_eq!(records.len(), 2);
+            for record in records {
+                assert_eq!(record.method, "GET");
+                assert_eq!(
+                    record.target,
+                    "/v1/threads/thread-synthetic/runs/run-synthetic?probe=yes"
+                );
+                assert!(record.body.is_empty());
+                assert_eq!(
+                    record.headers.get("openai-beta").map(String::as_str),
+                    Some("caller-beta")
+                );
+                assert_eq!(
+                    record
+                        .headers
+                        .get("x-stainless-poll-helper")
+                        .map(String::as_str),
+                    Some("caller")
+                );
+                assert_eq!(
+                    record
+                        .headers
+                        .get("x-stainless-custom-poll-interval")
+                        .map(String::as_str),
+                    interval.map(|_| "275")
+                );
+            }
+        }
+    }
+    Ok(())
+}

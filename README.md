@@ -4,7 +4,7 @@ An independent, asynchronous OpenAI-compatible SDK written in Rust. It is not an
 
 ## Current scope
 
-Version 0.12.0 extends the foundational implementation, **not complete Python SDK parity**.
+Version 0.13.0 extends the foundational implementation, **not complete Python SDK parity**.
 
 - Models: list, retrieve, delete.
 - Responses: create, retrieve, delete, cancel, compact, list input items, count input tokens; create and retrieve SSE.
@@ -22,9 +22,10 @@ Version 0.12.0 extends the foundational implementation, **not complete Python SD
 - Extended ordinary resource surface: Agents, Assistants/Threads, ChatKit, Webhooks, Containers, Skills, Live, Realtime and Videos (140 additional indexed methods). Fixed beta feature headers, typed direct session/assistant stream entrypoints and exact empty-response Accept are supported. All 16 previously excluded special transports now have explicit native adapters and fixtures: multipart containers/provenance/skills/videos, raw or typed multipart Realtime SDP, binary recording/artifact/content streams, and Agents SSE-only events. The complete named API index is reconciled (429/429; 427 distinct verb/path pairs), not complete request-field, helper, runtime or behavioral parity.
 - Offline Webhook VerifySignature and typed Unwrap: all 33 pinned event discriminants, raw/prefixed secrets, original-byte HMAC, replay-window checks and explicit verified raw fallback. The verifier works standalone without an API key.
 - All seven indexed Vector Store upload/poll workflows and both Video polling helpers: bounded deadline/attempt control, first server hint, actual native overlapped batch uploads with confirmed recovery IDs; no automatic remote cancellation.
-- All 30 indexed helper names now have explicit native partial mappings, including deprecated Assistants eight helpers and Agents file selection, upload staging, scoped binary artifacts and subscribe-before-submit owned turn SSE. Automatic tool handlers, full raw/typed event state and Python-specific semantics are not complete.
+- All 30 indexed helper names now have explicit native partial mappings, including eight legacy Assistants compatibility helpers (hosted API sunset August 26, 2026; use [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses) for new integrations) and Agents file selection, upload staging, scoped binary artifacts and subscribe-before-submit owned turn SSE. Automatic tool handlers, full raw/typed event state and Python-specific semantics are not complete.
+- Optional `Client::StrictStable()` typed ordinary request/result plans for 63 existing manual routes, source-literal native raw/open coverage and ordered [structured query serialization](docs/StrictStable.md). Existing ergonomic resource bindings remain; no additional indexed route names.
 - Async authenticated HTTPS transport using reqwest and rustls, explicit config, bounded response bodies, typed errors with raw diagnostic bytes, explicit request options, cursor safeguards, bounded futures, guarded multipart and owned binary streams.
-- Typed common requests and responses, sender-side missing/null/value distinction, selected dynamic extension values, and raw response access. 634 of 1,252 indexed source-qualified public type references are mapped, not complete field/runtime parity.
+- Typed common requests and responses, sender-side missing/null/value distinction, selected dynamic extension values, and raw response access. 863 of 1,252 indexed source-qualified public type references are mapped, not complete field/runtime parity.
 - Explicit Azure API-key/bearer, Bedrock bearer, and Vertex bearer configurations with origin-bound credentials, validated endpoint paths and cooperative asynchronous token refresh. See [provider compatibility](docs/Providers.md); no automatic AWS/Google credential discovery, SigV4, workload identity or live provider claim.
 
 ## Use from another Rust crate
