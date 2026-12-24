@@ -584,7 +584,7 @@ impl ResponseRetrieveQuery {
         let mut pairs: Vec<_> = self
             .include
             .iter()
-            .map(|value| ("include[]".into(), value.clone()))
+            .map(|value| ("include".into(), value.clone()))
             .collect();
         if let Some(value) = self.includeObfuscation {
             pairs.push(("include_obfuscation".into(), value.to_string()));
@@ -835,7 +835,7 @@ impl ResponsesResource<'_> {
             query
                 .include
                 .iter()
-                .map(|value| ("include[]".into(), value.clone())),
+                .map(|value| ("include".into(), value.clone())),
         );
         self.client
             .Request(Method::GET, &path, &BorrowPairs(&pairs), None)

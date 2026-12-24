@@ -1,0 +1,83 @@
+{
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "rows": [
+    {
+      "evidence": "Same pinned response ID, include item, include_obfuscation=true and starting_after=0. Native GET exact repeated-array query, synthetic typed completion or explicitly closed owned SSE response. Prior repeated include values also exercised natively.",
+      "fixtures": [
+        {
+          "file": "tests/ResourceTests.rs",
+          "test": "PinnedResponseRetrieveIncludeRepeatedAndStreamMode"
+        }
+      ],
+      "limitations": "Native checks exact route/portable parameters on a local fixture, not every Python fixture backend or Pydantic assertion. Nonstream default omits explicit stream=false; raw stream close is native ownership, not Python response identity.",
+      "status": "partial",
+      "transport": "native-windows-loopback",
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_method_retrieve_with_all_params_overload_1"
+    },
+    {
+      "evidence": "Same pinned response ID, include item, include_obfuscation=true and starting_after=0. Native GET exact repeated-array query, synthetic typed completion or explicitly closed owned SSE response. Prior repeated include values also exercised natively.",
+      "fixtures": [
+        {
+          "file": "tests/ResourceTests.rs",
+          "test": "PinnedResponseRetrieveIncludeRepeatedAndStreamMode"
+        }
+      ],
+      "limitations": "Native checks exact route/portable parameters on a local fixture, not every Python fixture backend or Pydantic assertion. Nonstream default omits explicit stream=false; raw stream close is native ownership, not Python response identity.",
+      "status": "partial",
+      "transport": "native-windows-loopback",
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_method_retrieve_with_all_params_overload_2"
+    },
+    {
+      "evidence": "Same pinned response ID, include item, include_obfuscation=true and starting_after=0. Native GET exact repeated-array query, synthetic typed completion or explicitly closed owned SSE response. Prior repeated include values also exercised natively.",
+      "fixtures": [
+        {
+          "file": "tests/ResourceTests.rs",
+          "test": "PinnedResponseRetrieveIncludeRepeatedAndStreamMode"
+        }
+      ],
+      "limitations": "Native checks exact route/portable parameters on a local fixture, not every Python fixture backend or Pydantic assertion. Nonstream default omits explicit stream=false; raw stream close is native ownership, not Python response identity.",
+      "status": "partial",
+      "transport": "native-windows-loopback",
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_method_retrieve_with_all_params_overload_1"
+    },
+    {
+      "evidence": "Same pinned response ID, include item, include_obfuscation=true and starting_after=0. Native GET exact repeated-array query, synthetic typed completion or explicitly closed owned SSE response. Prior repeated include values also exercised natively.",
+      "fixtures": [
+        {
+          "file": "tests/ResourceTests.rs",
+          "test": "PinnedResponseRetrieveIncludeRepeatedAndStreamMode"
+        }
+      ],
+      "limitations": "Native checks exact route/portable parameters on a local fixture, not every Python fixture backend or Pydantic assertion. Nonstream default omits explicit stream=false; raw stream close is native ownership, not Python response identity.",
+      "status": "partial",
+      "transport": "native-windows-loopback",
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_method_retrieve_with_all_params_overload_2"
+    },
+    {
+      "evidence": "Same pinned response ID, after, include, explicit zero limit and ascending order; native GET exact decoded query and typed page populated by independent local mock.",
+      "fixtures": [
+        {
+          "file": "tests/ResourceTests.rs",
+          "test": "PinnedResponseInputItemsExplicitZeroAndInclude"
+        }
+      ],
+      "limitations": "No exact Python sync/async backend or all parametrize/runtime class identity; fixture page is native synthetic wire model.",
+      "status": "partial",
+      "transport": "native-windows-loopback",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestInputItems::test_method_list_with_all_params"
+    },
+    {
+      "evidence": "Same pinned response ID, after, include, explicit zero limit and ascending order; native GET exact decoded query and typed page populated by independent local mock.",
+      "fixtures": [
+        {
+          "file": "tests/ResourceTests.rs",
+          "test": "PinnedResponseInputItemsExplicitZeroAndInclude"
+        }
+      ],
+      "limitations": "No exact Python sync/async backend or all parametrize/runtime class identity; fixture page is native synthetic wire model.",
+      "status": "partial",
+      "transport": "native-windows-loopback",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestAsyncInputItems::test_method_list_with_all_params"
+    }
+  ]
+}

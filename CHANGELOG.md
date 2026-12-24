@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1
+
+- Fix Responses retrieve/input-items query arrays to use repeated `include` keys, rather than multipart-only bracket notation, following the pinned Python query serializer. Preserve encoded values and the native response fixtures.
+- Add durable audited parity goal, exact official source inventories (429 method names, 427 distinct verb/path pairs, 30 helpers, 1,252 type references, 6,422 upstream test definitions) and a reproducible Rust binding/evidence checker. No full semantic parity claim: the deprecated indexed file-content alias reconciles the previous 74-route report to 75 named fixture-backed bindings and 73 distinct pairs.
+
+- Verified 80/80 native tests, 3/3 compile-only documentation examples, check/fmt/strict Clippy and exact audit regeneration; six upstream test definitions conservatively marked partial after the two new source-literal query fixtures.
+
 ## 0.3.0
 
 - Add 43 indexed API method bindings (Audio 10, Images 3, Vector Stores 16, Fine-Tuning 14), 74 named bindings / 73 distinct verb/path pairs in total. Fine-Tuning checkpoint-permissions retrieve/list share their GET path; two alpha grader methods are explicitly deprecated upstream.

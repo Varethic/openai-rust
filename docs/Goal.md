@@ -1,0 +1,38 @@
+# Rust SDK parity goal
+
+**Status: Active.** Target: idiomatic, independently developed Rust equivalents of the accessible public behavior in [the pinned OpenAI Python SDK](https://github.com/openai/openai-python/tree/3e432ed070623e8b2ea7e131d06b297ca0d36b73). This is not a claim of current parity, an official OpenAI SDK, nor a promise of Python runtime identity.
+
+## Objective baseline (published v0.3.0)
+
+The official public source archive SHA-256 is `8835c08e1bc2499fbe74a81007f5397e16e669eecaf14c44a65d225e0cea8949`. All six linked API indexes and pinned test source files are inventoried without executing upstream code.
+
+| Dimension | Denominator | Baseline evidence |
+| --- | ---: | --- |
+| Named indexed REST method bindings | 429 | 75 compiled/native route-fixture bindings (17.482517%); includes indexed deprecated file-content alias |
+| Distinct verb/path pairs | 427 | 73 (17.096019%) |
+| Indexed SDK helpers | 30 | 4 partial explicit Rust representations; complete helper audit pending |
+| Module-qualified indexed public type references | 1,252 | Canonical mapping audit pending; existing typed DTOs are not counted speculatively |
+| Pinned upstream test declarations | 6,422 | Whole-definition assertion mapping pending; 78 actual Rust native tests and 3 compile-only docs already verified |
+
+The prior 74-action summary excluded the deprecated file-content alias. Neither counting convention measures overall behavioral parity. The index also has two same-route method pairs: Files content/retrieve_content, and Fine-Tuning checkpoint permissions retrieve/list.
+
+## Durable evidence and reproduction
+
+- [ApiInventory.json](ApiInventory.json), [TypeInventory.json](TypeInventory.json), [BehaviorInventory.json](BehaviorInventory.json): exact source identities at the pin. Native test count is separate from Python test-definition count.
+- [ApiBindings.json](ApiBindings.json): native tested method bindings plus explicitly partial helper crosswalk. Entries name actual Rust source and exact fixture functions.
+- [TypeBindings.json](TypeBindings.json): source-qualified type mapping; count only audited native declarations or documented faithful alternates.
+- [BehaviorEvidence.json](BehaviorEvidence.json): per-source-definition audited status, actual native fixtures, limitations, transport and runtime differences. Complete credit requires every material assertion and applicable parameter case tested; missing/unreviewed cases receive no credit.
+- `tools/AuditParity.py --upstream-archive target/ParityInput/UpstreamPython.tar.gz` verifies the official source hash, all inventories and ledger declaration/fixture links. Python stdlib only; it does not run Python SDK code. Obtain the archive from the pinned public GitHub repository, keep it under ignored `target/`, and verify exact SHA-256.
+
+The SDK-facing review inventory is 6,078 test definitions (3,793 generated resource, 1,351 SDK-library, 934 crosscutting). The remaining 236 example application and 108 Python repository-workflow definitions are a separate scope, not silently counted as missing SDK API behavior. Python-only assertions must be individually justified; a portable assertion mixed with Python-specific identity is not blanket N/A. Statuses: verified-equivalent, verified-alternate, partial, missing, unverified, not-applicable; unreviewed is implicit. The entire test-definition inventory is not parameter-expanded tests or every possible API input. Publish only explicitly scoped verified evidence floors, never an estimated weighted overall parity percentage.
+
+## Completion checklist
+
+- [ ] All 429 indexed method bindings; verify exact verb, path, fixed queries, encoded IDs, request body/query placement, auth/header policy and actual response mode with native loopback fixture coverage.
+- [ ] All 30 indexed helpers; document idiomatic Rust alternate lifecycle semantics and test ownership, cancellation, retries, explicit tool dispatch, and error behavior.
+- [ ] All 1,252 indexed public type references reconciled source-qualified. Verify aliases versus genuinely distinct records/unions; test requiredness, omitted vs explicit null, exact wire names, literal/discriminator sets, nested graphs and preservation of provider extensions.
+- [ ] Source-derived behavior ledger for all applicable portable assertions, including generated route cases and specialized upstream tests. Distinguish full equivalent, idiomatic alternate, partial, missing or unverified.
+- [ ] Complete shared core: raw/open/typed requests, credentials/providers, safe transport/error/detail handling, retries/deadlines, per-call options, pagination, binary/multipart/SSE, structured parsing and managed lifecycle.
+- [ ] Independent public consumer fixtures, Windows-native gates and appropriate cross-platform testing. Real provider calls, audited native TLS/live interoperability, or secrets require separate explicit authorization; local mocks do not establish those claims.
+
+Priority sequence: stable resource gaps and beta parity, then remaining Admin/Beta/Realtime/Live/Skills and provider surfaces, typed canonical graph and lifecycle fidelity; source inventories and tests continually update the priorities. Implement and test coherent increments rather than speculating. Each verified increment updates CHANGELOG and the evidence ledger, uses SemVer, passes Cargo formatting/check/strict Clippy/native tests, and is published as an annotated dev tag when authorized. No force, credentials, live model calls, or CI. The single assigned Rust agent owns the project until the user changes scope.

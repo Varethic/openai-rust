@@ -4,7 +4,7 @@ An independent, asynchronous OpenAI-compatible SDK written in Rust. It is not an
 
 ## Current scope
 
-Version 0.3.0 extends the foundational implementation, **not complete Python SDK parity**.
+Version 0.3.1 extends the foundational implementation, **not complete Python SDK parity**.
 
 - Models: list, retrieve, delete.
 - Responses: create, retrieve, delete, cancel, compact, list input items, count input tokens; create and retrieve SSE.
@@ -94,4 +94,4 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
 
-Cargo can use `--locked --offline` once the locked dependency packages have been cached. Development uses the installed stable Windows MSVC Rust toolchain and locked crates. The scope is tested with native offline loopback mocks; a live provider/TLS handshake is not asserted. See [architecture](docs/Architecture.md), [coverage and limitations](docs/Parity.md), and [security](SECURITY.md).
+Cargo can use `--locked --offline` once the locked dependency packages have been cached. Development uses the installed stable Windows MSVC Rust toolchain and locked crates. The scope is tested with native offline loopback mocks; a live provider/TLS handshake is not asserted. See [architecture](docs/Architecture.md), [coverage and limitations](docs/Parity.md), [the active parity goal and evidence](docs/Goal.md), and [security](SECURITY.md).

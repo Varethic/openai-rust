@@ -17,7 +17,7 @@ Reference: [openai-python 3e432ed070623e8b2ea7e131d06b297ca0d36b73](https://gith
 | Vector Stores | create, retrieve, update, list, delete, search; files.create/retrieve/update/list/delete/content; file_batches.create/retrieve/cancel/list_files (16) |
 | Fine-Tuning | jobs.create/retrieve/list/cancel/list_events/pause/resume; jobs.checkpoints.list; checkpoints.permissions.create/retrieve/list/delete; alpha.graders.run/validate (14 named, 13 distinct verb/path pairs) |
 
-Total: 74 named indexed REST actions across the listed groups / 73 distinct verb/path pairs (the permissions retrieve/list methods use the same path). The deprecated Files content alias and selected helpers (explicit bounded wait and sequential upload of caller-owned bytes) are not additional REST actions. Alpha grader endpoints are deprecated at the pin; offline fixtures demonstrate only SDK request/response behavior.
+Total: 75 indexed method names / 73 distinct verb/path pairs, counting the indexed deprecated Files retrieve_content alias and the Fine-Tuning permissions retrieve/list methods separately by name. The previous 74 summary excluded the deprecated alias. Helpers do not add distinct REST routes. See [the active goal and exact pinned crosswalk](Goal.md). Alpha grader endpoints are deprecated at the pin; offline fixtures demonstrate only SDK request/response behavior.
 
 Responses CreateStream/RetrieveStream and Chat CreateStream return an incremental native SSE reader. Content is decoded to selected typed event records or caller-selected Serde models. This is not a Python-managed stream accumulator, automatic schema reflection, tool runner, callbacks, or websocket client.
 

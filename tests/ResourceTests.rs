@@ -268,8 +268,8 @@ async fn ResponsesCreateAndRetrieve() -> TestResult {
     assert_eq!(
         recorded.Query()?,
         vec![
-            ("include[]".into(), "reasoning.encrypted_content".into()),
-            ("include[]".into(), "message.output_text.logprobs".into()),
+            ("include".into(), "reasoning.encrypted_content".into()),
+            ("include".into(), "message.output_text.logprobs".into()),
             ("include_obfuscation".into(), "false".into()),
             ("starting_after".into(), "0".into()),
         ]
@@ -376,7 +376,7 @@ async fn ResponsesInputItemsCursor() -> TestResult {
             ("after".into(), "previous".into()),
             ("limit".into(), "1".into()),
             ("order".into(), "asc".into()),
-            ("include[]".into(), "reasoning.encrypted_content".into())
+            ("include".into(), "reasoning.encrypted_content".into())
         ]
     );
     Ok(())
@@ -648,5 +648,82 @@ async fn RejectsMissingIdsAndInvalidRequestBeforeDispatch() -> TestResult {
             .await,
         Err(Error::InvalidRequest(_))
     ));
+    Ok(())
+}
+
+#[tokio::test]
+async fn PinnedResponseRetrieveIncludeRepeatedAndStreamMode() -> TestResult {
+    let id = "resp_677efb5139a88190b512bc3fef8e535d";
+    let query = ResponseRetrieveQuery {
+        include: vec!["file_search_call.results".into()],
+        includeObfuscation: Some(true),
+        startingAfter: Some(0),
+    };
+    let fixture = Mock::Json(ResponseFixture())?;
+    let response = fixture.Client()?.Responses().Retrieve(id, &query).await?;
+    assert_eq!(response.id, "resp_fixture");
+    let call = fixture.Finish()?;
+    call.AssertRoute("GET", &format!("/v1/responses/{id}"))?;
+    assert_eq!(
+        call.Query()?,
+        vec![
+            ("include".into(), "file_search_call.results".into()),
+            ("include_obfuscation".into(), "true".into()),
+            ("starting_after".into(), "0".into())
+        ]
+    );
+    let fixture = Mock::New("200 OK", "text/event-stream", "data: [DONE]\n\n".into())?;
+    let mut stream = fixture
+        .Client()?
+        .Responses()
+        .RetrieveStream(id, &query)
+        .await?;
+    stream.Close();
+    assert!(stream.IsClosed());
+    let call = fixture.Finish()?;
+    call.AssertRoute("GET", &format!("/v1/responses/{id}"))?;
+    call.AssertSse();
+    assert_eq!(
+        call.Query()?,
+        vec![
+            ("include".into(), "file_search_call.results".into()),
+            ("include_obfuscation".into(), "true".into()),
+            ("starting_after".into(), "0".into()),
+            ("stream".into(), "true".into())
+        ]
+    );
+    Ok(())
+}
+
+#[tokio::test]
+async fn PinnedResponseInputItemsExplicitZeroAndInclude() -> TestResult {
+    let fixture = Mock::Json(
+        json!({"object":"list","data":[{"id":"item_fixture","type":"message","role":"assistant","status":"completed","content":[]}],"has_more":false}),
+    )?;
+    let query = ResponseInputItemsQuery {
+        page: CursorQuery {
+            after: Some("after".into()),
+            limit: Some(0),
+            order: Some(PageOrder::Asc),
+        },
+        include: vec!["file_search_call.results".into()],
+    };
+    let page = fixture
+        .Client()?
+        .Responses()
+        .ListInputItems("response_id", &query)
+        .await?;
+    assert_eq!(page.data.len(), 1);
+    let call = fixture.Finish()?;
+    call.AssertRoute("GET", "/v1/responses/response_id/input_items")?;
+    assert_eq!(
+        call.Query()?,
+        vec![
+            ("after".into(), "after".into()),
+            ("limit".into(), "0".into()),
+            ("order".into(), "asc".into()),
+            ("include".into(), "file_search_call.results".into())
+        ]
+    );
     Ok(())
 }

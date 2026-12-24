@@ -1,0 +1,7518 @@
+{
+  "archiveSha256": "8835c08e1bc2499fbe74a81007f5397e16e669eecaf14c44a65d225e0cea8949",
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "types": [
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.AllModels"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.AudioModel"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.AudioResponseFormat"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.AutoFileChunkingStrategyParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.Batch"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.BatchError"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.BatchRequestCounts"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.BatchUsage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ChatModel"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ComparisonFilter"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.Completion"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.CompletionChoice"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.CompletionUsage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.CompoundFilter"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ContainerCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ContainerListResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ContainerRetrieveResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ContentProvenanceCheck"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.CreateEmbeddingResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.CustomToolInputFormat"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.Decision"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.DecisionInputImageParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.DecisionInputJSON"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.DecisionInputMessageParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.DecisionInputPartUnionParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.DecisionInputTextParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.DecisionPromptCacheBreakpointParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.DecisionQuestionInputImage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.DecisionQuestionInputPart"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.DecisionQuestionInputText"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.DeletedSkill"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.Embedding"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.EmbeddingModel"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ErrorObject"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.EvalCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.EvalCustomDataSourceConfig"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.EvalDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.EvalListResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.EvalRetrieveResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.EvalStoredCompletionsDataSourceConfig"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.EvalUpdateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.FileChunkingStrategy"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.FileChunkingStrategyParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.FileContent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.FileDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.FileObject"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.FilePurpose"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.FunctionDefinition"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.FunctionParameters"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.Image"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ImageEditCompletedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ImageEditPartialImageEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ImageEditStreamEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ImageGenCompletedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ImageGenPartialImageEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ImageGenStreamEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ImageInputReferenceParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ImageModel"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ImagesResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.Metadata"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.Model"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ModelDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.Moderation"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ModerationCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ModerationImageURLInputParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ModerationModel"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ModerationMultiModalInputParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ModerationTextInputParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.OAuthErrorCode"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.OtherFileChunkingStrategyObject"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.Reasoning"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ReasoningEffort"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ResponseFormatJSONObject"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ResponseFormatJSONSchema"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ResponseFormatText"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ResponseFormatTextGrammar"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ResponseFormatTextPython"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.ResponsesModel"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.Skill"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.SkillList"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.StaticFileChunkingStrategy"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.StaticFileChunkingStrategyObject"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.StaticFileChunkingStrategyObjectParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.Upload"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.VectorStore"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.VectorStoreDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.VectorStoreSearchResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.Video"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.VideoCreateCharacterResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.VideoCreateError"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.VideoDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.VideoGetCharacterResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.VideoModel"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.VideoSeconds"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.VideoSize"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.AdminAPIKey"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.AdminAPIKeyCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.AdminAPIKeyDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.AuditLogListResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.AwsExternalStorageProvider"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.AzureExternalStorageProvider"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.Certificate"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.CertificateActivateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.CertificateDeactivateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.CertificateDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.CertificateListResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.CostQuantityUnit"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.CustomEndpointProvider"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.ExternalKey"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.ExternalKeyValidateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.ExternalStorageConfiguration"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.ExternalStorageDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.GcpExternalStorageProvider"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.Group"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.GroupDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.GroupUpdateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.Invite"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.InviteDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.OciExternalStorageProvider"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.OrganizationDataRetention"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.OrganizationSpendAlert"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.OrganizationSpendAlertDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.OrganizationSpendLimit"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.OrganizationSpendLimitDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.OrganizationTextWatermarking"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.OrganizationUser"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.OrganizationWebhookDeletion"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.OrganizationWebhookEndpoint"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.OrganizationWebhookEndpointWithSecret"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.OrganizationWebhookEventTypeList"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.OrganizationWebhookTestResult"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.Project"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.ProjectAPIKeySpendLimit"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.ProjectResidency"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.Role"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.RoleDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.UsageAudioSpeechesResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.UsageAudioTranscriptionsResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.UsageCodeInterpreterSessionsResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.UsageCompletionsResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.UsageCostsResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.UsageDecisionsResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.UsageEmbeddingsResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.UsageFileSearchCallsResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.UsageImagesResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.UsageModerationsResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.UsageVectorStoresResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.UsageWebSearchCallsResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.UserDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.WorkloadIdentityProvider"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.WorkloadIdentityProviderDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.groups.OrganizationGroupUser"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.groups.RoleCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.groups.RoleDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.groups.RoleListResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.groups.RoleRetrieveResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.groups.UserCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.groups.UserDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.groups.UserRetrieveResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.health.DeletedHealthAlertRule"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.health.HealthAlert"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.health.HealthAlertRule"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.APIKeyDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.CertificateActivateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.CertificateDeactivateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.CertificateListResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.GroupDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectAPIKey"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectDataRetention"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectGroup"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectHostedToolPermissions"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectModelPermissions"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectModelPermissionsDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectOptionalServiceTier"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectRateLimit"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectServiceAccount"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectServiceTierSettings"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectSpendAlert"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectSpendAlertDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectSpendLimit"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectSpendLimitDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectTextWatermarking"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ProjectUser"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.RoleDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ServiceAccountCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.ServiceAccountDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.UserDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.groups.RoleCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.groups.RoleDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.groups.RoleListResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.groups.RoleRetrieveResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.service_accounts.APIKeyCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.users.RoleCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.users.RoleDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.users.RoleListResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.projects.users.RoleRetrieveResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.users.RoleCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.users.RoleDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.users.RoleListResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.users.RoleRetrieveResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.workload_identity_providers.FederationRule"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.admin.organization.workload_identity_providers.FederationRuleDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.SpeechModel"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.Transcription"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.TranscriptionCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.TranscriptionDiarized"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.TranscriptionDiarizedSegment"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.TranscriptionInclude"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.TranscriptionLanguage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.TranscriptionSegment"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.TranscriptionStreamEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.TranscriptionTextDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.TranscriptionTextDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.TranscriptionTextSegmentEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.TranscriptionVerbose"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.TranscriptionWord"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.Translation"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.TranslationCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.TranslationVerbose"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.Voice"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.VoiceConsent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.VoiceConsentDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.audio.VoiceDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.Agent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentBrowserAuthenticationCancelParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentBrowserAuthenticationSubmitParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentBrowserOriginAccessParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentCloseSubagentCallItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentCommandExecutionItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentContent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentCreateSubagentCallItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentFunctionCallItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentFunctionCallOutput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentFunctionCallOutputParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentFunctionCallStatus"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentInterruptSubagentCallItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentMcpCallItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentOutputCommandExecutionOutputDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentOutputItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentOutputItemStatus"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentReasoning"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentReasoningItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentReasoningParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentResumeSubagentCallItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSendSubagentInputCallItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSession"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionAssistantMessage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionBudgetConsumedPercentageEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionBudgetReachedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionCreatedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionEnvironmentConnectedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionEnvironmentDisconnectedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionEnvironmentExpiredEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionEnvironmentFailedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionEnvironmentPendingEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionEnvironmentReadyEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionEnvironmentResetEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionEnvironmentState"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionEnvironmentSuspendedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionErrorEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionExpiration"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionExpirationParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionExpiredEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionFailedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionIdleEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionInProgressEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionInputMessageParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionInputParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionMessage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionMessageContent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionRequiresActionEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionSubagentActiveEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionSubagentClosedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionSubagentCreatedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnCancelledEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnCompletedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnContentPartAddedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnContentPartDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnCreatedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnFailedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnInProgressEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnItemAddedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnItemDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnOutputTextDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnOutputTextDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnReasoningSummaryPartAddedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnReasoningSummaryPartDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnReasoningSummaryTextDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentSessionTurnReasoningSummaryTextDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentText"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentTextParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentToolParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentWaitForSubagentsCallItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AgentWebSearchCallItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.Assistant"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AssistantDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AssistantResponseFormatOption"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AssistantStreamEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AssistantTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AssistantToolChoice"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AssistantToolChoiceFunction"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.AssistantToolChoiceOption"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaApplyPatchTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaClockTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaCompactedResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaComputerAction"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaComputerActionList"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaComputerTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaComputerUsePreviewTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaContainerAuto"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaContainerNetworkPolicyAllowlist"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaContainerNetworkPolicyDisabled"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaContainerNetworkPolicyDomainSecret"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaContainerReference"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaCustomTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaCustomToolReference"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaEasyInputMessage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaFileSearchTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaFunctionShellTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaFunctionTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaFunctionToolReference"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaHostedToolReference"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaImageDetail"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaIncrementalToolUpdate"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaInlineSkill"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaInlineSkillSource"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaLocalEnvironment"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaLocalSkill"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaMcpToolCallError"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaMcpToolReference"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaNamespaceTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaNamespaceToolReference"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaReplaceToolUpdate"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaReplayTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseApplyPatchToolCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseApplyPatchToolCallOutput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseAudioDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseAudioDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseAudioTranscriptDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseAudioTranscriptDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseClientVideoReference"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseClockCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseClockCallOutput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseClockCallOutputParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseClockCallParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCodeInterpreterCallCodeDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCodeInterpreterCallCodeDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCodeInterpreterCallCompletedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCodeInterpreterCallInProgressEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCodeInterpreterCallInterpretingEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCodeInterpreterToolCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCompactionCompactingEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCompactionItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCompactionItemParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCompletedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseComputerToolCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseComputerToolCallOutputItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseComputerToolCallOutputScreenshot"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseConfigurationUpdateItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseConfigurationUpdateItemParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseContainerReference"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseContentPartAddedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferAppendEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferAppendedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferAudio"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferCreateEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferCreatedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferDeleteEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferDeletedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferReference"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseContentPartDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseContextInputItemParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseContextToolParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseConversationParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCreatedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCurrentTimeReminder"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCurrentTimeReminderParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCustomToolCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCustomToolCallInputDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCustomToolCallInputDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCustomToolCallItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCustomToolCallOutput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseCustomToolCallOutputItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseError"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseErrorEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFailedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFileSearchCallCompletedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFileSearchCallInProgressEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFileSearchCallSearchingEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFileSearchToolCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFormatTextConfig"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFormatTextJSONSchemaConfig"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFunctionCallArgumentsDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFunctionCallArgumentsDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFunctionCallOutputItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFunctionCallOutputItemList"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFunctionShellCallOutputContent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFunctionShellToolCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFunctionShellToolCallOutput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFunctionToolCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFunctionToolCallItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFunctionToolCallOutputItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseFunctionWebSearch"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseHostedVideoReference"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseImageGenCallCompletedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseImageGenCallGeneratingEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseImageGenCallInProgressEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseImageGenCallPartialImageEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInProgressEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseIncludable"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseIncompleteEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInjectCreatedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInjectEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInjectFailedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInputAudioContentParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInputAudioFile"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInputAudioFormat"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInputAudioURL"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInputContent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInputFile"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInputFileContent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInputImage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInputImageContent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInputItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInputMessageContentList"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInputMessageItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInputText"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseInputTextContent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseLocalEnvironment"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseMcpCallArgumentsDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseMcpCallArgumentsDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseMcpCallCompletedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseMcpCallFailedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseMcpCallInProgressEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseMcpListToolsCompletedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseMcpListToolsFailedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseMcpListToolsInProgressEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseMediaUserMessage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseOutputItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseOutputItemAddedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseOutputItemDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseOutputMessage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseOutputRefusal"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseOutputText"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseOutputTextAnnotationAddedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponsePrompt"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseQueuedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseReasoningDeadline"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseReasoningDeadlineParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseReasoningItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseReasoningSummaryPartAddedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseReasoningSummaryPartDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseReasoningSummaryTextDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseReasoningSummaryTextDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseReasoningTextDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseReasoningTextDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseRefusalDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseRefusalDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseReturnedInputAudio"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseReturnedInputContent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseReturnedVideoReference"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseShellCallCommandAddedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseShellCallCommandDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseShellCallCommandDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseShellCallOutputContentDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseShellCallOutputContentDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseStatus"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseSteerAcceptedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseSteerErrorCode"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseSteerEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseSteerFailedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseSteerInput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseSteerInputContent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseSteerPendingEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseSteerPendingReason"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseSteerRequiredInput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseStreamEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseTextConfig"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseTextDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseTextDoneEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseToolAudio"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseToolSearchCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseToolSearchOutputItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseToolSearchOutputItemParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseUsage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseUserInputContent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseVideoFrameOptions"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseVideoMedia"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseVideoMediaInput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseVideoMetadata"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseVideoMetadataCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseVideoMetadataCallInput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseVideoMetadataCallOutput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseVideoMetadataCallOutputInput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseVideoMetadataInput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseVideoReadCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseVideoReadCallInput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseVideoReadCallOutput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseVideoReadCallOutputInput"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseVideoReadTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseWebSearchCallCompletedEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseWebSearchCallInProgressEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseWebSearchCallSearchingEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseWebsocketInputItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponseWebsocketUserMessage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponsesClientEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaResponsesServerEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaServiceTier"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaSkillReference"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolChoiceAllowed"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolChoiceApplyPatch"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolChoiceCustom"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolChoiceFunction"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolChoiceMcp"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolChoiceOptions"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolChoiceShell"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolChoiceTypes"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolDefinition"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolDefinitionEntry"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolReference"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolReferenceEntry"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolSearchOutputNamespaceTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolSearchTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolUpdate"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaToolUpdateEntry"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaWebSearchPreviewTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.BetaWebSearchTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.ChatKitWorkflow"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.CodeInterpreterTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.Environment"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.EnvironmentParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.FileSearchTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.FunctionTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.HostedEnvironmentFile"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.HostedEnvironmentFileID"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.HostedEnvironmentFileParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.HostedPlugin"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.HostedPluginParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.HostedSkill"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.HostedSkillParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.HostedSkillReference"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.InlineCapabilitySourceParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.InputContent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.InputContentParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.McpTransport"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.McpTransportParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.MultiAgentConfig"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.MultiAgentConfigParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.OutputText"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.PersistedAgentTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.PersistedAgentToolParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.PersistedMcpTransport"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.PersistedMcpTransportParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.SessionError"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.SessionTurnError"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.SetupCommandParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.Subagent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.SummaryText"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.TextFormat"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.TextFormatParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.Thread"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.ThreadDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.TokenUsage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.WebSearchAction"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.Automation"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.AutomationAgentConfig"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.AutomationCreatedBy"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.AutomationDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.AutomationEnvironment"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.AutomationMetadataParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.AutomationTarget"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.AutomationTargetParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.EnvironmentInfo"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.HistoryStore"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.HistoryStoreDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.MemoryStore"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.OneTimeAutomation"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.PeriodicAutomation"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.Vault"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.VaultDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.VaultStatus"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.VaultStatusFilterParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.automations.AutomationInvocation"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.automations.AutomationInvocationSource"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.environments.EnvironmentFile"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.environments.EnvironmentTemplate"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.environments.EnvironmentTemplateDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.memory_stores.MemoryNote"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.memory_stores.MemoryNoteDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.memory_stores.MemoryNoteMetadata"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.sessions.OutcomeEvaluation"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.sessions.SessionArtifact"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.sessions.SessionArtifactDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.sessions.SessionTrace"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.sessions.Turn"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.vaults.Credential"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.vaults.CredentialAuth"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.vaults.CredentialAuthCreateParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.vaults.CredentialAuthRotateParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.vaults.CredentialDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.vaults.CredentialNetworking"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.vaults.CredentialNetworkingParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.vaults.McpOauthTokenEndpointAuth"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.vaults.McpOauthTokenEndpointAuthCreateParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.agents.vaults.McpOauthTokenEndpointAuthRotateParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatKitAttachment"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatKitResponseOutputText"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatKitThread"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatKitThreadAssistantMessageItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatKitThreadItemList"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatKitThreadUserMessageItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatKitWidgetItem"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatSession"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatSessionAutomaticThreadTitling"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatSessionChatKitConfiguration"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatSessionChatKitConfigurationParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatSessionExpiresAfterParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatSessionFileUpload"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatSessionHistory"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatSessionRateLimits"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatSessionRateLimitsParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatSessionStatus"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ChatSessionWorkflowParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.chatkit.ThreadDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.responses.BetaResponseItemList"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.responses.InputTokenCountResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.Annotation"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.AnnotationDelta"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.FileCitationAnnotation"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.FileCitationDeltaAnnotation"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.FilePathAnnotation"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.FilePathDeltaAnnotation"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.ImageFile"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.ImageFileContentBlock"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.ImageFileDelta"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.ImageFileDeltaBlock"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.ImageURL"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.ImageURLContentBlock"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.ImageURLDelta"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.ImageURLDeltaBlock"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.Message"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.MessageContent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.MessageContentDelta"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.MessageContentPartParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.MessageDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.MessageDelta"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.MessageDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.RefusalContentBlock"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.RefusalDeltaBlock"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.RequiredActionFunctionToolCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.Run"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.RunStatus"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.Text"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.TextContentBlock"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.TextContentBlockParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.TextDelta"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.TextDeltaBlock"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.CodeInterpreterLogs"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.CodeInterpreterOutputImage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.CodeInterpreterToolCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.CodeInterpreterToolCallDelta"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.FileSearchToolCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.FileSearchToolCallDelta"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.FunctionToolCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.FunctionToolCallDelta"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.MessageCreationStepDetails"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.RunStep"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.RunStepDelta"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.RunStepDeltaEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.RunStepDeltaMessageDelta"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.RunStepInclude"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.ToolCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.ToolCallDelta"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.ToolCallDeltaObject"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.beta.threads.runs.ToolCallsStepDetails"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletion"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionAllowedToolChoiceParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionAllowedToolsParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionAssistantMessageParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionAudio"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionAudioParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionChunk"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionContentPartImage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionContentPartInputAudioParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionContentPartParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionContentPartRefusalParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionContentPartText"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionCustomToolParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionDeleted"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionDeveloperMessageParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionFunctionCallOptionParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionFunctionMessageParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionFunctionTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionMessage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionMessageCustomToolCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionMessageFunctionToolCall"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionMessageParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionMessageToolCallUnion"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionModality"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionNamedToolChoiceCustomParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionNamedToolChoiceParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionPredictionContentParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionReasoningEffort"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionRole"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionStoreMessage"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionStreamOptionsParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionSystemMessageParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionTokenLogprob"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionToolChoiceOptionParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionToolMessageParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionToolUnionParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.chat.ChatCompletionUserMessageParam"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.containers.FileCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.containers.FileListResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.containers.FileRetrieveResponse"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/conversations/api.md"
+      ],
+      "upstream": "openai.types.conversations.ComputerScreenshotContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/conversations/api.md"
+      ],
+      "upstream": "openai.types.conversations.Conversation"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/conversations/api.md"
+      ],
+      "upstream": "openai.types.conversations.ConversationDeletedResource"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/conversations/api.md"
+      ],
+      "upstream": "openai.types.conversations.ConversationInputItemParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/conversations/api.md"
+      ],
+      "upstream": "openai.types.conversations.ConversationItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/conversations/api.md"
+      ],
+      "upstream": "openai.types.conversations.ConversationItemList"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/conversations/api.md"
+      ],
+      "upstream": "openai.types.conversations.InputFileContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/conversations/api.md"
+      ],
+      "upstream": "openai.types.conversations.InputImageContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/conversations/api.md"
+      ],
+      "upstream": "openai.types.conversations.InputTextContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/conversations/api.md"
+      ],
+      "upstream": "openai.types.conversations.Message"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/conversations/api.md"
+      ],
+      "upstream": "openai.types.conversations.OutputTextContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/conversations/api.md"
+      ],
+      "upstream": "openai.types.conversations.RefusalContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/conversations/api.md"
+      ],
+      "upstream": "openai.types.conversations.SummaryTextContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/conversations/api.md"
+      ],
+      "upstream": "openai.types.conversations.TextContent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.evals.CreateEvalCompletionsRunDataSource"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.evals.CreateEvalJSONLRunDataSource"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.evals.EvalAPIError"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.evals.RunCancelResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.evals.RunCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.evals.RunDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.evals.RunListResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.evals.RunRetrieveResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.evals.runs.OutputItemListResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.evals.runs.OutputItemRetrieveResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.DpoHyperparameters"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.DpoMethod"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.FineTuningJob"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.FineTuningJobEvent"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.FineTuningJobIntegration"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.FineTuningJobWandbIntegration"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.FineTuningJobWandbIntegrationObject"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.ReinforcementHyperparameters"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.ReinforcementMethod"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.SupervisedHyperparameters"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.SupervisedMethod"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.alpha.GraderRunResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.alpha.GraderValidateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.checkpoints.PermissionCreateResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.checkpoints.PermissionDeleteResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.checkpoints.PermissionListResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.checkpoints.PermissionRetrieveResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.fine_tuning.jobs.FineTuningJobCheckpoint"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.graders.GraderInputs"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.graders.LabelModelGrader"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.graders.MultiGrader"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.graders.PythonGrader"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.graders.ScoreModelGrader"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.graders.StringCheckGrader"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.graders.TextSimilarityGrader"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.AudioFormat"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.BuiltInVoice"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ClientConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ClientDelegation"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ClientEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.CommentaryAppendEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.CommentaryAppendedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ConnectClientEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ConnectServerEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.CustomVoice"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DataChannelConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionAssistantMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionChoiceOption"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionCreateEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionDeveloperMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionInputText"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionItemCreateEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionItemCreatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionItemDeleteEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionItemDeletedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionJSONObject"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionQuestion"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionStoredAssistantMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionStoredDeveloperMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionStoredSystemMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionStoredUserMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionSystemMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionTrigger"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionUserMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionsDelegationConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DecisionsDelegationUpdateConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.DelegationCreatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.Error"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ErrorEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ForkClientEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ForkServerEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ForkSessionConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ForkSessionStartEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.FunctionTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.InfoEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.InitialItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.InputAudioAppendEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.InputAudioMuteEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.InputAudioMutedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.InputAudioUnmuteEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.InputAudioUnmutedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.InputTranscriptDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.InstructionsAppendEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.InstructionsAppendedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.LiveCreateResponse"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.MediaSessionConfigParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.MediaSessionForkConfigParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.OutputAudioDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.OutputAudioFixturePlayEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.OutputAudioFixturePlayedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.OutputAudioFixturePlayingEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.OutputTranscriptDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ResponseCreateEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ResponseEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ResponseItemCreateEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ResponsesDelegationConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ResponsesDelegationUpdateConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ServerEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ServerEventSelector"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.SessionCloseEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.SessionClosedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.SessionConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.SessionForkResponse"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.SessionResource"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.SessionStartEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.SessionStartedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.SessionUpdateConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.SessionUpdateEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.SessionUpdatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.SessionUsage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.SessionUsageUpdatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.SpeechEagerness"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ThinkingAppendEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/live/api.md"
+      ],
+      "upstream": "openai.types.live.ThinkingAppendedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.AudioTranscription"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ClientSecretCreateResponse"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConnectClientEventParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationCreatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationItemAdded"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationItemCreateEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationItemCreatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationItemDeleteEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationItemDeletedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationItemDone"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationItemInputAudioTranscriptionCompletedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationItemInputAudioTranscriptionDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationItemInputAudioTranscriptionFailedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationItemInputAudioTranscriptionSegment"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationItemRetrieveEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationItemTruncateEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ConversationItemTruncatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.InputAudioBufferAppendEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.InputAudioBufferClearEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.InputAudioBufferClearedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.InputAudioBufferCommitEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.InputAudioBufferCommittedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.InputAudioBufferDtmfEventReceivedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.InputAudioBufferSpeechStartedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.InputAudioBufferSpeechStoppedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.InputAudioBufferTimeoutTriggered"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.LogProbProperties"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.McpListToolsCompleted"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.McpListToolsFailed"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.McpListToolsInProgress"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.NoiseReductionType"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.OutputAudioBufferClearEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RateLimitsUpdatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeAudioConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeAudioConfigInput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeAudioConfigOutput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeAudioFormats"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeAudioInputTurnDetection"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeClientEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeConversationItemAssistantMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeConversationItemFunctionCall"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeConversationItemFunctionCallOutput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeConversationItemSystemMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeConversationItemUserMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeError"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeErrorEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeFunctionTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeMcpApprovalRequest"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeMcpApprovalResponse"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeMcpListTools"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeMcpProtocolError"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeMcpToolCall"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeMcpToolExecutionError"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeMcphttpError"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeReasoning"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeReasoningEffort"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeResponse"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeResponseCreateAudioOutput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeResponseCreateMcpTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeResponseCreateParams"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeResponseStatus"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeResponseUsage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeResponseUsageInputTokenDetails"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeResponseUsageOutputTokenDetails"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeServerEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeSessionCreateRequest"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeSessionCreateResponse"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeToolChoiceConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeToolsConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeToolsConfigUnion"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTracingConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranscriptionSessionAudio"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranscriptionSessionAudioInput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranscriptionSessionAudioInputTurnDetection"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranscriptionSessionCreateRequest"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranscriptionSessionCreateResponse"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranscriptionSessionTurnDetection"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationClientEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationClientSecretCreateResponse"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationInputAudioBufferAppendEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationInputTranscriptDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationOutputAudioDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationOutputTranscriptDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationServerEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationSession"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationSessionCloseEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationSessionClosedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationSessionCreateRequestParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationSessionCreatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationSessionUpdateEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationSessionUpdateRequest"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTranslationSessionUpdatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTruncation"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.RealtimeTruncationRetentionRatio"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseAudioDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseAudioDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseAudioTranscriptDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseAudioTranscriptDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseCancelEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseContentPartAddedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseContentPartDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseCreateEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseCreatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseFunctionCallArgumentsDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseFunctionCallArgumentsDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseItemReference"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseMcpCallArgumentsDelta"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseMcpCallArgumentsDone"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseMcpCallCompleted"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseMcpCallFailed"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseMcpCallInProgress"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseOutputItemAddedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseOutputItemDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseTextDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.ResponseTextDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.SessionCreatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.SessionUpdateEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/realtime/api.md"
+      ],
+      "upstream": "openai.types.realtime.SessionUpdatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ApplyPatchTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ClockTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.CompactedResponse"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ComputerAction"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ComputerActionList"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ComputerTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ComputerUsePreviewTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ContainerAuto"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ContainerNetworkPolicyAllowlist"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ContainerNetworkPolicyDisabled"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ContainerNetworkPolicyDomainSecret"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ContainerReference"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.CustomTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.CustomToolReference"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.EasyInputMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.FileSearchTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.FunctionShellTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.FunctionTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.FunctionToolReference"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.HostedToolReference"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ImageDetail"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.IncrementalToolUpdate"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.InlineSkill"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.InlineSkillSource"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.InputTokenCountResponse"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.LocalEnvironment"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.LocalSkill"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.McpToolCallError"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.McpToolReference"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.NamespaceTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.NamespaceToolReference"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ReplaceToolUpdate"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ReplayTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.Response"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseApplyPatchToolCall"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseApplyPatchToolCallOutput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseAudioDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseAudioDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseAudioTranscriptDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseAudioTranscriptDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseClientVideoReference"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseClockCall"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseClockCallOutput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseClockCallOutputParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseClockCallParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCodeInterpreterCallCodeDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCodeInterpreterCallCodeDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCodeInterpreterCallCompletedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCodeInterpreterCallInProgressEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCodeInterpreterCallInterpretingEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCodeInterpreterToolCall"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCompactionCompactingEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCompactionItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCompactionItemParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCompletedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseComputerToolCall"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseComputerToolCallOutputItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseComputerToolCallOutputScreenshot"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseConfigurationUpdateItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseConfigurationUpdateItemParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseContainerReference"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseContentPartAddedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseContentPartBufferAppendEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseContentPartBufferAppendedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseContentPartBufferAudio"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseContentPartBufferCreateEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseContentPartBufferCreatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseContentPartBufferDeleteEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseContentPartBufferDeletedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseContentPartBufferReference"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseContentPartDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseContextInputItemParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseContextToolParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseConversationParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCreatedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCurrentTimeReminder"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCurrentTimeReminderParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCustomToolCall"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCustomToolCallInputDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCustomToolCallInputDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCustomToolCallItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCustomToolCallOutput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseCustomToolCallOutputItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseError"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseErrorEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFailedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFileSearchCallCompletedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFileSearchCallInProgressEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFileSearchCallSearchingEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFileSearchToolCall"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFormatTextConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFormatTextJSONSchemaConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFunctionCallArgumentsDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFunctionCallArgumentsDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFunctionCallOutputItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFunctionCallOutputItemList"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFunctionShellCallOutputContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFunctionShellToolCall"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFunctionShellToolCallOutput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFunctionToolCall"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFunctionToolCallItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFunctionToolCallOutputItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseFunctionWebSearch"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseHostedVideoReference"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseImageGenCallCompletedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseImageGenCallGeneratingEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseImageGenCallInProgressEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseImageGenCallPartialImageEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInProgressEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseIncludable"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseIncompleteEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputAudio"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputAudioContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputAudioFile"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputAudioFormat"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputAudioURL"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputFile"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputFileContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputImage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputImageContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputMessageContentList"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputMessageItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputText"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseInputTextContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseItemList"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseLocalEnvironment"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseMcpCallArgumentsDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseMcpCallArgumentsDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseMcpCallCompletedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseMcpCallFailedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseMcpCallInProgressEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseMcpListToolsCompletedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseMcpListToolsFailedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseMcpListToolsInProgressEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseMediaUserMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseOutputItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseOutputItemAddedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseOutputItemDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseOutputMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseOutputRefusal"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseOutputText"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseOutputTextAnnotationAddedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponsePrompt"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseQueuedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseReasoningDeadline"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseReasoningDeadlineParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseReasoningItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseReasoningSummaryPartAddedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseReasoningSummaryPartDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseReasoningSummaryTextDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseReasoningSummaryTextDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseReasoningTextDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseReasoningTextDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseRefusalDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseRefusalDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseReturnedInputAudio"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseReturnedInputContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseReturnedVideoReference"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseShellCallCommandAddedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseShellCallCommandDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseShellCallCommandDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseShellCallOutputContentDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseShellCallOutputContentDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseStatus"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseSteerAcceptedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseSteerErrorCode"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseSteerEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseSteerFailedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseSteerInput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseSteerInputContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseSteerPendingEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseSteerPendingReason"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseSteerRequiredInput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseStreamEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseTextConfig"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseTextDeltaEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseTextDoneEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseToolAudio"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseToolSearchCall"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseToolSearchOutputItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseToolSearchOutputItemParam"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseUsage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseUserInputContent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseVideoFrameOptions"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseVideoMedia"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseVideoMediaInput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseVideoMetadata"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseVideoMetadataCall"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseVideoMetadataCallInput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseVideoMetadataCallOutput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseVideoMetadataCallOutputInput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseVideoMetadataInput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseVideoReadCall"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseVideoReadCallInput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseVideoReadCallOutput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseVideoReadCallOutputInput"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseVideoReadTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseWebSearchCallCompletedEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseWebSearchCallInProgressEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseWebSearchCallSearchingEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseWebsocketInputItem"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponseWebsocketUserMessage"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponsesClientEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ResponsesServerEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ServiceTier"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.SkillReference"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.Tool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolChoiceAllowed"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolChoiceApplyPatch"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolChoiceCustom"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolChoiceFunction"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolChoiceMcp"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolChoiceOptions"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolChoiceShell"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolChoiceTypes"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolDefinition"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolDefinitionEntry"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolReference"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolReferenceEntry"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolSearchOutputNamespaceTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolSearchTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolUpdate"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.ToolUpdateEntry"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.WebSearchPreviewTool"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/responses/api.md"
+      ],
+      "upstream": "openai.types.responses.WebSearchTool"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.safety.SafetyAlert"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.safety.SafetyCase"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.skills.DeletedSkillVersion"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.skills.SkillVersion"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.skills.SkillVersionList"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.uploads.UploadPart"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.vector_stores.FileContentResponse"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.vector_stores.VectorStoreFile"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.vector_stores.VectorStoreFileBatch"
+    },
+    {
+      "indexes": [
+        "api.md"
+      ],
+      "upstream": "openai.types.vector_stores.VectorStoreFileDeleted"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.AgentEnvironmentExpiredWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.AgentEnvironmentFailedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.AgentEnvironmentReadyWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.AgentEnvironmentSuspendedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.AgentSessionActionRequiredWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.AgentSessionCreatedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.AgentSessionFailedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.AgentSessionIdleWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.AgentSessionInProgressWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.BatchCancelledWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.BatchCompletedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.BatchExpiredWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.BatchFailedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.DeletedWebhookEndpoint"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.EvalRunCanceledWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.EvalRunFailedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.EvalRunSucceededWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.FineTuningJobCancelledWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.FineTuningJobFailedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.FineTuningJobSucceededWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.HealthAlertResolvedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.HealthAlertTriggeredWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.LiveCallIncomingWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.LiveTransportConnectedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.LiveTransportIncomingWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.RealtimeCallIncomingWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.ResponseCancelledWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.ResponseCompletedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.ResponseFailedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.ResponseIncompleteWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.SafetyAlertCreatedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.SafetyDeactivationIssuedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.SafetyOrgAlertCreatedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.SafetyWarningIssuedWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.UnwrapWebhookEvent"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.WebhookEndpoint"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.WebhookEndpointList"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.WebhookEndpointTestResult"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.WebhookEndpointWithSecret"
+    },
+    {
+      "indexes": [
+        "src/openai/resources/webhooks/api.md"
+      ],
+      "upstream": "openai.types.webhooks.WebhookEventTypeList"
+    }
+  ]
+}

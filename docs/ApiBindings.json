@@ -1,0 +1,957 @@
+{
+  "helpers": [
+    {
+      "limitations": "Bounded typed polling; whole Python helper semantics not audited.",
+      "method": "WaitForProcessing",
+      "resource": "FilesResource",
+      "rustFile": "src/Files.rs",
+      "status": "partial",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "FilesProcessingPollTerminalAndBounded"
+      ],
+      "upstream": "client.files.wait_for_processing"
+    },
+    {
+      "limitations": "Explicit caller-owned bytes, bounded ordered workflow; no Python path/file-object semantics.",
+      "method": "UploadBytesChunked",
+      "resource": "UploadsResource",
+      "rustFile": "src/Uploads.rs",
+      "status": "partial",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "ChunkUploadOrderedBinaryParts",
+        "ChunkUploadFailureRetainsPartialIdsAndNeverCancels"
+      ],
+      "upstream": "client.uploads.upload_file_chunked"
+    },
+    {
+      "limitations": "Raw native SSE; no managed parsed completion stream lifecycle.",
+      "method": "CreateStream",
+      "resource": "ChatCompletionsResource",
+      "rustFile": "src/Chat.rs",
+      "status": "partial",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ChatStreamTypedChunksAndDone"
+      ],
+      "upstream": "client.chat.completions.stream"
+    },
+    {
+      "limitations": "Raw native SSE, no managed parsed response stream lifecycle.",
+      "method": "CreateStream",
+      "resource": "ResponsesResource",
+      "rustFile": "src/Responses.rs",
+      "status": "partial",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ResponsesCreateAndResumeStream"
+      ],
+      "upstream": "client.responses.stream"
+    }
+  ],
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "release": "0.3.1",
+  "routes": [
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "SpeechResource",
+      "rustFile": "src/Audio.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/MediaTests.rs",
+      "tests": [
+        "AudioSpeechBinaryAndSseModeUsesExplicitFormat"
+      ],
+      "upstream": "client.audio.speech.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "TranscriptionsResource",
+      "rustFile": "src/Audio.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/MediaTests.rs",
+      "tests": [
+        "AudioTranscriptionFormatsAndNestedMultipart"
+      ],
+      "upstream": "client.audio.transcriptions.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "TranslationsResource",
+      "rustFile": "src/Audio.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/MediaTests.rs",
+      "tests": [
+        "AudioTranslationsJsonTextVerbose"
+      ],
+      "upstream": "client.audio.translations.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "VoiceConsentsResource",
+      "rustFile": "src/Audio.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/MediaTests.rs",
+      "tests": [
+        "VoiceConsentCreateRetrieveUpdateListDelete"
+      ],
+      "upstream": "client.audio.voice_consents.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Delete",
+      "resource": "VoiceConsentsResource",
+      "rustFile": "src/Audio.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/MediaTests.rs",
+      "tests": [
+        "VoiceConsentCreateRetrieveUpdateListDelete"
+      ],
+      "upstream": "client.audio.voice_consents.delete"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "List",
+      "resource": "VoiceConsentsResource",
+      "rustFile": "src/Audio.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/MediaTests.rs",
+      "tests": [
+        "VoiceConsentCreateRetrieveUpdateListDelete"
+      ],
+      "upstream": "client.audio.voice_consents.list"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Retrieve",
+      "resource": "VoiceConsentsResource",
+      "rustFile": "src/Audio.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/MediaTests.rs",
+      "tests": [
+        "VoiceConsentCreateRetrieveUpdateListDelete"
+      ],
+      "upstream": "client.audio.voice_consents.retrieve"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Update",
+      "resource": "VoiceConsentsResource",
+      "rustFile": "src/Audio.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/MediaTests.rs",
+      "tests": [
+        "VoiceConsentCreateRetrieveUpdateListDelete"
+      ],
+      "upstream": "client.audio.voice_consents.update"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "VoicesResource",
+      "rustFile": "src/Audio.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/MediaTests.rs",
+      "tests": [
+        "VoicesMultipartSamplePromptDelete"
+      ],
+      "upstream": "client.audio.voices.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Delete",
+      "resource": "VoicesResource",
+      "rustFile": "src/Audio.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/MediaTests.rs",
+      "tests": [
+        "VoicesMultipartSamplePromptDelete"
+      ],
+      "upstream": "client.audio.voices.delete"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Cancel",
+      "resource": "BatchesResource",
+      "rustFile": "src/Batches.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "BatchesCreateRetrieveListCancel"
+      ],
+      "upstream": "client.batches.cancel"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "BatchesResource",
+      "rustFile": "src/Batches.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "BatchesCreateRetrieveListCancel"
+      ],
+      "upstream": "client.batches.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "List",
+      "resource": "BatchesResource",
+      "rustFile": "src/Batches.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "BatchesCreateRetrieveListCancel"
+      ],
+      "upstream": "client.batches.list"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Retrieve",
+      "resource": "BatchesResource",
+      "rustFile": "src/Batches.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "BatchesCreateRetrieveListCancel"
+      ],
+      "upstream": "client.batches.retrieve"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "ChatCompletionsResource",
+      "rustFile": "src/Chat.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ChatCreateAndRetrieve"
+      ],
+      "upstream": "client.chat.completions.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Delete",
+      "resource": "ChatCompletionsResource",
+      "rustFile": "src/Chat.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ChatUpdateListDeleteAndMessages"
+      ],
+      "upstream": "client.chat.completions.delete"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "List",
+      "resource": "ChatCompletionsResource",
+      "rustFile": "src/Chat.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ChatUpdateListDeleteAndMessages"
+      ],
+      "upstream": "client.chat.completions.list"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "ListMessages",
+      "resource": "ChatCompletionsResource",
+      "rustFile": "src/Chat.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ChatUpdateListDeleteAndMessages"
+      ],
+      "upstream": "client.chat.completions.messages.list"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Retrieve",
+      "resource": "ChatCompletionsResource",
+      "rustFile": "src/Chat.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ChatCreateAndRetrieve"
+      ],
+      "upstream": "client.chat.completions.retrieve"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Update",
+      "resource": "ChatCompletionsResource",
+      "rustFile": "src/Chat.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ChatUpdateListDeleteAndMessages"
+      ],
+      "upstream": "client.chat.completions.update"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "EmbeddingsResource",
+      "rustFile": "src/Embeddings.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "EmbeddingsDefaultAndExplicitEncoding"
+      ],
+      "upstream": "client.embeddings.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Content",
+      "resource": "FilesResource",
+      "rustFile": "src/Files.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "FilesBinaryRawStreamAndDeprecatedText"
+      ],
+      "upstream": "client.files.content"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "FilesResource",
+      "rustFile": "src/Files.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "FilesMultipartRetrieveListDelete"
+      ],
+      "upstream": "client.files.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Delete",
+      "resource": "FilesResource",
+      "rustFile": "src/Files.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "FilesMultipartRetrieveListDelete"
+      ],
+      "upstream": "client.files.delete"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "List",
+      "resource": "FilesResource",
+      "rustFile": "src/Files.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "FilesMultipartRetrieveListDelete"
+      ],
+      "upstream": "client.files.list"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Retrieve",
+      "resource": "FilesResource",
+      "rustFile": "src/Files.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "FilesMultipartRetrieveListDelete"
+      ],
+      "upstream": "client.files.retrieve"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "RetrieveContent",
+      "resource": "FilesResource",
+      "rustFile": "src/Files.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "FilesBinaryRawStreamAndDeprecatedText"
+      ],
+      "upstream": "client.files.retrieve_content"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Run",
+      "resource": "AlphaGradersResource",
+      "rustFile": "src/FineTuning.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "FineTuningAlphaGradersTwoExplicitRoutes"
+      ],
+      "upstream": "client.fine_tuning.alpha.graders.run"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Validate",
+      "resource": "AlphaGradersResource",
+      "rustFile": "src/FineTuning.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "FineTuningAlphaGradersTwoExplicitRoutes"
+      ],
+      "upstream": "client.fine_tuning.alpha.graders.validate"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "CheckpointPermissionsResource",
+      "rustFile": "src/FineTuning.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "FineTuningCheckpointPermissionsFourBindings"
+      ],
+      "upstream": "client.fine_tuning.checkpoints.permissions.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Delete",
+      "resource": "CheckpointPermissionsResource",
+      "rustFile": "src/FineTuning.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "FineTuningCheckpointPermissionsFourBindings"
+      ],
+      "upstream": "client.fine_tuning.checkpoints.permissions.delete"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "List",
+      "resource": "CheckpointPermissionsResource",
+      "rustFile": "src/FineTuning.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "FineTuningCheckpointPermissionsFourBindings"
+      ],
+      "upstream": "client.fine_tuning.checkpoints.permissions.list"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Retrieve",
+      "resource": "CheckpointPermissionsResource",
+      "rustFile": "src/FineTuning.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "FineTuningCheckpointPermissionsFourBindings"
+      ],
+      "upstream": "client.fine_tuning.checkpoints.permissions.retrieve"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Cancel",
+      "resource": "FineTuningJobsResource",
+      "rustFile": "src/FineTuning.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "FineTuningJobsAndCheckpointsEightRoutes"
+      ],
+      "upstream": "client.fine_tuning.jobs.cancel"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "List",
+      "resource": "FineTuningCheckpointsResource",
+      "rustFile": "src/FineTuning.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "FineTuningJobsAndCheckpointsEightRoutes"
+      ],
+      "upstream": "client.fine_tuning.jobs.checkpoints.list"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "FineTuningJobsResource",
+      "rustFile": "src/FineTuning.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "FineTuningJobsAndCheckpointsEightRoutes"
+      ],
+      "upstream": "client.fine_tuning.jobs.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "List",
+      "resource": "FineTuningJobsResource",
+      "rustFile": "src/FineTuning.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "FineTuningJobsAndCheckpointsEightRoutes"
+      ],
+      "upstream": "client.fine_tuning.jobs.list"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "ListEvents",
+      "resource": "FineTuningJobsResource",
+      "rustFile": "src/FineTuning.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "FineTuningJobsAndCheckpointsEightRoutes"
+      ],
+      "upstream": "client.fine_tuning.jobs.list_events"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Pause",
+      "resource": "FineTuningJobsResource",
+      "rustFile": "src/FineTuning.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "FineTuningJobsAndCheckpointsEightRoutes"
+      ],
+      "upstream": "client.fine_tuning.jobs.pause"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Resume",
+      "resource": "FineTuningJobsResource",
+      "rustFile": "src/FineTuning.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "FineTuningJobsAndCheckpointsEightRoutes"
+      ],
+      "upstream": "client.fine_tuning.jobs.resume"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Retrieve",
+      "resource": "FineTuningJobsResource",
+      "rustFile": "src/FineTuning.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "FineTuningJobsAndCheckpointsEightRoutes"
+      ],
+      "upstream": "client.fine_tuning.jobs.retrieve"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "CreateVariation",
+      "resource": "ImagesResource",
+      "rustFile": "src/Images.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/MediaTests.rs",
+      "tests": [
+        "ImagesEditReferencesOrAttachmentsAndVariation"
+      ],
+      "upstream": "client.images.create_variation"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Edit",
+      "resource": "ImagesResource",
+      "rustFile": "src/Images.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/MediaTests.rs",
+      "tests": [
+        "ImagesEditReferencesOrAttachmentsAndVariation"
+      ],
+      "upstream": "client.images.edit"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Generate",
+      "resource": "ImagesResource",
+      "rustFile": "src/Images.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/MediaTests.rs",
+      "tests": [
+        "ImagesGenerateTypedUsageAndExactJson"
+      ],
+      "upstream": "client.images.generate"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Delete",
+      "resource": "ModelsResource",
+      "rustFile": "src/Models.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ModelsListRetrieveAndDelete"
+      ],
+      "upstream": "client.models.delete"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "List",
+      "resource": "ModelsResource",
+      "rustFile": "src/Models.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ModelsListRetrieveAndDelete"
+      ],
+      "upstream": "client.models.list"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Retrieve",
+      "resource": "ModelsResource",
+      "rustFile": "src/Models.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ModelsListRetrieveAndDelete"
+      ],
+      "upstream": "client.models.retrieve"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "ModerationsResource",
+      "rustFile": "src/Moderations.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "ModerationsTextAndMultimodal"
+      ],
+      "upstream": "client.moderations.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Cancel",
+      "resource": "ResponsesResource",
+      "rustFile": "src/Responses.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ResponsesDeleteCancelCompactAndCount"
+      ],
+      "upstream": "client.responses.cancel"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Compact",
+      "resource": "ResponsesResource",
+      "rustFile": "src/Responses.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ResponsesDeleteCancelCompactAndCount"
+      ],
+      "upstream": "client.responses.compact"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "ResponsesResource",
+      "rustFile": "src/Responses.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ResponsesCreateAndRetrieve"
+      ],
+      "upstream": "client.responses.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Delete",
+      "resource": "ResponsesResource",
+      "rustFile": "src/Responses.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ResponsesDeleteCancelCompactAndCount"
+      ],
+      "upstream": "client.responses.delete"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "ListInputItems",
+      "resource": "ResponsesResource",
+      "rustFile": "src/Responses.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ResponsesInputItemsCursor"
+      ],
+      "upstream": "client.responses.input_items.list"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "CountInputTokens",
+      "resource": "ResponsesResource",
+      "rustFile": "src/Responses.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ResponsesDeleteCancelCompactAndCount"
+      ],
+      "upstream": "client.responses.input_tokens.count"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Retrieve",
+      "resource": "ResponsesResource",
+      "rustFile": "src/Responses.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/ResourceTests.rs",
+      "tests": [
+        "ResponsesCreateAndRetrieve"
+      ],
+      "upstream": "client.responses.retrieve"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Cancel",
+      "resource": "UploadsResource",
+      "rustFile": "src/Uploads.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "UploadsCreatePartsCompleteCancel"
+      ],
+      "upstream": "client.uploads.cancel"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Complete",
+      "resource": "UploadsResource",
+      "rustFile": "src/Uploads.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "UploadsCreatePartsCompleteCancel"
+      ],
+      "upstream": "client.uploads.complete"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "UploadsResource",
+      "rustFile": "src/Uploads.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "UploadsCreatePartsCompleteCancel"
+      ],
+      "upstream": "client.uploads.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "UploadPartsResource",
+      "rustFile": "src/Uploads.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/DataMediaTests.rs",
+      "tests": [
+        "UploadsCreatePartsCompleteCancel"
+      ],
+      "upstream": "client.uploads.parts.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "VectorStoresResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoresSixRoutes"
+      ],
+      "upstream": "client.vector_stores.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Delete",
+      "resource": "VectorStoresResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoresSixRoutes"
+      ],
+      "upstream": "client.vector_stores.delete"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Cancel",
+      "resource": "VectorFileBatchesResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoreFileBatchesFourRoutes"
+      ],
+      "upstream": "client.vector_stores.file_batches.cancel"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "VectorFileBatchesResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoreFileBatchesFourRoutes"
+      ],
+      "upstream": "client.vector_stores.file_batches.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "ListFiles",
+      "resource": "VectorFileBatchesResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoreFileBatchesFourRoutes"
+      ],
+      "upstream": "client.vector_stores.file_batches.list_files"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Retrieve",
+      "resource": "VectorFileBatchesResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoreFileBatchesFourRoutes"
+      ],
+      "upstream": "client.vector_stores.file_batches.retrieve"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Content",
+      "resource": "VectorFilesResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoreFilesSixRoutes"
+      ],
+      "upstream": "client.vector_stores.files.content"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Create",
+      "resource": "VectorFilesResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoreFilesSixRoutes"
+      ],
+      "upstream": "client.vector_stores.files.create"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Delete",
+      "resource": "VectorFilesResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoreFilesSixRoutes"
+      ],
+      "upstream": "client.vector_stores.files.delete"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "List",
+      "resource": "VectorFilesResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoreFilesSixRoutes"
+      ],
+      "upstream": "client.vector_stores.files.list"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Retrieve",
+      "resource": "VectorFilesResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoreFilesSixRoutes"
+      ],
+      "upstream": "client.vector_stores.files.retrieve"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Update",
+      "resource": "VectorFilesResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoreFilesSixRoutes"
+      ],
+      "upstream": "client.vector_stores.files.update"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "List",
+      "resource": "VectorStoresResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoresSixRoutes"
+      ],
+      "upstream": "client.vector_stores.list"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Retrieve",
+      "resource": "VectorStoresResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoresSixRoutes"
+      ],
+      "upstream": "client.vector_stores.retrieve"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Search",
+      "resource": "VectorStoresResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoresSixRoutes"
+      ],
+      "upstream": "client.vector_stores.search"
+    },
+    {
+      "limitations": "Selected native request/response fixture, not a complete upstream behavior/type mapping.",
+      "method": "Update",
+      "resource": "VectorStoresResource",
+      "rustFile": "src/VectorStores.rs",
+      "status": "native-route-fixture",
+      "testFile": "tests/JobTests.rs",
+      "tests": [
+        "VectorStoresSixRoutes"
+      ],
+      "upstream": "client.vector_stores.update"
+    }
+  ]
+}
