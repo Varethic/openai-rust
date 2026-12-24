@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+
+- Add 43 indexed API method bindings (Audio 10, Images 3, Vector Stores 16, Fine-Tuning 14), 74 named bindings / 73 distinct verb/path pairs in total. Fine-Tuning checkpoint-permissions retrieve/list share their GET path; two alpha grader methods are explicitly deprecated upstream.
+- Add typed image settings, URL/file references, conditional multipart edits, nested SVG settings, variation, and typed generation/edit SSE events.
+- Add multipart audio transcription and translation format dispatch; typed JSON, verbose and diarized records, raw transcription SSE, speech octet-stream bytes and explicit native SSE mode, and voice/consent request and response records.
+- Add native multipart SSE transport, explicit octet-stream raw/open access and bounded nested bracket serialization preserving repeated array fields and skipping multipart nulls.
+- Add typed Vector Store models, search/filter and chunk options, vector file and batch resources; and Fine-Tuning job/hyperparameter/checkpoint/permission and grader request models. Complex polymorphic provider variants remain explicit JSON where not fully typed.
+- No new dependencies, no live providers. Explicit alpha grader methods send the documented remote request only; no grader or tool code is executed locally.
+- Verified native Windows Rust 1.100.1: cargo check, fmt check, strict Clippy, 78/78 native offline tests and 3/3 compile-only README examples, zero failed/ignored. All 43 additional indexed method bindings were exercised by localhost fixtures.
+
 ## 0.2.0
 
 - Add 15 indexed REST actions across Embeddings, Moderations, Files, Uploads/Parts and Batches (31 total with 0.1.0), a legacy file content alias and explicit file processing/chunked upload helpers.

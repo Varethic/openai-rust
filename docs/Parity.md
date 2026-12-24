@@ -2,7 +2,7 @@
 
 Reference: [openai-python 3e432ed070623e8b2ea7e131d06b297ca0d36b73](https://github.com/openai/openai-python/tree/3e432ed070623e8b2ea7e131d06b297ca0d36b73).
 
-| Resource | Indexed stable REST actions included |
+| Resource | Indexed REST actions included |
 | --- | --- |
 | Models | list, retrieve, delete (3) |
 | Responses | create, retrieve, delete, cancel, compact, input_items.list, input_tokens.count (7) |
@@ -12,13 +12,21 @@ Reference: [openai-python 3e432ed070623e8b2ea7e131d06b297ca0d36b73](https://gith
 | Files | create, retrieve, list, delete, content (5) |
 | Uploads and Parts | create, cancel, complete, parts.create (4) |
 | Batches | create, retrieve, list, cancel (4) |
+| Audio | transcriptions.create, translations.create, speech.create, voices.create/delete, voice_consents.create/retrieve/update/list/delete (10) |
+| Images | generate, edit, create_variation (3) |
+| Vector Stores | create, retrieve, update, list, delete, search; files.create/retrieve/update/list/delete/content; file_batches.create/retrieve/cancel/list_files (16) |
+| Fine-Tuning | jobs.create/retrieve/list/cancel/list_events/pause/resume; jobs.checkpoints.list; checkpoints.permissions.create/retrieve/list/delete; alpha.graders.run/validate (14 named, 13 distinct verb/path pairs) |
 
-Total: 31 indexed REST actions, plus a deprecated Files content alias and selected helpers (explicit bounded wait and sequential upload of caller-owned bytes).
+Total: 74 named indexed REST actions across the listed groups / 73 distinct verb/path pairs (the permissions retrieve/list methods use the same path). The deprecated Files content alias and selected helpers (explicit bounded wait and sequential upload of caller-owned bytes) are not additional REST actions. Alpha grader endpoints are deprecated at the pin; offline fixtures demonstrate only SDK request/response behavior.
 
 Responses CreateStream/RetrieveStream and Chat CreateStream return an incremental native SSE reader. Content is decoded to selected typed event records or caller-selected Serde models. This is not a Python-managed stream accumulator, automatic schema reflection, tool runner, callbacks, or websocket client.
 
 Initial shared behavior includes explicit environment/config loading, fixed-origin relative paths, auth metadata, HTTP status/typed errors with raw body access, bounded response reads, safe retries (different policy from Python), safe header options, transport timeout, raw/typed JSON, cursor continuation guards and bounded async futures.
 
 Media/data scope adds multipart file and upload parts, exact binary reads, guarded chunked upload with confirmed partial IDs, and bounded file processing polls. Embeddings decode implicit base64 float32 and preserve explicit wire vectors, including lossless JSON number storage; strict typed responses still reject missing/null typed data, while raw responses preserve it. Legacy text download uses lossy UTF-8 interpretation; the complete HTTPX charset-selection semantics are not replicated. Multipart byte limits count retained payload/metadata rather than exact encoded transport overhead. Files and upload parts default to application/octet-stream unless the caller supplies a MIME type; filename-extension MIME inference is not claimed. Upload helpers use supplied in-memory bytes, not Python file-like/path objects or automatic concurrent part uploads.
+
+Images use typed common request fields and explicit null/missing distinction, with reference-only JSON and attachment-driven multipart edit. Generate/Edit SSE uses typed partial/completed records with provider data retained where represented. Broad common media enums accept some values outside a particular operation's literal set; model availability and operation-specific combinations remain service-validated. Transcription returns typed JSON/verbose/diarized or text according to the explicit requested format. Text translation/transcription uses lossy UTF-8 rather than HTTPX charset selection. Audio multipart nested arrays and file fields use bracket syntax, speech raw/open binary negotiates application/octet-stream, and explicit native speech SSE uses text/event-stream. These are portable ownership adaptations, not Python stream-object identity or automatic callback lifecycle.
+
+Vector Stores typed common models and recursive filters/chunking cover the indexed routes; vector search and file content are noncursor pages. Fine-Tuning typed common jobs/events/checkpoints/hyperparameter/permissions represent known fields; complex polymorphic grader configuration remains JSON. Permission create is POST/noncursor, and permission list uses opaque last_id rather than last item ID. The seven vector upload/poll workflow helpers and automatic cursor iteration are not part of this milestone.
 
 The full pinned API inventory, other resources, complete nested unions/defaults, raw and streaming response wrappers for every route, auto pagination, provider-specific Azure/Bedrock/Vertex authentication, workload identity, live/native API interoperability, managed Realtime, automatic structured-output helpers and Python runtime semantics remain incomplete or unverified. An endpoint binding is not a claim of exhaustive wire or behavioral equivalence. No overall 1:1 percentage is claimed for this initial release.

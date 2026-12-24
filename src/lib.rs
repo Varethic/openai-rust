@@ -36,3 +36,12 @@ pub mod Embeddings;
 pub mod Files;
 pub mod Moderations;
 pub mod Uploads;
+
+#[path = "MediaForms.rs"]
+mod MediaFormsModule;
+
+pub mod Audio;
+pub mod Images;
+
+pub mod FineTuning;
+pub mod VectorStores;

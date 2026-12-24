@@ -4,7 +4,7 @@ An independent, asynchronous OpenAI-compatible SDK written in Rust. It is not an
 
 ## Current scope
 
-Version 0.2.0 extends the foundational implementation, **not complete Python SDK parity**.
+Version 0.3.0 extends the foundational implementation, **not complete Python SDK parity**.
 
 - Models: list, retrieve, delete.
 - Responses: create, retrieve, delete, cancel, compact, list input items, count input tokens; create and retrieve SSE.
@@ -13,12 +13,16 @@ Version 0.2.0 extends the foundational implementation, **not complete Python SDK
 - Files: create, retrieve, list, delete, content, binary stream, legacy text content and bounded processing poll.
 - Uploads: create, cancel, complete, parts.create and sequential in-memory chunked upload with explicit stage/partial progress reporting.
 - Batches: create, retrieve, list, cancel.
+- Images: generate, edit by JSON references or multipart assets, variation, and typed generation/edit SSE.
+- Audio: transcriptions (JSON/verbose/diarized/text/SSE), translations, speech binary/SSE access, voices create/delete, voice consents create/retrieve/update/list/delete.
+- Vector Stores: store CRUD/search, files CRUD/content, file batch create/retrieve/cancel/list files (16 named operations).
+- Fine-Tuning: jobs and checkpoints, checkpoint permissions, two explicitly deprecated alpha grader operations (14 named operations, 13 verb/path pairs).
 - Async authenticated HTTPS transport using reqwest and rustls, explicit config, bounded response bodies, typed errors with raw diagnostic bytes, explicit request options, cursor safeguards, bounded futures, guarded multipart and owned binary streams.
 - Typed common requests and responses, sender-side missing/null/value distinction, selected dynamic extension values, and raw response access.
 
 ## Use from another Rust crate
 
-The crate is currently intended for local development. It has not been published to crates.io.
+The crate is available in [the development repository](https://github.com/Varethic/openai-rust) and has not been published to crates.io.
 
 ```toml
 [dependencies]

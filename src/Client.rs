@@ -728,6 +728,102 @@ impl Client {
             .await?;
         BinaryStream::New(response, options.DownloadLimit(&self.config))
     }
+
+    pub async fn OpenMultipart(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: &MultipartBody,
+    ) -> Result<SseStream, Error> {
+        self.OpenMultipartWithOptions(method, path, query, body, &RequestOptions::default())
+            .await
+    }
+
+    pub async fn OpenMultipartWithOptions(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: &MultipartBody,
+        options: &RequestOptions,
+    ) -> Result<SseStream, Error> {
+        let response = self
+            .Send(
+                method,
+                path,
+                query,
+                WireBody::Multipart(body),
+                options,
+                "text/event-stream",
+            )
+            .await?;
+        SseStream::New(response, options.EventLimit(&self.config))
+    }
+
+    pub async fn RequestOctetStream(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+    ) -> Result<RawResponse, Error> {
+        self.RequestOctetStreamWithOptions(method, path, query, body, &RequestOptions::default())
+            .await
+    }
+
+    pub async fn RequestOctetStreamWithOptions(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+        options: &RequestOptions,
+    ) -> Result<RawResponse, Error> {
+        let response = self
+            .Send(
+                method,
+                path,
+                query,
+                WireBody::Json(body),
+                options,
+                "application/octet-stream",
+            )
+            .await?;
+        ReadBounded(response, options.ResponseLimit(&self.config)).await
+    }
+
+    pub async fn OpenOctetStream(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+    ) -> Result<BinaryStream, Error> {
+        self.OpenOctetStreamWithOptions(method, path, query, body, &RequestOptions::default())
+            .await
+    }
+
+    pub async fn OpenOctetStreamWithOptions(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+        options: &RequestOptions,
+    ) -> Result<BinaryStream, Error> {
+        let response = self
+            .Send(
+                method,
+                path,
+                query,
+                WireBody::Json(body),
+                options,
+                "application/octet-stream",
+            )
+            .await?;
+        BinaryStream::New(response, options.DownloadLimit(&self.config))
+    }
 }
 
 #[cfg(test)]
