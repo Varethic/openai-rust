@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.0
+
+- Explicit bounded extra JSON/query overlays with original request retained and strict effective-body validation; preserve provider signing and retry behavior. API error code string projection without replacing raw provider JSON.
+- Bounded owned indexed page/item iteration with source-specific opaque cursor or token, no prefetch, effective extra query precedence, and no discard of fetched items on later cycle/limit errors.
+- Explicit bounded immutable original/typed/alias model records and observed monotonic file-processing polls.
+- v0.20.0 passed 3,151 native tests, 6 documentation tests, 26 independent consumer tests, locked offline check/format, strict Clippy, and ten actual local package compilations. Both exact lock graphs retain the same 180 external registry identities. 44 newly reviewed exact source definitions: 34 whole native alternates and 10 partial. SDK-facing whole-definition native-alternate floor 3,947/6,077 (64.9498%); 98 partial, 19 missing, two unverified, 2,011 unreviewed and one individually justified language-specific N/A. 4,067 of the 6,422 pinned source declarations reviewed; all 3,793 generated resource definitions verified native alternate. Not full semantic parity. No live API or production credential claim.
+
 ## 0.19.0
 
 - Add explicit native bounded authenticated WebSocket transport, Rustls certificate and hostname verification with optional explicit bounded root store, and AWS SigV4 exact per-attempt signing with caller-supplied credentials. No insecure fallback, credential redirects, real provider connections or automatic replay.

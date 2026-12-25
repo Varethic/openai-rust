@@ -56137,6 +56137,71 @@
       "upstream": "tests/lib/test_embeddings.py::test_sync_create_uses_decoder"
     },
     {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedFileProcessingNativeTaskCancellationStopsFurtherPolling",
+      "fixtures": [
+        {
+          "file": "tests/DataMediaTests.rs",
+          "test": "PinnedFileProcessingNativeTaskCancellationStopsFurtherPolling"
+        }
+      ],
+      "limitations": "Native task cancellation during observed five-second sleep, one actual retrieval and no later poll; Rust cancellation join outcome instead of Python exception identity.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_file_processing.py::test_async_cancellation_propagates"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedFileProcessingQuarterSecondPollAndTerminal",
+      "fixtures": [
+        {
+          "file": "tests/DataMediaTests.rs",
+          "test": "PinnedFileProcessingQuarterSecondPollAndTerminal"
+        }
+      ],
+      "limitations": "Exact uploaded then processed, two retrieves and one selected 0.25s delay; no Python mock identity.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_file_processing.py::test_poll_until_processed"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedFileProcessingRetrieveErrorDoesNotScheduleSleep",
+      "fixtures": [
+        {
+          "file": "tests/DataMediaTests.rs",
+          "test": "PinnedFileProcessingRetrieveErrorDoesNotScheduleSleep"
+        }
+      ],
+      "limitations": "Original native typed retrieval API error body/status and no wait, not Python injected RuntimeError identity.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_file_processing.py::test_retrieve_error_propagates"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedFileProcessingTerminalStatusesDoNotScheduleSleep",
+      "fixtures": [
+        {
+          "file": "tests/DataMediaTests.rs",
+          "test": "PinnedFileProcessingTerminalStatusesDoNotScheduleSleep"
+        }
+      ],
+      "limitations": "All three exact terminal statuses, ID, one retrieval and no selected sleep; native value instead of Python object identity.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_file_processing.py::test_terminal_result"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedFileProcessingMonotonicDeadlineCapsOversizedInterval",
+      "fixtures": [
+        {
+          "file": "tests/DataMediaTests.rs",
+          "test": "PinnedFileProcessingMonotonicDeadlineCapsOversizedInterval"
+        }
+      ],
+      "limitations": "One poll, timeout, monotonic deadline cap explicitly safer than Python full five-second sleep; wall clock rollback simulation and Python exception wording differ.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_file_processing.py::test_timeout_after_wall_clock_rollback"
+    },
+    {
       "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedDuplicateIndexesInInitialList",
       "fixtures": [
         {
@@ -57170,6 +57235,97 @@
       "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_verify_signature_valid"
     },
     {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedAgentTurnItemsFollowOpaqueResponseCursorEvenUnknownAndNullIds",
+      "fixtures": [
+        {
+          "file": "tests/PinnedIndexedPagination.rs",
+          "test": "PinnedAgentTurnItemsFollowOpaqueResponseCursorEvenUnknownAndNullIds"
+        }
+      ],
+      "limitations": "Exact source portable page order, source cursor/filter/header and typed/raw item behavior; native owned async API and explicit sparse projection replace Python iterator/runtime identity. Native gate pending.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_agent_turn_items_pagination.py::test_async_root_turn_items_follow_response_cursor"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedAgentTurnItemsFollowOpaqueResponseCursorEvenUnknownAndNullIds",
+      "fixtures": [
+        {
+          "file": "tests/PinnedIndexedPagination.rs",
+          "test": "PinnedAgentTurnItemsFollowOpaqueResponseCursorEvenUnknownAndNullIds"
+        }
+      ],
+      "limitations": "Exact source portable page order, source cursor/filter/header and typed/raw item behavior; native owned async API and explicit sparse projection replace Python iterator/runtime identity. Native gate pending.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_agent_turn_items_pagination.py::test_root_turn_items_follow_response_cursor"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedEnvironmentTokenPagesPreserveExactFiltersHeadersAndTerminal",
+      "fixtures": [
+        {
+          "file": "tests/PinnedIndexedPagination.rs",
+          "test": "PinnedEnvironmentTokenPagesPreserveExactFiltersHeadersAndTerminal"
+        }
+      ],
+      "limitations": "Exact source portable page order, source cursor/filter/header and typed/raw item behavior; native owned async API and explicit sparse projection replace Python iterator/runtime identity. Native gate pending.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_agents_environment_token_page.py::test_async_files_token_pagination"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedEnvironmentTokenPagesPreserveExactFiltersHeadersAndTerminal",
+      "fixtures": [
+        {
+          "file": "tests/PinnedIndexedPagination.rs",
+          "test": "PinnedEnvironmentTokenPagesPreserveExactFiltersHeadersAndTerminal"
+        }
+      ],
+      "limitations": "Exact source portable page order, source cursor/filter/header and typed/raw item behavior; native owned async API and explicit sparse projection replace Python iterator/runtime identity. Native gate pending.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_agents_environment_token_page.py::test_sync_files_token_pagination"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedApiErrorCodeNormalizesNumbersButRetainsOriginalResponse",
+      "fixtures": [
+        {
+          "file": "tests/RequestExtrasCases.rs",
+          "test": "PinnedApiErrorCodeNormalizesNumbersButRetainsOriginalResponse"
+        }
+      ],
+      "limitations": "All 6 exact source code variants and body/status/type/param, direct + native task; original raw bytes remain accessible.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_api_error_code_is_string"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedBaseUrlTrailingSlashKeepsCustomPath",
+      "fixtures": [
+        {
+          "file": "tests/RequestExtrasCases.rs",
+          "test": "PinnedBaseUrlTrailingSlashKeepsCustomPath"
+        }
+      ],
+      "limitations": "Actual custom-path loopback dispatch, direct/task; source localhost hostname/custom HTTP client runtime variant not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_base_url_no_trailing_slash"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedBaseUrlTrailingSlashKeepsCustomPath",
+      "fixtures": [
+        {
+          "file": "tests/RequestExtrasCases.rs",
+          "test": "PinnedBaseUrlTrailingSlashKeepsCustomPath"
+        }
+      ],
+      "limitations": "Actual custom-path loopback dispatch, direct/task; source localhost hostname/custom HTTP client runtime variant not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_base_url_trailing_slash"
+    },
+    {
       "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required. Also passed required Rust compile-negative doc fixture(s): DefaultUpdate compile_fail mutually exclusive merge/replace.",
       "fixtures": [
         {
@@ -57259,6 +57415,71 @@
       "status": "partial",
       "transport": "native-windows-pure-policy and loopback-http; synthetic responses only",
       "upstream": "tests/test_client.py::TestAsyncOpenAI::test_parse_retry_after_header"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedRawClientResponsesRetainStatusAndJsonAcrossMimeTypes",
+      "fixtures": [
+        {
+          "file": "tests/RequestExtrasCases.rs",
+          "test": "PinnedRawClientResponsesRetainStatusAndJsonAcrossMimeTypes"
+        }
+      ],
+      "limitations": "Exact status/JSON with native SDK-owned raw response, not Python backend module identity.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_raw_response"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedRawClientResponsesRetainStatusAndJsonAcrossMimeTypes",
+      "fixtures": [
+        {
+          "file": "tests/RequestExtrasCases.rs",
+          "test": "PinnedRawClientResponsesRetainStatusAndJsonAcrossMimeTypes"
+        }
+      ],
+      "limitations": "Exact application/binary MIME, JSON, status; native response type differs from Python.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_raw_response_for_binary"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedApiErrorCodeNormalizesNumbersButRetainsOriginalResponse",
+      "fixtures": [
+        {
+          "file": "tests/RequestExtrasCases.rs",
+          "test": "PinnedApiErrorCodeNormalizesNumbersButRetainsOriginalResponse"
+        }
+      ],
+      "limitations": "All 6 exact source code variants and body/status/type/param, direct + native task; original raw bytes remain accessible.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_client.py::TestOpenAI::test_api_error_code_is_string"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedBaseUrlTrailingSlashKeepsCustomPath",
+      "fixtures": [
+        {
+          "file": "tests/RequestExtrasCases.rs",
+          "test": "PinnedBaseUrlTrailingSlashKeepsCustomPath"
+        }
+      ],
+      "limitations": "Actual custom-path loopback dispatch, direct/task; source localhost hostname/custom HTTP client runtime variant not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_client.py::TestOpenAI::test_base_url_no_trailing_slash"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedBaseUrlTrailingSlashKeepsCustomPath",
+      "fixtures": [
+        {
+          "file": "tests/RequestExtrasCases.rs",
+          "test": "PinnedBaseUrlTrailingSlashKeepsCustomPath"
+        }
+      ],
+      "limitations": "Actual custom-path loopback dispatch, direct/task; source localhost hostname/custom HTTP client runtime variant not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_client.py::TestOpenAI::test_base_url_trailing_slash"
     },
     {
       "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required. Also passed required Rust compile-negative doc fixture(s): DefaultUpdate compile_fail mutually exclusive merge/replace.",
@@ -57352,6 +57573,71 @@
       "upstream": "tests/test_client.py::TestOpenAI::test_parse_retry_after_header"
     },
     {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedRawClientResponsesRetainStatusAndJsonAcrossMimeTypes",
+      "fixtures": [
+        {
+          "file": "tests/RequestExtrasCases.rs",
+          "test": "PinnedRawClientResponsesRetainStatusAndJsonAcrossMimeTypes"
+        }
+      ],
+      "limitations": "Exact status/JSON with native SDK-owned raw response, not Python backend module identity.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_client.py::TestOpenAI::test_raw_response"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedRawClientResponsesRetainStatusAndJsonAcrossMimeTypes",
+      "fixtures": [
+        {
+          "file": "tests/RequestExtrasCases.rs",
+          "test": "PinnedRawClientResponsesRetainStatusAndJsonAcrossMimeTypes"
+        }
+      ],
+      "limitations": "Exact application/binary MIME, JSON, status; native response type differs from Python.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_client.py::TestOpenAI::test_raw_response_for_binary"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedExtraHeadersOverrideDefaults",
+      "fixtures": [
+        {
+          "file": "tests/RequestExtrasCases.rs",
+          "test": "PinnedExtraHeadersOverrideDefaults"
+        }
+      ],
+      "limitations": "Both exact custom-header/default override assertions at dispatch; native typed options.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_client.py::TestOpenAI::test_request_extra_headers"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedExtraJsonMergesAbsentAndClashingKeys",
+      "fixtures": [
+        {
+          "file": "tests/RequestExtrasCases.rs",
+          "test": "PinnedExtraJsonMergesAbsentAndClashingKeys"
+        }
+      ],
+      "limitations": "All three source merge/absence/clash cases through actual synthetic request; no arbitrary Python body objects.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_client.py::TestOpenAI::test_request_extra_json"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedExtraQueryMergesAndOverridesRetainingRepeatedPairs",
+      "fixtures": [
+        {
+          "file": "tests/RequestExtrasCases.rs",
+          "test": "PinnedExtraQueryMergesAndOverridesRetainingRepeatedPairs"
+        }
+      ],
+      "limitations": "All three source extra-query forms and explicit repeated keys; protected beta/version intentionally distinct.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_client.py::TestOpenAI::test_request_extra_query"
+    },
+    {
       "evidence": "Actual native source-derived retry policy/parser case and HTTP loopback assertions passed; excessive/admission overflow refuses replay, preserves original status, response headers and bounded body.",
       "fixtures": [
         {
@@ -57363,6 +57649,201 @@
       "status": "partial",
       "transport": "native-windows-pure-policy and loopback-http; synthetic responses only",
       "upstream": "tests/test_client.py::TestOpenAI::test_retry_after_max_delay"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedHealthTokenPagesContinueAcrossEmptyPagesBothScopes",
+      "fixtures": [
+        {
+          "file": "tests/PinnedIndexedPagination.rs",
+          "test": "PinnedHealthTokenPagesContinueAcrossEmptyPagesBothScopes"
+        }
+      ],
+      "limitations": "Exact source portable page order, source cursor/filter/header and typed/raw item behavior; native owned async API and explicit sparse projection replace Python iterator/runtime identity. Native gate pending.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_health_alert_pagination.py::test_empty_continuation"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedHealthTokenPagesContinueAcrossEmptyPagesBothScopes",
+      "fixtures": [
+        {
+          "file": "tests/PinnedIndexedPagination.rs",
+          "test": "PinnedHealthTokenPagesContinueAcrossEmptyPagesBothScopes"
+        }
+      ],
+      "limitations": "Exact source portable page order, source cursor/filter/header and typed/raw item behavior; native owned async API and explicit sparse projection replace Python iterator/runtime identity. Native gate pending.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_health_alert_pagination.py::test_empty_continuation_async"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedAliasWireWinsConfiguredAttributeAndPreservesInvalidRaw",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedAliasWireWinsConfiguredAttributeAndPreservesInvalidRaw"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_models.py::test_aliases"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedLooseConcreteRecordRetainsAliasWrongTypeAndMissingExtra",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedLooseConcreteRecordRetainsAliasWrongTypeAndMissingExtra"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_models.py::test_construct_concrete_model_keeps_loose_fields"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedMutableDefaultsIndependentAndTypedExtraProperties",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedMutableDefaultsIndependentAndTypedExtraProperties"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_models.py::test_construct_keeps_mutable_defaults_independent"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedAliasWireWinsConfiguredAttributeAndPreservesInvalidRaw",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedAliasWireWinsConfiguredAttributeAndPreservesInvalidRaw"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_models.py::test_construct_populates_by_name_when_configured"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedLooseInvalidIntegerAndUnknownUnionAreRetainedNotFabricated",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedLooseInvalidIntegerAndUnknownUnionAreRetainedNotFabricated"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_models.py::test_discriminated_unions_unknown_variant"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedLooseInvalidIntegerAndUnknownUnionAreRetainedNotFabricated",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedLooseInvalidIntegerAndUnknownUnionAreRetainedNotFabricated"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_models.py::test_does_not_coerce_int"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedMutableDefaultsIndependentAndTypedExtraProperties",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedMutableDefaultsIndependentAndTypedExtraProperties"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_models.py::test_extra_properties"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedOmittedFieldsDistinguishMissingNullAndPresent",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedOmittedFieldsDistinguishMissingNullAndPresent"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_models.py::test_omitted_fields"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedUnknownFieldsAndStrictTypedProjectionKeepExactWire",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedUnknownFieldsAndStrictTypedProjectionKeepExactWire"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_models.py::test_strict_validation_unknown_fields"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedUnknownFieldsAndStrictTypedProjectionKeepExactWire",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedUnknownFieldsAndStrictTypedProjectionKeepExactWire"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_models.py::test_unknown_fields"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedValidatedAliasesPreserveWireKeysExtrasAndUnchangedOriginal",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedValidatedAliasesPreserveWireKeysExtrasAndUnchangedOriginal"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_models.py::test_validated_alias_in_generic_container"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedValidatedAliasesPreserveWireKeysExtrasAndUnchangedOriginal",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedValidatedAliasesPreserveWireKeysExtrasAndUnchangedOriginal"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_models.py::test_validated_alias_keeps_keys_used_as_other_fields_wire_names"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedValidatedAliasesPreserveWireKeysExtrasAndUnchangedOriginal",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedValidatedAliasesPreserveWireKeysExtrasAndUnchangedOriginal"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_models.py::test_validated_alias_keeps_wire_field_and_leaves_input_unchanged"
     },
     {
       "evidence": "Exact pinned synthetic mapping/array/primitive values serialized to matching portable string assertions with ordered pairs, omitted null and explicit empty distinction.",
@@ -58308,6 +58789,97 @@
       "status": "verified-alternate",
       "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/test_streaming.py::test_special_new_line_character"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedExplicitTransformListsAndDictionaryItemsKeepUnknownFields",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedExplicitTransformListsAndDictionaryItemsKeepUnknownFields"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_transform.py::test_dictionary_items"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedExplicitTransformListsAndDictionaryItemsKeepUnknownFields",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedExplicitTransformListsAndDictionaryItemsKeepUnknownFields"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_transform.py::test_includes_unknown_keys"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedExplicitTransformListsAndDictionaryItemsKeepUnknownFields",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedExplicitTransformListsAndDictionaryItemsKeepUnknownFields"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_transform.py::test_list_of_typeddict"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedExplicitTransformTopAndRecursiveAliases",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedExplicitTransformTopAndRecursiveAliases"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_transform.py::test_recursive_typeddict"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedTransformNativeOmissionAndExplicitNullAreSeparate",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedTransformNativeOmissionAndExplicitNullAreSeparate"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_transform.py::test_strips_notgiven"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedTransformNativeOmissionAndExplicitNullAreSeparate",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedTransformNativeOmissionAndExplicitNullAreSeparate"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_transform.py::test_strips_omit"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-to-native fixture: PinnedExplicitTransformTopAndRecursiveAliases",
+      "fixtures": [
+        {
+          "file": "tests/WireModelRecordTests.rs",
+          "test": "PinnedExplicitTransformTopAndRecursiveAliases"
+        }
+      ],
+      "limitations": "Explicit native typed Serde projection/raw record and caller-declared alias/omission plan rather than Python runtime class identity, dynamic annotation reflection or automatic Pydantic coercion; malformed raw values never become invalid typed fields.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/test_transform.py::test_top_level_alias"
     }
   ]
 }

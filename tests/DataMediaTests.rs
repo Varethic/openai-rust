@@ -1328,3 +1328,148 @@ fn PinnedUploadMetadataRequiredBeforeRequest() -> TestResult {
     }
     Ok(())
 }
+
+fn PinnedProcessingFile(status: &str) -> Value {
+    let mut value = FileFixture(status);
+    value["id"] = json!("file-synthetic");
+    value
+}
+#[tokio::test]
+async fn PinnedFileProcessingTerminalStatusesDoNotScheduleSleep() -> TestResult {
+    for status in ["processed", "error", "deleted"] {
+        let expected = PinnedProcessingFile(status);
+        let fixture = Scripted::New(vec![Reply::Json(expected.clone())])?;
+        let client = fixture.Client()?;
+        let mut waits = vec![];
+        let file = client
+            .Files()
+            .WaitForProcessingObserved("file-synthetic", FileWaitOptions::default(), |duration| {
+                waits.push(duration)
+            })
+            .await?;
+        assert_eq!(file.id, "file-synthetic");
+        assert_eq!(file.status, status);
+        assert_eq!(serde_json::to_value(file)?["id"], expected["id"]);
+        assert!(waits.is_empty());
+        let calls = fixture.Finish()?;
+        assert_eq!(calls.len(), 1);
+        calls[0].Route("GET", "/v1/files/file-synthetic")?;
+    }
+    Ok(())
+}
+#[tokio::test]
+async fn PinnedFileProcessingQuarterSecondPollAndTerminal() -> TestResult {
+    let fixture = Scripted::New(vec![
+        Reply::Json(PinnedProcessingFile("uploaded")),
+        Reply::Json(PinnedProcessingFile("processed")),
+    ])?;
+    let client = fixture.Client()?;
+    let mut waits = vec![];
+    let result = client
+        .Files()
+        .WaitForProcessingObserved(
+            "file-synthetic",
+            FileWaitOptions {
+                pollInterval: Duration::from_millis(250),
+                maxWait: Duration::from_secs(5),
+                maxPolls: 3,
+            },
+            |d| waits.push(d),
+        )
+        .await?;
+    assert_eq!(result.id, "file-synthetic");
+    assert_eq!(result.status, "processed");
+    assert_eq!(waits, [Duration::from_millis(250)]);
+    let calls = fixture.Finish()?;
+    assert_eq!(calls.len(), 2);
+    for call in calls {
+        call.Route("GET", "/v1/files/file-synthetic")?;
+    }
+    Ok(())
+}
+#[tokio::test]
+async fn PinnedFileProcessingMonotonicDeadlineCapsOversizedInterval() -> TestResult {
+    let fixture = Scripted::New(vec![Reply::Json(PinnedProcessingFile("uploaded"))])?;
+    let client = fixture.Client()?;
+    let mut waits = vec![];
+    let result = client
+        .Files()
+        .WaitForProcessingObserved(
+            "file-synthetic",
+            FileWaitOptions {
+                pollInterval: Duration::from_secs(5),
+                maxWait: Duration::from_secs(1),
+                maxPolls: 5,
+            },
+            |d| waits.push(d),
+        )
+        .await;
+    assert!(matches!(
+        result,
+        Err(Error::Transport(TransportKind::Timeout))
+    ));
+    assert_eq!(waits.len(), 1);
+    assert!(waits[0] > Duration::ZERO && waits[0] <= Duration::from_secs(1));
+    let calls = fixture.Finish()?;
+    assert_eq!(calls.len(), 1);
+    calls[0].Route("GET", "/v1/files/file-synthetic")?;
+    Ok(())
+}
+#[tokio::test]
+async fn PinnedFileProcessingRetrieveErrorDoesNotScheduleSleep() -> TestResult {
+    let fixture = Scripted::New(vec![Reply::Failure()])?;
+    let client = fixture.Client()?;
+    let mut waits = vec![];
+    let result = client
+        .Files()
+        .WaitForProcessingObserved("file-synthetic", FileWaitOptions::default(), |d| {
+            waits.push(d)
+        })
+        .await;
+    let Err(Error::Api(error)) = result else {
+        return Err("expected original retrieval API failure".into());
+    };
+    assert_eq!(error.status.as_u16(), 500);
+    assert_eq!(
+        error.details.as_ref().and_then(|v| v.message.as_deref()),
+        Some("fixture failure")
+    );
+    assert!(waits.is_empty());
+    let calls = fixture.Finish()?;
+    assert_eq!(calls.len(), 1);
+    calls[0].Route("GET", "/v1/files/file-synthetic")?;
+    Ok(())
+}
+#[tokio::test]
+async fn PinnedFileProcessingNativeTaskCancellationStopsFurtherPolling() -> TestResult {
+    let fixture = Scripted::New(vec![Reply::Json(PinnedProcessingFile("uploaded"))])?;
+    let client = fixture.Client()?;
+    let (sender, receiver) = tokio::sync::oneshot::channel();
+    let mut sender = Some(sender);
+    let task = tokio::spawn(async move {
+        client
+            .Files()
+            .WaitForProcessingObserved(
+                "file-synthetic",
+                FileWaitOptions {
+                    pollInterval: Duration::from_secs(5),
+                    maxWait: Duration::from_secs(10),
+                    maxPolls: 3,
+                },
+                move |duration| {
+                    if let Some(sender) = sender.take() {
+                        let _ = sender.send(duration);
+                    }
+                },
+            )
+            .await
+    });
+    let selected = tokio::time::timeout(Duration::from_secs(3), receiver).await??;
+    assert_eq!(selected, Duration::from_secs(5));
+    task.abort();
+    assert!(task.await.err().ok_or("not cancelled")?.is_cancelled());
+    let calls = fixture.Finish()?;
+    assert_eq!(calls.len(), 1);
+    calls[0].Route("GET", "/v1/files/file-synthetic")?;
+    Ok(())
+}

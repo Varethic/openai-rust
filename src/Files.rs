@@ -298,6 +298,17 @@ impl FilesResource<'_> {
         id: &str,
         options: FileWaitOptions,
     ) -> Result<FileObject, Error> {
+        self.WaitForProcessingObserved(id, options, |_| {}).await
+    }
+
+    // Observe each selected bounded sleep, not a terminal result or failed retrieval.
+    // A caller callback cannot widen this operation's monotonic timeout.
+    pub async fn WaitForProcessingObserved(
+        &self,
+        id: &str,
+        options: FileWaitOptions,
+        mut observe: impl FnMut(Duration),
+    ) -> Result<FileObject, Error> {
         if options.maxPolls == 0
             || options.maxPolls > 100_000
             || options.maxWait.is_zero()
@@ -324,10 +335,12 @@ impl FilesResource<'_> {
             if counter + 1 == options.maxPolls || Instant::now() >= deadline {
                 break;
             }
-            let wake = Instant::now()
+            let now = Instant::now();
+            let wake = now
                 .checked_add(options.pollInterval)
                 .unwrap_or(deadline)
                 .min(deadline);
+            observe(wake.saturating_duration_since(now));
             sleep_until(wake).await;
             if Instant::now() >= deadline {
                 break;

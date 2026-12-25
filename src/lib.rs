@@ -55,7 +55,8 @@ pub mod VectorStores;
 #[path = "IndexedRequest.rs"]
 mod IndexedRequestModule;
 pub use IndexedRequestModule::{
-    IndexedList, IndexedNextPage, IndexedPage, IndexedRequest, RequiredNullable,
+    IndexedItems, IndexedList, IndexedNextPage, IndexedPage, IndexedPages, IndexedRequest,
+    RequiredNullable,
 };
 
 pub mod AdminResources;
@@ -100,3 +101,5 @@ pub mod StrictStableResources;
 pub mod WireContract;
 
 pub mod CanonicalItems;
+
+pub mod WireModels;

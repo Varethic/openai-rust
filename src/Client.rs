@@ -22,6 +22,8 @@ use tokio::time::Instant;
 #[derive(Clone, Default)]
 pub struct RequestOptions {
     headers: HeaderMap,
+    extraJson: Option<Value>,
+    extraQuery: Vec<(String, String)>,
     adminAuth: bool,
     fixedAccept: Option<&'static str>,
     timeout: Option<Duration>,
@@ -79,6 +81,94 @@ impl RequestOptions {
             self.WithHeader(name, value)
         }
     }
+
+    // Explicit JSON object overlay; never ignored for non-JSON uploads.
+    pub fn WithExtraJson(mut self, extra: Value) -> Result<Self, Error> {
+        if !extra.is_object() {
+            return Err(Error::InvalidRequest("Extra JSON must be an object".into()));
+        }
+        crate::Structured::CheckTree(&extra, crate::Structured::SchemaLimits::default())?;
+        self.extraJson = Some(extra);
+        Ok(self)
+    }
+    pub fn WithExtraQuery(mut self, pairs: &[(&str, &str)]) -> Result<Self, Error> {
+        if pairs.len() > 256
+            || pairs.iter().any(|(name, value)| {
+                name.is_empty()
+                    || name.len() > 1024
+                    || value.len() > 8192
+                    || name.chars().any(char::is_control)
+                    || value.chars().any(char::is_control)
+                    || name.eq_ignore_ascii_case("beta")
+                    || name.eq_ignore_ascii_case("api-version")
+            })
+            || pairs
+                .iter()
+                .map(|(name, value)| name.len() + value.len())
+                .sum::<usize>()
+                > 128 * 1024
+        {
+            return Err(Error::InvalidRequest(
+                "Invalid extra query pairs or reserved route key".into(),
+            ));
+        }
+        self.extraQuery = pairs
+            .iter()
+            .map(|(key, value)| (key.to_string(), value.to_string()))
+            .collect();
+        Ok(self)
+    }
+    pub(crate) fn ExtraQueryValues<'a>(&'a self, key: &'a str) -> impl Iterator<Item = &'a str> {
+        self.extraQuery
+            .iter()
+            .filter(move |(name, _)| name == key)
+            .map(|(_, value)| value.as_str())
+    }
+    // A pager owns a cloned request plan; advance only the winning extra cursor, never other options.
+    pub(crate) fn AdvanceExtraCursor(&mut self, key: &str, cursor: &str) -> bool {
+        if let Some((_, value)) = self
+            .extraQuery
+            .iter_mut()
+            .find(|pair| pair.0.as_str() == key)
+        {
+            *value = cursor.to_owned();
+            true
+        } else {
+            false
+        }
+    }
+    pub(crate) fn EffectiveJson(&self, body: Option<&Value>) -> Result<Option<Value>, Error> {
+        let Some(extra) = self.extraJson.as_ref() else {
+            return Ok(body.cloned());
+        };
+        let mut effective = match body {
+            None => serde_json::Map::new(),
+            Some(Value::Object(fields)) => fields.clone(),
+            _ => {
+                return Err(Error::InvalidRequest(
+                    "Extra JSON requires an object request body".into(),
+                ));
+            }
+        };
+        let patch = extra
+            .as_object()
+            .ok_or(Error::InvalidRequest("Extra JSON must be an object".into()))?;
+        effective.extend(
+            patch
+                .iter()
+                .map(|(key, value)| (key.clone(), value.clone())),
+        );
+        let effective = Value::Object(effective);
+        crate::Structured::CheckTree(
+            &effective,
+            crate::Structured::SchemaLimits {
+                maxBytes: 16 * 1024 * 1024,
+                ..Default::default()
+            },
+        )?;
+        Ok(Some(effective))
+    }
+
     pub fn WithTimeout(mut self, timeout: Duration) -> Result<Self, Error> {
         if timeout.is_zero() || timeout > Duration::from_secs(86400) {
             return Err(Error::InvalidRequest("Invalid per-request timeout".into()));
@@ -384,6 +474,13 @@ impl fmt::Debug for Client {
 
 impl Client {
     // Notice delivery is pre-dispatch and never includes request parameters or credentials.
+    pub(crate) fn DefaultQueryValues<'a>(&'a self, key: &'a str) -> impl Iterator<Item = &'a str> {
+        self.config
+            .defaultQuery
+            .iter()
+            .filter(move |(name, _)| name == key)
+            .map(|(_, value)| value.as_str())
+    }
     pub(crate) fn ReportDeprecationNotice(&self, notice: crate::Deprecation::DeprecationNotice) {
         if let Some(observer) = &self.config.deprecationObserver {
             observer(notice);
@@ -487,6 +584,21 @@ impl Client {
             options,
             accept,
         } = plan;
+        // Merge explicit extensions before provider routing/signing and serialization.
+        let mergedJson = match (&body, &options.extraJson) {
+            (WireBody::Json(original), Some(_)) => options.EffectiveJson(*original)?,
+            (_, Some(_)) => {
+                return Err(Error::InvalidRequest(
+                    "Extra JSON is not supported for a non-JSON upload".into(),
+                ));
+            }
+            _ => None,
+        };
+        let body = if options.extraJson.is_some() {
+            WireBody::Json(mergedJson.as_ref())
+        } else {
+            body
+        };
         // Explicit request pairs replace all defaults for the exact same key.
         // Merge before provider routing/signing so that the effective URI is authoritative.
         let mut effectiveQuery = self
@@ -497,6 +609,21 @@ impl Client {
             .map(|(name, value)| (name.as_str(), value.as_str()))
             .collect::<Vec<_>>();
         effectiveQuery.extend_from_slice(query);
+        if !options.extraQuery.is_empty() {
+            effectiveQuery.retain(|(name, _)| {
+                !options
+                    .extraQuery
+                    .iter()
+                    .any(|(key, _)| key.as_str() == *name)
+            });
+            effectiveQuery.extend(
+                options
+                    .extraQuery
+                    .iter()
+                    .map(|(key, value)| (key.as_str(), value.as_str())),
+            );
+        }
+
         let query = effectiveQuery.as_slice();
         let mut effectiveHeaders = self.config.defaultHeaders.clone();
         for (name, value) in &options.headers {

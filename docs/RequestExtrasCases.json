@@ -1,0 +1,112 @@
+{
+  "caveat": "Source-only candidate until actual native and complete tested release. No live endpoint or Python runtime identity proof.",
+  "fixtureSHA256": "18c3b348eeff0d18cf1bd2efcb21d7eaf869afaa47d75035b3a2f178975e06f8",
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "rows": [
+    {
+      "limitations": "All 6 exact source code variants and body/status/type/param, direct + native task; original raw bytes remain accessible.",
+      "line": 210,
+      "nativeFile": "tests/RequestExtrasCases.rs",
+      "nativeTest": "PinnedApiErrorCodeNormalizesNumbersButRetainsOriginalResponse",
+      "statusCandidate": "verified-alternate",
+      "upstream": "tests/test_client.py::TestOpenAI::test_api_error_code_is_string"
+    },
+    {
+      "limitations": "Exact status/JSON with native SDK-owned raw response, not Python backend module identity.",
+      "line": 233,
+      "nativeFile": "tests/RequestExtrasCases.rs",
+      "nativeTest": "PinnedRawClientResponsesRetainStatusAndJsonAcrossMimeTypes",
+      "statusCandidate": "verified-alternate",
+      "upstream": "tests/test_client.py::TestOpenAI::test_raw_response"
+    },
+    {
+      "limitations": "Exact application/binary MIME, JSON, status; native response type differs from Python.",
+      "line": 242,
+      "nativeFile": "tests/RequestExtrasCases.rs",
+      "nativeTest": "PinnedRawClientResponsesRetainStatusAndJsonAcrossMimeTypes",
+      "statusCandidate": "verified-alternate",
+      "upstream": "tests/test_client.py::TestOpenAI::test_raw_response_for_binary"
+    },
+    {
+      "limitations": "All three source merge/absence/clash cases through actual synthetic request; no arbitrary Python body objects.",
+      "line": 744,
+      "nativeFile": "tests/RequestExtrasCases.rs",
+      "nativeTest": "PinnedExtraJsonMergesAbsentAndClashingKeys",
+      "statusCandidate": "verified-alternate",
+      "upstream": "tests/test_client.py::TestOpenAI::test_request_extra_json"
+    },
+    {
+      "limitations": "Both exact custom-header/default override assertions at dispatch; native typed options.",
+      "line": 778,
+      "nativeFile": "tests/RequestExtrasCases.rs",
+      "nativeTest": "PinnedExtraHeadersOverrideDefaults",
+      "statusCandidate": "verified-alternate",
+      "upstream": "tests/test_client.py::TestOpenAI::test_request_extra_headers"
+    },
+    {
+      "limitations": "All three source extra-query forms and explicit repeated keys; protected beta/version intentionally distinct.",
+      "line": 800,
+      "nativeFile": "tests/RequestExtrasCases.rs",
+      "nativeTest": "PinnedExtraQueryMergesAndOverridesRetainingRepeatedPairs",
+      "statusCandidate": "verified-alternate",
+      "upstream": "tests/test_client.py::TestOpenAI::test_request_extra_query"
+    },
+    {
+      "limitations": "Actual custom-path loopback dispatch, direct/task; source localhost hostname/custom HTTP client runtime variant not reproduced.",
+      "line": 1235,
+      "nativeFile": "tests/RequestExtrasCases.rs",
+      "nativeTest": "PinnedBaseUrlTrailingSlashKeepsCustomPath",
+      "statusCandidate": "partial",
+      "upstream": "tests/test_client.py::TestOpenAI::test_base_url_trailing_slash"
+    },
+    {
+      "limitations": "Actual custom-path loopback dispatch, direct/task; source localhost hostname/custom HTTP client runtime variant not reproduced.",
+      "line": 1265,
+      "nativeFile": "tests/RequestExtrasCases.rs",
+      "nativeTest": "PinnedBaseUrlTrailingSlashKeepsCustomPath",
+      "statusCandidate": "partial",
+      "upstream": "tests/test_client.py::TestOpenAI::test_base_url_no_trailing_slash"
+    },
+    {
+      "limitations": "All 6 exact source code variants and body/status/type/param, direct + native task; original raw bytes remain accessible.",
+      "line": 1765,
+      "nativeFile": "tests/RequestExtrasCases.rs",
+      "nativeTest": "PinnedApiErrorCodeNormalizesNumbersButRetainsOriginalResponse",
+      "statusCandidate": "verified-alternate",
+      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_api_error_code_is_string"
+    },
+    {
+      "limitations": "Exact status/JSON with native SDK-owned raw response, not Python backend module identity.",
+      "line": 1788,
+      "nativeFile": "tests/RequestExtrasCases.rs",
+      "nativeTest": "PinnedRawClientResponsesRetainStatusAndJsonAcrossMimeTypes",
+      "statusCandidate": "verified-alternate",
+      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_raw_response"
+    },
+    {
+      "limitations": "Exact application/binary MIME, JSON, status; native response type differs from Python.",
+      "line": 1797,
+      "nativeFile": "tests/RequestExtrasCases.rs",
+      "nativeTest": "PinnedRawClientResponsesRetainStatusAndJsonAcrossMimeTypes",
+      "statusCandidate": "verified-alternate",
+      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_raw_response_for_binary"
+    },
+    {
+      "limitations": "Actual custom-path loopback dispatch, direct/task; source localhost hostname/custom HTTP client runtime variant not reproduced.",
+      "line": 2632,
+      "nativeFile": "tests/RequestExtrasCases.rs",
+      "nativeTest": "PinnedBaseUrlTrailingSlashKeepsCustomPath",
+      "statusCandidate": "partial",
+      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_base_url_trailing_slash"
+    },
+    {
+      "limitations": "Actual custom-path loopback dispatch, direct/task; source localhost hostname/custom HTTP client runtime variant not reproduced.",
+      "line": 2662,
+      "nativeFile": "tests/RequestExtrasCases.rs",
+      "nativeTest": "PinnedBaseUrlTrailingSlashKeepsCustomPath",
+      "statusCandidate": "partial",
+      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_base_url_no_trailing_slash"
+    }
+  ],
+  "sourceSHA256": "ff5cb1a2a1a45b19a970cee445adc7f429f1a746e916d57ecb9903891bbe9505"
+}

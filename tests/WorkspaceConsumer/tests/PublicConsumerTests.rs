@@ -590,3 +590,93 @@ async fn ExternalNativeSocketUsesScopedHandshakeAndOwnsClose() -> TestResult {
     server.await??;
     Ok(())
 }
+
+#[tokio::test]
+async fn ExternalOwnedIndexedItemsAndExtraQueryThroughPublicResource() -> TestResult {
+    use openai::{IndexedResources::GenConversationsItemsListRequest, RequestOptions};
+    let wire = r#"{"object":"list","data":[{"id":"item-external","type":"message","content":[],"role":"user","status":"completed"}],"last_id":"unused-terminal","has_more":false}"#;
+    let mock = Mock::New(wire)?;
+    let client = mock.Client()?;
+    let request: GenConversationsItemsListRequest =
+        serde_json::from_value(json!({"limit":1,"order":"asc","after":"prepared"}))?;
+    let plan = client
+        .Conversations()
+        .Items()
+        .PrepareListCanonical("conv_external", &request)?
+        .WithOptions(RequestOptions::New().WithExtraQuery(&[("after", "actual")])?);
+    let mut items = plan.Items(&client, 2)?;
+    assert_eq!(
+        serde_json::to_value(items.Next().await?.ok_or("missing item")?)?["id"],
+        "item-external"
+    );
+    assert_eq!(items.PagesRead(), 1);
+    assert!(items.Next().await?.is_none());
+    assert!(items.IsFinished());
+    let call = mock.Finish()?;
+    let uri = reqwest::Url::parse(&format!("http://127.0.0.1{}", call.target))?;
+    assert_eq!(uri.path(), "/v1/conversations/conv_external/items");
+    let query: std::collections::BTreeMap<_, _> = uri.query_pairs().into_owned().collect();
+    assert_eq!(query.get("after").map(String::as_str), Some("actual"));
+    assert_eq!(query.get("limit").map(String::as_str), Some("1"));
+    assert_eq!(query.get("order").map(String::as_str), Some("asc"));
+    assert_eq!(query.len(), 3);
+    Ok(())
+}
+#[tokio::test]
+async fn ExternalRawModelRecordAndEffectiveJsonQueryPreserveOriginal() -> TestResult {
+    use openai::{
+        RequestOptions,
+        WireContract::WireValidationLimits,
+        WireModels::{
+            WireAliasPlan, WireAliasRecord, WireFieldAlias, WireModelRecord, WirePresence,
+        },
+    };
+    #[derive(serde::Deserialize, serde::Serialize)]
+    struct Model {
+        #[serde(rename = "wireCount")]
+        count: i64,
+    }
+    let response = br#"{"wireCount":3,"wire_count":2,"extra":null}"#;
+    let mock = Mock::New(std::str::from_utf8(response)?)?;
+    let client = mock.Client()?;
+    let original = json!({"model":"fixture","extra":1});
+    let opt = RequestOptions::New()
+        .WithExtraJson(json!({"extra":null}))?
+        .WithExtraQuery(&[("filter", "first"), ("filter", "second")])?;
+    let raw = client
+        .RequestRawWithOptions(
+            reqwest::Method::POST,
+            "fixture",
+            &[("filter", "old")],
+            Some(&original),
+            &opt,
+        )
+        .await?;
+    let aliases = WireAliasPlan::New(vec![WireAliasRecord {
+        pointer: String::new(),
+        acceptAttributeName: true,
+        fields: vec![WireFieldAlias {
+            attribute: "wire_count".into(),
+            wire: "wireCount".into(),
+        }],
+    }])?;
+    let record =
+        WireModelRecord::<Model>::FromBytes(raw.Body(), &aliases, WireValidationLimits::default())?;
+    assert_eq!(record.OriginalBytes(), Some(response.as_slice()));
+    assert_eq!(
+        record.Typed().map_err(|_| "typed projection failed")?.count,
+        3
+    );
+    assert_eq!(record.TypedWire()?, json!({"wireCount":3}));
+    assert!(matches!(record.Presence("/extra"), WirePresence::Null));
+    assert_eq!(record.Raw()["wire_count"], 2);
+    assert!(record.EffectiveWire().get("wire_count").is_none());
+    let call = mock.Finish()?;
+    assert_eq!(call.target, "/v1/fixture?filter=first&filter=second");
+    assert_eq!(
+        serde_json::from_slice::<Value>(&call.body)?,
+        json!({"model":"fixture","extra":null})
+    );
+    assert_eq!(original["extra"], 1);
+    Ok(())
+}

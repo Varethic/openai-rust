@@ -92,6 +92,16 @@ impl ApiError {
         self
     }
 
+    // Normalized diagnostic string, preserving the original code in details and Body().
+    pub fn Code(&self) -> Option<String> {
+        match self.details.as_ref()?.code.as_ref()? {
+            serde_json::Value::Null => None,
+            serde_json::Value::String(code) => Some(code.clone()),
+            serde_json::Value::Bool(code) => Some((if *code { "True" } else { "False" }).into()),
+            other => Some(other.to_string()),
+        }
+    }
+
     pub fn Kind(&self) -> ApiErrorKind {
         match self.status.as_u16() {
             400 => ApiErrorKind::BadRequest,

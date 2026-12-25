@@ -304,8 +304,11 @@ pub fn ValidateIndexedPlanBody<T>(
             }
         }
     }
-    let streaming = plan
-        .Body()
+    let effective = plan
+        .EffectiveBody()
+        .map_err(|_| EmptyFailure(WireFailureKind::RoutePlanMismatch))?;
+    let streaming = effective
+        .as_ref()
         .and_then(|body| body.get("stream"))
         .and_then(Value::as_bool)
         == Some(true);
@@ -324,7 +327,7 @@ pub fn ValidateIndexedPlanBody<T>(
         .iter()
         .find(|s| s.location == location)
         .ok_or_else(|| EmptyFailure(WireFailureKind::UnmodeledRouteLocation))?;
-    match (shape.rule, plan.Body()) {
+    match (shape.rule, effective.as_ref()) {
         (None, None) if shape.mode == "none" => Ok(PlanBodyValidation::Absent),
         (Some(_), Some(body)) => Ok(PlanBodyValidation::Json(ValidateRouteWire(
             operation, location, body, limits,

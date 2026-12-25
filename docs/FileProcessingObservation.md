@@ -1,0 +1,5 @@
+# Bounded file processing sleep observation
+
+`WaitForProcessingObserved` reuses the exact existing `WaitForProcessing` path and passes each selected monotonic deadline-bounded delay to an explicit caller callback. Terminal status and failed retrieval never schedule a sleep, the original typed error is returned, existing poll/identity/timeout/response guards remain. No background task or unrequested retry is added.
+
+The five exact source-shaped native fixtures use synthetic file-synthetic IDs, terminal processed/error/deleted statuses, actual quarter-second polling, one monotonic deadline-capped wait, one original HTTP failure, and native task cancellation during sleep with no subsequent poll. Python's wall clock monkeypatch and full five-second sleep beyond a one-second limit are deliberately not reproduced; original exception identity is native typed alternate/partial. All five native fixtures passed; exact five source definitions reviewed, retaining partial status where timing/backend semantics differ. No live API or real key.

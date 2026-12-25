@@ -3,7 +3,11 @@ use reqwest::Method;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
-use std::{collections::BTreeMap, fmt, marker::PhantomData};
+use std::{
+    collections::{BTreeMap, HashSet, VecDeque},
+    fmt,
+    marker::PhantomData,
+};
 
 pub use openai_rust_wire::RequiredNullable;
 
@@ -64,6 +68,10 @@ impl<T> IndexedRequest<T> {
     }
     pub fn Body(&self) -> Option<&Value> {
         self.body.as_ref()
+    }
+
+    pub fn EffectiveBody(&self) -> Result<Option<Value>, Error> {
+        self.options.EffectiveJson(self.body.as_ref())
     }
 
     /// Preserve the exact credential-free wire plan and choose a different
@@ -286,6 +294,218 @@ impl<T, const Token: bool> IndexedNextPage<T, Token> {
             .as_ref()
             .filter(|value| !value.is_empty())
             .map(|value| (if Token { "page" } else { "after" }, value.clone()))
+    }
+}
+
+// Bounded pager owns one existing credential/config scope and changes only the pinned continuation query key.
+const MaxIndexedPages: usize = 4096;
+const MaxCursorBytes: usize = 4096;
+fn ValidCursor(value: &str) -> bool {
+    value.len() <= MaxCursorBytes && !value.chars().any(char::is_control)
+}
+pub struct IndexedPages<P> {
+    client: Client,
+    plan: IndexedRequest<P>,
+    cursorName: &'static str,
+    continuation: fn(&P) -> Result<Option<String>, Error>,
+    seen: HashSet<String>,
+    pages: usize,
+    maxPages: usize,
+    finished: bool,
+    failure: Option<Error>,
+}
+impl<P> fmt::Debug for IndexedPages<P> {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        out.debug_struct("IndexedPages")
+            .field("pages", &self.pages)
+            .field("maxPages", &self.maxPages)
+            .field("finished", &self.finished)
+            .finish_non_exhaustive()
+    }
+}
+impl<P: DeserializeOwned> IndexedPages<P> {
+    fn New(
+        plan: IndexedRequest<P>,
+        client: &Client,
+        maxPages: usize,
+        cursorName: &'static str,
+        continuation: fn(&P) -> Result<Option<String>, Error>,
+    ) -> Result<Self, Error> {
+        if maxPages == 0
+            || maxPages > MaxIndexedPages
+            || plan.method != Method::GET
+            || plan.EffectiveBody()?.is_some()
+        {
+            return Err(Error::InvalidRequest(
+                "Invalid bounded indexed pagination plan".into(),
+            ));
+        }
+        let explicit = plan
+            .query
+            .iter()
+            .filter(|(name, _)| name == cursorName)
+            .map(|(_, value)| value.as_str())
+            .collect::<Vec<_>>();
+        let extra = plan
+            .options
+            .ExtraQueryValues(cursorName)
+            .collect::<Vec<_>>();
+        let effective = if !extra.is_empty() {
+            extra
+        } else if explicit.is_empty() {
+            client.DefaultQueryValues(cursorName).collect::<Vec<_>>()
+        } else {
+            explicit
+        };
+        if effective.len() > 1 || effective.first().is_some_and(|value| !ValidCursor(value)) {
+            return Err(Error::InvalidRequest(
+                "Invalid or duplicate initial pagination cursor".into(),
+            ));
+        }
+        let mut seen = HashSet::new();
+        if let Some(value) = effective.first().filter(|value| !value.is_empty()) {
+            seen.insert((*value).to_owned());
+        }
+        Ok(Self {
+            client: client.clone(),
+            plan,
+            cursorName,
+            continuation,
+            seen,
+            pages: 0,
+            maxPages,
+            finished: false,
+            failure: None,
+        })
+    }
+    pub fn PagesRead(&self) -> usize {
+        self.pages
+    }
+    pub fn IsFinished(&self) -> bool {
+        self.finished && self.failure.is_none()
+    }
+    pub fn Close(&mut self) {
+        self.finished = true;
+        self.failure = None;
+    }
+    pub async fn Next(&mut self) -> Result<Option<P>, Error> {
+        if let Some(failure) = self.failure.take() {
+            return Err(failure);
+        }
+        if self.finished {
+            return Ok(None);
+        }
+        // Failed transport/decode leaves this exact GET plan available for caller retry.
+        let page = self.plan.Send(&self.client).await?;
+        self.pages += 1;
+        // Deliver a fetched valid page before reporting a later cursor/limit failure.
+        match (self.continuation)(&page) {
+            Ok(None) => self.finished = true,
+            Ok(Some(cursor)) => {
+                let error = if self.pages >= self.maxPages {
+                    Some(Error::Pagination("Page limit reached"))
+                } else if cursor.is_empty() || !ValidCursor(&cursor) {
+                    Some(Error::Pagination("Invalid continuation cursor"))
+                } else if !self.seen.insert(cursor.clone()) {
+                    Some(Error::Pagination("Repeated continuation cursor"))
+                } else {
+                    None
+                };
+                if let Some(error) = error {
+                    self.finished = true;
+                    self.failure = Some(error);
+                } else if !self
+                    .plan
+                    .options
+                    .AdvanceExtraCursor(self.cursorName, &cursor)
+                {
+                    self.plan.query.retain(|(name, _)| name != self.cursorName);
+                    self.plan.query.push((self.cursorName.into(), cursor));
+                }
+            }
+            Err(error) => {
+                self.finished = true;
+                self.failure = Some(error);
+            }
+        }
+        Ok(Some(page))
+    }
+}
+pub struct IndexedItems<P, T> {
+    pages: IndexedPages<P>,
+    items: VecDeque<T>,
+    extract: fn(P) -> Vec<T>,
+}
+impl<P: DeserializeOwned, T> IndexedItems<P, T> {
+    fn New(pages: IndexedPages<P>, extract: fn(P) -> Vec<T>) -> Self {
+        Self {
+            pages,
+            items: VecDeque::new(),
+            extract,
+        }
+    }
+    pub fn PagesRead(&self) -> usize {
+        self.pages.PagesRead()
+    }
+    pub fn IsFinished(&self) -> bool {
+        self.items.is_empty() && self.pages.IsFinished()
+    }
+    pub fn Close(&mut self) {
+        self.items.clear();
+        self.pages.Close();
+    }
+    pub async fn Next(&mut self) -> Result<Option<T>, Error> {
+        loop {
+            if let Some(item) = self.items.pop_front() {
+                return Ok(Some(item));
+            }
+            let Some(page) = self.pages.Next().await? else {
+                return Ok(None);
+            };
+            self.items = (self.extract)(page).into();
+        }
+    }
+}
+impl<T: Serialize + DeserializeOwned, const Opaque: bool> IndexedRequest<IndexedPage<T, Opaque>> {
+    pub fn Pages(
+        self,
+        client: &Client,
+        maxPages: usize,
+    ) -> Result<IndexedPages<IndexedPage<T, Opaque>>, Error> {
+        IndexedPages::New(self, client, maxPages, "after", IndexedPage::NextAfter)
+    }
+    pub fn Items(
+        self,
+        client: &Client,
+        maxPages: usize,
+    ) -> Result<IndexedItems<IndexedPage<T, Opaque>, T>, Error> {
+        Ok(IndexedItems::New(self.Pages(client, maxPages)?, |page| {
+            page.data
+        }))
+    }
+}
+impl<T: DeserializeOwned, const Token: bool> IndexedRequest<IndexedNextPage<T, Token>> {
+    pub fn Pages(
+        self,
+        client: &Client,
+        maxPages: usize,
+    ) -> Result<IndexedPages<IndexedNextPage<T, Token>>, Error> {
+        IndexedPages::New(
+            self,
+            client,
+            maxPages,
+            if Token { "page" } else { "after" },
+            |page| Ok(page.NextQuery().map(|(_, value)| value)),
+        )
+    }
+    pub fn Items(
+        self,
+        client: &Client,
+        maxPages: usize,
+    ) -> Result<IndexedItems<IndexedNextPage<T, Token>, T>, Error> {
+        Ok(IndexedItems::New(self.Pages(client, maxPages)?, |page| {
+            page.data
+        }))
     }
 }
 

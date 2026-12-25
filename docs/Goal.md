@@ -44,6 +44,10 @@ Native retry observer/call summary and explicitly fallible callback behavior, em
 
 Native socket/TLS root verification and SigV4, Chat typed event lifecycle/partial JSON/sparse terminal choice projection, explicit rate-limit retry budget, exact duplicate-tool and synthetic webhook fixtures passed. v0.19.0 passed 3,119 native tests, 6 documentation tests, 24 independent consumer tests, locked offline check/format, strict Clippy, and ten actual local package compilations. Both exact locked dependency graphs retain the previous 170 registry identities and add only the ten authenticated pinned socket dependencies (180 total). SDK-facing whole-definition native-alternate floor 3,913/6,077 (64.3903%); 88 partial, 19 missing, two unverified, 2,055 unreviewed, one individually justified language-specific N/A. 4,023 of the 6,422 pinned source declarations reviewed; all 3,793 generated resource definitions verified native alternate. Not complete semantic parity.
 
+## Verified milestone (v0.20.0)
+
+Request-extra overlays and diagnostic code projection, indexed cursor and token iteration (including exact canonical Conversations Items opaque last_id), file-processing selected delays, and raw/typed model records passed. v0.20.0 passed 3,151 native tests, 6 documentation tests, 26 independent consumer tests, locked offline check/format, strict Clippy, and ten actual local package compilations. Both exact lock graphs retain the same 180 external registry identities. SDK-facing whole-definition native-alternate floor 3,947/6,077 (64.9498%); 98 partial, 19 missing, two unverified, 2,011 unreviewed and one individually justified language-specific N/A. 4,067 of the 6,422 pinned source declarations reviewed; all 3,793 generated resource definitions verified native alternate. Not full semantic parity.
+
 ## Durable evidence and reproduction
 
 - [ApiInventory.json](ApiInventory.json), [TypeInventory.json](TypeInventory.json), [BehaviorInventory.json](BehaviorInventory.json): exact source identities at the pin. Native test count is separate from Python test-definition count.
