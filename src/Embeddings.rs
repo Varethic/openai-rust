@@ -34,6 +34,14 @@ pub enum EmbeddingEncoding {
     Base64,
 }
 
+/// The explicit post-parser input distinguishes default decoding from any
+/// explicit format choice, even an explicit null supplied by a compatibility caller.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum EmbeddingDecodeMode {
+    Default,
+    Explicit(Option<EmbeddingEncoding>),
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EmbeddingCreateRequest {
     pub input: EmbeddingInput,
@@ -122,6 +130,43 @@ impl EmbeddingVector {
             .collect()
     }
 
+    /// Source-compatible numeric projection: exactly representable integer
+    /// inputs become f64 Numbers; integers that would lose precision remain
+    /// integer Numbers. Raw/default native wire values are not changed.
+    pub fn SourceCompatibleNumbers(&self) -> Result<Vec<Number>, Error> {
+        let decoded;
+        let values = match self {
+            Self::Values(numbers) => numbers,
+            Self::Base64(encoded) => {
+                decoded = Self::Decode(encoded)?;
+                &decoded
+            }
+        };
+        Ok(values
+            .iter()
+            .map(|value| {
+                let converted = if let Some(signed) = value.as_i64() {
+                    let float = signed as f64;
+                    if float as i128 == i128::from(signed) {
+                        Number::from_f64(float)
+                    } else {
+                        None
+                    }
+                } else if let Some(unsigned) = value.as_u64() {
+                    let float = unsigned as f64;
+                    if float as u128 == u128::from(unsigned) {
+                        Number::from_f64(float)
+                    } else {
+                        None
+                    }
+                } else {
+                    None
+                };
+                converted.unwrap_or_else(|| value.clone())
+            })
+            .collect())
+    }
+
     fn Normalize(&mut self) -> Result<(), Error> {
         if let Self::Base64(encoded) = self {
             *self = Self::Values(Self::Decode(encoded)?);
@@ -157,6 +202,24 @@ pub struct EmbeddingResponse {
     pub additional: BTreeMap<String, Value>,
 }
 
+impl EmbeddingResponse {
+    /// Decode only base64 vectors for the default request mode, in place.
+    /// Explicit mode leaves all wire values untouched, including empty data.
+    /// Other item/usage allocations and non-encoded vector values are retained.
+    pub fn NormalizeInPlace(&mut self, mode: EmbeddingDecodeMode) -> Result<(), Error> {
+        if matches!(mode, EmbeddingDecodeMode::Explicit(_)) {
+            return Ok(());
+        }
+        if self.data.is_empty() {
+            return Err(Error::InvalidResponse("No embedding data received"));
+        }
+        for item in &mut self.data {
+            item.embedding.Normalize()?;
+        }
+        Ok(())
+    }
+}
+
 #[derive(Deserialize)]
 struct WireResponse {
     data: Option<Vec<Embedding>>,
@@ -169,24 +232,23 @@ struct WireResponse {
 
 impl WireResponse {
     fn Parsed(self, explicitEncoding: bool) -> Result<EmbeddingResponse, Error> {
-        let mut data = self
+        let data = self
             .data
             .ok_or(Error::InvalidResponse("No embedding data received"))?;
-        if !explicitEncoding {
-            if data.is_empty() {
-                return Err(Error::InvalidResponse("No embedding data received"));
-            }
-            for item in &mut data {
-                item.embedding.Normalize()?;
-            }
-        }
-        Ok(EmbeddingResponse {
+        let mut response = EmbeddingResponse {
             data,
             model: self.model,
             object: self.object,
             usage: self.usage,
             additional: self.additional,
-        })
+        };
+        let mode = if explicitEncoding {
+            EmbeddingDecodeMode::Explicit(None)
+        } else {
+            EmbeddingDecodeMode::Default
+        };
+        response.NormalizeInPlace(mode)?;
+        Ok(response)
     }
 }
 
@@ -267,7 +329,24 @@ impl EmbeddingsResource<'_> {
         &self,
         request: &EmbeddingCreateRequest,
     ) -> Result<EmbeddingResponse, Error> {
-        self.CreateRawParsed(request).await?.Parse()
+        let body = request.Body()?;
+        let explicitEncoding = request.encodingFormat.is_some();
+        self.client
+            .RequestTransform(
+                Method::POST,
+                "embeddings",
+                &[],
+                Some(&body),
+                &RequestOptions::default(),
+                |raw| {
+                    EmbeddingRawResponse {
+                        raw,
+                        explicitEncoding,
+                    }
+                    .Parse()
+                },
+            )
+            .await
     }
 }
 
@@ -343,6 +422,130 @@ mod Tests {
             request.Body()?,
             json!({"model":"fixture","input":"text","encoding_format":"float","dimensions":3})
         );
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod SourceBehaviorTests {
+    use super::*;
+    use serde_json::json;
+    fn Body(vectors: Vec<Value>) -> Value {
+        json!({"data":vectors.into_iter().enumerate().map(|(index,embedding)|json!({"embedding":embedding,"index":index,"object":"embedding"})).collect::<Vec<_>>(),"model":"text-embedding-3-small","object":"list","usage":{"prompt_tokens":1,"total_tokens":1}})
+    }
+    fn Encoded() -> String {
+        STANDARD.encode(
+            [0.125f32, -2.5, 3.75]
+                .into_iter()
+                .flat_map(f32::to_le_bytes)
+                .collect::<Vec<_>>(),
+        )
+    }
+    #[test]
+    fn PinnedMixedEmbeddingInPlaceRetainsResponseAndNonencodedAllocations() -> Result<(), Error> {
+        for vectors in [
+            vec![json!(Encoded()), json!([4.0, 5.0]), json!(Encoded())],
+            vec![json!([1.0, 2.0]), json!([3.0, 4.0])],
+        ] {
+            let original = Body(vectors);
+            let mut response: EmbeddingResponse = serde_json::from_value(original.clone())?;
+            let data = response.data.as_ptr();
+            let responseAddress = std::ptr::addr_of!(response);
+            let usage = std::ptr::addr_of!(response.usage);
+            let untouchedIndex = if response.data.len() == 3 { 1 } else { 0 };
+            let unchanged = match &response.data[untouchedIndex].embedding {
+                EmbeddingVector::Values(v) => v.as_ptr(),
+                _ => return Err(Error::InvalidResponse("Expected numeric fixture")),
+            };
+            response.NormalizeInPlace(EmbeddingDecodeMode::Default)?;
+            assert_eq!(std::ptr::addr_of!(response), responseAddress);
+            assert_eq!(response.data.as_ptr(), data);
+            assert_eq!(std::ptr::addr_of!(response.usage), usage);
+            let after = match &response.data[untouchedIndex].embedding {
+                EmbeddingVector::Values(v) => v.as_ptr(),
+                _ => return Err(Error::InvalidResponse("Expected retained numeric fixture")),
+            };
+            assert_eq!(after, unchanged);
+            assert_eq!(
+                serde_json::to_value(&response.data[untouchedIndex].embedding)?,
+                original["data"][untouchedIndex]["embedding"]
+            );
+            assert_eq!(response.model, "text-embedding-3-small");
+            assert_eq!(serde_json::to_value(&response.usage)?, original["usage"]);
+            if response.data.len() == 3 {
+                assert_eq!(
+                    response.data[0].embedding.ToFloats()?,
+                    vec![0.125, -2.5, 3.75]
+                );
+                assert_eq!(
+                    response.data[2].embedding.ToFloats()?,
+                    vec![0.125, -2.5, 3.75]
+                );
+            } else {
+                assert_eq!(serde_json::to_value(&response)?, original);
+            }
+        }
+        Ok(())
+    }
+    #[test]
+    fn PinnedEmbeddingLosslessSourceFloatNumberProjection() -> Result<(), Error> {
+        let vector: EmbeddingVector = serde_json::from_value(json!([0.5, 1, 9007199254740993u64]))?;
+        let projected = vector.SourceCompatibleNumbers()?;
+        assert!(projected[0].is_f64());
+        assert!(projected[1].is_f64());
+        assert_eq!(projected[1].as_f64(), Some(1.0));
+        assert_eq!(projected[2].as_u64(), Some(9007199254740993));
+        assert_eq!(
+            serde_json::to_value(&vector)?,
+            json!([0.5, 1, 9007199254740993u64])
+        );
+        // The i128/u128 comparison prevents saturating float casts at signed/unsigned bounds from accepting precision loss.
+        let boundary: EmbeddingVector =
+            serde_json::from_value(json!([i64::MAX, i64::MIN, u64::MAX, 9007199254740994u64]))?;
+        let numbers = boundary.SourceCompatibleNumbers()?;
+        assert_eq!(numbers[0].as_i64(), Some(i64::MAX));
+        assert!(numbers[1].is_f64());
+        assert_eq!(numbers[2].as_u64(), Some(u64::MAX));
+        assert!(numbers[3].is_f64());
+        Ok(())
+    }
+    #[test]
+    fn PinnedEmbeddingExplicitNullFormatsAndDefaultErrors() -> Result<(), Error> {
+        for format in [
+            Some(EmbeddingEncoding::Float),
+            Some(EmbeddingEncoding::Base64),
+            None,
+        ] {
+            for vectors in [vec![json!(Encoded())], vec![json!("abc")], vec![]] {
+                let body = Body(vectors);
+                let mut response: EmbeddingResponse = serde_json::from_value(body.clone())?;
+                let data = response.data.as_ptr();
+                response.NormalizeInPlace(EmbeddingDecodeMode::Explicit(format))?;
+                assert_eq!(response.data.as_ptr(), data);
+                assert_eq!(serde_json::to_value(response)?, body);
+            }
+        }
+        for data in [json!([]), Value::Null] {
+            let mut body = Body(vec![]);
+            body["data"] = data;
+            let wire: WireResponse = serde_json::from_value(body)?;
+            assert!(matches!(
+                wire.Parsed(false),
+                Err(Error::InvalidResponse("No embedding data received"))
+            ));
+        }
+        for (encoded, message) in [
+            ("abc".to_owned(), "Invalid embedding base64"),
+            (
+                STANDARD.encode(b"abc"),
+                "Embedding buffer length is not divisible by four",
+            ),
+        ] {
+            let wire: WireResponse = serde_json::from_value(Body(vec![json!(encoded)]))?;
+            assert!(
+                matches!(wire.Parsed(false),Err(Error::InvalidResponse(error)) if error==message)
+            );
+        }
         Ok(())
     }
 }

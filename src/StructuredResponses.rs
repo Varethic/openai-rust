@@ -283,11 +283,16 @@ impl ResponsesResource<'_> {
     ) -> Result<ParsedResponse<T>, Error> {
         let request = TypedRequest::<T>(request, limits)?;
         let body = request.Body(false)?;
-        let raw = self
-            .client
-            .RequestWithOptions(Method::POST, "responses", &[], Some(&body), &options)
-            .await?;
-        ParseStructuredResponse(raw, &request)
+        self.client
+            .RequestTransform(
+                Method::POST,
+                "responses",
+                &[],
+                Some(&body),
+                &options,
+                |raw| ParseStructuredResponse(raw.Parse()?, &request),
+            )
+            .await
     }
     pub async fn ParseTools(
         &self,
@@ -295,11 +300,16 @@ impl ResponsesResource<'_> {
         options: RequestOptions,
     ) -> Result<ParsedResponse<Value>, Error> {
         let body = request.Body(false)?;
-        let result = self
-            .client
-            .RequestWithOptions(Method::POST, "responses", &[], Some(&body), &options)
-            .await?;
-        ParseStructuredWith(result, request, false)
+        self.client
+            .RequestTransform(
+                Method::POST,
+                "responses",
+                &[],
+                Some(&body),
+                &options,
+                |raw| ParseStructuredWith(raw.Parse()?, request, false),
+            )
+            .await
     }
     pub async fn Stream<T: DeserializeOwned + OpenAIJsonSchema>(
         &self,

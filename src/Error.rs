@@ -128,6 +128,7 @@ impl fmt::Debug for ChatFinishFailure {
 
 #[derive(Debug)]
 pub enum Error {
+    Cancelled,
     InvalidRequest(String),
     InvalidResponse(&'static str),
     ChatFinish(Box<ChatFinishFailure>),
@@ -179,6 +180,7 @@ impl From<serde_json::Error> for Error {
 impl fmt::Display for Error {
     fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::Cancelled => out.write_str("SDK request cancelled"),
             Self::InvalidRequest(message) => write!(out, "{message}"),
             Self::InvalidResponse(message) => write!(out, "Invalid API response: {message}"),
             Self::ChatFinish(failure) => write!(

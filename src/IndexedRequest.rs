@@ -208,7 +208,17 @@ impl<T> IndexedRequest<T> {
 
 impl<T: DeserializeOwned> IndexedRequest<T> {
     pub async fn Send(&self, client: &Client) -> Result<T, Error> {
-        self.SendRaw(client).await?.Parse()
+        self.NotifyDeprecation(client);
+        let query = crate::Models::BorrowPairs(&self.query);
+        client
+            .RequestWithOptions(
+                self.method.clone(),
+                &self.path,
+                &query,
+                self.body.as_ref(),
+                &self.Options(true)?,
+            )
+            .await
     }
 }
 

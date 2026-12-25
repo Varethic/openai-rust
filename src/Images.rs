@@ -581,9 +581,10 @@ impl ImagesResource<'_> {
             .await
     }
     pub async fn Generate(&self, request: &ImageGenerateRequest) -> Result<ImagesResponse, Error> {
-        self.GenerateRaw(request, &RequestOptions::default())
-            .await?
-            .Parse()
+        let body = request.Body(false)?;
+        self.client
+            .Request(Method::POST, "images/generations", &[], Some(&body))
+            .await
     }
     pub async fn GenerateStream(&self, request: &ImageGenerateRequest) -> Result<SseStream, Error> {
         let body = request.Body(true)?;
@@ -632,9 +633,18 @@ impl ImagesResource<'_> {
         request: ImageEditRequest,
         flag: NonStreamingFlag,
     ) -> Result<ImagesResponse, Error> {
-        self.EditRawWithFlag(request, flag, &RequestOptions::default())
-            .await?
-            .Parse()
+        match request.WireFlag(flag.WireValue())? {
+            EditWire::Json(body) => {
+                self.client
+                    .Request(Method::POST, "images/edits", &[], Some(&body))
+                    .await
+            }
+            EditWire::Multipart(body) => {
+                self.client
+                    .RequestMultipart(Method::POST, "images/edits", &[], &body)
+                    .await
+            }
+        }
     }
     pub async fn OpenEdit(
         &self,
@@ -697,9 +707,12 @@ impl ImagesResource<'_> {
         &self,
         request: ImageVariationRequest,
     ) -> Result<ImagesResponse, Error> {
-        self.CreateVariationRaw(request, &RequestOptions::default())
-            .await?
-            .Parse()
+        self.client
+            .ReportDeprecation("client.images.create_variation");
+        let form = request.Multipart()?;
+        self.client
+            .RequestMultipart(Method::POST, "images/variations", &[], &form)
+            .await
     }
 }
 

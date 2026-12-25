@@ -86,6 +86,13 @@ async fn ReadRequest(socket: &mut TcpStream) -> Observed {
 }
 
 async fn StartServer(replies: Vec<Reply>) -> (String, JoinHandle<Vec<Observed>>) {
+    StartServerWithTrace(replies, None).await
+}
+type DispatchTrace = Arc<std::sync::Mutex<Vec<&'static str>>>;
+async fn StartServerWithTrace(
+    replies: Vec<Reply>,
+    trace: Option<DispatchTrace>,
+) -> (String, JoinHandle<Vec<Observed>>) {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
     let task = tokio::spawn(async move {
@@ -99,6 +106,9 @@ async fn StartServer(replies: Vec<Reply>) -> (String, JoinHandle<Vec<Observed>>)
                 .await
                 .unwrap();
             records.push(record);
+            if let Some(trace) = &trace {
+                trace.lock().unwrap().push("send");
+            }
             if !reply.delay.is_zero() {
                 tokio::time::sleep(reply.delay).await;
             }
@@ -355,7 +365,7 @@ async fn BoundedResponseDecodeEmptyAndDeadline() {
 async fn NamedSseEventsAndJsonDone() {
     let mut reply = Reply::New(
         200,
-        "id: one\r\nevent: ping\r\n\r\nevent: item\ndata: {\ndata: \"text\":\"สวัสดี\"}\n\ndata: [DONE]\n\n",
+        "id: one\r\nevent: ping\r\n\r\nevent: item\ndata: {\ndata: \"text\":\"à¸ªà¸§à¸±à¸ªà¸”à¸µ\"}\n\ndata: [DONE]\n\n",
     );
     reply = reply.Header("Content-Type", "text/event-stream; charset=utf-8");
     reply.fragment = true;
@@ -379,7 +389,7 @@ async fn NamedSseEventsAndJsonDone() {
     assert_eq!(event.id.as_deref(), Some("one"));
     assert_eq!(
         serde_json::from_str::<Value>(&event.data).unwrap(),
-        json!({"text":"สวัสดี"})
+        json!({"text":"à¸ªà¸§à¸±à¸ªà¸”à¸µ"})
     );
     assert!(stream.NextJson::<Value>().await.unwrap().is_none());
     assert!(stream.IsClosed());
@@ -877,5 +887,998 @@ async fn PinnedClientRetryCapAndInvalidDatePreserveOriginalStatus() {
             hint
         );
         assert_eq!(Observations(server).await.len(), 1);
+    }
+}
+
+type RetryEvents = Arc<std::sync::Mutex<Vec<openai::RetryObservation::RetryEvent>>>;
+type FinishedEvents = Arc<std::sync::Mutex<Vec<openai::RetryObservation::CallFinishedEvent>>>;
+fn ObserverFixture() -> (
+    openai::RetryObservation::CallObservers,
+    RetryEvents,
+    FinishedEvents,
+) {
+    use openai::RetryObservation::{CallObservers, RetryDecision};
+    let retries = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let finished = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let next = retries.clone();
+    let end = finished.clone();
+    (
+        CallObservers::New()
+            .WithRetry(move |event| {
+                next.lock().unwrap().push(event.clone());
+                RetryDecision::Continue
+            })
+            .WithFinished(move |event| end.lock().unwrap().push(event.clone())),
+        retries,
+        finished,
+    )
+}
+
+#[tokio::test]
+async fn PinnedRetryEventsRawSummaryAndWireIdentity() {
+    use openai::RetryObservation::{CallOutcome, RetryDelaySource, RetryReason, RetryStopReason};
+    let (observers, retries, finished) = ObserverFixture();
+    let (base, server) = StartServer(vec![
+        Reply::New(429, r#"{"error":{"message":"synthetic private"}}"#)
+            .Header("Retry-After-MS", "1")
+            .Header("X-Request-ID", "first"),
+        Reply::New(503, "{}")
+            .Header("Retry-After", "0.001")
+            .Header("X-Request-ID", "second"),
+        Reply::New(200, r#"{"object":"list","data":[]}"#).Header("X-Request-ID", "last"),
+    ])
+    .await;
+    let client = LocalClient(&base).WithCallObservers(observers);
+    let raw = client
+        .RequestRaw(Method::GET, "models", &[], None)
+        .await
+        .unwrap();
+    let summary = raw.CallSummary().unwrap();
+    let id = {
+        let events = retries.lock().unwrap();
+        let done = finished.lock().unwrap();
+        assert_eq!(events.len(), 2);
+        assert_eq!(done.as_slice(), std::slice::from_ref(summary));
+        let first = &events[0];
+        let second = &events[1];
+        assert!(!first.callId.is_empty());
+        assert_eq!(first.callId, second.callId);
+        assert_eq!(first.callId, summary.callId);
+        assert_eq!(
+            (
+                first.statusCode,
+                first.requestId.as_deref(),
+                first.attempt,
+                first.nextAttempt,
+                first.maxAttempts,
+                first.reason,
+                first.delaySource
+            ),
+            (
+                Some(429),
+                Some("first"),
+                1,
+                2,
+                3,
+                RetryReason::Http,
+                RetryDelaySource::RetryAfterMs
+            )
+        );
+        assert_eq!(
+            (
+                second.statusCode,
+                second.requestId.as_deref(),
+                second.attempt,
+                second.nextAttempt,
+                second.maxAttempts,
+                second.reason,
+                second.delaySource
+            ),
+            (
+                Some(503),
+                Some("second"),
+                2,
+                3,
+                3,
+                RetryReason::Http,
+                RetryDelaySource::RetryAfter
+            )
+        );
+        assert_eq!(first.serverDelay, Some(0.001));
+        assert_eq!(first.plannedDelay, 0.001);
+        assert_eq!(second.plannedDelay, 0.001);
+        assert_eq!(
+            (
+                summary.outcome,
+                summary.stopReason,
+                summary.statusCode,
+                summary.requestId.as_deref(),
+                summary.attemptsSent,
+                summary.retriesSent
+            ),
+            (
+                CallOutcome::Success,
+                RetryStopReason::Success,
+                Some(200),
+                Some("last"),
+                3,
+                2
+            )
+        );
+        assert_eq!(raw.RetriesTaken(), 2);
+        assert!(summary.totalWait > 0.0 && summary.totalWait <= summary.elapsed);
+        let eventJson = serde_json::to_value(first).unwrap();
+        assert_eq!(eventJson["call_id"], first.callId);
+        assert_eq!(eventJson["delay_source"], "retry-after-ms");
+        assert_eq!(eventJson["reason"], "http");
+        let finishedJson = serde_json::to_value(summary).unwrap();
+        assert_eq!(finishedJson["stop_reason"], "success");
+        assert_eq!(finishedJson["attempts_sent"], 3);
+        assert_eq!(
+            raw.Parse::<Value>().unwrap(),
+            json!({"object":"list","data":[]})
+        );
+        let id = first.callId.clone();
+        assert!(!format!("{events:?}{done:?}").contains("fixture-token"));
+        assert!(!format!("{events:?}{done:?}").contains("synthetic private"));
+        id
+    };
+    let requests = Observations(server).await;
+    assert_eq!(requests.len(), 3);
+    assert!(
+        requests
+            .iter()
+            .all(|r| !r.headers.values().any(|v| v.contains(&id)))
+    );
+}
+
+#[tokio::test]
+async fn PinnedNineNoRetryReasonsKeepOneDispatchAndNoWait() {
+    use openai::RetryObservation::{CallOutcome, RetryStopReason::*};
+    for (headers, budget, reason) in [
+        (vec![("Retry-After", "121")], 2, RetryDelayExceeded),
+        (
+            vec![("X-Should-Retry", "true"), ("Retry-After", "121")],
+            2,
+            RetryDelayExceeded,
+        ),
+        (
+            vec![("X-Should-Retry", "false"), ("Retry-After", "121")],
+            2,
+            NonRetryable,
+        ),
+        (
+            vec![("X-Should-Retry", "false"), ("Retry-After-MS", "120001")],
+            0,
+            NonRetryable,
+        ),
+        (
+            vec![("X-Should-Retry", "false"), ("Retry-After", "1e999")],
+            2,
+            NonRetryable,
+        ),
+        (vec![("X-Should-Retry", "false")], 2, NonRetryable),
+        (vec![("X-Should-Retry", "false")], 0, NonRetryable),
+        (vec![("X-Should-Retry", "true")], 0, RetriesExhausted),
+        (vec![], 0, RetriesExhausted),
+    ] {
+        let (observers, retries, finished) = ObserverFixture();
+        let mut reply = Reply::New(429, r#"{"error":{"code":"rate_limit_exceeded"}}"#)
+            .Header("X-Request-ID", "first");
+        for (name, value) in headers {
+            reply = reply.Header(name, value);
+        }
+        let (base, server) = StartServer(vec![reply]).await;
+        let client = LocalClient(&base).WithCallObservers(observers);
+        let result = client
+            .RequestRawWithOptions(
+                Method::GET,
+                "models",
+                &[],
+                None,
+                &RequestOptions::New().WithMaxRetries(budget).unwrap(),
+            )
+            .await;
+        match result {
+            Err(openai::Error::Api(e)) => {
+                assert_eq!(e.status.as_u16(), 429);
+                assert_eq!(e.requestId.as_deref(), Some("first"));
+                assert_eq!(e.Body(), br#"{"error":{"code":"rate_limit_exceeded"}}"#);
+            }
+            other => panic!("Expected original 429: {other:?}"),
+        }
+        assert!(retries.lock().unwrap().is_empty());
+        {
+            let finished = finished.lock().unwrap();
+            assert_eq!(finished.len(), 1);
+            let summary = &finished[0];
+            assert_eq!(
+                (
+                    summary.outcome,
+                    summary.stopReason,
+                    summary.statusCode,
+                    summary.attemptsSent,
+                    summary.retriesSent,
+                    summary.totalWait
+                ),
+                (CallOutcome::Error, reason, Some(429), 1, 0, 0.0)
+            );
+        }
+        assert_eq!(Observations(server).await.len(), 1);
+    }
+}
+
+#[tokio::test]
+async fn ObservedTypedDecodeErrorAndOwnedStreamHandoffAreDistinct() {
+    use openai::RetryObservation::{CallOutcome, RetryStopReason};
+    let (observers, _, finished) = ObserverFixture();
+    let (base, server) = StartServer(vec![
+        Reply::New(200, "{").Header("X-Request-ID", "decode"),
+        Reply::New(200, "data: not-json\r\n\r\n")
+            .Header("Content-Type", "text/event-stream")
+            .Header("X-Request-ID", "sse"),
+        Reply::New(200, "synthetic bytes")
+            .Header("Content-Type", "application/octet-stream")
+            .Header("X-Request-ID", "open"),
+    ])
+    .await;
+    let client = LocalClient(&base).WithCallObservers(observers);
+    assert!(matches!(
+        client
+            .Request::<Value>(Method::GET, "models", &[], None)
+            .await,
+        Err(Error::Json { .. })
+    ));
+    {
+        let done = finished.lock().unwrap();
+        assert_eq!(done.len(), 1);
+        assert_eq!(
+            (
+                done[0].outcome,
+                done[0].stopReason,
+                done[0].statusCode,
+                done[0].requestId.as_deref()
+            ),
+            (
+                CallOutcome::Error,
+                RetryStopReason::Error,
+                Some(200),
+                Some("decode")
+            )
+        );
+    }
+    let mut stream = client.Open(Method::GET, "stream", &[], None).await.unwrap();
+    {
+        let done = finished.lock().unwrap();
+        assert_eq!(done.len(), 2);
+        assert_eq!(stream.CallSummary(), Some(&done[1]));
+        assert_eq!(done[1].outcome, CallOutcome::Success);
+        assert_eq!(done[1].requestId.as_deref(), Some("sse"));
+    }
+    assert!(stream.NextJson::<Value>().await.is_err());
+    stream.Close();
+    let mut opened = client
+        .OpenRawWithOptions(Method::GET, "binary", &[], None, &RequestOptions::New())
+        .await
+        .unwrap();
+    {
+        let done = finished.lock().unwrap();
+        assert_eq!(done.len(), 3);
+        assert_eq!(opened.CallSummary(), Some(&done[2]));
+        assert_eq!(done[2].outcome, CallOutcome::Success);
+        assert_eq!(done[2].requestId.as_deref(), Some("open"));
+    }
+    let mut data = Vec::new();
+    while let Some(chunk) = opened.Next().await.unwrap() {
+        data.extend(chunk)
+    }
+    assert_eq!(data, b"synthetic bytes");
+    assert!(opened.IsClosed());
+    assert_eq!(finished.lock().unwrap().len(), 3);
+    assert_eq!(Observations(server).await.len(), 3);
+}
+
+#[tokio::test]
+async fn RetryObserverCanExplicitlyCancelBeforeAnyWaitOrReplay() {
+    use openai::RetryObservation::{CallObservers, CallOutcome, RetryDecision, RetryStopReason};
+    let events = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let done = events.clone();
+    let observers = CallObservers::New()
+        .WithRetry(|_| RetryDecision::Cancel)
+        .WithFinished(move |e| done.lock().unwrap().push(e.clone()));
+    let (base, server) = StartServer(vec![
+        Reply::New(429, "{}")
+            .Header("X-Request-ID", "limited")
+            .Header("Retry-After", "1"),
+    ])
+    .await;
+    let client = LocalClient(&base).WithCallObservers(observers);
+    assert!(matches!(
+        client.RequestRaw(Method::GET, "models", &[], None).await,
+        Err(Error::Cancelled)
+    ));
+    {
+        let events = events.lock().unwrap();
+        assert_eq!(events.len(), 1);
+        let e = &events[0];
+        assert_eq!(
+            (
+                e.outcome,
+                e.stopReason,
+                e.statusCode,
+                e.requestId.as_deref(),
+                e.attemptsSent,
+                e.retriesSent,
+                e.totalWait
+            ),
+            (
+                CallOutcome::Cancelled,
+                RetryStopReason::Cancelled,
+                Some(429),
+                Some("limited"),
+                1,
+                0,
+                0.0
+            )
+        );
+    }
+    assert_eq!(Observations(server).await.len(), 1);
+}
+
+#[tokio::test]
+async fn DroppedFutureMeasuresPartialWaitAndDeliversOneCompletion() {
+    use openai::RetryObservation::{CallObservers, CallOutcome, RetryDecision, RetryStopReason};
+    let (wake, ready) = tokio::sync::oneshot::channel();
+    let signal = std::sync::Mutex::new(Some(wake));
+    let events = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let done = events.clone();
+    let observers = CallObservers::New()
+        .WithRetry(move |e| {
+            assert_eq!(e.plannedDelay, 1.0);
+            if let Some(signal) = signal.lock().unwrap().take() {
+                let _ = signal.send(());
+            }
+            RetryDecision::Continue
+        })
+        .WithFinished(move |e| done.lock().unwrap().push(e.clone()));
+    let (base, server) = StartServer(vec![
+        Reply::New(429, "{}")
+            .Header("X-Request-ID", "limited")
+            .Header("Retry-After", "1"),
+    ])
+    .await;
+    let client = LocalClient(&base).WithCallObservers(observers);
+    let task =
+        tokio::spawn(async move { client.RequestRaw(Method::GET, "models", &[], None).await });
+    timeout(Duration::from_secs(2), ready)
+        .await
+        .unwrap()
+        .unwrap();
+    tokio::time::sleep(Duration::from_millis(30)).await;
+    task.abort();
+    assert!(task.await.unwrap_err().is_cancelled());
+    {
+        let events = events.lock().unwrap();
+        assert_eq!(events.len(), 1);
+        let e = &events[0];
+        assert_eq!(
+            (
+                e.outcome,
+                e.stopReason,
+                e.statusCode,
+                e.requestId.as_deref(),
+                e.attemptsSent,
+                e.retriesSent
+            ),
+            (
+                CallOutcome::Cancelled,
+                RetryStopReason::Cancelled,
+                Some(429),
+                Some("limited"),
+                1,
+                0
+            )
+        );
+        assert!(e.totalWait > 0.0 && e.totalWait < 1.0);
+    }
+    assert_eq!(Observations(server).await.len(), 1);
+}
+
+#[tokio::test]
+async fn ObserverCopiesAndCredentialFailureDoNotShareMutableCallIdentity() {
+    use openai::RetryObservation::{CallOutcome, RetryStopReason};
+    let (observers, retries, finished) = ObserverFixture();
+    let (base, server) = StartServer(vec![
+        Reply::New(200, "{}").Header("X-Request-ID", "first"),
+        Reply::New(200, "{}").Header("X-Request-ID", "second"),
+    ])
+    .await;
+    let client = LocalClient(&base).WithCallObservers(observers.clone());
+    let noObserver = client.WithCallObservers(observers.WithoutRetry().WithoutFinished());
+    let first = client
+        .RequestRaw(Method::GET, "models", &[], None)
+        .await
+        .unwrap();
+    let second = noObserver
+        .RequestRaw(Method::GET, "models", &[], None)
+        .await
+        .unwrap();
+    assert_ne!(
+        first.CallSummary().unwrap().callId,
+        second.CallSummary().unwrap().callId
+    );
+    assert_eq!(finished.lock().unwrap().len(), 1);
+    assert!(retries.lock().unwrap().is_empty());
+    assert_eq!(Observations(server).await.len(), 2);
+    let (observers, _, finished) = ObserverFixture();
+    let client = Client::New(
+        Config::AdminOnly("synthetic-admin")
+            .unwrap()
+            .WithBaseUrl("http://127.0.0.1:1/v1")
+            .unwrap()
+            .WithCallObservers(observers),
+    )
+    .unwrap();
+    assert!(matches!(
+        client.RequestRaw(Method::GET, "models", &[], None).await,
+        Err(Error::InvalidRequest(_))
+    ));
+    let done = finished.lock().unwrap();
+    assert_eq!(done.len(), 1);
+    let e = &done[0];
+    assert_eq!(
+        (
+            e.outcome,
+            e.stopReason,
+            e.attemptsSent,
+            e.retriesSent,
+            e.statusCode,
+            e.requestId.as_deref()
+        ),
+        (CallOutcome::Error, RetryStopReason::Error, 0, 0, None, None)
+    );
+}
+
+#[tokio::test]
+async fn GeneratedTypedAndEmbeddingCompatibilityErrorsFinalizeAfterProjection() {
+    use openai::RetryObservation::{CallOutcome, RetryStopReason};
+    let (observers, _, finished) = ObserverFixture();
+    let (base,server)=StartServer(vec![
+        Reply::New(200,"{}").Header("X-Request-ID","generated"),
+        Reply::New(200,r#"{"data":[],"object":"list","model":"fixture","usage":{"prompt_tokens":1,"total_tokens":1}}"#).Header("X-Request-ID","embedding"),
+    ]).await;
+    let client = LocalClient(&base).WithCallObservers(observers);
+    assert!(
+        client
+            .StrictStable()
+            .Models()
+            .Retrieve("fixture")
+            .await
+            .is_err()
+    );
+    let request = openai::Embeddings::EmbeddingCreateRequest::New("fixture", "text");
+    assert!(client.Embeddings().Create(&request).await.is_err());
+    {
+        let done = finished.lock().unwrap();
+        assert_eq!(done.len(), 2);
+        for (entry, id) in done.iter().zip(["generated", "embedding"]) {
+            assert_eq!(
+                (
+                    entry.outcome,
+                    entry.stopReason,
+                    entry.requestId.as_deref(),
+                    entry.statusCode,
+                    entry.attemptsSent
+                ),
+                (
+                    CallOutcome::Error,
+                    RetryStopReason::Error,
+                    Some(id),
+                    Some(200),
+                    1
+                )
+            );
+        }
+    }
+    assert_eq!(Observations(server).await.len(), 2);
+}
+
+#[tokio::test]
+async fn RawAndOpenSummariesAreAvailableWithoutCallbacks() {
+    use openai::RetryObservation::{CallOutcome, RetryStopReason};
+    let (base, server) = StartServer(vec![
+        Reply::New(429, "{}")
+            .Header("Retry-After-MS", "1")
+            .Header("X-Request-ID", "first"),
+        Reply::New(200, r#"{"data":[],"object":"list"}"#).Header("X-Request-ID", "raw"),
+        Reply::New(200, r#"{"data":[],"object":"list"}"#).Header("X-Request-ID", "open"),
+    ])
+    .await;
+    let client = LocalClient(&base);
+    let raw = client
+        .RequestRaw(Method::GET, "models", &[], None)
+        .await
+        .unwrap();
+    let summary = raw.CallSummary().unwrap();
+    assert_eq!(
+        (
+            summary.outcome,
+            summary.stopReason,
+            summary.attemptsSent,
+            summary.retriesSent,
+            summary.requestId.as_deref()
+        ),
+        (
+            CallOutcome::Success,
+            RetryStopReason::Success,
+            2,
+            1,
+            Some("raw")
+        )
+    );
+    assert_eq!(raw.Parse::<Value>().unwrap()["data"], json!([]));
+    let mut opened = client
+        .OpenRawWithOptions(Method::GET, "models", &[], None, &RequestOptions::New())
+        .await
+        .unwrap();
+    let openSummary = opened.CallSummary().unwrap().clone();
+    assert_eq!(
+        (
+            openSummary.outcome,
+            openSummary.attemptsSent,
+            openSummary.retriesSent,
+            openSummary.totalWait,
+            openSummary.requestId.as_deref()
+        ),
+        (CallOutcome::Success, 1, 0, 0.0, Some("open"))
+    );
+    assert_eq!(opened.BytesRead(), 0);
+    let mut bytes = Vec::new();
+    while let Some(part) = opened.Next().await.unwrap() {
+        bytes.extend(part)
+    }
+    assert_eq!(
+        serde_json::from_slice::<Value>(&bytes).unwrap()["data"],
+        json!([])
+    );
+    assert_eq!(opened.CallSummary(), Some(&openSummary));
+    assert_eq!(Observations(server).await.len(), 3);
+}
+
+#[tokio::test]
+async fn ConcurrentNativeCallSummariesKeepIndependentAttemptIdentity() {
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    let slow = Arc::new(AtomicUsize::new(0));
+    let count = slow.clone();
+    let server = tokio::spawn(async move {
+        let mut tasks = Vec::new();
+        for _ in 0..3 {
+            let (mut socket, _) = timeout(Duration::from_secs(5), listener.accept())
+                .await
+                .unwrap()
+                .unwrap();
+            let count = count.clone();
+            tasks.push(tokio::spawn(async move{
+        let request=ReadRequest(&mut socket).await;
+        let (status,id,extra)=if request.requestLine.contains("/v1/slow "){if count.fetch_add(1,Ordering::SeqCst)==0{(429,"first","Retry-After-MS: 1\r\n")}else{(200,"slow","")}}else{assert!(request.requestLine.contains("/v1/fast "));(200,"fast","")};
+        let head=format!("HTTP/1.1 {status} fixture\r\nConnection: close\r\nContent-Type: application/json\r\nContent-Length: 2\r\nX-Request-ID: {id}\r\n{extra}\r\n");socket.write_all(head.as_bytes()).await.unwrap();let _=socket.write_all(b"{}").await;let _=socket.shutdown().await;
+    }));
+        }
+        for task in tasks {
+            task.await.unwrap();
+        }
+    });
+    let (observers, retries, finished) = ObserverFixture();
+    let client = LocalClient(&format!("http://{address}/v1")).WithCallObservers(observers);
+    let (fast, delayed) = tokio::join!(
+        client.RequestRaw(Method::GET, "fast", &[], None),
+        client.RequestRaw(Method::GET, "slow", &[], None)
+    );
+    let fast = fast.unwrap();
+    let delayed = delayed.unwrap();
+    let fast = fast.CallSummary().unwrap();
+    let delayed = delayed.CallSummary().unwrap();
+    {
+        let retry = retries.lock().unwrap();
+        let done = finished.lock().unwrap();
+        assert_eq!(retry.len(), 1);
+        assert_eq!(done.len(), 2);
+        assert_ne!(fast.callId, delayed.callId);
+        assert_eq!(delayed.callId, retry[0].callId);
+        assert_eq!(
+            (
+                fast.attemptsSent,
+                fast.requestId.as_deref(),
+                delayed.attemptsSent,
+                delayed.requestId.as_deref()
+            ),
+            (1, Some("fast"), 2, Some("slow"))
+        );
+        assert!(done.contains(fast) && done.contains(delayed));
+    }
+    timeout(Duration::from_secs(6), server)
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(slow.load(Ordering::SeqCst), 2);
+}
+
+#[tokio::test]
+async fn FailedSyntheticCredentialCallbackFinishesBeforeApiDispatch() {
+    use openai::Providers::{
+        ProviderAuthKind, ProviderConfig, ProviderCredential, ProviderTokenSource,
+    };
+    use openai::RetryObservation::{CallOutcome, RetryStopReason};
+    let called = Arc::new(AtomicUsize::new(0));
+    let copy = called.clone();
+    let getter = ProviderTokenSource::New(move || {
+        let copy = copy.clone();
+        async move {
+            copy.fetch_add(1, Ordering::SeqCst);
+            Err::<String, Error>(Error::InvalidRequest(
+                "synthetic fixture private failure".into(),
+            ))
+        }
+    });
+    let provider = ProviderConfig::Vertex(
+        None,
+        None,
+        Some("http://127.0.0.1:1/v1"),
+        ProviderCredential::Refreshable(ProviderAuthKind::Bearer, getter),
+    )
+    .unwrap();
+    let (observers, retries, finished) = ObserverFixture();
+    let client = Client::New(
+        Config::ForProvider(provider)
+            .unwrap()
+            .WithCallObservers(observers),
+    )
+    .unwrap();
+    assert!(matches!(
+        client.RequestRaw(Method::GET, "models", &[], None).await,
+        Err(Error::InvalidRequest(_))
+    ));
+    assert_eq!(called.load(Ordering::SeqCst), 1);
+    assert!(retries.lock().unwrap().is_empty());
+    let done = finished.lock().unwrap();
+    assert_eq!(done.len(), 1);
+    let event = &done[0];
+    assert_eq!(
+        (
+            event.outcome,
+            event.stopReason,
+            event.statusCode,
+            event.requestId.as_deref(),
+            event.attemptsSent,
+            event.retriesSent
+        ),
+        (CallOutcome::Error, RetryStopReason::Error, None, None, 0, 0)
+    );
+    assert!(!format!("{event:?}").contains("private failure"));
+}
+
+#[tokio::test]
+async fn PinnedObserverCallbacksSerializeAndDecodeDuringActualCall() {
+    use openai::RetryObservation::{
+        CallFinishedEvent, CallObservers, RetryDecision, RetryEvent, RetryReason, RetryStopReason,
+    };
+    let records = Arc::new(std::sync::Mutex::new(Vec::<Vec<u8>>::new()));
+    let retry = records.clone();
+    let finished = records.clone();
+    let callbacks = CallObservers::New()
+        .WithRetry(move |event| {
+            retry
+                .lock()
+                .unwrap()
+                .push(serde_json::to_vec(event).unwrap());
+            RetryDecision::Continue
+        })
+        .WithFinished(move |event| {
+            finished
+                .lock()
+                .unwrap()
+                .push(serde_json::to_vec(event).unwrap())
+        });
+    let (base, server) = StartServer(vec![
+        Reply::New(429, "{}").Header("Retry-After-MS", "1"),
+        Reply::New(200, "{}"),
+    ])
+    .await;
+    let client = LocalClient(&base).WithCallObservers(callbacks);
+    assert_eq!(
+        client
+            .Request::<Value>(Method::GET, "models", &[], None)
+            .await
+            .unwrap(),
+        json!({})
+    );
+    assert_eq!(Observations(server).await.len(), 2);
+    let records = records.lock().unwrap();
+    assert_eq!(records.len(), 2);
+    let retry: RetryEvent = serde_json::from_slice(&records[0]).unwrap();
+    let finished: CallFinishedEvent = serde_json::from_slice(&records[1]).unwrap();
+    assert_eq!(retry.reason, RetryReason::Http);
+    assert_eq!(finished.stopReason, RetryStopReason::Success);
+    assert_eq!(retry.callId, finished.callId);
+}
+
+#[tokio::test]
+async fn PinnedFallibleObserverFailuresDoNotAffectRetryOrFinishedSequence() {
+    use openai::RetryObservation::{
+        CallFinishedEvent, CallObservers, CallOutcome, RetryDecision, RetryDelaySource, RetryEvent,
+        RetryReason, RetryStopReason,
+    };
+    let trace: DispatchTrace = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let retryTrace = trace.clone();
+    let finishedTrace = trace.clone();
+    let retryEvents = Arc::new(std::sync::Mutex::new(Vec::<RetryEvent>::new()));
+    let retryCopy = retryEvents.clone();
+    let finalEvents = Arc::new(std::sync::Mutex::new(Vec::<CallFinishedEvent>::new()));
+    let finalCopy = finalEvents.clone();
+    let callbacks = CallObservers::New()
+        .WithTryRetry(move |event| {
+            retryTrace.lock().unwrap().push("retry");
+            retryCopy.lock().unwrap().push(event.clone());
+            Err::<RetryDecision, _>("synthetic observer failure")
+        })
+        .WithTryFinished(move |event| {
+            finishedTrace.lock().unwrap().push("finished");
+            finalCopy.lock().unwrap().push(event.clone());
+            Err::<(), _>("synthetic observer failure")
+        });
+    let (base, server) = StartServerWithTrace(
+        vec![
+            Reply::New(429, "{}")
+                .Header("X-Request-ID", "first")
+                .Header("Retry-After-MS", "1")
+                .Header("Retry-After", "10"),
+            Reply::New(503, "{}")
+                .Header("X-Request-ID", "second")
+                .Header("Retry-After", "0.002"),
+            Reply::New(200, r#"{"private":true}"#).Header("X-Request-ID", "last"),
+        ],
+        Some(trace.clone()),
+    )
+    .await;
+    let client = LocalClient(&base).WithCallObservers(callbacks);
+    let copied = client.clone();
+    assert_eq!(
+        copied
+            .Request::<Value>(Method::GET, "models", &[], None)
+            .await
+            .unwrap(),
+        json!({"private":true})
+    );
+    let requests = Observations(server).await;
+    assert_eq!(requests.len(), 3);
+    assert_eq!(
+        *trace.lock().unwrap(),
+        vec!["send", "retry", "send", "retry", "send", "finished"]
+    );
+    let retries = retryEvents.lock().unwrap();
+    let done = finalEvents.lock().unwrap();
+    assert_eq!(retries.len(), 2);
+    assert_eq!(done.len(), 1);
+    let (first, second, finalEvent) = (&retries[0], &retries[1], &done[0]);
+    assert_eq!(first.callId, second.callId);
+    assert_eq!(first.callId, finalEvent.callId);
+    assert!(!first.callId.is_empty());
+    assert!(requests.iter().all(|r| {
+        !r.headers
+            .values()
+            .any(|value| value.contains(&first.callId))
+    }));
+    assert!(!format!("{retries:?}{done:?}").contains("private"));
+    assert!(!format!("{retries:?}{done:?}").contains("fixture-token"));
+    assert_eq!(
+        (
+            first.statusCode,
+            first.requestId.as_deref(),
+            first.reason,
+            first.attempt,
+            first.nextAttempt,
+            first.maxAttempts
+        ),
+        (Some(429), Some("first"), RetryReason::Http, 1, 2, 3)
+    );
+    assert_eq!(
+        (first.serverDelay, first.plannedDelay, first.delaySource),
+        (Some(0.001), 0.001, RetryDelaySource::RetryAfterMs)
+    );
+    assert_eq!(
+        (
+            second.statusCode,
+            second.requestId.as_deref(),
+            second.attempt,
+            second.nextAttempt
+        ),
+        (Some(503), Some("second"), 2, 3)
+    );
+    assert_eq!(
+        (second.serverDelay, second.plannedDelay, second.delaySource),
+        (Some(0.002), 0.002, RetryDelaySource::RetryAfter)
+    );
+    assert_eq!(
+        (
+            finalEvent.statusCode,
+            finalEvent.requestId.as_deref(),
+            finalEvent.outcome,
+            finalEvent.stopReason,
+            finalEvent.attemptsSent,
+            finalEvent.retriesSent
+        ),
+        (
+            Some(200),
+            Some("last"),
+            CallOutcome::Success,
+            RetryStopReason::Success,
+            3,
+            2
+        )
+    );
+    assert!(finalEvent.elapsed >= finalEvent.totalWait && finalEvent.totalWait > 0.0);
+}
+
+#[tokio::test]
+async fn PinnedObserverCopiesInheritOverrideAndDisable() {
+    use openai::RetryObservation::{CallFinishedEvent, CallObservers, RetryDecision, RetryEvent};
+    let original = Arc::new(std::sync::Mutex::new(Vec::<CallFinishedEvent>::new()));
+    let originalCopy = original.clone();
+    let replacement = Arc::new(std::sync::Mutex::new(Vec::<CallFinishedEvent>::new()));
+    let replacementCopy = replacement.clone();
+    let retries = Arc::new(std::sync::Mutex::new(Vec::<RetryEvent>::new()));
+    let retryCopy = retries.clone();
+    let callbacks = CallObservers::New()
+        .WithRetry(move |e| {
+            retryCopy.lock().unwrap().push(e.clone());
+            RetryDecision::Continue
+        })
+        .WithFinished(move |e| originalCopy.lock().unwrap().push(e.clone()));
+    let (base, server) = StartServer(
+        (0..8)
+            .map(|_| Reply::New(429, "{}").Header("Retry-After-MS", "1"))
+            .collect(),
+    )
+    .await;
+    let parent = LocalClient(&base).WithCallObservers(callbacks.clone());
+    let children = [
+        parent.WithCallObservers(callbacks.clone().WithoutRetry()),
+        parent.WithCallObservers(
+            callbacks
+                .clone()
+                .WithFinished(move |e| replacementCopy.lock().unwrap().push(e.clone())),
+        ),
+        parent.WithCallObservers(callbacks.WithoutFinished()),
+        parent,
+    ];
+    let options = RequestOptions::New().WithMaxRetries(1).unwrap();
+    for child in children {
+        assert!(
+            matches!(child.RequestRawWithOptions(Method::GET,"models",&[],None,&options).await,Err(Error::Api(e)) if e.status.as_u16()==429)
+        );
+    }
+    assert_eq!(Observations(server).await.len(), 8);
+    let original = original.lock().unwrap();
+    let replacement = replacement.lock().unwrap();
+    let retries = retries.lock().unwrap();
+    assert_eq!(
+        (original.len(), replacement.len(), retries.len()),
+        (2, 1, 3)
+    );
+    assert_eq!(retries[0].callId, replacement[0].callId);
+    assert_eq!(retries[2].callId, original[1].callId);
+    let ids = std::iter::once(original[0].callId.as_str())
+        .chain(retries.iter().map(|e| e.callId.as_str()))
+        .collect::<std::collections::BTreeSet<_>>();
+    assert_eq!(ids.len(), 4);
+}
+
+#[tokio::test]
+async fn PinnedRawAndOpenSummaryWithAndWithoutFinished() {
+    use openai::{
+        Models::ModelPage,
+        RetryObservation::{CallFinishedEvent, CallObservers, CallOutcome},
+    };
+    for withCallback in [false, true] {
+        let finished = Arc::new(std::sync::Mutex::new(
+            Vec::<(CallFinishedEvent, usize)>::new(),
+        ));
+        let copy = finished.clone();
+        let callbacks = if withCallback {
+            CallObservers::New().WithFinished(move |e| {
+                copy.lock()
+                    .unwrap()
+                    .push((e.clone(), std::ptr::from_ref(e).addr()))
+            })
+        } else {
+            CallObservers::New()
+        };
+        let (base, server) = StartServer(vec![
+            Reply::New(429, "{}")
+                .Header("Retry-After-MS", "1")
+                .Header("X-Request-ID", "first"),
+            Reply::New(200, r#"{"object":"list","data":[]}"#).Header("X-Request-ID", "last"),
+            Reply::New(200, r#"{"data":[],"object":"list"}"#),
+        ])
+        .await;
+        let client = LocalClient(&base).WithCallObservers(callbacks);
+        let raw = client
+            .RequestRaw(Method::GET, "models", &[], None)
+            .await
+            .unwrap();
+        let summary = raw.CallSummary().unwrap();
+        let rawAddr = std::ptr::from_ref(summary).addr();
+        assert_eq!(
+            (
+                summary.outcome,
+                summary.statusCode,
+                summary.requestId.as_deref(),
+                summary.attemptsSent,
+                summary.retriesSent,
+                raw.RetriesTaken()
+            ),
+            (CallOutcome::Success, Some(200), Some("last"), 2, 1, 1)
+        );
+        assert!(summary.totalWait > 0.0 && summary.totalWait <= summary.elapsed);
+        assert!(raw.Parse::<ModelPage>().unwrap().data.is_empty());
+        assert_eq!(
+            std::ptr::from_ref(raw.CallSummary().unwrap()).addr(),
+            rawAddr
+        );
+        {
+            let done = finished.lock().unwrap();
+            if withCallback {
+                assert_eq!(done.len(), 1);
+                assert_eq!(&done[0].0, summary);
+                assert_eq!(done[0].1, rawAddr);
+            } else {
+                assert!(done.is_empty());
+            }
+        }
+        let mut opened = client
+            .OpenRawWithOptions(Method::GET, "models", &[], None, &RequestOptions::New())
+            .await
+            .unwrap();
+        let openSummary = opened.CallSummary().unwrap().clone();
+        let openAddr = std::ptr::from_ref(opened.CallSummary().unwrap()).addr();
+        assert_eq!(
+            (
+                openSummary.outcome,
+                openSummary.attemptsSent,
+                openSummary.retriesSent,
+                openSummary.totalWait
+            ),
+            (CallOutcome::Success, 1, 0, 0.0)
+        );
+        assert_eq!(opened.BytesRead(), 0);
+        assert!(!opened.IsClosed());
+        {
+            let done = finished.lock().unwrap();
+            if withCallback {
+                assert_eq!(done.len(), 2);
+                assert_eq!((&done[1].0, done[1].1), (&openSummary, openAddr));
+            } else {
+                assert!(done.is_empty());
+            }
+        }
+        assert!(
+            opened
+                .ReadJson::<ModelPage>(4096)
+                .await
+                .unwrap()
+                .data
+                .is_empty()
+        );
+        assert!(opened.IsClosed());
+        assert_eq!(
+            std::ptr::from_ref(opened.CallSummary().unwrap()).addr(),
+            openAddr
+        );
+        assert_eq!(
+            finished.lock().unwrap().len(),
+            if withCallback { 2 } else { 0 }
+        );
+        assert_eq!(Observations(server).await.len(), 3);
     }
 }

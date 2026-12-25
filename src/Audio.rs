@@ -760,17 +760,30 @@ impl TranscriptionsResource<'_> {
         flag: NonStreamingFlag,
     ) -> Result<TranscriptionResult, Error> {
         let format = request.responseFormat.unwrap_or(AudioResponseFormat::Json);
-        let raw = self
-            .CreateRawWithFlag(request, flag, &RequestOptions::default())
-            .await?;
-        match format {
-            AudioResponseFormat::Json => Ok(TranscriptionResult::Json(raw.Parse()?)),
-            AudioResponseFormat::VerboseJson => Ok(TranscriptionResult::Verbose(raw.Parse()?)),
-            AudioResponseFormat::DiarizedJson => Ok(TranscriptionResult::Diarized(raw.Parse()?)),
-            AudioResponseFormat::Text | AudioResponseFormat::Srt | AudioResponseFormat::Vtt => Ok(
-                TranscriptionResult::Text(String::from_utf8_lossy(raw.Body()).into_owned()),
-            ),
-        }
+        let form = request.MultipartFlag(flag.WireValue())?;
+        self.client
+            .RequestMultipartTransform(
+                Method::POST,
+                "audio/transcriptions",
+                &[],
+                &form,
+                &RequestOptions::default(),
+                |raw| match format {
+                    AudioResponseFormat::Json => Ok(TranscriptionResult::Json(raw.Parse()?)),
+                    AudioResponseFormat::VerboseJson => {
+                        Ok(TranscriptionResult::Verbose(raw.Parse()?))
+                    }
+                    AudioResponseFormat::DiarizedJson => {
+                        Ok(TranscriptionResult::Diarized(raw.Parse()?))
+                    }
+                    AudioResponseFormat::Text
+                    | AudioResponseFormat::Srt
+                    | AudioResponseFormat::Vtt => Ok(TranscriptionResult::Text(
+                        String::from_utf8_lossy(raw.Body()).into_owned(),
+                    )),
+                },
+            )
+            .await
     }
     pub async fn OpenCreate(
         &self,
@@ -817,14 +830,27 @@ impl TranslationsResource<'_> {
     }
     pub async fn Create(&self, request: TranslationRequest) -> Result<TranslationResult, Error> {
         let format = request.responseFormat.unwrap_or(TranslationFormat::Json);
-        let raw = self.CreateRaw(request, &RequestOptions::default()).await?;
-        match format {
-            TranslationFormat::Json => Ok(TranslationResult::Json(raw.Parse()?)),
-            TranslationFormat::VerboseJson => Ok(TranslationResult::Verbose(raw.Parse()?)),
-            TranslationFormat::Text | TranslationFormat::Srt | TranslationFormat::Vtt => Ok(
-                TranslationResult::Text(String::from_utf8_lossy(raw.Body()).into_owned()),
-            ),
-        }
+        self.client
+            .ReportDeprecation("client.audio.translations.create");
+        let form = request.Multipart()?;
+        self.client
+            .RequestMultipartTransform(
+                Method::POST,
+                "audio/translations",
+                &[],
+                &form,
+                &RequestOptions::default(),
+                |raw| match format {
+                    TranslationFormat::Json => Ok(TranslationResult::Json(raw.Parse()?)),
+                    TranslationFormat::VerboseJson => Ok(TranslationResult::Verbose(raw.Parse()?)),
+                    TranslationFormat::Text | TranslationFormat::Srt | TranslationFormat::Vtt => {
+                        Ok(TranslationResult::Text(
+                            String::from_utf8_lossy(raw.Body()).into_owned(),
+                        ))
+                    }
+                },
+            )
+            .await
     }
 }
 impl SpeechResource<'_> {
@@ -871,9 +897,10 @@ impl VoicesResource<'_> {
             .await
     }
     pub async fn Create(&self, request: VoiceCreateRequest) -> Result<Voice, Error> {
-        self.CreateRaw(request, &RequestOptions::default())
-            .await?
-            .Parse()
+        let form = request.Multipart()?;
+        self.client
+            .RequestMultipart(Method::POST, "audio/voices", &[], &form)
+            .await
     }
     pub async fn Delete(&self, id: &str) -> Result<VoiceDeleted, Error> {
         let path = format!("audio/voices/{}", EncodeSegment(id)?);
@@ -919,9 +946,10 @@ impl VoiceConsentsResource<'_> {
             .await
     }
     pub async fn Create(&self, request: VoiceConsentCreateRequest) -> Result<VoiceConsent, Error> {
-        self.CreateRaw(request, &RequestOptions::default())
-            .await?
-            .Parse()
+        let form = Self::ConsentForm(request)?;
+        self.client
+            .RequestMultipart(Method::POST, "audio/voice_consents", &[], &form)
+            .await
     }
     pub async fn Retrieve(&self, id: &str) -> Result<VoiceConsent, Error> {
         self.client

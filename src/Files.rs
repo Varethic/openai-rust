@@ -233,7 +233,10 @@ impl FilesResource<'_> {
             .await
     }
     pub async fn Create(&self, request: FileCreateRequest) -> Result<FileObject, Error> {
-        self.CreateRaw(request).await?.Parse()
+        let body = request.Multipart()?;
+        self.client
+            .RequestMultipart(Method::POST, "files", &[], &body)
+            .await
     }
 
     pub async fn Retrieve(&self, id: &str) -> Result<FileObject, Error> {

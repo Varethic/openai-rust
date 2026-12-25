@@ -189,11 +189,16 @@ impl ChatCompletionsResource<'_> {
         let request = TypedRequest::<T>(request, limits)?;
         let options = options.WithHeader("X-Stainless-Helper-Method", "chat.completions.parse")?;
         let body = request.Body(false)?;
-        let result = self
-            .client
-            .RequestWithOptions(Method::POST, "chat/completions", &[], Some(&body), &options)
-            .await?;
-        ParseChatCompletion(result, &request)
+        self.client
+            .RequestTransform(
+                Method::POST,
+                "chat/completions",
+                &[],
+                Some(&body),
+                &options,
+                |raw| ParseChatCompletion(raw.Parse()?, &request),
+            )
+            .await
     }
     pub async fn ParseTools(
         &self,
@@ -203,11 +208,16 @@ impl ChatCompletionsResource<'_> {
         StrictTools(request)?;
         let options = options.WithHeader("X-Stainless-Helper-Method", "chat.completions.parse")?;
         let body = request.Body(false)?;
-        let completion = self
-            .client
-            .RequestWithOptions(Method::POST, "chat/completions", &[], Some(&body), &options)
-            .await?;
-        ParseChatCompletionWith(completion, request, false)
+        self.client
+            .RequestTransform(
+                Method::POST,
+                "chat/completions",
+                &[],
+                Some(&body),
+                &options,
+                |raw| ParseChatCompletionWith(raw.Parse()?, request, false),
+            )
+            .await
     }
     pub async fn Stream<T: DeserializeOwned + OpenAIJsonSchema>(
         &self,

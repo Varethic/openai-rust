@@ -23,6 +23,7 @@ impl fmt::Debug for SseEvent {
 }
 
 pub struct SseStream {
+    callSummary: Option<std::sync::Arc<crate::RetryObservation::CallFinishedEvent>>,
     response: Option<Response>,
     status: StatusCode,
     headers: HeaderMap,
@@ -69,6 +70,7 @@ impl SseStream {
         let status = response.status();
         let headers = response.headers().clone();
         Ok(Self {
+            callSummary: None,
             response: Some(response),
             status,
             headers,
@@ -88,6 +90,19 @@ impl SseStream {
         })
     }
 
+    pub(crate) fn WithCallSummary(
+        mut self,
+        summary: std::sync::Arc<crate::RetryObservation::CallFinishedEvent>,
+    ) -> Self {
+        self.callSummary = Some(summary);
+        self
+    }
+    pub fn CallSummary(&self) -> Option<&crate::RetryObservation::CallFinishedEvent> {
+        self.callSummary.as_deref()
+    }
+    pub fn RetriesTaken(&self) -> u32 {
+        self.CallSummary().map_or(0, |summary| summary.retriesSent)
+    }
     pub fn Status(&self) -> StatusCode {
         self.status
     }

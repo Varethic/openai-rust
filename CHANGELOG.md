@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.18.0
+
+- Add explicit retry and completion diagnostic callbacks, typed serializable events, fallible diagnostic isolation, immutable per-call raw/owned summaries and measured cancellation/attempts. Preserve explicit safe replay policy, typed decode outcome and post-handoff no replay.
+- Add bounded fresh owned binary-body JSON parsing; strengthen stable/beta Responses raw/open typed and empty-delete wrappers using the pinned original method and response rule contract.
+- Preserve embedding default decoder allocation/precision semantics, explicit encoding bypass and distinct malformed input diagnostics; add exact loopback format/mode and native SSE chunk/timeout/EOF source cases.
+- v0.18.0 passed 3,074 native tests, 6 documentation tests, 22 independent consumer tests, locked check/format, strict Clippy, and ten actual local package compilations with 170 unchanged external registry identities. Exact 72 reviewed source definitions, 64 newly verified whole native alternates, seven partial, and one independently justified Python-only N/A. SDK-facing whole-definition native-alternate floor 3,868/6,077 (63.6498%); 76 partial, 23 missing, two unverified, 2,108 unreviewed, one newly justified language-specific N/A (Python-only optional NumPy-discovery assertion). All 3,793 generated resource source declarations are now verified native alternates, not overall full behavior parity. No new registry dependencies, live calls, CI or registry publication.
+
 ## 0.17.0
 
 - Add opt-in pinned public and operation wire rule graph (1,252 public references, 19,510 rules) covering actual source-required/nullability/literals and explicit incomplete/unsupported logical locations; keep ordinary native JSON behavior unchanged.

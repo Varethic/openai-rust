@@ -242,8 +242,14 @@ def Audit(repo, api, types, behavior):
         if row["status"].startswith("verified-") and (not row.get("fixtures") or not row.get("transport")):
             raise ValueError("Complete claim requires specific native fixtures and transport evidence")
         for f in row.get("fixtures",[]):
-            source=ReadRepoSource(repo,f["file"],"tests")
-            if not re.search(r"\bfn\s+"+re.escape(f["test"])+r"\s*\(",source):
+            rel=Path(f["file"])
+            directory="src" if rel.parts and rel.parts[0]=="src" else "tests"
+            source=ReadRepoSource(repo,f["file"],directory)
+            pattern=r"\bfn\s+"+re.escape(f["test"])+r"\s*\("
+            # Core unit fixtures are intentionally colocated in src; only actual test declarations qualify.
+            if directory=="src":
+                pattern=r"(?m)^\s*#\[test\]\s*"+pattern
+            if not re.search(pattern,source):
                 raise ValueError("Missing behavior fixture: "+f["test"])
         reviewed[key]=row["status"]
     scope=collections.Counter()

@@ -33754,42 +33754,54 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_path_params_retrieve_overload_2"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases3.rs",
           "test": "PinnedOrdinaryC5629CADECB98B09"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaCancel"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_cancel"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases1.rs",
           "test": "PinnedOrdinaryE86AE4E25879B595"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaCompact"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_compact"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases4.rs",
           "test": "PinnedOrdinary6922CD509AFEC98C"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaCreate"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_create_overload_1"
     },
     {
@@ -33806,29 +33818,37 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_create_overload_2"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: unit.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases2.rs",
           "test": "PinnedOrdinaryDE9A22D647167E2F"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaDelete"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_delete"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases4.rs",
           "test": "PinnedOrdinaryE822309998368C73"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaRetrieve"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_retrieve_overload_1"
     },
     {
@@ -33845,42 +33865,54 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_retrieve_overload_2"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases3.rs",
           "test": "PinnedOrdinaryC5629CADECB98B09"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaCancel"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_cancel"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases1.rs",
           "test": "PinnedOrdinaryE86AE4E25879B595"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaCompact"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_compact"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases4.rs",
           "test": "PinnedOrdinary6922CD509AFEC98C"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaCreate"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_create_overload_1"
     },
     {
@@ -33897,29 +33929,37 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_create_overload_2"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: unit.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases2.rs",
           "test": "PinnedOrdinaryDE9A22D647167E2F"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaDelete"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_delete"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases4.rs",
           "test": "PinnedOrdinaryE822309998368C73"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaRetrieve"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_retrieve_overload_1"
     },
     {
@@ -34202,42 +34242,54 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_path_params_retrieve_overload_2"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases3.rs",
           "test": "PinnedOrdinaryC5629CADECB98B09"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaCancel"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_cancel"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases1.rs",
           "test": "PinnedOrdinaryE86AE4E25879B595"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaCompact"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_compact"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases4.rs",
           "test": "PinnedOrdinary6922CD509AFEC98C"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaCreate"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_create_overload_1"
     },
     {
@@ -34254,29 +34306,37 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_create_overload_2"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: unit.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases2.rs",
           "test": "PinnedOrdinaryDE9A22D647167E2F"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaDelete"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_delete"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases4.rs",
           "test": "PinnedOrdinaryE822309998368C73"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaRetrieve"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_retrieve_overload_1"
     },
     {
@@ -34293,42 +34353,54 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_retrieve_overload_2"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases3.rs",
           "test": "PinnedOrdinaryC5629CADECB98B09"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaCancel"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_cancel"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases1.rs",
           "test": "PinnedOrdinaryE86AE4E25879B595"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaCompact"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_compact"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases4.rs",
           "test": "PinnedOrdinary6922CD509AFEC98C"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaCreate"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_create_overload_1"
     },
     {
@@ -34345,29 +34417,37 @@
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_create_overload_2"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: unit.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases2.rs",
           "test": "PinnedOrdinaryDE9A22D647167E2F"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaDelete"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_delete"
     },
     {
-      "evidence": "Actual source-literal typed direct call, buffered raw read+typed parse and owned-open read+typed parse with closure; three loopback requests independently assert method, exact URI/repeated query, JSON fields/values, auth, fixed beta/Accept/idempotency and Rust language header. Source assertion classes: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedOrdinaryCases4.rs",
           "test": "PinnedOrdinaryE822309998368C73"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperBetaRetrieve"
         }
       ],
-      "limitations": "Native awaited SDK replaces Python sync/async HTTPX/aiohttp, class identity and object reflection. Provider result is a source-annotation-derived synthetic fixture, not a live call or all possible response fields. Exact source input literals; canonical nested aliases and mathematically equivalent safe integer/float JSON values only. Native raw response buffers complete bytes; owned-open response is read/closed explicitly. Partial: bounded/dynamic response representation or unreplicated source assertion(s): cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_retrieve_overload_1"
     },
     {
@@ -49488,42 +49568,54 @@
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_path_params_retrieve_overload_2"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases2.rs",
           "test": "PinnedStrictStableD4C5EFDFC18A0E8C"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableCancel"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_raw_response_cancel"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases4.rs",
           "test": "PinnedStrictStableECA11AD9FDE43F57"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableCompact"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_raw_response_compact"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases4.rs",
           "test": "PinnedStrictStable9673BD88B5EF1B49"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableCreate"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_raw_response_create_overload_1"
     },
     {
@@ -49540,29 +49632,37 @@
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_raw_response_create_overload_2"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: unit.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases3.rs",
           "test": "PinnedStrictStable27B18C9C9216F1EE"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableDelete"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_raw_response_delete"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases4.rs",
           "test": "PinnedStrictStableF970F2CF0FD5FF5B"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableRetrieve"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_raw_response_retrieve_overload_1"
     },
     {
@@ -49579,42 +49679,54 @@
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_raw_response_retrieve_overload_2"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases2.rs",
           "test": "PinnedStrictStableD4C5EFDFC18A0E8C"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableCancel"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_streaming_response_cancel"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases4.rs",
           "test": "PinnedStrictStableECA11AD9FDE43F57"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableCompact"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_streaming_response_compact"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases4.rs",
           "test": "PinnedStrictStable9673BD88B5EF1B49"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableCreate"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_streaming_response_create_overload_1"
     },
     {
@@ -49631,29 +49743,37 @@
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_streaming_response_create_overload_2"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: unit.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases3.rs",
           "test": "PinnedStrictStable27B18C9C9216F1EE"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableDelete"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_streaming_response_delete"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases4.rs",
           "test": "PinnedStrictStableF970F2CF0FD5FF5B"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableRetrieve"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_streaming_response_retrieve_overload_1"
     },
     {
@@ -49914,42 +50034,54 @@
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_path_params_retrieve_overload_2"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases2.rs",
           "test": "PinnedStrictStableD4C5EFDFC18A0E8C"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableCancel"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_raw_response_cancel"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases4.rs",
           "test": "PinnedStrictStableECA11AD9FDE43F57"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableCompact"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_raw_response_compact"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases4.rs",
           "test": "PinnedStrictStable9673BD88B5EF1B49"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableCreate"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_raw_response_create_overload_1"
     },
     {
@@ -49966,29 +50098,37 @@
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_raw_response_create_overload_2"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: unit.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases3.rs",
           "test": "PinnedStrictStable27B18C9C9216F1EE"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableDelete"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_raw_response_delete"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases4.rs",
           "test": "PinnedStrictStableF970F2CF0FD5FF5B"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableRetrieve"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: http_response.http_request.headers.get('X-Stainless-Lang') == 'python', http_response.is_closed is True. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_raw_response_retrieve_overload_1"
     },
     {
@@ -50005,42 +50145,54 @@
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_raw_response_retrieve_overload_2"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases2.rs",
           "test": "PinnedStrictStableD4C5EFDFC18A0E8C"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableCancel"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_streaming_response_cancel"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases4.rs",
           "test": "PinnedStrictStableECA11AD9FDE43F57"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableCompact"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_streaming_response_compact"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases4.rs",
           "test": "PinnedStrictStable9673BD88B5EF1B49"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableCreate"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_streaming_response_create_overload_1"
     },
     {
@@ -50057,29 +50209,37 @@
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_streaming_response_create_overload_2"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: unit.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases3.rs",
           "test": "PinnedStrictStable27B18C9C9216F1EE"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableDelete"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_streaming_response_delete"
     },
     {
-      "evidence": "Actual pinned literal typed stable alternate call, buffered raw decode and owned-open read/decode/closure; all three loopback requests independently assert exact method/URI/repeated query, JSON fields, pinned headers/Accept/auth and native language header. Source assertions: typed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned stable/beta response wrapper literal typed parse, bounded original JSON for the correct source contract or successful empty delete, actual request body/URI/headers and raw/owned opening state before/after closure.",
       "fixtures": [
         {
           "file": "tests/PinnedStrictStableCases4.rs",
           "test": "PinnedStrictStableF970F2CF0FD5FF5B"
+        },
+        {
+          "file": "tests/PinnedResponseWrappers.rs",
+          "test": "PinnedResponseWrapperStableRetrieve"
         }
       ],
-      "limitations": "Native Rust awaited SDK replaces Python sync/async backends, reflection and object identity. Synthetic source-shape model sample, not live provider or all possible fields. Known unmodeled or Python assertions: cast(Any, http_response.is_closed) is True, http_response.http_request.headers.get('X-Stainless-Lang') == 'python', not http_response.is_closed. Source result has bounded/dynamic nested annotations or other unmodeled assertions.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http; no upstream execution or credentials",
+      "limitations": "Native awaited Rust direct/raw/owned response and language header rust replace sync/async Python HTTP body and object identity. Bounded source sample only.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_streaming_response_retrieve_overload_1"
     },
     {
@@ -55672,6 +55832,160 @@
       "upstream": "tests/lib/test_bedrock_runtime.py::test_runtime_rejects_injected_regions"
     },
     {
+      "evidence": "Actual passing native fixture evidence: Actual nine format/mode pairs (default/float/base64 by direct/raw/owned read), exact single HTTP request fields and returned encoded/decoded vector, raw body retained and owned body closed.",
+      "fixtures": [
+        {
+          "file": "tests/EmbeddingBehaviorCases.rs",
+          "test": "PinnedEmbeddingEndpointEveryFormatAndResponseMode"
+        }
+      ],
+      "limitations": "One native awaited runtime replaces Python sync/async engine and optional NumPy variants; each portable source input and mode represented.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
+      "upstream": "tests/lib/test_embeddings.py::test_async_create_uses_decoder"
+    },
+    {
+      "evidence": "Only material assertion is that the optional Python NumPy module discovery hook is called once; native fixed decoder has no such runtime/backend discovery.",
+      "fixtures": [],
+      "limitations": "No claim that a native cache or optional library probe is equivalent; explicit independent applicability decision. Fixed decoder behavior separately audited.",
+      "status": "not-applicable",
+      "upstream": "tests/lib/test_embeddings.py::test_decode_checks_numpy_once_per_response"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: All-numeric input without encoded vector remains same native allocation and exact wire value; fixed decoder runs no optional discovery and leaves numeric values unchanged.",
+      "fixtures": [
+        {
+          "file": "src/Embeddings.rs",
+          "test": "PinnedMixedEmbeddingInPlaceRetainsResponseAndNonencodedAllocations"
+        }
+      ],
+      "limitations": "Python optional discovery hook does not exist in native fixed decoder; array identity verified at Rust allocation boundary.",
+      "status": "verified-alternate",
+      "transport": "native-windows-core-unit; no network or upstream execution",
+      "upstream": "tests/lib/test_embeddings.py::test_decode_does_not_check_numpy_without_encoded_vectors"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Default native in-place decoding preserves response/data/usage and unchanged vector allocation addresses, mixed encoded/numeric vector exact values and model.",
+      "fixtures": [
+        {
+          "file": "src/Embeddings.rs",
+          "test": "PinnedMixedEmbeddingInPlaceRetainsResponseAndNonencodedAllocations"
+        }
+      ],
+      "limitations": "Rust single Default mode intentionally unifies Python omit/not-given sentinels and does not switch between NumPy and stdlib.",
+      "status": "verified-alternate",
+      "transport": "native-windows-core-unit; no network or upstream execution",
+      "upstream": "tests/lib/test_embeddings.py::test_decode_preserves_response_and_non_string_vectors"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: All nine source combinations float/base64/null with valid encoded, invalid encoded or empty data stay unchanged with exact allocation and wire values.",
+      "fixtures": [
+        {
+          "file": "src/Embeddings.rs",
+          "test": "PinnedEmbeddingExplicitNullFormatsAndDefaultErrors"
+        }
+      ],
+      "limitations": "Native compatibility mode Explicit(None) represents parser-level explicit null; ordinary HTTP request builder does not send unsupported explicit null encoding.",
+      "status": "verified-alternate",
+      "transport": "native-windows-core-unit; no network or upstream execution",
+      "upstream": "tests/lib/test_embeddings.py::test_explicit_format_is_untouched"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact integer/float boundaries and opt-in source-compatible number coercion; original vector precision preserved.",
+      "fixtures": [
+        {
+          "file": "src/Embeddings.rs",
+          "test": "PinnedEmbeddingLosslessSourceFloatNumberProjection"
+        }
+      ],
+      "limitations": "Default typed wire Numbers preserve original JSON rather than default Pydantic coercion, so source whole behavior differs.",
+      "status": "partial",
+      "transport": "native-windows-core-unit; no network or upstream execution",
+      "upstream": "tests/lib/test_embeddings.py::test_float_vectors_preserve_numeric_coercion"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Both exact source malformed base64 and non-divisible float byte buffer cases yield distinct stable diagnostics.",
+      "fixtures": [
+        {
+          "file": "src/Embeddings.rs",
+          "test": "PinnedEmbeddingExplicitNullFormatsAndDefaultErrors"
+        }
+      ],
+      "limitations": "Native fixed decoder and typed Error replace optional Python decoder and exception classes.",
+      "status": "verified-alternate",
+      "transport": "native-windows-core-unit; no network or upstream execution",
+      "upstream": "tests/lib/test_embeddings.py::test_invalid_data_preserves_decoder_errors"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Empty and null data produce exactly No embedding data received typed diagnostic.",
+      "fixtures": [
+        {
+          "file": "src/Embeddings.rs",
+          "test": "PinnedEmbeddingExplicitNullFormatsAndDefaultErrors"
+        }
+      ],
+      "limitations": "Native Default unifies Python omit/not-given and uses typed Error rather than ValueError.",
+      "status": "verified-alternate",
+      "transport": "native-windows-core-unit; no network or upstream execution",
+      "upstream": "tests/lib/test_embeddings.py::test_missing_data_keeps_existing_error"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Actual nine format/mode pairs (default/float/base64 by direct/raw/owned read), exact single HTTP request fields and returned encoded/decoded vector, raw body retained and owned body closed.",
+      "fixtures": [
+        {
+          "file": "tests/EmbeddingBehaviorCases.rs",
+          "test": "PinnedEmbeddingEndpointEveryFormatAndResponseMode"
+        }
+      ],
+      "limitations": "One native awaited runtime replaces Python sync/async engine and optional NumPy variants; each portable source input and mode represented.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
+      "upstream": "tests/lib/test_embeddings.py::test_sync_create_uses_decoder"
+    },
+    {
+      "evidence": "Actual native chunked upload source-shape fixture passed: explicit owned bytes/reader or selected path as appropriate, metadata defaults/checks, bounded reads, confirmed part IDs in source order, MD5, close on completion/failure, original provider status/message and no completion after failed part where applicable. Typed metadata compile-negative docs both passed.",
+      "fixtures": [
+        {
+          "file": "tests/DataMediaTests.rs",
+          "test": "PinnedChunkUploadExplicitSourcesMetadataAndClientDefaults"
+        }
+      ],
+      "limitations": "Explicit Rust ownership and typed required metadata replace Python stream/path/exception identity. Strict bounds and safe path policy; no live request or external file selection.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
+      "upstream": "tests/lib/test_uploads.py::test_chunk_order_metadata_and_client_options"
+    },
+    {
+      "evidence": "Actual native chunked upload source-shape fixture passed: explicit owned bytes/reader or selected path as appropriate, metadata defaults/checks, bounded reads, confirmed part IDs in source order, MD5, close on completion/failure, original provider status/message and no completion after failed part where applicable. Typed metadata compile-negative docs both passed. Also passed required Rust compile-negative doc fixture(s): UploadCreateRequest compile_fail missing filename, UploadCreateRequest compile_fail missing bytes.",
+      "fixtures": [
+        {
+          "file": "tests/DataMediaTests.rs",
+          "test": "PinnedUploadMetadataRequiredBeforeRequest"
+        }
+      ],
+      "limitations": "Explicit Rust ownership and typed required metadata replace Python stream/path/exception identity. Strict bounds and safe path policy; no live request or external file selection.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
+      "upstream": "tests/lib/test_uploads.py::test_memory_upload_requires_metadata_before_requests"
+    },
+    {
+      "evidence": "Actual native chunked upload source-shape fixture passed: explicit owned bytes/reader or selected path as appropriate, metadata defaults/checks, bounded reads, confirmed part IDs in source order, MD5, close on completion/failure, original provider status/message and no completion after failed part where applicable. Typed metadata compile-negative docs both passed.",
+      "fixtures": [
+        {
+          "file": "tests/DataMediaTests.rs",
+          "test": "ReaderOwnershipClosesBeforeCompletionAndOnPartFailure"
+        },
+        {
+          "file": "tests/DataMediaTests.rs",
+          "test": "WindowsSelectedPathHandleClosesBeforeCompleteAndFailure"
+        }
+      ],
+      "limitations": "Explicit Rust ownership and typed required metadata replace Python stream/path/exception identity. Strict bounds and safe path policy; no live request or external file selection.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
+      "upstream": "tests/lib/test_uploads.py::test_path_handle_closes_and_failure_skips_completion"
+    },
+    {
       "evidence": "Actual pending response with long poll hint is deadline-capped and dispatches no new retrieval.",
       "fixtures": [
         {
@@ -56075,6 +56389,58 @@
       "upstream": "tests/lib/test_webhook_signature.py::test_signature_uses_original_timestamp_text"
     },
     {
+      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required. Also passed required Rust compile-negative doc fixture(s): DefaultUpdate compile_fail mutually exclusive merge/replace.",
+      "fixtures": [
+        {
+          "file": "tests/ConfigDefaultsTests.rs",
+          "test": "PinnedDefaultCopyMergeReplaceAndOriginalWire"
+        }
+      ],
+      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
+      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_copy_default_headers"
+    },
+    {
+      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required. Also passed required Rust compile-negative doc fixture(s): DefaultUpdate compile_fail mutually exclusive merge/replace.",
+      "fixtures": [
+        {
+          "file": "tests/ConfigDefaultsTests.rs",
+          "test": "PinnedDefaultCopyMergeReplaceAndOriginalWire"
+        }
+      ],
+      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
+      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_copy_default_query"
+    },
+    {
+      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required.",
+      "fixtures": [
+        {
+          "file": "tests/ConfigDefaultsTests.rs",
+          "test": "PinnedDefaultHeadersAllowCustomOverrideButProtectTransportIdentity"
+        }
+      ],
+      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider. Source attempts overriding protected X-Stainless-Lang identity are intentionally not supported.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
+      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_default_headers_option"
+    },
+    {
+      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required.",
+      "fixtures": [
+        {
+          "file": "tests/ConfigDefaultsTests.rs",
+          "test": "PinnedDefaultQueryActualRequestOverrideAndRepeatedPairOrder"
+        }
+      ],
+      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
+      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_default_query_option"
+    },
+    {
       "evidence": "Actual native source-derived retry policy/parser case and HTTP loopback assertions passed; excessive/admission overflow refuses replay, preserves original status, response headers and bounded body.",
       "fixtures": [
         {
@@ -56112,6 +56478,58 @@
       "status": "partial",
       "transport": "native-windows-pure-policy and loopback-http; synthetic responses only",
       "upstream": "tests/test_client.py::TestAsyncOpenAI::test_parse_retry_after_header"
+    },
+    {
+      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required. Also passed required Rust compile-negative doc fixture(s): DefaultUpdate compile_fail mutually exclusive merge/replace.",
+      "fixtures": [
+        {
+          "file": "tests/ConfigDefaultsTests.rs",
+          "test": "PinnedDefaultCopyMergeReplaceAndOriginalWire"
+        }
+      ],
+      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
+      "upstream": "tests/test_client.py::TestOpenAI::test_copy_default_headers"
+    },
+    {
+      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required. Also passed required Rust compile-negative doc fixture(s): DefaultUpdate compile_fail mutually exclusive merge/replace.",
+      "fixtures": [
+        {
+          "file": "tests/ConfigDefaultsTests.rs",
+          "test": "PinnedDefaultCopyMergeReplaceAndOriginalWire"
+        }
+      ],
+      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
+      "upstream": "tests/test_client.py::TestOpenAI::test_copy_default_query"
+    },
+    {
+      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required.",
+      "fixtures": [
+        {
+          "file": "tests/ConfigDefaultsTests.rs",
+          "test": "PinnedDefaultHeadersAllowCustomOverrideButProtectTransportIdentity"
+        }
+      ],
+      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider. Source attempts overriding protected X-Stainless-Lang identity are intentionally not supported.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
+      "upstream": "tests/test_client.py::TestOpenAI::test_default_headers_option"
+    },
+    {
+      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required.",
+      "fixtures": [
+        {
+          "file": "tests/ConfigDefaultsTests.rs",
+          "test": "PinnedDefaultQueryActualRequestOverrideAndRepeatedPairOrder"
+        }
+      ],
+      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
+      "upstream": "tests/test_client.py::TestOpenAI::test_default_query_option"
     },
     {
       "evidence": "Actual native source-derived retry policy/parser case and HTTP loopback assertions passed; excessive/admission overflow refuses replay, preserves original status, response headers and bounded body.",
@@ -56317,16 +56735,20 @@
       "upstream": "tests/test_retry_observers.py::test_async_callback_on_sync_client_does_not_leak_coroutine"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "evidence": "Actual passing native fixture evidence: Actual fresh owned body before parse with zero bytes read, summary counters before/after typed parse and retained allocation.",
       "fixtures": [
         {
           "file": "tests/CoreTests.rs",
           "test": "BinaryRawAndOwnedStreamPreserveExactBytesAndMetadata"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "PinnedRawAndOpenSummaryWithAndWithoutFinished"
         }
       ],
-      "limitations": "Owned raw binary stream reads exact bytes/metadata/closure, but no call summary or explicit pre-consumption observation.",
-      "status": "partial",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "limitations": "Native owned body ReadJson and awaited close replace async Python context manager.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/test_retry_observers.py::test_async_streaming_response_call_summary_without_callbacks"
     },
     {
@@ -56364,11 +56786,16 @@
       "upstream": "tests/test_retry_observers.py::test_bounded_rate_limit_uses_the_timeout_policy"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
-      "fixtures": [],
-      "limitations": "No cancellation summary including partial actual sleep and last request ID.",
-      "status": "missing",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "evidence": "Actual passing native fixture evidence: Actual task abort after wait begins, one request/summary, cancelled outcome and measured partial wait.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "DroppedFutureMeasuresPartialWaitAndDeliversOneCompletion"
+        }
+      ],
+      "limitations": "Pinned incomplete error body branch and exact 60-second parameter not reproduced in this fixture.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/test_retry_observers.py::test_cancel_during_wait"
     },
     {
@@ -56380,11 +56807,20 @@
       "upstream": "tests/test_retry_observers.py::test_cancelled_async_handoff_closes_stream"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
-      "fixtures": [],
-      "limitations": "Rust future cancellation drops owned future, but no explicit canceled-call summary or interrupted retry observer lifecycle.",
-      "status": "missing",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "evidence": "Actual passing native fixture evidence: Native explicit callback cancellation and future drop prevent repeat dispatch and yield exactly one summary.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "RetryObserverCanExplicitlyCancelBeforeAnyWaitOrReplay"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "DroppedFutureMeasuresPartialWaitAndDeliversOneCompletion"
+        }
+      ],
+      "limitations": "Pinned all sync/async interruption cases and incomplete body closure not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/test_retry_observers.py::test_cancelled_future_stops_retry"
     },
     {
@@ -56396,37 +56832,54 @@
       "upstream": "tests/test_retry_observers.py::test_cancelled_scope_delivers_completion"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "evidence": "Actual passing native fixture evidence: Actual two concurrent calls and three synthetic requests, distinct call IDs/counters and associated summaries.",
       "fixtures": [
         {
           "file": "tests/CoreTests.rs",
           "test": "BoundedConcurrencyPreservesOrderAndPeak"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "ConcurrentNativeCallSummariesKeepIndependentAttemptIdentity"
         }
       ],
-      "limitations": "Bounded concurrent native tasks measured; no interleaved callback pause and independent call-summary IDs.",
+      "limitations": "Pinned async callback deliberately suspended until fast completion; native fixture does not assert that precise scheduling relationship.",
       "status": "partial",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/test_retry_observers.py::test_concurrent_calls_have_independent_attempts"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
-      "fixtures": [],
-      "limitations": "Client clone exists but no observer override/disable semantics.",
-      "status": "missing",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "evidence": "Actual passing native fixture evidence: All four source child options and parent, eight actual requests, exact original/replacement retry counts and unique correlated IDs.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "PinnedObserverCopiesInheritOverrideAndDisable"
+        }
+      ],
+      "limitations": "Native explicit immutable clone/callback configuration replaces Python copy options and runtime.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/test_retry_observers.py::test_copies_inherit_override_and_disable_independently"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "evidence": "Actual passing native fixture evidence: Actual explicit provider credential callback refusal and admin-only rejection yield one completion, no request attempt or response ID.",
       "fixtures": [
         {
           "file": "tests/ProviderTests.rs",
           "test": "CredentialRefreshUsesRemainingTimeoutAndRedaction"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "FailedSyntheticCredentialCallbackFinishesBeforeApiDispatch"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "ObserverCopiesAndCredentialFailureDoNotShareMutableCallIdentity"
         }
       ],
-      "limitations": "Native provider failure/timeout pre-dispatch and redaction tested, not Workload JWT exchange or finish with zero attempts.",
+      "limitations": "Pinned Python workload JWT exchange callback vs native Vertex refresh provider; full WID lane not covered by these fixtures.",
       "status": "partial",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/test_retry_observers.py::test_credential_failure_precedes_first_attempt"
     },
     {
@@ -56438,24 +56891,33 @@
       "upstream": "tests/test_retry_observers.py::test_custom_send_preserves_buffered_and_streaming_calls"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
-      "fixtures": [],
-      "limitations": "No event callbacks or serialized event values.",
-      "status": "missing",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "evidence": "Actual passing native fixture evidence: Serialize actual callback records immediately during retry and completion; typed deserialize and reason/stop reason and correlation.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "PinnedObserverCallbacksSerializeAndDecodeDuringActualCall"
+        }
+      ],
+      "limitations": "Serde typed values replace Pydantic TypeAdapter; native awaited runtime.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/test_retry_observers.py::test_event_callbacks_can_record_json"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "evidence": "Actual passing native fixture evidence: Actual owned-open success callback observed before any body consumption, identical native summary address, typed parse and no duplicated completion at close.",
       "fixtures": [
         {
           "file": "tests/CoreTests.rs",
           "test": "BinaryRawAndOwnedStreamPreserveExactBytesAndMetadata"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "PinnedRawAndOpenSummaryWithAndWithoutFinished"
         }
       ],
-      "limitations": "Owned-open body read/closure tested; no call finished event at handoff (before body read).",
-      "status": "partial",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "limitations": "Native shared allocation and owned body replace Python callback object and synchronous context manager.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/test_retry_observers.py::test_finish_on_stream_handoff"
     },
     {
@@ -56528,16 +56990,20 @@
       "upstream": "tests/test_retry_observers.py::test_network_errors_reset_response_and_keep_backoff"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "evidence": "Actual passing native fixture evidence: All nine source header/budget/reason combinations produce one dispatch, original HTTP429 and zero retry events/wait, exactly one typed finished summary.",
       "fixtures": [
         {
           "file": "tests/CoreTests.rs",
           "test": "RejectRedirectAndHonorRetryVeto"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "PinnedNineNoRetryReasonsKeepOneDispatchAndNoWait"
         }
       ],
-      "limitations": "Explicit provider retry veto yields one actual 503 request and error. Full 429 header×retry-count matrix, stop reason and zero event accounting absent.",
-      "status": "partial",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "limitations": "Native typed Error replaces Python RateLimitError; no Python engine identity.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/test_retry_observers.py::test_no_retry"
     },
     {
@@ -56605,11 +57071,20 @@
       "upstream": "tests/test_retry_observers.py::test_pre_stream_retry_stop_preserves_final_billing_error"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
-      "fixtures": [],
-      "limitations": "No public typed retry/call-finished event contract; source reflection itself is Python specific.",
-      "status": "missing",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "evidence": "Actual passing native fixture evidence: Actual typed retry and completion event serialization and named reason variants are exercised.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "PinnedObserverCallbacksSerializeAndDecodeDuringActualCall"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "PinnedRetryEventsRawSummaryAndWireIdentity"
+        }
+      ],
+      "limitations": "Python get_type_hints exact inspection of timeout/backoff/cancelled is not recreated; other native fixtures do not assert all named literals together.",
+      "status": "partial",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/test_retry_observers.py::test_public_event_type_hints"
     },
     {
@@ -56745,7 +57220,7 @@
       "upstream": "tests/test_retry_observers.py::test_rate_limit_retry_budget"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "evidence": "Actual passing native fixture evidence: Actual 429 then200 with and without callback, typed list parse, exact attempts/retries/status/request ID/measured wait, stable raw summary address and same native callback allocation.",
       "fixtures": [
         {
           "file": "tests/CoreTests.rs",
@@ -56754,11 +57229,15 @@
         {
           "file": "tests/CoreTests.rs",
           "test": "RetrySafeReadAndOptInMutation"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "PinnedRawAndOpenSummaryWithAndWithoutFinished"
         }
       ],
-      "limitations": "Actual raw metadata/buffered parse and 429 safe retry; no call summary or callback identity.",
-      "status": "partial",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "limitations": "Native borrowed immutable Arc allocation replaces Python object identity, awaited runtime.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/test_retry_observers.py::test_raw_response_call_summary"
     },
     {
@@ -56846,164 +57325,176 @@
       "upstream": "tests/test_retry_observers.py::test_token_timeout_positions"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "evidence": "Actual passing native fixture evidence: Exact send/retry/send/retry/send/finish trace, typed fallible callbacks returning errors without modifying call outcome, exact ms precedence/0.002 server delay, actual request IDs, attempts, elapsed/wait and redaction.",
       "fixtures": [
         {
           "file": "tests/CoreTests.rs",
           "test": "RetrySafeReadAndOptInMutation"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "PinnedFallibleObserverFailuresDoNotAffectRetryOrFinishedSequence"
         }
       ],
-      "limitations": "Actual 429 then successful safe GET and stable opt-in mutation replay are tested, not ordered retry/finish callbacks, call ID or wait accounting.",
-      "status": "partial",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "limitations": "Typed diagnostic Result errors replace Python ValueError; borrowed immutable event inputs replace FrozenInstanceError mutation assertion. Rust panic/coroutine runtime not claimed.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/test_retry_observers.py::test_waits_and_completion"
     },
     {
-      "evidence": "Actual native chunked upload source-shape fixture passed: explicit owned bytes/reader or selected path as appropriate, metadata defaults/checks, bounded reads, confirmed part IDs in source order, MD5, close on completion/failure, original provider status/message and no completion after failed part where applicable. Typed metadata compile-negative docs both passed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned source SSE byte chunks as actual synthetic localhost HTTP chunk frames, expected event name/data/decoded value, count and closure.",
       "fixtures": [
         {
-          "file": "tests/DataMediaTests.rs",
-          "test": "PinnedChunkUploadExplicitSourcesMetadataAndClientDefaults"
+          "file": "tests/PinnedSseDecoderTests.rs",
+          "test": "PinnedSseBasic"
         }
       ],
-      "limitations": "Explicit Rust ownership and typed required metadata replace Python stream/path/exception identity. Strict bounds and safe path policy; no live request or external file selection.",
+      "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live.",
       "status": "verified-alternate",
-      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
-      "upstream": "tests/lib/test_uploads.py::test_chunk_order_metadata_and_client_options"
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
+      "upstream": "tests/test_streaming.py::test_basic"
     },
     {
-      "evidence": "Actual native chunked upload source-shape fixture passed: explicit owned bytes/reader or selected path as appropriate, metadata defaults/checks, bounded reads, confirmed part IDs in source order, MD5, close on completion/failure, original provider status/message and no completion after failed part where applicable. Typed metadata compile-negative docs both passed. Also passed required Rust compile-negative doc fixture(s): UploadCreateRequest compile_fail missing filename, UploadCreateRequest compile_fail missing bytes.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned source SSE byte chunks as actual synthetic localhost HTTP chunk frames, expected event name/data/decoded value, count and closure.",
       "fixtures": [
         {
-          "file": "tests/DataMediaTests.rs",
-          "test": "PinnedUploadMetadataRequiredBeforeRequest"
+          "file": "tests/PinnedSseDecoderTests.rs",
+          "test": "PinnedSseDataJsonEscapedDoubleNewLine"
         }
       ],
-      "limitations": "Explicit Rust ownership and typed required metadata replace Python stream/path/exception identity. Strict bounds and safe path policy; no live request or external file selection.",
+      "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live.",
       "status": "verified-alternate",
-      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
-      "upstream": "tests/lib/test_uploads.py::test_memory_upload_requires_metadata_before_requests"
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
+      "upstream": "tests/test_streaming.py::test_data_json_escaped_double_new_line"
     },
     {
-      "evidence": "Actual native chunked upload source-shape fixture passed: explicit owned bytes/reader or selected path as appropriate, metadata defaults/checks, bounded reads, confirmed part IDs in source order, MD5, close on completion/failure, original provider status/message and no completion after failed part where applicable. Typed metadata compile-negative docs both passed.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned source SSE byte chunks as actual synthetic localhost HTTP chunk frames, expected event name/data/decoded value, count and closure.",
       "fixtures": [
         {
-          "file": "tests/DataMediaTests.rs",
-          "test": "ReaderOwnershipClosesBeforeCompletionAndOnPartFailure"
+          "file": "tests/PinnedSseDecoderTests.rs",
+          "test": "PinnedSseDataMissingEvent"
+        }
+      ],
+      "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
+      "upstream": "tests/test_streaming.py::test_data_missing_event"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source SSE byte chunks as actual synthetic localhost HTTP chunk frames, expected event name/data/decoded value, count and closure.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseDecoderTests.rs",
+          "test": "PinnedSseEventMissingData"
+        }
+      ],
+      "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
+      "upstream": "tests/test_streaming.py::test_event_missing_data"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source SSE byte chunks as actual synthetic localhost HTTP chunk frames, expected event name/data/decoded value, count and closure.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseDecoderTests.rs",
+          "test": "PinnedSseMultiByteCharacterMultipleChunks"
+        }
+      ],
+      "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
+      "upstream": "tests/test_streaming.py::test_multi_byte_character_multiple_chunks"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source SSE byte chunks as actual synthetic localhost HTTP chunk frames, expected event name/data/decoded value, count and closure.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseDecoderTests.rs",
+          "test": "PinnedSseMultipleDataLines"
+        }
+      ],
+      "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
+      "upstream": "tests/test_streaming.py::test_multiple_data_lines"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source SSE byte chunks as actual synthetic localhost HTTP chunk frames, expected event name/data/decoded value, count and closure.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseDecoderTests.rs",
+          "test": "PinnedSseMultipleDataLinesWithEmptyLine"
+        }
+      ],
+      "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
+      "upstream": "tests/test_streaming.py::test_multiple_data_lines_with_empty_line"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source SSE byte chunks as actual synthetic localhost HTTP chunk frames, expected event name/data/decoded value, count and closure.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseDecoderTests.rs",
+          "test": "PinnedSseMultipleEvents"
+        }
+      ],
+      "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
+      "upstream": "tests/test_streaming.py::test_multiple_events"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source SSE byte chunks as actual synthetic localhost HTTP chunk frames, expected event name/data/decoded value, count and closure.",
+      "fixtures": [
+        {
+          "file": "tests/PinnedSseDecoderTests.rs",
+          "test": "PinnedSseMultipleEventsWithData"
+        }
+      ],
+      "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live.",
+      "status": "verified-alternate",
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
+      "upstream": "tests/test_streaming.py::test_multiple_events_with_data"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Actual HTTP200 body faults before/after one event, no retries, typed timeout/body error and closure.",
+      "fixtures": [
+        {
+          "file": "tests/StreamBodyFaultTests.rs",
+          "test": "PinnedReadTimeoutBeforeFirstStreamEventNoRetry"
         },
         {
-          "file": "tests/DataMediaTests.rs",
-          "test": "WindowsSelectedPathHandleClosesBeforeCompleteAndFailure"
-        }
-      ],
-      "limitations": "Explicit Rust ownership and typed required metadata replace Python stream/path/exception identity. Strict bounds and safe path policy; no live request or external file selection.",
-      "status": "verified-alternate",
-      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
-      "upstream": "tests/lib/test_uploads.py::test_path_handle_closes_and_failure_skips_completion"
-    },
-    {
-      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required. Also passed required Rust compile-negative doc fixture(s): DefaultUpdate compile_fail mutually exclusive merge/replace.",
-      "fixtures": [
+          "file": "tests/StreamBodyFaultTests.rs",
+          "test": "PinnedReadTimeoutAfterOneStreamEventNoRetry"
+        },
         {
-          "file": "tests/ConfigDefaultsTests.rs",
-          "test": "PinnedDefaultCopyMergeReplaceAndOriginalWire"
-        }
-      ],
-      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider.",
-      "status": "verified-alternate",
-      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
-      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_copy_default_headers"
-    },
-    {
-      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required. Also passed required Rust compile-negative doc fixture(s): DefaultUpdate compile_fail mutually exclusive merge/replace.",
-      "fixtures": [
+          "file": "tests/StreamBodyFaultTests.rs",
+          "test": "PinnedPrematureBodyBeforeFirstStreamEventNoRetry"
+        },
         {
-          "file": "tests/ConfigDefaultsTests.rs",
-          "test": "PinnedDefaultCopyMergeReplaceAndOriginalWire"
+          "file": "tests/StreamBodyFaultTests.rs",
+          "test": "PinnedPrematureBodyAfterOneStreamEventNoRetry"
         }
       ],
-      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider.",
-      "status": "verified-alternate",
-      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
-      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_copy_default_query"
-    },
-    {
-      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required.",
-      "fixtures": [
-        {
-          "file": "tests/ConfigDefaultsTests.rs",
-          "test": "PinnedDefaultHeadersAllowCustomOverrideButProtectTransportIdentity"
-        }
-      ],
-      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider. Source attempts overriding protected X-Stainless-Lang identity are intentionally not supported.",
+      "limitations": "Only native timeout and incomplete body branches, not every pinned injected SSL/anyio/decoder fault or Python exception cause chain.",
       "status": "partial",
-      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
-      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_default_headers_option"
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
+      "upstream": "tests/test_streaming.py::test_request_errors_are_wrapped"
     },
     {
-      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required.",
+      "evidence": "Actual passing native fixture evidence: Exact pinned source SSE byte chunks as actual synthetic localhost HTTP chunk frames, expected event name/data/decoded value, count and closure.",
       "fixtures": [
         {
-          "file": "tests/ConfigDefaultsTests.rs",
-          "test": "PinnedDefaultQueryActualRequestOverrideAndRepeatedPairOrder"
+          "file": "tests/PinnedSseDecoderTests.rs",
+          "test": "PinnedSseSpecialNewLineCharacter"
         }
       ],
-      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider.",
+      "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live.",
       "status": "verified-alternate",
-      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
-      "upstream": "tests/test_client.py::TestAsyncOpenAI::test_default_query_option"
-    },
-    {
-      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required. Also passed required Rust compile-negative doc fixture(s): DefaultUpdate compile_fail mutually exclusive merge/replace.",
-      "fixtures": [
-        {
-          "file": "tests/ConfigDefaultsTests.rs",
-          "test": "PinnedDefaultCopyMergeReplaceAndOriginalWire"
-        }
-      ],
-      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider.",
-      "status": "verified-alternate",
-      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
-      "upstream": "tests/test_client.py::TestOpenAI::test_copy_default_headers"
-    },
-    {
-      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required. Also passed required Rust compile-negative doc fixture(s): DefaultUpdate compile_fail mutually exclusive merge/replace.",
-      "fixtures": [
-        {
-          "file": "tests/ConfigDefaultsTests.rs",
-          "test": "PinnedDefaultCopyMergeReplaceAndOriginalWire"
-        }
-      ],
-      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider.",
-      "status": "verified-alternate",
-      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
-      "upstream": "tests/test_client.py::TestOpenAI::test_copy_default_query"
-    },
-    {
-      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required.",
-      "fixtures": [
-        {
-          "file": "tests/ConfigDefaultsTests.rs",
-          "test": "PinnedDefaultHeadersAllowCustomOverrideButProtectTransportIdentity"
-        }
-      ],
-      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider. Source attempts overriding protected X-Stainless-Lang identity are intentionally not supported.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
-      "upstream": "tests/test_client.py::TestOpenAI::test_default_headers_option"
-    },
-    {
-      "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required.",
-      "fixtures": [
-        {
-          "file": "tests/ConfigDefaultsTests.rs",
-          "test": "PinnedDefaultQueryActualRequestOverrideAndRepeatedPairOrder"
-        }
-      ],
-      "limitations": "Explicit Rust copy/defaults constructors and safe protected-header policy replace Python mutable client objects, reflection and dynamic keyword signatures. No live provider.",
-      "status": "verified-alternate",
-      "transport": "native-windows-loopback-http or native compile-negative; synthetic local inputs only",
-      "upstream": "tests/test_client.py::TestOpenAI::test_default_query_option"
+      "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
+      "upstream": "tests/test_streaming.py::test_special_new_line_character"
     }
   ]
 }

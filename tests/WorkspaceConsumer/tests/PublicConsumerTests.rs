@@ -398,3 +398,86 @@ async fn ExternalCanonicalItemOpaquePageThroughPublicResource() -> TestResult {
     );
     Ok(())
 }
+
+#[tokio::test]
+async fn ExternalOwnedJsonCallSummaryAndFallibleObserver() -> TestResult {
+    use openai::{
+        Models::ModelPage,
+        RequestOptions,
+        RetryObservation::{CallFinishedEvent, CallObservers, CallOutcome, RetryDecision},
+    };
+    let events = std::sync::Arc::new(std::sync::Mutex::new(Vec::<CallFinishedEvent>::new()));
+    let copy = events.clone();
+    let callbacks = CallObservers::New()
+        .WithTryRetry(|_| Ok::<_, &str>(RetryDecision::Continue))
+        .WithTryFinished(move |event| {
+            copy.lock().unwrap().push(event.clone());
+            Err::<(), _>("synthetic diagnostic refusal")
+        });
+    let mock = Mock::New(r#"{"object":"list","data":[]}"#)?;
+    let client = mock.Client()?.WithCallObservers(callbacks);
+    let mut stream = client
+        .OpenRawWithOptions(
+            reqwest::Method::GET,
+            "models",
+            &[],
+            None,
+            &RequestOptions::New(),
+        )
+        .await?;
+    let summary = stream.CallSummary().ok_or("missing call summary")?.clone();
+    assert_eq!(
+        (summary.outcome, summary.attemptsSent, summary.retriesSent),
+        (CallOutcome::Success, 1, 0)
+    );
+    assert_eq!(
+        events.lock().unwrap().as_slice(),
+        std::slice::from_ref(&summary)
+    );
+    assert_eq!(stream.BytesRead(), 0);
+    assert!(!stream.IsClosed());
+    let page = stream.ReadJson::<ModelPage>(4096).await?;
+    assert!(page.data.is_empty());
+    assert!(stream.IsClosed());
+    assert_eq!(stream.CallSummary(), Some(&summary));
+    assert_eq!(events.lock().unwrap().len(), 1);
+    let actual = mock.Finish()?;
+    assert_eq!(
+        (actual.method.as_str(), actual.target.as_str()),
+        ("GET", "/v1/models")
+    );
+    Ok(())
+}
+#[tokio::test]
+async fn ExternalEmbeddingRawParserPreservesWireAndNormalizesDefault() -> TestResult {
+    use openai::Embeddings::{EmbeddingCreateRequest, EmbeddingDecodeMode};
+    let wire = r#"{"data":[{"embedding":"AAAAPgAAIMAAAHBA","index":0,"object":"embedding"}],"model":"external","object":"list","usage":{"prompt_tokens":1,"total_tokens":1}}"#;
+    let mock = Mock::New(wire)?;
+    let client = mock.Client()?;
+    let request = EmbeddingCreateRequest::New("external", "fixture");
+    let raw = client.Embeddings().CreateRawParsed(&request).await?;
+    assert_eq!(raw.Raw().Body(), wire.as_bytes());
+    let mut response = raw.Parse()?;
+    assert_eq!(
+        response.data[0].embedding.ToFloats()?,
+        vec![0.125, -2.5, 3.75]
+    );
+    let data = response.data.as_ptr();
+    response.NormalizeInPlace(EmbeddingDecodeMode::Default)?;
+    assert_eq!(response.data.as_ptr(), data);
+    assert_eq!(
+        serde_json::to_value(&response.data[0].embedding)?,
+        json!([0.125, -2.5, 3.75])
+    );
+    assert_eq!(raw.Raw().Body(), wire.as_bytes());
+    let actual = mock.Finish()?;
+    assert_eq!(
+        (actual.method.as_str(), actual.target.as_str()),
+        ("POST", "/v1/embeddings")
+    );
+    assert_eq!(
+        serde_json::from_slice::<Value>(&actual.body)?,
+        json!({"model":"external","input":"fixture","encoding_format":"base64"})
+    );
+    Ok(())
+}

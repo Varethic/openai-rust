@@ -443,7 +443,21 @@ fn DeprecatedUpload<T>(
 }
 impl<T: DeserializeOwned> UploadRequest<T> {
     pub async fn Send(&self, client: &Client) -> Result<T, Error> {
-        self.SendRaw(client).await?.Parse()
+        self.NotifyDeprecation(client);
+        let options = self.options.clone().FixedAccept(self.accept);
+        match &self.body {
+            UploadBody::Json(value) => {
+                client
+                    .RequestWithOptions(Method::POST, &self.path, &[], Some(value), &options)
+                    .await
+            }
+            UploadBody::Form(form) => {
+                client
+                    .RequestMultipartWithOptions(Method::POST, &self.path, &[], form, &options)
+                    .await
+            }
+            UploadBody::Sdp(bytes) => client.RequestSdpTyped(&self.path, bytes, &options).await,
+        }
     }
 }
 

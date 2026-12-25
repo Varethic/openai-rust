@@ -117,7 +117,10 @@ impl ModerationsResource<'_> {
         &self,
         request: &ModerationCreateRequest,
     ) -> Result<ModerationResponse, Error> {
-        self.CreateRaw(request).await?.Parse()
+        let body = request.Body()?;
+        self.client
+            .Request(Method::POST, "moderations", &[], Some(&body))
+            .await
     }
 }
 

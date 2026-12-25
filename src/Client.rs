@@ -1,4 +1,8 @@
 use crate::ConfigModule::{CheckedCustomHeader, CheckedHeader};
+use crate::RetryObservation::{
+    CallFinishedEvent, CallObservation, CallObservers, CallOutcome, RetryDelaySource, RetryReason,
+    RetrySchedule, RetryStopReason,
+};
 use crate::{
     ApiError, BinaryStream, Config, DefaultUpdate, Error, MultipartBody, SseStream, TransportKind,
 };
@@ -162,6 +166,7 @@ impl RequestOptions {
 }
 
 pub struct RawResponse {
+    callSummary: Option<std::sync::Arc<CallFinishedEvent>>,
     pub status: reqwest::StatusCode,
     headers: HeaderMap,
     body: Vec<u8>,
@@ -177,6 +182,16 @@ impl fmt::Debug for RawResponse {
 }
 
 impl RawResponse {
+    fn WithCallSummary(mut self, summary: std::sync::Arc<CallFinishedEvent>) -> Self {
+        self.callSummary = Some(summary);
+        self
+    }
+    pub fn CallSummary(&self) -> Option<&CallFinishedEvent> {
+        self.callSummary.as_deref()
+    }
+    pub fn RetriesTaken(&self) -> u32 {
+        self.CallSummary().map_or(0, |summary| summary.retriesSent)
+    }
     pub fn Body(&self) -> &[u8] {
         &self.body
     }
@@ -322,6 +337,7 @@ async fn ReadBounded(mut response: Response, limit: usize) -> Result<RawResponse
         body.extend_from_slice(&chunk);
     }
     Ok(RawResponse {
+        callSummary: None,
         status,
         headers,
         body,
@@ -333,6 +349,15 @@ enum WireBody<'a> {
     Json(Option<&'a Value>),
     Multipart(&'a MultipartBody),
     Sdp(&'a [u8]),
+}
+
+struct CallPlan<'a> {
+    method: Method,
+    path: &'a str,
+    query: &'a [(&'a str, &'a str)],
+    body: WireBody<'a>,
+    options: &'a RequestOptions,
+    accept: &'static str,
 }
 
 #[derive(Clone)]
@@ -424,13 +449,17 @@ impl Client {
 
     async fn Send(
         &self,
-        method: Method,
-        path: &str,
-        query: &[(&str, &str)],
-        body: WireBody<'_>,
-        options: &RequestOptions,
-        accept: &'static str,
+        plan: CallPlan<'_>,
+        observation: &mut CallObservation,
     ) -> Result<Response, Error> {
+        let CallPlan {
+            method,
+            path,
+            query,
+            body,
+            options,
+            accept,
+        } = plan;
         // Explicit request pairs replace all defaults for the exact same key.
         // Merge before provider routing/signing so that the effective URI is authoritative.
         let mut effectiveQuery = self
@@ -576,26 +605,79 @@ impl Client {
                     .header("Content-Type", "application/sdp")
                     .body(bytes.to_vec());
             }
+            observation.BeginSend();
             match request.send().await {
                 Ok(response) => {
+                    observation.Response(response.status().as_u16(), RequestId(response.headers()));
                     if response.status().is_success() {
                         return Ok(response);
                     }
-                    if attempt < retries
-                        && let Some(delay) = crate::RetryPolicyModule::Plan(
-                            response.status(),
-                            response.headers(),
-                            attempt,
-                            SystemTime::now(),
-                            RetryJitter(),
-                        )
-                        .WaitDuration()
-                        && delay < deadline.saturating_duration_since(Instant::now())
-                    {
-                        drop(response);
-                        tokio::time::sleep(delay).await;
-                        attempt += 1;
-                        continue;
+                    let now = SystemTime::now();
+                    let advice = crate::RetryPolicyModule::Plan(
+                        response.status(),
+                        response.headers(),
+                        attempt,
+                        now,
+                        if attempt < retries {
+                            RetryJitter()
+                        } else {
+                            0.0
+                        },
+                    );
+                    if let Some(delay) = advice.WaitDuration() {
+                        if !safeToRetry {
+                            observation.Stop(RetryStopReason::NonRetryable);
+                        } else if attempt >= retries {
+                            observation.Stop(RetryStopReason::RetriesExhausted);
+                        } else if delay >= deadline.saturating_duration_since(Instant::now()) {
+                            observation.Stop(RetryStopReason::RetryDelayExceeded);
+                        } else {
+                            let hint = crate::RetryPolicyModule::RetryHint(response.headers(), now);
+                            let source = if hint
+                                .seconds
+                                .is_some_and(|v| v.is_finite() && v > 0.0 && v <= 120.0)
+                            {
+                                match hint.source {
+                                    crate::RetryPolicyModule::DelaySource::Millis => {
+                                        RetryDelaySource::RetryAfterMs
+                                    }
+                                    crate::RetryPolicyModule::DelaySource::Seconds => {
+                                        RetryDelaySource::RetryAfter
+                                    }
+                                    crate::RetryPolicyModule::DelaySource::Backoff => {
+                                        RetryDelaySource::Backoff
+                                    }
+                                }
+                            } else {
+                                RetryDelaySource::Backoff
+                            };
+                            observation.BeforeRetry(RetrySchedule {
+                                attempt,
+                                maxRetries: retries,
+                                reason: RetryReason::Http,
+                                serverDelay: hint.seconds,
+                                planned: delay,
+                                source,
+                            })?;
+                            if delay >= deadline.saturating_duration_since(Instant::now()) {
+                                observation.Stop(RetryStopReason::RetryDelayExceeded);
+                            } else {
+                                drop(response);
+                                observation.Wait(delay).await;
+                                attempt += 1;
+                                continue;
+                            }
+                        }
+                    } else {
+                        observation.Stop(match advice {
+                            crate::RetryPolicyModule::Advice::Stop(
+                                crate::RetryPolicyModule::StopReason::NonRetryable,
+                            ) => RetryStopReason::NonRetryable,
+                            crate::RetryPolicyModule::Advice::Stop(
+                                crate::RetryPolicyModule::StopReason::RetryDelayExceeded,
+                            ) => RetryStopReason::RetryDelayExceeded,
+                            _ => RetryStopReason::Error,
+                        });
                     }
                     let reply = ReadBounded(response, options.ResponseLimit(&self.config)).await?;
                     return Err(Error::Api(Box::new(
@@ -605,24 +687,245 @@ impl Client {
                 }
                 Err(cause) => {
                     let error = Error::FromTransport(cause);
-                    if attempt < retries
-                        && matches!(
-                            error,
-                            Error::Transport(TransportKind::Connection | TransportKind::Timeout)
-                        )
-                    {
-                        let delay =
-                            crate::RetryPolicyModule::ConnectionDelay(attempt, RetryJitter());
-                        if delay < deadline.saturating_duration_since(Instant::now()) {
-                            tokio::time::sleep(delay).await;
-                            attempt += 1;
-                            continue;
+                    let retryReason = match &error {
+                        Error::Transport(TransportKind::Connection) => {
+                            Some(RetryReason::Connection)
+                        }
+                        Error::Transport(TransportKind::Timeout) => Some(RetryReason::Timeout),
+                        _ => None,
+                    };
+                    if let Some(reason) = retryReason {
+                        if !safeToRetry {
+                            observation.Stop(RetryStopReason::NonRetryable);
+                        } else if attempt >= retries {
+                            observation.Stop(RetryStopReason::RetriesExhausted);
+                        } else {
+                            let delay =
+                                crate::RetryPolicyModule::ConnectionDelay(attempt, RetryJitter());
+                            if delay < deadline.saturating_duration_since(Instant::now()) {
+                                observation.BeforeRetry(RetrySchedule {
+                                    attempt,
+                                    maxRetries: retries,
+                                    reason,
+                                    serverDelay: None,
+                                    planned: delay,
+                                    source: RetryDelaySource::Backoff,
+                                })?;
+                                if delay < deadline.saturating_duration_since(Instant::now()) {
+                                    observation.Wait(delay).await;
+                                    attempt += 1;
+                                    continue;
+                                }
+                            }
+                            observation.Stop(RetryStopReason::RetryDelayExceeded);
                         }
                     }
                     return Err(error);
                 }
             }
         }
+    }
+
+    pub fn WithCallObservers(&self, observers: CallObservers) -> Self {
+        let mut client = self.clone();
+        client.config.callObservers = observers;
+        client
+    }
+
+    async fn Execute<T, F, Fut>(
+        &self,
+        plan: CallPlan<'_>,
+        finalize: F,
+    ) -> Result<(T, std::sync::Arc<CallFinishedEvent>), Error>
+    where
+        F: FnOnce(Response) -> Fut,
+        Fut: std::future::Future<Output = Result<T, Error>>,
+    {
+        let mut observation = CallObservation::New(self.config.callObservers.clone());
+        let result = match self.Send(plan, &mut observation).await {
+            Ok(response) => finalize(response).await,
+            Err(error) => Err(error),
+        };
+        let outcome = match &result {
+            Ok(_) => CallOutcome::Success,
+            Err(Error::Cancelled) => CallOutcome::Cancelled,
+            Err(_) => CallOutcome::Error,
+        };
+        let summary = observation.Finish(outcome);
+        result.map(|value| (value, summary))
+    }
+    async fn ExecuteRaw(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: WireBody<'_>,
+        options: &RequestOptions,
+        accept: &'static str,
+    ) -> Result<RawResponse, Error> {
+        let limit = options.ResponseLimit(&self.config);
+        let (response, summary) = self
+            .Execute(
+                CallPlan {
+                    method,
+                    path,
+                    query,
+                    body,
+                    options,
+                    accept,
+                },
+                |response| ReadBounded(response, limit),
+            )
+            .await?;
+        Ok(response.WithCallSummary(summary))
+    }
+    async fn ExecuteTyped<T: DeserializeOwned>(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: WireBody<'_>,
+        options: &RequestOptions,
+    ) -> Result<T, Error> {
+        let limit = options.ResponseLimit(&self.config);
+        let (value, _) = self
+            .Execute(
+                CallPlan {
+                    method,
+                    path,
+                    query,
+                    body,
+                    options,
+                    accept: "application/json",
+                },
+                |response| async move { ReadBounded(response, limit).await?.Parse() },
+            )
+            .await?;
+        Ok(value)
+    }
+    async fn ExecuteTransform<T, F>(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: WireBody<'_>,
+        options: &RequestOptions,
+        parse: F,
+    ) -> Result<T, Error>
+    where
+        F: FnOnce(RawResponse) -> Result<T, Error>,
+    {
+        let limit = options.ResponseLimit(&self.config);
+        let (value, _) = self
+            .Execute(
+                CallPlan {
+                    method,
+                    path,
+                    query,
+                    body,
+                    options,
+                    accept: "application/json",
+                },
+                |response| async move { parse(ReadBounded(response, limit).await?) },
+            )
+            .await?;
+        Ok(value)
+    }
+    pub(crate) async fn RequestTransform<T, F>(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<&Value>,
+        options: &RequestOptions,
+        parse: F,
+    ) -> Result<T, Error>
+    where
+        F: FnOnce(RawResponse) -> Result<T, Error>,
+    {
+        self.ExecuteTransform(method, path, query, WireBody::Json(body), options, parse)
+            .await
+    }
+    pub(crate) async fn RequestMultipartTransform<T, F>(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: &MultipartBody,
+        options: &RequestOptions,
+        parse: F,
+    ) -> Result<T, Error>
+    where
+        F: FnOnce(RawResponse) -> Result<T, Error>,
+    {
+        self.ExecuteTransform(
+            method,
+            path,
+            query,
+            WireBody::Multipart(body),
+            options,
+            parse,
+        )
+        .await
+    }
+    pub(crate) async fn RequestSdpTyped<T: DeserializeOwned>(
+        &self,
+        path: &str,
+        body: &[u8],
+        options: &RequestOptions,
+    ) -> Result<T, Error> {
+        self.ExecuteTyped(Method::POST, path, &[], WireBody::Sdp(body), options)
+            .await
+    }
+
+    async fn ExecuteOpenBinary(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: WireBody<'_>,
+        options: &RequestOptions,
+        accept: &'static str,
+    ) -> Result<BinaryStream, Error> {
+        let limit = options.DownloadLimit(&self.config);
+        let (stream, summary) = self
+            .Execute(
+                CallPlan {
+                    method,
+                    path,
+                    query,
+                    body,
+                    options,
+                    accept,
+                },
+                |response| async move { BinaryStream::New(response, limit) },
+            )
+            .await?;
+        Ok(stream.WithCallSummary(summary))
+    }
+    async fn ExecuteOpenSse(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: WireBody<'_>,
+        options: &RequestOptions,
+    ) -> Result<SseStream, Error> {
+        let limit = options.EventLimit(&self.config);
+        let (stream, summary) = self
+            .Execute(
+                CallPlan {
+                    method,
+                    path,
+                    query,
+                    body,
+                    options,
+                    accept: "text/event-stream",
+                },
+                |response| async move { SseStream::New(response, limit) },
+            )
+            .await?;
+        Ok(stream.WithCallSummary(summary))
     }
 
     pub(crate) fn ConfiguredWebhookVerifier(
@@ -650,17 +953,15 @@ impl Client {
         body: Option<&Value>,
         options: &RequestOptions,
     ) -> Result<RawResponse, Error> {
-        let response = self
-            .Send(
-                method,
-                path,
-                query,
-                WireBody::Json(body),
-                options,
-                "application/json",
-            )
-            .await?;
-        ReadBounded(response, options.ResponseLimit(&self.config)).await
+        self.ExecuteRaw(
+            method,
+            path,
+            query,
+            WireBody::Json(body),
+            options,
+            "application/json",
+        )
+        .await
     }
 
     pub async fn Request<T: DeserializeOwned>(
@@ -670,7 +971,8 @@ impl Client {
         query: &[(&str, &str)],
         body: Option<&Value>,
     ) -> Result<T, Error> {
-        self.RequestRaw(method, path, query, body).await?.Parse()
+        self.RequestWithOptions(method, path, query, body, &RequestOptions::default())
+            .await
     }
 
     pub async fn RequestWithOptions<T: DeserializeOwned>(
@@ -681,9 +983,8 @@ impl Client {
         body: Option<&Value>,
         options: &RequestOptions,
     ) -> Result<T, Error> {
-        self.RequestRawWithOptions(method, path, query, body, options)
-            .await?
-            .Parse()
+        self.ExecuteTyped(method, path, query, WireBody::Json(body), options)
+            .await
     }
 
     pub async fn Open(
@@ -705,17 +1006,8 @@ impl Client {
         body: Option<&Value>,
         options: &RequestOptions,
     ) -> Result<SseStream, Error> {
-        let response = self
-            .Send(
-                method,
-                path,
-                query,
-                WireBody::Json(body),
-                options,
-                "text/event-stream",
-            )
-            .await?;
-        SseStream::New(response, options.EventLimit(&self.config))
+        self.ExecuteOpenSse(method, path, query, WireBody::Json(body), options)
+            .await
     }
 
     pub async fn RequestMultipartRaw(
@@ -737,17 +1029,15 @@ impl Client {
         body: &MultipartBody,
         options: &RequestOptions,
     ) -> Result<RawResponse, Error> {
-        let response = self
-            .Send(
-                method,
-                path,
-                query,
-                WireBody::Multipart(body),
-                options,
-                "application/json",
-            )
-            .await?;
-        ReadBounded(response, options.ResponseLimit(&self.config)).await
+        self.ExecuteRaw(
+            method,
+            path,
+            query,
+            WireBody::Multipart(body),
+            options,
+            "application/json",
+        )
+        .await
     }
 
     pub(crate) async fn OpenMultipartRawWithOptions(
@@ -758,17 +1048,15 @@ impl Client {
         body: &MultipartBody,
         options: &RequestOptions,
     ) -> Result<BinaryStream, Error> {
-        let response = self
-            .Send(
-                method,
-                path,
-                query,
-                WireBody::Multipart(body),
-                options,
-                "application/json",
-            )
-            .await?;
-        BinaryStream::New(response, options.DownloadLimit(&self.config))
+        self.ExecuteOpenBinary(
+            method,
+            path,
+            query,
+            WireBody::Multipart(body),
+            options,
+            "application/json",
+        )
+        .await
     }
 
     pub(crate) async fn RequestSdpRaw(
@@ -777,17 +1065,15 @@ impl Client {
         body: &[u8],
         options: &RequestOptions,
     ) -> Result<RawResponse, Error> {
-        let response = self
-            .Send(
-                Method::POST,
-                path,
-                &[],
-                WireBody::Sdp(body),
-                options,
-                "application/sdp",
-            )
-            .await?;
-        ReadBounded(response, options.ResponseLimit(&self.config)).await
+        self.ExecuteRaw(
+            Method::POST,
+            path,
+            &[],
+            WireBody::Sdp(body),
+            options,
+            "application/sdp",
+        )
+        .await
     }
 
     pub(crate) async fn OpenSdpRaw(
@@ -796,17 +1082,15 @@ impl Client {
         body: &[u8],
         options: &RequestOptions,
     ) -> Result<BinaryStream, Error> {
-        let response = self
-            .Send(
-                Method::POST,
-                path,
-                &[],
-                WireBody::Sdp(body),
-                options,
-                "application/sdp",
-            )
-            .await?;
-        BinaryStream::New(response, options.DownloadLimit(&self.config))
+        self.ExecuteOpenBinary(
+            Method::POST,
+            path,
+            &[],
+            WireBody::Sdp(body),
+            options,
+            "application/sdp",
+        )
+        .await
     }
 
     pub async fn RequestMultipart<T: DeserializeOwned>(
@@ -816,9 +1100,8 @@ impl Client {
         query: &[(&str, &str)],
         body: &MultipartBody,
     ) -> Result<T, Error> {
-        self.RequestMultipartRaw(method, path, query, body)
-            .await?
-            .Parse()
+        self.RequestMultipartWithOptions(method, path, query, body, &RequestOptions::default())
+            .await
     }
 
     pub async fn RequestMultipartWithOptions<T: DeserializeOwned>(
@@ -829,9 +1112,8 @@ impl Client {
         body: &MultipartBody,
         options: &RequestOptions,
     ) -> Result<T, Error> {
-        self.RequestMultipartRawWithOptions(method, path, query, body, options)
-            .await?
-            .Parse()
+        self.ExecuteTyped(method, path, query, WireBody::Multipart(body), options)
+            .await
     }
 
     pub async fn RequestBinary(
@@ -853,17 +1135,15 @@ impl Client {
         body: Option<&Value>,
         options: &RequestOptions,
     ) -> Result<RawResponse, Error> {
-        let response = self
-            .Send(
-                method,
-                path,
-                query,
-                WireBody::Json(body),
-                options,
-                "application/binary",
-            )
-            .await?;
-        ReadBounded(response, options.ResponseLimit(&self.config)).await
+        self.ExecuteRaw(
+            method,
+            path,
+            query,
+            WireBody::Json(body),
+            options,
+            "application/binary",
+        )
+        .await
     }
 
     pub async fn OpenBinary(
@@ -885,17 +1165,15 @@ impl Client {
         body: Option<&Value>,
         options: &RequestOptions,
     ) -> Result<BinaryStream, Error> {
-        let response = self
-            .Send(
-                method,
-                path,
-                query,
-                WireBody::Json(body),
-                options,
-                "application/binary",
-            )
-            .await?;
-        BinaryStream::New(response, options.DownloadLimit(&self.config))
+        self.ExecuteOpenBinary(
+            method,
+            path,
+            query,
+            WireBody::Json(body),
+            options,
+            "application/binary",
+        )
+        .await
     }
 
     pub async fn OpenMultipart(
@@ -917,17 +1195,8 @@ impl Client {
         body: &MultipartBody,
         options: &RequestOptions,
     ) -> Result<SseStream, Error> {
-        let response = self
-            .Send(
-                method,
-                path,
-                query,
-                WireBody::Multipart(body),
-                options,
-                "text/event-stream",
-            )
-            .await?;
-        SseStream::New(response, options.EventLimit(&self.config))
+        self.ExecuteOpenSse(method, path, query, WireBody::Multipart(body), options)
+            .await
     }
 
     pub async fn RequestOctetStream(
@@ -949,17 +1218,15 @@ impl Client {
         body: Option<&Value>,
         options: &RequestOptions,
     ) -> Result<RawResponse, Error> {
-        let response = self
-            .Send(
-                method,
-                path,
-                query,
-                WireBody::Json(body),
-                options,
-                "application/octet-stream",
-            )
-            .await?;
-        ReadBounded(response, options.ResponseLimit(&self.config)).await
+        self.ExecuteRaw(
+            method,
+            path,
+            query,
+            WireBody::Json(body),
+            options,
+            "application/octet-stream",
+        )
+        .await
     }
 
     pub async fn OpenOctetStream(
@@ -981,17 +1248,15 @@ impl Client {
         body: Option<&Value>,
         options: &RequestOptions,
     ) -> Result<BinaryStream, Error> {
-        let response = self
-            .Send(
-                method,
-                path,
-                query,
-                WireBody::Json(body),
-                options,
-                "application/octet-stream",
-            )
-            .await?;
-        BinaryStream::New(response, options.DownloadLimit(&self.config))
+        self.ExecuteOpenBinary(
+            method,
+            path,
+            query,
+            WireBody::Json(body),
+            options,
+            "application/octet-stream",
+        )
+        .await
     }
 
     pub async fn OpenRawWithOptions(
@@ -1002,17 +1267,15 @@ impl Client {
         body: Option<&Value>,
         options: &RequestOptions,
     ) -> Result<BinaryStream, Error> {
-        let response = self
-            .Send(
-                method,
-                path,
-                query,
-                WireBody::Json(body),
-                options,
-                "application/json",
-            )
-            .await?;
-        BinaryStream::New(response, options.DownloadLimit(&self.config))
+        self.ExecuteOpenBinary(
+            method,
+            path,
+            query,
+            WireBody::Json(body),
+            options,
+            "application/json",
+        )
+        .await
     }
 }
 

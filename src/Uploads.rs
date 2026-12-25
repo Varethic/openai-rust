@@ -271,7 +271,10 @@ impl UploadPartsResource<'_> {
             .await
     }
     pub async fn Create(&self, uploadId: &str, data: FileData) -> Result<UploadPart, Error> {
-        self.CreateRaw(uploadId, data).await?.Parse()
+        let (path, body) = Self::PartForm(uploadId, data)?;
+        self.client
+            .RequestMultipart(Method::POST, &path, &[], &body)
+            .await
     }
 }
 

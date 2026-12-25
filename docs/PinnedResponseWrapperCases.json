@@ -1,0 +1,564 @@
+{
+  "archiveSHA256": "8835c08e1bc2499fbe74a81007f5397e16e669eecaf14c44a65d225e0cea8949",
+  "caveat": "Candidate only until native, source graph and exact release gate pass. The native SDK's buffered value is not a Python response object; explicit bounded ReadJson owns the open body until it closes. Request language rust is deliberate, and actual recorded synthetic HTTP routes/headers/typed outcomes are tested. No actual provider calls, Python identity, full nested class semantics or provider validation claims.",
+  "inputHashes": {
+    "docs/IndexedRouteContracts.json": "36c5b60fa6cf9c2bb2591327b645ace08c1aadcf3a433443ac35123eea3e08e8",
+    "docs/PinnedOrdinaryCases.json": "5be7bb745d33ea04a0f88d4e1279b1ad45b95a8a43acad8cd9d1f8d1deaf1b4e",
+    "docs/PinnedStrictStableCases.json": "289cf96c657e3251be8832fd40f7254c8b6901e424a58816689cf83b79ae7027",
+    "docs/StrictStableRouteContracts.json": "a1c5c5b5849d131be04ddccbac715a4b2ed29fa84f40633a63f58224625f922d"
+  },
+  "nativeCases": 10,
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "routeFixturesSHA256": "eaa0d6e9bb28242585fac8be40ecfb5024c480948a64452de2ee9308bad98746",
+  "rows": [
+    {
+      "bodySampleSHA256": "36ae774c7919801ca0ec7e9edcf999e620c5c1118dd2ee81c110d8ac348a3945",
+      "mode": "raw",
+      "operation": "client.beta.responses.cancel",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaCancel",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_cancel"
+    },
+    {
+      "bodySampleSHA256": "c018fbff2765b7270cdb3300083e7246353c54d95f6be3d069de0b828a34ca89",
+      "mode": "raw",
+      "operation": "client.beta.responses.compact",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaCompact",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_compact"
+    },
+    {
+      "bodySampleSHA256": "36ae774c7919801ca0ec7e9edcf999e620c5c1118dd2ee81c110d8ac348a3945",
+      "mode": "raw",
+      "operation": "client.beta.responses.create",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaCreate",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_create_overload_1"
+    },
+    {
+      "bodySampleSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "raw",
+      "operation": "client.beta.responses.delete",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True",
+        "response is None"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaDelete",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_delete"
+    },
+    {
+      "bodySampleSHA256": "36ae774c7919801ca0ec7e9edcf999e620c5c1118dd2ee81c110d8ac348a3945",
+      "mode": "raw",
+      "operation": "client.beta.responses.retrieve",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaRetrieve",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_raw_response_retrieve_overload_1"
+    },
+    {
+      "bodySampleSHA256": "36ae774c7919801ca0ec7e9edcf999e620c5c1118dd2ee81c110d8ac348a3945",
+      "mode": "open",
+      "operation": "client.beta.responses.cancel",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaCancel",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_cancel"
+    },
+    {
+      "bodySampleSHA256": "c018fbff2765b7270cdb3300083e7246353c54d95f6be3d069de0b828a34ca89",
+      "mode": "open",
+      "operation": "client.beta.responses.compact",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaCompact",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_compact"
+    },
+    {
+      "bodySampleSHA256": "36ae774c7919801ca0ec7e9edcf999e620c5c1118dd2ee81c110d8ac348a3945",
+      "mode": "open",
+      "operation": "client.beta.responses.create",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaCreate",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_create_overload_1"
+    },
+    {
+      "bodySampleSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "open",
+      "operation": "client.beta.responses.delete",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed",
+        "response is None"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaDelete",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_delete"
+    },
+    {
+      "bodySampleSHA256": "36ae774c7919801ca0ec7e9edcf999e620c5c1118dd2ee81c110d8ac348a3945",
+      "mode": "open",
+      "operation": "client.beta.responses.retrieve",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaRetrieve",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_streaming_response_retrieve_overload_1"
+    },
+    {
+      "bodySampleSHA256": "36ae774c7919801ca0ec7e9edcf999e620c5c1118dd2ee81c110d8ac348a3945",
+      "mode": "raw",
+      "operation": "client.beta.responses.cancel",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaCancel",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_cancel"
+    },
+    {
+      "bodySampleSHA256": "c018fbff2765b7270cdb3300083e7246353c54d95f6be3d069de0b828a34ca89",
+      "mode": "raw",
+      "operation": "client.beta.responses.compact",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaCompact",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_compact"
+    },
+    {
+      "bodySampleSHA256": "36ae774c7919801ca0ec7e9edcf999e620c5c1118dd2ee81c110d8ac348a3945",
+      "mode": "raw",
+      "operation": "client.beta.responses.create",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaCreate",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_create_overload_1"
+    },
+    {
+      "bodySampleSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "raw",
+      "operation": "client.beta.responses.delete",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True",
+        "response is None"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaDelete",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_delete"
+    },
+    {
+      "bodySampleSHA256": "36ae774c7919801ca0ec7e9edcf999e620c5c1118dd2ee81c110d8ac348a3945",
+      "mode": "raw",
+      "operation": "client.beta.responses.retrieve",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaRetrieve",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_raw_response_retrieve_overload_1"
+    },
+    {
+      "bodySampleSHA256": "36ae774c7919801ca0ec7e9edcf999e620c5c1118dd2ee81c110d8ac348a3945",
+      "mode": "open",
+      "operation": "client.beta.responses.cancel",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaCancel",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_cancel"
+    },
+    {
+      "bodySampleSHA256": "c018fbff2765b7270cdb3300083e7246353c54d95f6be3d069de0b828a34ca89",
+      "mode": "open",
+      "operation": "client.beta.responses.compact",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaCompact",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_compact"
+    },
+    {
+      "bodySampleSHA256": "36ae774c7919801ca0ec7e9edcf999e620c5c1118dd2ee81c110d8ac348a3945",
+      "mode": "open",
+      "operation": "client.beta.responses.create",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaCreate",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_create_overload_1"
+    },
+    {
+      "bodySampleSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "open",
+      "operation": "client.beta.responses.delete",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed",
+        "response is None"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaDelete",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_delete"
+    },
+    {
+      "bodySampleSHA256": "36ae774c7919801ca0ec7e9edcf999e620c5c1118dd2ee81c110d8ac348a3945",
+      "mode": "open",
+      "operation": "client.beta.responses.retrieve",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperBetaRetrieve",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_streaming_response_retrieve_overload_1"
+    },
+    {
+      "bodySampleSHA256": "0c9915b035cd2bbc23e50b874dffa95312579a836489a287f9bb8246641ad622",
+      "mode": "raw",
+      "operation": "client.responses.cancel",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableCancel",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_raw_response_cancel"
+    },
+    {
+      "bodySampleSHA256": "4ffebcb5e1151f6e319f082544fcc22d4d96b3f578529229264107d86487d260",
+      "mode": "raw",
+      "operation": "client.responses.compact",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableCompact",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_raw_response_compact"
+    },
+    {
+      "bodySampleSHA256": "0c9915b035cd2bbc23e50b874dffa95312579a836489a287f9bb8246641ad622",
+      "mode": "raw",
+      "operation": "client.responses.create",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableCreate",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_raw_response_create_overload_1"
+    },
+    {
+      "bodySampleSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "raw",
+      "operation": "client.responses.delete",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True",
+        "response is None"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableDelete",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_raw_response_delete"
+    },
+    {
+      "bodySampleSHA256": "0c9915b035cd2bbc23e50b874dffa95312579a836489a287f9bb8246641ad622",
+      "mode": "raw",
+      "operation": "client.responses.retrieve",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableRetrieve",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_raw_response_retrieve_overload_1"
+    },
+    {
+      "bodySampleSHA256": "0c9915b035cd2bbc23e50b874dffa95312579a836489a287f9bb8246641ad622",
+      "mode": "open",
+      "operation": "client.responses.cancel",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableCancel",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_streaming_response_cancel"
+    },
+    {
+      "bodySampleSHA256": "4ffebcb5e1151f6e319f082544fcc22d4d96b3f578529229264107d86487d260",
+      "mode": "open",
+      "operation": "client.responses.compact",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableCompact",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_streaming_response_compact"
+    },
+    {
+      "bodySampleSHA256": "0c9915b035cd2bbc23e50b874dffa95312579a836489a287f9bb8246641ad622",
+      "mode": "open",
+      "operation": "client.responses.create",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableCreate",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_streaming_response_create_overload_1"
+    },
+    {
+      "bodySampleSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "open",
+      "operation": "client.responses.delete",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed",
+        "response is None"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableDelete",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_streaming_response_delete"
+    },
+    {
+      "bodySampleSHA256": "0c9915b035cd2bbc23e50b874dffa95312579a836489a287f9bb8246641ad622",
+      "mode": "open",
+      "operation": "client.responses.retrieve",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableRetrieve",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_streaming_response_retrieve_overload_1"
+    },
+    {
+      "bodySampleSHA256": "0c9915b035cd2bbc23e50b874dffa95312579a836489a287f9bb8246641ad622",
+      "mode": "raw",
+      "operation": "client.responses.cancel",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableCancel",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_raw_response_cancel"
+    },
+    {
+      "bodySampleSHA256": "4ffebcb5e1151f6e319f082544fcc22d4d96b3f578529229264107d86487d260",
+      "mode": "raw",
+      "operation": "client.responses.compact",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableCompact",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_raw_response_compact"
+    },
+    {
+      "bodySampleSHA256": "0c9915b035cd2bbc23e50b874dffa95312579a836489a287f9bb8246641ad622",
+      "mode": "raw",
+      "operation": "client.responses.create",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableCreate",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_raw_response_create_overload_1"
+    },
+    {
+      "bodySampleSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "raw",
+      "operation": "client.responses.delete",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True",
+        "response is None"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableDelete",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_raw_response_delete"
+    },
+    {
+      "bodySampleSHA256": "0c9915b035cd2bbc23e50b874dffa95312579a836489a287f9bb8246641ad622",
+      "mode": "raw",
+      "operation": "client.responses.retrieve",
+      "priorAssertions": [
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "http_response.is_closed is True"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableRetrieve",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_raw_response_retrieve_overload_1"
+    },
+    {
+      "bodySampleSHA256": "0c9915b035cd2bbc23e50b874dffa95312579a836489a287f9bb8246641ad622",
+      "mode": "open",
+      "operation": "client.responses.cancel",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableCancel",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_streaming_response_cancel"
+    },
+    {
+      "bodySampleSHA256": "4ffebcb5e1151f6e319f082544fcc22d4d96b3f578529229264107d86487d260",
+      "mode": "open",
+      "operation": "client.responses.compact",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableCompact",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_streaming_response_compact"
+    },
+    {
+      "bodySampleSHA256": "0c9915b035cd2bbc23e50b874dffa95312579a836489a287f9bb8246641ad622",
+      "mode": "open",
+      "operation": "client.responses.create",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableCreate",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_streaming_response_create_overload_1"
+    },
+    {
+      "bodySampleSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "open",
+      "operation": "client.responses.delete",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed",
+        "response is None"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableDelete",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_streaming_response_delete"
+    },
+    {
+      "bodySampleSHA256": "0c9915b035cd2bbc23e50b874dffa95312579a836489a287f9bb8246641ad622",
+      "mode": "open",
+      "operation": "client.responses.retrieve",
+      "priorAssertions": [
+        "cast(Any, http_response.is_closed) is True",
+        "http_response.http_request.headers.get('X-Stainless-Lang') == 'python'",
+        "not http_response.is_closed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "test": "PinnedResponseWrapperStableRetrieve",
+      "testFile": "tests/PinnedResponseWrappers.rs",
+      "upstream": "tests/api_resources/test_responses.py::TestResponses::test_streaming_response_retrieve_overload_1"
+    }
+  ],
+  "sourceDefinitions": 40
+}

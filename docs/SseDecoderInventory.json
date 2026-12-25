@@ -1,0 +1,92 @@
+[
+  {
+    "upstream": "tests/test_streaming.py::test_basic",
+    "candidate": "verified-alternate only after native test pass and source review",
+    "fixture": {
+      "file": "tests/PinnedSseDecoderTests.rs",
+      "test": "PinnedSseBasic"
+    },
+    "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live."
+  },
+  {
+    "upstream": "tests/test_streaming.py::test_data_missing_event",
+    "candidate": "verified-alternate only after native test pass and source review",
+    "fixture": {
+      "file": "tests/PinnedSseDecoderTests.rs",
+      "test": "PinnedSseDataMissingEvent"
+    },
+    "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live."
+  },
+  {
+    "upstream": "tests/test_streaming.py::test_event_missing_data",
+    "candidate": "verified-alternate only after native test pass and source review",
+    "fixture": {
+      "file": "tests/PinnedSseDecoderTests.rs",
+      "test": "PinnedSseEventMissingData"
+    },
+    "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live."
+  },
+  {
+    "upstream": "tests/test_streaming.py::test_multiple_events",
+    "candidate": "verified-alternate only after native test pass and source review",
+    "fixture": {
+      "file": "tests/PinnedSseDecoderTests.rs",
+      "test": "PinnedSseMultipleEvents"
+    },
+    "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live."
+  },
+  {
+    "upstream": "tests/test_streaming.py::test_multiple_events_with_data",
+    "candidate": "verified-alternate only after native test pass and source review",
+    "fixture": {
+      "file": "tests/PinnedSseDecoderTests.rs",
+      "test": "PinnedSseMultipleEventsWithData"
+    },
+    "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live."
+  },
+  {
+    "upstream": "tests/test_streaming.py::test_multiple_data_lines_with_empty_line",
+    "candidate": "verified-alternate only after native test pass and source review",
+    "fixture": {
+      "file": "tests/PinnedSseDecoderTests.rs",
+      "test": "PinnedSseMultipleDataLinesWithEmptyLine"
+    },
+    "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live."
+  },
+  {
+    "upstream": "tests/test_streaming.py::test_data_json_escaped_double_new_line",
+    "candidate": "verified-alternate only after native test pass and source review",
+    "fixture": {
+      "file": "tests/PinnedSseDecoderTests.rs",
+      "test": "PinnedSseDataJsonEscapedDoubleNewLine"
+    },
+    "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live."
+  },
+  {
+    "upstream": "tests/test_streaming.py::test_multiple_data_lines",
+    "candidate": "verified-alternate only after native test pass and source review",
+    "fixture": {
+      "file": "tests/PinnedSseDecoderTests.rs",
+      "test": "PinnedSseMultipleDataLines"
+    },
+    "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live."
+  },
+  {
+    "upstream": "tests/test_streaming.py::test_special_new_line_character",
+    "candidate": "verified-alternate only after native test pass and source review",
+    "fixture": {
+      "file": "tests/PinnedSseDecoderTests.rs",
+      "test": "PinnedSseSpecialNewLineCharacter"
+    },
+    "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live."
+  },
+  {
+    "upstream": "tests/test_streaming.py::test_multi_byte_character_multiple_chunks",
+    "candidate": "verified-alternate only after native test pass and source review",
+    "fixture": {
+      "file": "tests/PinnedSseDecoderTests.rs",
+      "test": "PinnedSseMultiByteCharacterMultipleChunks"
+    },
+    "limitations": "Exact source byte chunks and assertions, actual localhost HTTP chunk frames, idiomatic native awaited transport replaces Python sync/async iteration/backends; no provider/live."
+  }
+]

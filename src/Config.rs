@@ -32,6 +32,7 @@ pub struct Config {
     pub(crate) provider: Option<crate::Providers::ProviderConfig>,
     pub(crate) webhookVerifier: Option<std::sync::Arc<crate::Webhook::WebhookVerifier>>,
     pub(crate) deprecationObserver: Option<crate::Deprecation::DeprecationObserver>,
+    pub(crate) callObservers: crate::RetryObservation::CallObservers,
     pub(crate) baseUrl: Url,
     pub(crate) organization: Option<HeaderValue>,
     pub(crate) project: Option<HeaderValue>,
@@ -62,6 +63,7 @@ impl fmt::Debug for Config {
                 "hasDeprecationObserver",
                 &self.deprecationObserver.is_some(),
             )
+            .field("callObservers", &self.callObservers)
             .field("baseUrl", &self.baseUrl.origin().ascii_serialization())
             .field("defaultHeaderCount", &self.defaultHeaders.len())
             .field("defaultQueryCount", &self.defaultQuery.len())
@@ -213,6 +215,11 @@ impl Config {
         self
     }
 
+    pub fn WithCallObservers(mut self, observers: crate::RetryObservation::CallObservers) -> Self {
+        self.callObservers = observers;
+        self
+    }
+
     fn WithCredentials(
         apiKey: Option<HeaderValue>,
         adminKey: Option<HeaderValue>,
@@ -239,6 +246,7 @@ impl Config {
             provider: None,
             webhookVerifier: None,
             deprecationObserver: None,
+            callObservers: crate::RetryObservation::CallObservers::New(),
             baseUrl: ParseBaseUrl("https://api.openai.com/v1")?,
             organization: None,
             project: None,

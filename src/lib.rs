@@ -87,6 +87,7 @@ pub use openai_rust_types_responses_one::ResponsePublic1Types;
 pub use openai_rust_types_responses_three::ResponsePublic3Types;
 pub use openai_rust_types_responses_two::ResponsePublic2Types;
 pub mod Deprecation;
+pub mod RetryObservation;
 pub mod StrictStableResources;
 
 pub mod WireContract;
