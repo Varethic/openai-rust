@@ -182,11 +182,26 @@ async fn PinnedManualLiteral043028327D994A26() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedManualLiteral08212C82D79B880F() -> TestResult {
-    let client = Client::New(Config::New("fixture")?.WithBaseUrl("http://127.0.0.1:1/v1")?)?;
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.submit_tool_outputs")
+            .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
+    let client = Client::New(config.WithBaseUrl("http://127.0.0.1:1/v1")?)?;
     let request: openai::ExtraResources::GenBetaThreadsRunsSubmitToolOutputsRequest =
         serde_json::from_str(r#"{"stream":true,"tool_outputs":[{}]}"#)?;
     assert!(
         matches!(client.Beta().Threads().Runs().SubmitToolOutputsStream("thread_id","",&request).await,Err(Error::InvalidRequest(message)) if message=="Expected a non-empty value for `run_id` but received ''")
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 1]
     );
     Ok(())
 }
@@ -279,11 +294,26 @@ async fn PinnedManualLiteral15671CD38E27AF2A() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedManualLiteral2E863BBF0DD54296() -> TestResult {
-    let client = Client::New(Config::New("fixture")?.WithBaseUrl("http://127.0.0.1:1/v1")?)?;
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.submit_tool_outputs")
+            .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
+    let client = Client::New(config.WithBaseUrl("http://127.0.0.1:1/v1")?)?;
     let request: openai::ExtraResources::GenBetaThreadsRunsSubmitToolOutputsRequest =
         serde_json::from_str(r#"{"stream":true,"tool_outputs":[{}]}"#)?;
     assert!(
         matches!(client.Beta().Threads().Runs().SubmitToolOutputsStream("","run_id",&request).await,Err(Error::InvalidRequest(message)) if message=="Expected a non-empty value for `thread_id` but received ''")
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 1]
     );
     Ok(())
 }
@@ -340,11 +370,25 @@ async fn PinnedManualLiteral34915BEC2C1DF677() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedManualLiteral3C60C2997F63CDEB() -> TestResult {
-    let client = Client::New(Config::New("fixture")?.WithBaseUrl("http://127.0.0.1:1/v1")?)?;
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.create")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
+    let client = Client::New(config.WithBaseUrl("http://127.0.0.1:1/v1")?)?;
     let request: openai::ExtraResources::GenBetaThreadsRunsCreateRequest =
         serde_json::from_str(r#"{"assistant_id":"assistant_id","stream":true}"#)?;
     assert!(
         matches!(client.Beta().Threads().Runs().CreateStream("",&request).await,Err(Error::InvalidRequest(message)) if message=="Expected a non-empty value for `thread_id` but received ''")
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 1]
     );
     Ok(())
 }
@@ -746,6 +790,13 @@ async fn PinnedManualLiteral6B164A7A5B46764D() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedManualLiteral80E2BA1983CDF7F2() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.images.create_variation")
+        .expect("exact source notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let mut request = ImageVariationRequest::New(ExampleFile());
     request.model = Optional::Value(serde_json::from_str(r#""gpt-image-1.5""#)?);
     request.n = Optional::Value(serde_json::from_str(r#"1"#)?);
@@ -758,7 +809,7 @@ async fn PinnedManualLiteral80E2BA1983CDF7F2() -> TestResult {
     let response = r#"{"created":1,"data":[{"url":"https://example.test/image"}]}"#;
     let options = RequestOptions::default();
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Images();
     let direct = resource.CreateVariation(request.clone()).await?;
     let direct: ImagesResponse = direct;
@@ -770,7 +821,7 @@ async fn PinnedManualLiteral80E2BA1983CDF7F2() -> TestResult {
         &wire,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Images();
     Raw::<ImagesResponse>(
         resource
@@ -785,7 +836,7 @@ async fn PinnedManualLiteral80E2BA1983CDF7F2() -> TestResult {
         &wire,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Images();
     OpenTyped::<ImagesResponse>(resource.OpenVariation(request, &options).await?, response).await?;
     Wire(
@@ -794,6 +845,10 @@ async fn PinnedManualLiteral80E2BA1983CDF7F2() -> TestResult {
         "application/json",
         &wire,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -1128,6 +1183,13 @@ async fn PinnedManualLiteralC08D6564C093BE07() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedManualLiteralC4E51E3B65F8D672() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.audio.translations.create")
+        .expect("exact source notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let mut request = TranslationRequest::New("whisper-1", ExampleFile());
     request.prompt = Some(serde_json::from_str(r#""prompt""#)?);
     request.responseFormat = Some(serde_json::from_str(r#""json""#)?);
@@ -1138,7 +1200,7 @@ async fn PinnedManualLiteralC4E51E3B65F8D672() -> TestResult {
     let response = r#"{"text":"fixture"}"#;
     let options = RequestOptions::default();
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Audio().Translations();
     let direct = resource.Create(request.clone()).await?;
     let TranslationResult::Json(direct) = direct else {
@@ -1153,7 +1215,7 @@ async fn PinnedManualLiteralC4E51E3B65F8D672() -> TestResult {
         &wire,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Audio().Translations();
     Raw::<Translation>(
         resource.CreateRaw(request.clone(), &options).await?,
@@ -1166,7 +1228,7 @@ async fn PinnedManualLiteralC4E51E3B65F8D672() -> TestResult {
         &wire,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Audio().Translations();
     OpenTyped::<Translation>(resource.OpenCreate(request, &options).await?, response).await?;
     Wire(
@@ -1175,6 +1237,10 @@ async fn PinnedManualLiteralC4E51E3B65F8D672() -> TestResult {
         "application/json",
         &wire,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -1206,6 +1272,13 @@ async fn PinnedManualLiteralDFB57D4A35DCC952() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedManualLiteralE24F518C3488E3CA() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.images.create_variation")
+        .expect("exact source notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let request = ImageVariationRequest::New(ExampleFile());
     let wire = Expected::Multipart(serde_json::from_str(
         r#"[{"name":"image","body":"Example data","file":true}]"#,
@@ -1213,7 +1286,7 @@ async fn PinnedManualLiteralE24F518C3488E3CA() -> TestResult {
     let response = r#"{"created":1,"data":[{"url":"https://example.test/image"}]}"#;
     let options = RequestOptions::default();
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Images();
     let direct = resource.CreateVariation(request.clone()).await?;
     let direct: ImagesResponse = direct;
@@ -1225,7 +1298,7 @@ async fn PinnedManualLiteralE24F518C3488E3CA() -> TestResult {
         &wire,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Images();
     Raw::<ImagesResponse>(
         resource
@@ -1240,7 +1313,7 @@ async fn PinnedManualLiteralE24F518C3488E3CA() -> TestResult {
         &wire,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Images();
     OpenTyped::<ImagesResponse>(resource.OpenVariation(request, &options).await?, response).await?;
     Wire(
@@ -1249,10 +1322,21 @@ async fn PinnedManualLiteralE24F518C3488E3CA() -> TestResult {
         "application/json",
         &wire,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
 async fn PinnedManualLiteralE5D72A532607B8D5() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.audio.translations.create")
+        .expect("exact source notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let request = TranslationRequest::New("whisper-1", ExampleFile());
     let wire = Expected::Multipart(serde_json::from_str(
         r#"[{"name":"file","body":"Example data","file":true},{"name":"model","body":"whisper-1","file":false}]"#,
@@ -1260,7 +1344,7 @@ async fn PinnedManualLiteralE5D72A532607B8D5() -> TestResult {
     let response = r#"{"text":"fixture"}"#;
     let options = RequestOptions::default();
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Audio().Translations();
     let direct = resource.Create(request.clone()).await?;
     let TranslationResult::Json(direct) = direct else {
@@ -1275,7 +1359,7 @@ async fn PinnedManualLiteralE5D72A532607B8D5() -> TestResult {
         &wire,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Audio().Translations();
     Raw::<Translation>(
         resource.CreateRaw(request.clone(), &options).await?,
@@ -1288,7 +1372,7 @@ async fn PinnedManualLiteralE5D72A532607B8D5() -> TestResult {
         &wire,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Audio().Translations();
     OpenTyped::<Translation>(resource.OpenCreate(request, &options).await?, response).await?;
     Wire(
@@ -1297,5 +1381,9 @@ async fn PinnedManualLiteralE5D72A532607B8D5() -> TestResult {
         "application/json",
         &wire,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }

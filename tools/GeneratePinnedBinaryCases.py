@@ -113,8 +113,10 @@ def Generate(repo,archive):
  m=dict(pin=audit.Pin,archiveSha256=audit.ArchiveSha,eligible=rows,cases=[dict(case=k,**r) for k,r in sorted(cases.items())],unrendered=unrendered,caveat='Native fixtures must execute before credit. Legacy Python deprecation warnings/charset behavior remain partial. Actual binary response bytes, JSON decode, typed/raw/open ownership and field-specific path guards use public native resource entrypoints.')
  return {'tests/PinnedBinaryCases.rs':fmt,'docs/PinnedBinaryCases.json':audit.Json(m)},m
 
+from InstrumentDeprecationFixtures import Apply
+
 def Main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument('--upstream-archive',type=Path,required=True);p.add_argument('--check',action='store_true');p.add_argument('--output',type=Path);a=p.parse_args();files,m=Generate(a.repo,a.upstream_archive);out=a.output or a.repo
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument('--upstream-archive',type=Path,required=True);p.add_argument('--check',action='store_true');p.add_argument('--output',type=Path);p.add_argument('--notice-selection',type=Path);a=p.parse_args();files,m=Generate(a.repo,a.upstream_archive);files=Apply(files,a.repo,a.notice_selection);out=a.output or a.repo
  for rel,text in files.items():
   path=out/rel
   if a.check:

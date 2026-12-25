@@ -3285,41 +3285,44 @@ impl<'a> GenCompletionsResource<'a> {
         &self,
         params: &GenCompletionsCreateRequest,
     ) -> Result<IndexedRequest<GenCompletion>, Error> {
-        let values = serde_json::to_value(params)?;
-        if values.get("stream").and_then(Value::as_bool) == Some(true) {
-            return Err(Error::InvalidRequest("Use the streaming operation".into()));
-        }
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/completions",
-                pathArgs: &[],
-                fixedQuery: &[],
-                bodyKeys: &[
-                    "model",
-                    "stream",
-                    "prompt",
-                    "best_of",
-                    "echo",
-                    "frequency_penalty",
-                    "logit_bias",
-                    "logprobs",
-                    "max_tokens",
-                    "n",
-                    "presence_penalty",
-                    "seed",
-                    "stop",
-                    "stream_options",
-                    "suffix",
-                    "temperature",
-                    "top_p",
-                    "user",
-                ],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.completions.create", || {
+                let values = serde_json::to_value(params)?;
+                if values.get("stream").and_then(Value::as_bool) == Some(true) {
+                    return Err(Error::InvalidRequest("Use the streaming operation".into()));
+                }
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/completions",
+                        pathArgs: &[],
+                        fixedQuery: &[],
+                        bodyKeys: &[
+                            "model",
+                            "stream",
+                            "prompt",
+                            "best_of",
+                            "echo",
+                            "frequency_penalty",
+                            "logit_bias",
+                            "logprobs",
+                            "max_tokens",
+                            "n",
+                            "presence_penalty",
+                            "seed",
+                            "stop",
+                            "stream_options",
+                            "suffix",
+                            "temperature",
+                            "top_p",
+                            "user",
+                        ],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn Create(
         &self,
@@ -3331,6 +3334,7 @@ impl<'a> GenCompletionsResource<'a> {
         &self,
         params: &GenCompletionsCreateRequest,
     ) -> Result<SseStream, Error> {
+        self.client.ReportDeprecation("client.completions.create");
         let mut values = serde_json::to_value(params)?;
         values
             .as_object_mut()
@@ -3640,19 +3644,21 @@ impl<'a> GenEvalsResource<'a> {
         &self,
         params: &GenEvalsCreateRequest,
     ) -> Result<IndexedRequest<GenEvalCreateResponse>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/evals",
-                pathArgs: &[],
-                fixedQuery: &[],
-                bodyKeys: &["data_source_config", "testing_criteria", "metadata", "name"],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client.PrepareDeprecated("client.evals.create", || {
+            let values = serde_json::to_value(params)?;
+            PrepareIndexed(
+                IndexedRoute {
+                    method: Method::POST,
+                    path: "/evals",
+                    pathArgs: &[],
+                    fixedQuery: &[],
+                    bodyKeys: &["data_source_config", "testing_criteria", "metadata", "name"],
+                    queryKeys: &[],
+                    betaKey: None,
+                },
+                values,
+            )
+        })
     }
     pub async fn Create(
         &self,
@@ -3664,19 +3670,21 @@ impl<'a> GenEvalsResource<'a> {
         &self,
         evalId: &str,
     ) -> Result<IndexedRequest<GenEvalDeleteResponse>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::DELETE,
-                path: "/evals/{eval_id}",
-                pathArgs: &[("eval_id", evalId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client.PrepareDeprecated("client.evals.delete", || {
+            let values = serde_json::json!({});
+            PrepareIndexed(
+                IndexedRoute {
+                    method: Method::DELETE,
+                    path: "/evals/{eval_id}",
+                    pathArgs: &[("eval_id", evalId)],
+                    fixedQuery: &[],
+                    bodyKeys: &[],
+                    queryKeys: &[],
+                    betaKey: None,
+                },
+                values,
+            )
+        })
     }
     pub async fn Delete(&self, evalId: &str) -> Result<GenEvalDeleteResponse, Error> {
         self.PrepareDelete(evalId)?.Send(self.client).await
@@ -3685,19 +3693,21 @@ impl<'a> GenEvalsResource<'a> {
         &self,
         params: &GenEvalsListRequest,
     ) -> Result<IndexedRequest<IndexedPage<GenEvalListResponse, false>>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/evals",
-                pathArgs: &[],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &["after", "limit", "order", "order_by"],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client.PrepareDeprecated("client.evals.list", || {
+            let values = serde_json::to_value(params)?;
+            PrepareIndexed(
+                IndexedRoute {
+                    method: Method::GET,
+                    path: "/evals",
+                    pathArgs: &[],
+                    fixedQuery: &[],
+                    bodyKeys: &[],
+                    queryKeys: &["after", "limit", "order", "order_by"],
+                    betaKey: None,
+                },
+                values,
+            )
+        })
     }
     pub async fn List(
         &self,
@@ -3709,19 +3719,21 @@ impl<'a> GenEvalsResource<'a> {
         &self,
         evalId: &str,
     ) -> Result<IndexedRequest<GenEvalRetrieveResponse>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/evals/{eval_id}",
-                pathArgs: &[("eval_id", evalId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client.PrepareDeprecated("client.evals.retrieve", || {
+            let values = serde_json::json!({});
+            PrepareIndexed(
+                IndexedRoute {
+                    method: Method::GET,
+                    path: "/evals/{eval_id}",
+                    pathArgs: &[("eval_id", evalId)],
+                    fixedQuery: &[],
+                    bodyKeys: &[],
+                    queryKeys: &[],
+                    betaKey: None,
+                },
+                values,
+            )
+        })
     }
     pub async fn Retrieve(&self, evalId: &str) -> Result<GenEvalRetrieveResponse, Error> {
         self.PrepareRetrieve(evalId)?.Send(self.client).await
@@ -3731,19 +3743,21 @@ impl<'a> GenEvalsResource<'a> {
         evalId: &str,
         params: &GenEvalsUpdateRequest,
     ) -> Result<IndexedRequest<GenEvalUpdateResponse>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/evals/{eval_id}",
-                pathArgs: &[("eval_id", evalId)],
-                fixedQuery: &[],
-                bodyKeys: &["metadata", "name"],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client.PrepareDeprecated("client.evals.update", || {
+            let values = serde_json::to_value(params)?;
+            PrepareIndexed(
+                IndexedRoute {
+                    method: Method::POST,
+                    path: "/evals/{eval_id}",
+                    pathArgs: &[("eval_id", evalId)],
+                    fixedQuery: &[],
+                    bodyKeys: &["metadata", "name"],
+                    queryKeys: &[],
+                    betaKey: None,
+                },
+                values,
+            )
+        })
     }
     pub async fn Update(
         &self,
@@ -3765,19 +3779,22 @@ impl<'a> GenEvalsRunsResource<'a> {
         evalId: &str,
         runId: &str,
     ) -> Result<IndexedRequest<GenEvalsRunCancelResponse>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/evals/{eval_id}/runs/{run_id}/cancel",
-                pathArgs: &[("eval_id", evalId), ("run_id", runId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.evals.runs.cancel", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/evals/{eval_id}/runs/{run_id}/cancel",
+                        pathArgs: &[("eval_id", evalId), ("run_id", runId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn Cancel(
         &self,
@@ -3791,19 +3808,22 @@ impl<'a> GenEvalsRunsResource<'a> {
         evalId: &str,
         params: &GenEvalsRunsCreateRequest,
     ) -> Result<IndexedRequest<GenEvalsRunCreateResponse>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/evals/{eval_id}/runs",
-                pathArgs: &[("eval_id", evalId)],
-                fixedQuery: &[],
-                bodyKeys: &["data_source", "metadata", "name"],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.evals.runs.create", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/evals/{eval_id}/runs",
+                        pathArgs: &[("eval_id", evalId)],
+                        fixedQuery: &[],
+                        bodyKeys: &["data_source", "metadata", "name"],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn Create(
         &self,
@@ -3817,19 +3837,22 @@ impl<'a> GenEvalsRunsResource<'a> {
         evalId: &str,
         runId: &str,
     ) -> Result<IndexedRequest<GenEvalsRunDeleteResponse>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::DELETE,
-                path: "/evals/{eval_id}/runs/{run_id}",
-                pathArgs: &[("eval_id", evalId), ("run_id", runId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.evals.runs.delete", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::DELETE,
+                        path: "/evals/{eval_id}/runs/{run_id}",
+                        pathArgs: &[("eval_id", evalId), ("run_id", runId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn Delete(
         &self,
@@ -3843,19 +3866,21 @@ impl<'a> GenEvalsRunsResource<'a> {
         evalId: &str,
         params: &GenEvalsRunsListRequest,
     ) -> Result<IndexedRequest<IndexedPage<GenEvalsRunListResponse, false>>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/evals/{eval_id}/runs",
-                pathArgs: &[("eval_id", evalId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &["after", "limit", "order", "status"],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client.PrepareDeprecated("client.evals.runs.list", || {
+            let values = serde_json::to_value(params)?;
+            PrepareIndexed(
+                IndexedRoute {
+                    method: Method::GET,
+                    path: "/evals/{eval_id}/runs",
+                    pathArgs: &[("eval_id", evalId)],
+                    fixedQuery: &[],
+                    bodyKeys: &[],
+                    queryKeys: &["after", "limit", "order", "status"],
+                    betaKey: None,
+                },
+                values,
+            )
+        })
     }
     pub async fn List(
         &self,
@@ -3869,19 +3894,22 @@ impl<'a> GenEvalsRunsResource<'a> {
         evalId: &str,
         runId: &str,
     ) -> Result<IndexedRequest<GenEvalsRunRetrieveResponse>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/evals/{eval_id}/runs/{run_id}",
-                pathArgs: &[("eval_id", evalId), ("run_id", runId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.evals.runs.retrieve", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/evals/{eval_id}/runs/{run_id}",
+                        pathArgs: &[("eval_id", evalId), ("run_id", runId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn Retrieve(
         &self,
@@ -3899,19 +3927,22 @@ impl<'a> GenEvalsRunsOutputItemsResource<'a> {
         runId: &str,
         params: &GenEvalsRunsOutputItemsListRequest,
     ) -> Result<IndexedRequest<IndexedPage<GenEvalsRunsOutputItemListResponse, false>>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/evals/{eval_id}/runs/{run_id}/output_items",
-                pathArgs: &[("eval_id", evalId), ("run_id", runId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &["after", "limit", "order", "status"],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.evals.runs.output_items.list", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/evals/{eval_id}/runs/{run_id}/output_items",
+                        pathArgs: &[("eval_id", evalId), ("run_id", runId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &["after", "limit", "order", "status"],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn List(
         &self,
@@ -3929,23 +3960,26 @@ impl<'a> GenEvalsRunsOutputItemsResource<'a> {
         runId: &str,
         outputItemId: &str,
     ) -> Result<IndexedRequest<GenEvalsRunsOutputItemRetrieveResponse>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/evals/{eval_id}/runs/{run_id}/output_items/{output_item_id}",
-                pathArgs: &[
-                    ("eval_id", evalId),
-                    ("run_id", runId),
-                    ("output_item_id", outputItemId),
-                ],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.evals.runs.output_items.retrieve", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/evals/{eval_id}/runs/{run_id}/output_items/{output_item_id}",
+                        pathArgs: &[
+                            ("eval_id", evalId),
+                            ("run_id", runId),
+                            ("output_item_id", outputItemId),
+                        ],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn Retrieve(
         &self,

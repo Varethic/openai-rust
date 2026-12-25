@@ -5903,6 +5903,18 @@ async fn PinnedBetaAgentsVaultsUpdateRoute() -> TestResult {
 
 #[tokio::test]
 async fn PinnedBetaAssistantsCreateRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.assistants.create")
+        .expect("exact notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaAssistantsCreateRequest = serde_json::from_str(
         r#"{"model":{"fixture":true},"description":"fixture","instructions":"fixture","metadata":{"fixture":"value"},"name":"fixture","reasoning_effort":"none","response_format":{"fixture":true},"temperature":0.5,"tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"],"vector_stores":[{"fixture":true}]}},"tools":[{"fixture":true}],"top_p":0.5}"#,
     )?;
@@ -5912,7 +5924,7 @@ async fn PinnedBetaAssistantsCreateRoute() -> TestResult {
         r#"{"id":"fixture","created_at":1,"description":"fixture","instructions":"fixture","metadata":{"fixture":"value"},"model":"fixture","name":"fixture","object":"assistant","tools":[{"fixture":true}],"response_format":{"fixture":true},"temperature":0.5,"tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"]}},"top_p":0.5}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client.Beta().Assistants().Create(&params).await?;
     CheckDecoded(
         serde_json::to_value(actual)?,
@@ -5935,8 +5947,9 @@ async fn PinnedBetaAssistantsCreateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Beta().Assistants().PrepareCreate(&params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -5954,7 +5967,7 @@ async fn PinnedBetaAssistantsCreateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -5976,18 +5989,38 @@ async fn PinnedBetaAssistantsCreateRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaAssistantsDeleteRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.assistants.delete")
+        .expect("exact notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","deleted":true,"object":"assistant.deleted"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Assistants()
@@ -6012,11 +6045,12 @@ async fn PinnedBetaAssistantsDeleteRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Beta()
         .Assistants()
         .PrepareDelete("fixture-assistant_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -6032,7 +6066,7 @@ async fn PinnedBetaAssistantsDeleteRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -6052,11 +6086,32 @@ async fn PinnedBetaAssistantsDeleteRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(client.Beta().Assistants().PrepareDelete("").is_err());
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaAssistantsListRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.assistants.list")
+        .expect("exact notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaAssistantsListRequest =
         serde_json::from_str(r#"{"after":"fixture","before":"fixture","limit":1,"order":"asc"}"#)?;
     let response = if false {
@@ -6065,7 +6120,7 @@ async fn PinnedBetaAssistantsListRoute() -> TestResult {
         r#"{"data":[{"id":"fixture","created_at":1,"description":"fixture","instructions":"fixture","metadata":{"fixture":"value"},"model":"fixture","name":"fixture","object":"assistant","tools":[{"fixture":true}],"response_format":{"fixture":true},"temperature":0.5,"tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"]}},"top_p":0.5}],"object":"list","has_more":false}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client.Beta().Assistants().List(&params).await?;
     CheckDecoded(
         serde_json::to_value(actual)?,
@@ -6088,8 +6143,9 @@ async fn PinnedBetaAssistantsListRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Beta().Assistants().PrepareList(&params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -6107,7 +6163,7 @@ async fn PinnedBetaAssistantsListRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -6129,18 +6185,38 @@ async fn PinnedBetaAssistantsListRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaAssistantsRetrieveRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.assistants.retrieve")
+        .expect("exact notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","created_at":1,"description":"fixture","instructions":"fixture","metadata":{"fixture":"value"},"model":"fixture","name":"fixture","object":"assistant","tools":[{"fixture":true}],"response_format":{"fixture":true},"temperature":0.5,"tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"]}},"top_p":0.5}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Assistants()
@@ -6165,11 +6241,12 @@ async fn PinnedBetaAssistantsRetrieveRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Beta()
         .Assistants()
         .PrepareRetrieve("fixture-assistant_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -6185,7 +6262,7 @@ async fn PinnedBetaAssistantsRetrieveRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -6205,11 +6282,32 @@ async fn PinnedBetaAssistantsRetrieveRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(client.Beta().Assistants().PrepareRetrieve("").is_err());
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaAssistantsUpdateRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.assistants.update")
+        .expect("exact notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaAssistantsUpdateRequest = serde_json::from_str(
         r#"{"model":"fixture","description":"fixture","instructions":"fixture","metadata":{"fixture":"value"},"name":"fixture","reasoning_effort":"none","response_format":{"fixture":true},"temperature":0.5,"tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"]}},"tools":[{"fixture":true}],"top_p":0.5}"#,
     )?;
@@ -6219,7 +6317,7 @@ async fn PinnedBetaAssistantsUpdateRoute() -> TestResult {
         r#"{"id":"fixture","created_at":1,"description":"fixture","instructions":"fixture","metadata":{"fixture":"value"},"model":"fixture","name":"fixture","object":"assistant","tools":[{"fixture":true}],"response_format":{"fixture":true},"temperature":0.5,"tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"]}},"top_p":0.5}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Assistants()
@@ -6246,11 +6344,12 @@ async fn PinnedBetaAssistantsUpdateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Beta()
         .Assistants()
         .PrepareUpdate("fixture-assistant_id/+", &params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -6268,7 +6367,7 @@ async fn PinnedBetaAssistantsUpdateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -6290,6 +6389,21 @@ async fn PinnedBetaAssistantsUpdateRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Beta()
+            .Assistants()
+            .PrepareUpdate("", &params)
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
@@ -6771,6 +6885,21 @@ async fn PinnedBetaChatkitThreadsRetrieveRoute() -> TestResult {
 
 #[tokio::test]
 async fn PinnedBetaThreadsCreateRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.create")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaThreadsCreateRequest = serde_json::from_str(
         r#"{"messages":[{"content":{"fixture":true},"role":"user","attachments":[{"fixture":true}],"metadata":{"fixture":"value"}}],"metadata":{"fixture":"value"},"tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"],"vector_stores":[{"fixture":true}]}}}"#,
     )?;
@@ -6780,7 +6909,7 @@ async fn PinnedBetaThreadsCreateRoute() -> TestResult {
         r#"{"id":"fixture","created_at":1,"metadata":{"fixture":"value"},"object":"thread","tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"]}}}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client.Beta().Threads().Create(&params).await?;
     CheckDecoded(
         serde_json::to_value(actual)?,
@@ -6803,8 +6932,9 @@ async fn PinnedBetaThreadsCreateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Beta().Threads().PrepareCreate(&params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -6822,7 +6952,7 @@ async fn PinnedBetaThreadsCreateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -6844,11 +6974,34 @@ async fn PinnedBetaThreadsCreateRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsCreateAndRunRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.create_and_run")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaThreadsCreateAndRunRequest = serde_json::from_str(
         r#"{"model":{"fixture":true},"assistant_id":"fixture","instructions":"fixture","max_completion_tokens":1,"max_prompt_tokens":1,"metadata":{"fixture":"value"},"parallel_tool_calls":true,"response_format":{"fixture":true},"temperature":0.5,"thread":{"messages":[{"fixture":true}],"metadata":{"fixture":"value"},"tool_resources":{"code_interpreter":{"fixture":true},"file_search":{"fixture":true}}},"tool_choice":{"fixture":true},"tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"]}},"tools":[{"fixture":true}],"top_p":0.5,"truncation_strategy":{"type":"auto","last_messages":1},"stream":false}"#,
     )?;
@@ -6858,7 +7011,7 @@ async fn PinnedBetaThreadsCreateAndRunRoute() -> TestResult {
         r#"{"id":"fixture","assistant_id":"fixture","cancelled_at":1,"completed_at":1,"created_at":1,"expires_at":1,"failed_at":1,"incomplete_details":{"reason":"max_completion_tokens"},"instructions":"fixture","last_error":{"code":"server_error","message":"fixture"},"max_completion_tokens":1,"max_prompt_tokens":1,"metadata":{"fixture":"value"},"model":"fixture","object":"thread.run","parallel_tool_calls":true,"required_action":{"submit_tool_outputs":{"tool_calls":[{"fixture":true}]},"type":"submit_tool_outputs"},"response_format":{"fixture":true},"started_at":1,"status":"queued","thread_id":"fixture","tool_choice":{"fixture":true},"tools":[{"fixture":true}],"truncation_strategy":{"type":"auto","last_messages":1},"usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1},"temperature":0.5,"top_p":0.5}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client.Beta().Threads().CreateAndRun(&params).await?;
     CheckDecoded(
         serde_json::to_value(actual)?,
@@ -6881,8 +7034,9 @@ async fn PinnedBetaThreadsCreateAndRunRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Beta().Threads().PrepareCreateAndRun(&params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -6900,7 +7054,7 @@ async fn PinnedBetaThreadsCreateAndRunRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -6922,18 +7076,41 @@ async fn PinnedBetaThreadsCreateAndRunRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsDeleteRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.delete")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","deleted":true,"object":"thread.deleted"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -6958,11 +7135,12 @@ async fn PinnedBetaThreadsDeleteRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Beta()
         .Threads()
         .PrepareDelete("fixture-thread_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -6978,7 +7156,7 @@ async fn PinnedBetaThreadsDeleteRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -6998,11 +7176,35 @@ async fn PinnedBetaThreadsDeleteRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(client.Beta().Threads().PrepareDelete("").is_err());
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsMessagesCreateRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.messages.create")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaThreadsMessagesCreateRequest = serde_json::from_str(
         r#"{"content":"fixture","role":"user","attachments":[{"file_id":"fixture","tools":[{"fixture":true}]}],"metadata":{"fixture":"value"}}"#,
     )?;
@@ -7012,7 +7214,7 @@ async fn PinnedBetaThreadsMessagesCreateRoute() -> TestResult {
         r#"{"id":"fixture","assistant_id":"fixture","attachments":[{"file_id":"fixture","tools":[{"fixture":true}]}],"completed_at":1,"content":[{"fixture":true}],"created_at":1,"incomplete_at":1,"incomplete_details":{"reason":"content_filter"},"metadata":{"fixture":"value"},"object":"thread.message","role":"user","run_id":"fixture","status":"in_progress","thread_id":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -7040,12 +7242,13 @@ async fn PinnedBetaThreadsMessagesCreateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Beta()
         .Threads()
         .Messages()
         .PrepareCreate("fixture-thread_id/+", &params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -7063,7 +7266,7 @@ async fn PinnedBetaThreadsMessagesCreateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -7085,18 +7288,49 @@ async fn PinnedBetaThreadsMessagesCreateRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Messages()
+            .PrepareCreate("", &params)
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsMessagesDeleteRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.messages.delete")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","deleted":true,"object":"thread.message.deleted"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -7122,12 +7356,13 @@ async fn PinnedBetaThreadsMessagesDeleteRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Beta()
         .Threads()
         .Messages()
         .PrepareDelete("fixture-thread_id/+", "fixture-message_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -7143,7 +7378,7 @@ async fn PinnedBetaThreadsMessagesDeleteRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -7163,11 +7398,50 @@ async fn PinnedBetaThreadsMessagesDeleteRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Messages()
+            .PrepareDelete("", "fixture-message_id/+")
+            .is_err()
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Messages()
+            .PrepareDelete("fixture-thread_id/+", "")
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 5]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsMessagesListRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.messages.list")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaThreadsMessagesListRequest = serde_json::from_str(
         r#"{"after":"fixture","before":"fixture","limit":1,"order":"asc","run_id":"fixture"}"#,
     )?;
@@ -7177,7 +7451,7 @@ async fn PinnedBetaThreadsMessagesListRoute() -> TestResult {
         r#"{"data":[{"id":"fixture","assistant_id":"fixture","attachments":[{"file_id":"fixture","tools":[{"fixture":true}]}],"completed_at":1,"content":[{"fixture":true}],"created_at":1,"incomplete_at":1,"incomplete_details":{"reason":"content_filter"},"metadata":{"fixture":"value"},"object":"thread.message","role":"user","run_id":"fixture","status":"in_progress","thread_id":"fixture"}],"object":"list","has_more":false}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -7205,12 +7479,13 @@ async fn PinnedBetaThreadsMessagesListRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Beta()
         .Threads()
         .Messages()
         .PrepareList("fixture-thread_id/+", &params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -7228,7 +7503,7 @@ async fn PinnedBetaThreadsMessagesListRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -7250,18 +7525,50 @@ async fn PinnedBetaThreadsMessagesListRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Messages()
+            .PrepareList("", &params)
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsMessagesRetrieveRoute() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.beta.threads.messages.retrieve")
+            .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","assistant_id":"fixture","attachments":[{"file_id":"fixture","tools":[{"fixture":true}]}],"completed_at":1,"content":[{"fixture":true}],"created_at":1,"incomplete_at":1,"incomplete_details":{"reason":"content_filter"},"metadata":{"fixture":"value"},"object":"thread.message","role":"user","run_id":"fixture","status":"in_progress","thread_id":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -7287,12 +7594,13 @@ async fn PinnedBetaThreadsMessagesRetrieveRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Beta()
         .Threads()
         .Messages()
         .PrepareRetrieve("fixture-thread_id/+", "fixture-message_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -7308,7 +7616,7 @@ async fn PinnedBetaThreadsMessagesRetrieveRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -7328,11 +7636,50 @@ async fn PinnedBetaThreadsMessagesRetrieveRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Messages()
+            .PrepareRetrieve("", "fixture-message_id/+")
+            .is_err()
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Messages()
+            .PrepareRetrieve("fixture-thread_id/+", "")
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 5]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsMessagesUpdateRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.messages.update")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaThreadsMessagesUpdateRequest =
         serde_json::from_str(r#"{"metadata":{"fixture":"value"}}"#)?;
     let response = if false {
@@ -7341,7 +7688,7 @@ async fn PinnedBetaThreadsMessagesUpdateRoute() -> TestResult {
         r#"{"id":"fixture","assistant_id":"fixture","attachments":[{"file_id":"fixture","tools":[{"fixture":true}]}],"completed_at":1,"content":[{"fixture":true}],"created_at":1,"incomplete_at":1,"incomplete_details":{"reason":"content_filter"},"metadata":{"fixture":"value"},"object":"thread.message","role":"user","run_id":"fixture","status":"in_progress","thread_id":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -7367,12 +7714,13 @@ async fn PinnedBetaThreadsMessagesUpdateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Beta().Threads().Messages().PrepareUpdate(
         "fixture-thread_id/+",
         "fixture-message_id/+",
         &params,
     )?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -7388,7 +7736,7 @@ async fn PinnedBetaThreadsMessagesUpdateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -7408,18 +7756,57 @@ async fn PinnedBetaThreadsMessagesUpdateRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Messages()
+            .PrepareUpdate("", "fixture-message_id/+", &params)
+            .is_err()
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Messages()
+            .PrepareUpdate("fixture-thread_id/+", "", &params)
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 5]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsRetrieveRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.retrieve")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","created_at":1,"metadata":{"fixture":"value"},"object":"thread","tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"]}}}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -7444,11 +7831,12 @@ async fn PinnedBetaThreadsRetrieveRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Beta()
         .Threads()
         .PrepareRetrieve("fixture-thread_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -7464,7 +7852,7 @@ async fn PinnedBetaThreadsRetrieveRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -7484,18 +7872,42 @@ async fn PinnedBetaThreadsRetrieveRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(client.Beta().Threads().PrepareRetrieve("").is_err());
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsRunsCancelRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.cancel")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","assistant_id":"fixture","cancelled_at":1,"completed_at":1,"created_at":1,"expires_at":1,"failed_at":1,"incomplete_details":{"reason":"max_completion_tokens"},"instructions":"fixture","last_error":{"code":"server_error","message":"fixture"},"max_completion_tokens":1,"max_prompt_tokens":1,"metadata":{"fixture":"value"},"model":"fixture","object":"thread.run","parallel_tool_calls":true,"required_action":{"submit_tool_outputs":{"tool_calls":[{"fixture":true}]},"type":"submit_tool_outputs"},"response_format":{"fixture":true},"started_at":1,"status":"queued","thread_id":"fixture","tool_choice":{"fixture":true},"tools":[{"fixture":true}],"truncation_strategy":{"type":"auto","last_messages":1},"usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1},"temperature":0.5,"top_p":0.5}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -7521,12 +7933,13 @@ async fn PinnedBetaThreadsRunsCancelRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Beta()
         .Threads()
         .Runs()
         .PrepareCancel("fixture-thread_id/+", "fixture-run_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -7542,7 +7955,7 @@ async fn PinnedBetaThreadsRunsCancelRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -7562,11 +7975,50 @@ async fn PinnedBetaThreadsRunsCancelRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .PrepareCancel("", "fixture-run_id/+")
+            .is_err()
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .PrepareCancel("fixture-thread_id/+", "")
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 5]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsRunsCreateRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.create")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaThreadsRunsCreateRequest = serde_json::from_str(
         r#"{"model":{"fixture":true},"assistant_id":"fixture","additional_instructions":"fixture","additional_messages":[{"content":{"fixture":true},"role":"user","attachments":[{"fixture":true}],"metadata":{"fixture":"value"}}],"instructions":"fixture","max_completion_tokens":1,"max_prompt_tokens":1,"metadata":{"fixture":"value"},"parallel_tool_calls":true,"reasoning_effort":"none","response_format":{"fixture":true},"temperature":0.5,"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"truncation_strategy":{"type":"auto","last_messages":1},"include":[{"fixture":true}],"stream":false}"#,
     )?;
@@ -7576,7 +8028,7 @@ async fn PinnedBetaThreadsRunsCreateRoute() -> TestResult {
         r#"{"id":"fixture","assistant_id":"fixture","cancelled_at":1,"completed_at":1,"created_at":1,"expires_at":1,"failed_at":1,"incomplete_details":{"reason":"max_completion_tokens"},"instructions":"fixture","last_error":{"code":"server_error","message":"fixture"},"max_completion_tokens":1,"max_prompt_tokens":1,"metadata":{"fixture":"value"},"model":"fixture","object":"thread.run","parallel_tool_calls":true,"required_action":{"submit_tool_outputs":{"tool_calls":[{"fixture":true}]},"type":"submit_tool_outputs"},"response_format":{"fixture":true},"started_at":1,"status":"queued","thread_id":"fixture","tool_choice":{"fixture":true},"tools":[{"fixture":true}],"truncation_strategy":{"type":"auto","last_messages":1},"usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1},"temperature":0.5,"top_p":0.5}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -7604,12 +8056,13 @@ async fn PinnedBetaThreadsRunsCreateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Beta()
         .Threads()
         .Runs()
         .PrepareCreate("fixture-thread_id/+", &params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -7627,7 +8080,7 @@ async fn PinnedBetaThreadsRunsCreateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -7649,11 +8102,42 @@ async fn PinnedBetaThreadsRunsCreateRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .PrepareCreate("", &params)
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsRunsListRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.list")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaThreadsRunsListRequest =
         serde_json::from_str(r#"{"after":"fixture","before":"fixture","limit":1,"order":"asc"}"#)?;
     let response = if false {
@@ -7662,7 +8146,7 @@ async fn PinnedBetaThreadsRunsListRoute() -> TestResult {
         r#"{"data":[{"id":"fixture","assistant_id":"fixture","cancelled_at":1,"completed_at":1,"created_at":1,"expires_at":1,"failed_at":1,"incomplete_details":{"reason":"max_completion_tokens"},"instructions":"fixture","last_error":{"code":"server_error","message":"fixture"},"max_completion_tokens":1,"max_prompt_tokens":1,"metadata":{"fixture":"value"},"model":"fixture","object":"thread.run","parallel_tool_calls":true,"required_action":{"submit_tool_outputs":{"tool_calls":[{"fixture":true}]},"type":"submit_tool_outputs"},"response_format":{"fixture":true},"started_at":1,"status":"queued","thread_id":"fixture","tool_choice":{"fixture":true},"tools":[{"fixture":true}],"truncation_strategy":{"type":"auto","last_messages":1},"usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1},"temperature":0.5,"top_p":0.5}],"object":"list","has_more":false}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -7690,12 +8174,13 @@ async fn PinnedBetaThreadsRunsListRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Beta()
         .Threads()
         .Runs()
         .PrepareList("fixture-thread_id/+", &params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -7713,7 +8198,7 @@ async fn PinnedBetaThreadsRunsListRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -7735,18 +8220,49 @@ async fn PinnedBetaThreadsRunsListRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .PrepareList("", &params)
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsRunsRetrieveRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.retrieve")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","assistant_id":"fixture","cancelled_at":1,"completed_at":1,"created_at":1,"expires_at":1,"failed_at":1,"incomplete_details":{"reason":"max_completion_tokens"},"instructions":"fixture","last_error":{"code":"server_error","message":"fixture"},"max_completion_tokens":1,"max_prompt_tokens":1,"metadata":{"fixture":"value"},"model":"fixture","object":"thread.run","parallel_tool_calls":true,"required_action":{"submit_tool_outputs":{"tool_calls":[{"fixture":true}]},"type":"submit_tool_outputs"},"response_format":{"fixture":true},"started_at":1,"status":"queued","thread_id":"fixture","tool_choice":{"fixture":true},"tools":[{"fixture":true}],"truncation_strategy":{"type":"auto","last_messages":1},"usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1},"temperature":0.5,"top_p":0.5}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -7772,12 +8288,13 @@ async fn PinnedBetaThreadsRunsRetrieveRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Beta()
         .Threads()
         .Runs()
         .PrepareRetrieve("fixture-thread_id/+", "fixture-run_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -7793,7 +8310,7 @@ async fn PinnedBetaThreadsRunsRetrieveRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -7813,11 +8330,50 @@ async fn PinnedBetaThreadsRunsRetrieveRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .PrepareRetrieve("", "fixture-run_id/+")
+            .is_err()
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .PrepareRetrieve("fixture-thread_id/+", "")
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 5]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsRunsStepsListRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.steps.list")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaThreadsRunsStepsListRequest = serde_json::from_str(
         r#"{"after":"fixture","before":"fixture","include":[{"fixture":true}],"limit":1,"order":"asc"}"#,
     )?;
@@ -7827,7 +8383,7 @@ async fn PinnedBetaThreadsRunsStepsListRoute() -> TestResult {
         r#"{"data":[{"id":"fixture","assistant_id":"fixture","cancelled_at":1,"completed_at":1,"created_at":1,"expired_at":1,"failed_at":1,"last_error":{"code":"server_error","message":"fixture"},"metadata":{"fixture":"value"},"object":"thread.run.step","run_id":"fixture","status":"in_progress","step_details":{"fixture":true},"thread_id":"fixture","type":"message_creation","usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1}}],"object":"list","has_more":false}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -7856,12 +8412,13 @@ async fn PinnedBetaThreadsRunsStepsListRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Beta().Threads().Runs().Steps().PrepareList(
         "fixture-thread_id/+",
         "fixture-run_id/+",
         &params,
     )?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -7879,7 +8436,7 @@ async fn PinnedBetaThreadsRunsStepsListRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -7901,11 +8458,53 @@ async fn PinnedBetaThreadsRunsStepsListRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .Steps()
+            .PrepareList("", "fixture-run_id/+", &params)
+            .is_err()
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .Steps()
+            .PrepareList("fixture-thread_id/+", "", &params)
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 5]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsRunsStepsRetrieveRoute() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.steps.retrieve")
+            .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaThreadsRunsStepsRetrieveRequest =
         serde_json::from_str(r#"{"include":[{"fixture":true}]}"#)?;
     let response = if false {
@@ -7914,7 +8513,7 @@ async fn PinnedBetaThreadsRunsStepsRetrieveRoute() -> TestResult {
         r#"{"id":"fixture","assistant_id":"fixture","cancelled_at":1,"completed_at":1,"created_at":1,"expired_at":1,"failed_at":1,"last_error":{"code":"server_error","message":"fixture"},"metadata":{"fixture":"value"},"object":"thread.run.step","run_id":"fixture","status":"in_progress","step_details":{"fixture":true},"thread_id":"fixture","type":"message_creation","usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1}}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -7946,13 +8545,14 @@ async fn PinnedBetaThreadsRunsStepsRetrieveRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Beta().Threads().Runs().Steps().PrepareRetrieve(
         "fixture-thread_id/+",
         "fixture-run_id/+",
         "fixture-step_id/+",
         &params,
     )?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -7968,7 +8568,7 @@ async fn PinnedBetaThreadsRunsStepsRetrieveRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -7988,11 +8588,62 @@ async fn PinnedBetaThreadsRunsStepsRetrieveRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .Steps()
+            .PrepareRetrieve("", "fixture-run_id/+", "fixture-step_id/+", &params)
+            .is_err()
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .Steps()
+            .PrepareRetrieve("fixture-thread_id/+", "", "fixture-step_id/+", &params)
+            .is_err()
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .Steps()
+            .PrepareRetrieve("fixture-thread_id/+", "fixture-run_id/+", "", &params)
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 6]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsRunsSubmitToolOutputsRoute() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.submit_tool_outputs")
+            .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaThreadsRunsSubmitToolOutputsRequest = serde_json::from_str(
         r#"{"tool_outputs":[{"output":"fixture","tool_call_id":"fixture"}],"stream":false}"#,
     )?;
@@ -8002,7 +8653,7 @@ async fn PinnedBetaThreadsRunsSubmitToolOutputsRoute() -> TestResult {
         r#"{"id":"fixture","assistant_id":"fixture","cancelled_at":1,"completed_at":1,"created_at":1,"expires_at":1,"failed_at":1,"incomplete_details":{"reason":"max_completion_tokens"},"instructions":"fixture","last_error":{"code":"server_error","message":"fixture"},"max_completion_tokens":1,"max_prompt_tokens":1,"metadata":{"fixture":"value"},"model":"fixture","object":"thread.run","parallel_tool_calls":true,"required_action":{"submit_tool_outputs":{"tool_calls":[{"fixture":true}]},"type":"submit_tool_outputs"},"response_format":{"fixture":true},"started_at":1,"status":"queued","thread_id":"fixture","tool_choice":{"fixture":true},"tools":[{"fixture":true}],"truncation_strategy":{"type":"auto","last_messages":1},"usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1},"temperature":0.5,"top_p":0.5}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -8030,12 +8681,13 @@ async fn PinnedBetaThreadsRunsSubmitToolOutputsRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Beta().Threads().Runs().PrepareSubmitToolOutputs(
         "fixture-thread_id/+",
         "fixture-run_id/+",
         &params,
     )?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -8053,7 +8705,7 @@ async fn PinnedBetaThreadsRunsSubmitToolOutputsRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -8075,11 +8727,50 @@ async fn PinnedBetaThreadsRunsSubmitToolOutputsRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .PrepareSubmitToolOutputs("", "fixture-run_id/+", &params)
+            .is_err()
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .PrepareSubmitToolOutputs("fixture-thread_id/+", "", &params)
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 5]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsRunsUpdateRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.update")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaThreadsRunsUpdateRequest =
         serde_json::from_str(r#"{"metadata":{"fixture":"value"}}"#)?;
     let response = if false {
@@ -8088,7 +8779,7 @@ async fn PinnedBetaThreadsRunsUpdateRoute() -> TestResult {
         r#"{"id":"fixture","assistant_id":"fixture","cancelled_at":1,"completed_at":1,"created_at":1,"expires_at":1,"failed_at":1,"incomplete_details":{"reason":"max_completion_tokens"},"instructions":"fixture","last_error":{"code":"server_error","message":"fixture"},"max_completion_tokens":1,"max_prompt_tokens":1,"metadata":{"fixture":"value"},"model":"fixture","object":"thread.run","parallel_tool_calls":true,"required_action":{"submit_tool_outputs":{"tool_calls":[{"fixture":true}]},"type":"submit_tool_outputs"},"response_format":{"fixture":true},"started_at":1,"status":"queued","thread_id":"fixture","tool_choice":{"fixture":true},"tools":[{"fixture":true}],"truncation_strategy":{"type":"auto","last_messages":1},"usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1},"temperature":0.5,"top_p":0.5}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -8114,12 +8805,13 @@ async fn PinnedBetaThreadsRunsUpdateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Beta().Threads().Runs().PrepareUpdate(
         "fixture-thread_id/+",
         "fixture-run_id/+",
         &params,
     )?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -8135,7 +8827,7 @@ async fn PinnedBetaThreadsRunsUpdateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -8155,11 +8847,50 @@ async fn PinnedBetaThreadsRunsUpdateRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .PrepareUpdate("", "fixture-run_id/+", &params)
+            .is_err()
+    );
+    assert!(
+        client
+            .Beta()
+            .Threads()
+            .Runs()
+            .PrepareUpdate("fixture-thread_id/+", "", &params)
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 5]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedBetaThreadsUpdateRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.update")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenBetaThreadsUpdateRequest = serde_json::from_str(
         r#"{"metadata":{"fixture":"value"},"tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"]}}}"#,
     )?;
@@ -8169,7 +8900,7 @@ async fn PinnedBetaThreadsUpdateRoute() -> TestResult {
         r#"{"id":"fixture","created_at":1,"metadata":{"fixture":"value"},"object":"thread","tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"]}}}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Beta()
         .Threads()
@@ -8196,11 +8927,12 @@ async fn PinnedBetaThreadsUpdateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Beta()
         .Threads()
         .PrepareUpdate("fixture-thread_id/+", &params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -8218,7 +8950,7 @@ async fn PinnedBetaThreadsUpdateRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -8240,6 +8972,15 @@ async fn PinnedBetaThreadsUpdateRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(client.Beta().Threads().PrepareUpdate("", &params).is_err());
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
@@ -10097,13 +10838,28 @@ async fn PinnedSkillsVersionsRetrieveRoute() -> TestResult {
 
 #[tokio::test]
 async fn PinnedVideosDeleteRoute() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.videos.delete").expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Sora API is scheduled to permanently shut down on September 24, 2026."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","deleted":true,"object":"video.deleted"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client.Videos().Delete("fixture-video_id/+").await?;
     CheckDecoded(
         serde_json::to_value(actual)?,
@@ -10124,8 +10880,9 @@ async fn PinnedVideosDeleteRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Videos().PrepareDelete("fixture-video_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -10141,7 +10898,7 @@ async fn PinnedVideosDeleteRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -10161,18 +10918,42 @@ async fn PinnedVideosDeleteRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(client.Videos().PrepareDelete("").is_err());
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedVideosGetCharacterRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.videos.get_character")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Sora API is scheduled to permanently shut down on September 24, 2026."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","created_at":1,"name":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Videos()
         .GetCharacter("fixture-character_id/+")
@@ -10194,10 +10975,11 @@ async fn PinnedVideosGetCharacterRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Videos()
         .PrepareGetCharacter("fixture-character_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -10213,7 +10995,7 @@ async fn PinnedVideosGetCharacterRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -10233,11 +11015,35 @@ async fn PinnedVideosGetCharacterRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(client.Videos().PrepareGetCharacter("").is_err());
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedVideosListRoute() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.videos.list").expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Sora API is scheduled to permanently shut down on September 24, 2026."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenVideosListRequest =
         serde_json::from_str(r#"{"after":"fixture","limit":1,"order":"asc"}"#)?;
     let response = if false {
@@ -10246,7 +11052,7 @@ async fn PinnedVideosListRoute() -> TestResult {
         r#"{"data":[{"id":"fixture","completed_at":1,"created_at":1,"error":{"code":"fixture","message":"fixture","headers":{"fixture":"fixture"},"misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"expires_at":1,"model":"fixture","object":"video","progress":1,"prompt":"fixture","remixed_from_video_id":"fixture","seconds":{"fixture":true},"size":"720x1280","status":"queued"}],"object":"list","has_more":false,"last_id":"fixture-cursor"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client.Videos().List(&params).await?;
     CheckDecoded(
         serde_json::to_value(actual)?,
@@ -10267,8 +11073,9 @@ async fn PinnedVideosListRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Videos().PrepareList(&params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -10284,7 +11091,7 @@ async fn PinnedVideosListRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -10304,11 +11111,34 @@ async fn PinnedVideosListRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedVideosRemixRoute() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.videos.remix").expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Sora API is scheduled to permanently shut down on September 24, 2026."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenVideosRemixRequest = serde_json::from_str(r#"{"prompt":"fixture"}"#)?;
     let response = if false {
         ""
@@ -10316,7 +11146,7 @@ async fn PinnedVideosRemixRoute() -> TestResult {
         r#"{"id":"fixture","completed_at":1,"created_at":1,"error":{"code":"fixture","message":"fixture","headers":{"fixture":"fixture"},"misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"expires_at":1,"model":"fixture","object":"video","progress":1,"prompt":"fixture","remixed_from_video_id":"fixture","seconds":{"fixture":true},"size":"720x1280","status":"queued"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client.Videos().Remix("fixture-video_id/+", &params).await?;
     CheckDecoded(
         serde_json::to_value(actual)?,
@@ -10337,10 +11167,11 @@ async fn PinnedVideosRemixRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Videos()
         .PrepareRemix("fixture-video_id/+", &params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -10356,7 +11187,7 @@ async fn PinnedVideosRemixRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -10376,18 +11207,42 @@ async fn PinnedVideosRemixRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(client.Videos().PrepareRemix("", &params).is_err());
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedVideosRetrieveRoute() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.videos.retrieve").expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Sora API is scheduled to permanently shut down on September 24, 2026."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","completed_at":1,"created_at":1,"error":{"code":"fixture","message":"fixture","headers":{"fixture":"fixture"},"misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"expires_at":1,"model":"fixture","object":"video","progress":1,"prompt":"fixture","remixed_from_video_id":"fixture","seconds":{"fixture":true},"size":"720x1280","status":"queued"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client.Videos().Retrieve("fixture-video_id/+").await?;
     CheckDecoded(
         serde_json::to_value(actual)?,
@@ -10408,8 +11263,9 @@ async fn PinnedVideosRetrieveRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Videos().PrepareRetrieve("fixture-video_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckAdvancedWire(
@@ -10425,7 +11281,7 @@ async fn PinnedVideosRetrieveRoute() -> TestResult {
         ),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -10445,6 +11301,15 @@ async fn PinnedVideosRetrieveRoute() -> TestResult {
             serde_json::from_str::<Option<String>>(r#"null"#)?,
         ),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(client.Videos().PrepareRetrieve("").is_err());
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 

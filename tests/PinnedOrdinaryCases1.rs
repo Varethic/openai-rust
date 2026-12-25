@@ -9,6 +9,16 @@ use openai::{IndexedNextPage, IndexedPage};
 use serde_json::Value;
 #[tokio::test]
 async fn PinnedOrdinary001B87159A8C224E() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.evals.runs.output_items.list")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Indexed::GenEvalsRunsOutputItemsListRequest = serde_json::from_str(r#"{}"#)?;
     let response = if false {
         ""
@@ -16,7 +26,7 @@ async fn PinnedOrdinary001B87159A8C224E() -> TestResult {
         r#"{"data":[{"created_at":1,"datasource_item":{"fixture":{"fixture":true}},"datasource_item_id":1,"eval_id":"fixture","id":"fixture","object":"eval.run.output_item","results":[{"name":"fixture","passed":true,"sample":{"fixture":{"fixture":true}},"score":0.5,"type":"fixture"}],"run_id":"fixture","sample":{"error":{"code":"fixture","message":"fixture"},"finish_reason":"fixture","input":[{"fixture":true}],"max_completion_tokens":1,"model":"fixture","output":[{"fixture":true}],"seed":1,"temperature":0.5,"top_p":0.5,"usage":{"cached_tokens":1,"completion_tokens":1,"prompt_tokens":1,"total_tokens":1}},"status":"fixture"}],"has_more":false,"object":"list"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client
         .Evals()
         .Runs()
@@ -39,7 +49,7 @@ async fn PinnedOrdinary001B87159A8C224E() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client
         .Evals()
         .Runs()
@@ -64,7 +74,7 @@ async fn PinnedOrdinary001B87159A8C224E() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -90,6 +100,10 @@ async fn PinnedOrdinary001B87159A8C224E() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -1230,6 +1244,17 @@ async fn PinnedOrdinary175B946EA7FA757A() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedOrdinary198BF6AEAA304DA1() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.submit_tool_outputs")
+            .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Extra::GenBetaThreadsRunsSubmitToolOutputsRequest = serde_json::from_str(
         r#"{"tool_outputs":[{"output":"output","tool_call_id":"tool_call_id"}],"stream":false}"#,
     )?;
@@ -1239,7 +1264,7 @@ async fn PinnedOrdinary198BF6AEAA304DA1() -> TestResult {
         r#"{"assistant_id":"fixture","cancelled_at":1,"completed_at":1,"created_at":1,"expires_at":1,"failed_at":1,"id":"fixture","incomplete_details":{"reason":"max_completion_tokens"},"instructions":"fixture","last_error":{"code":"server_error","message":"fixture"},"max_completion_tokens":1,"max_prompt_tokens":1,"metadata":{"fixture":"value"},"model":"fixture","object":"thread.run","parallel_tool_calls":true,"required_action":{"submit_tool_outputs":{"tool_calls":[{"fixture":true}]},"type":"submit_tool_outputs"},"response_format":{"fixture":true},"started_at":1,"status":"queued","temperature":0.5,"thread_id":"fixture","tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"truncation_strategy":{"last_messages":1,"type":"auto"},"usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1}}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client
         .Beta()
         .Threads()
@@ -1264,7 +1289,7 @@ async fn PinnedOrdinary198BF6AEAA304DA1() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan =
         client
             .Beta()
@@ -1292,7 +1317,7 @@ async fn PinnedOrdinary198BF6AEAA304DA1() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -1320,10 +1345,24 @@ async fn PinnedOrdinary198BF6AEAA304DA1() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
 async fn PinnedOrdinary1BB3435F23E58479() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.create")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Extra::GenBetaThreadsRunsCreateRequest =
         serde_json::from_str(r#"{"assistant_id":"assistant_id"}"#)?;
     let response = if false {
@@ -1332,7 +1371,7 @@ async fn PinnedOrdinary1BB3435F23E58479() -> TestResult {
         r#"{"assistant_id":"fixture","cancelled_at":1,"completed_at":1,"created_at":1,"expires_at":1,"failed_at":1,"id":"fixture","incomplete_details":{"reason":"max_completion_tokens"},"instructions":"fixture","last_error":{"code":"server_error","message":"fixture"},"max_completion_tokens":1,"max_prompt_tokens":1,"metadata":{"fixture":"value"},"model":"fixture","object":"thread.run","parallel_tool_calls":true,"required_action":{"submit_tool_outputs":{"tool_calls":[{"fixture":true}]},"type":"submit_tool_outputs"},"response_format":{"fixture":true},"started_at":1,"status":"queued","temperature":0.5,"thread_id":"fixture","tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"truncation_strategy":{"last_messages":1,"type":"auto"},"usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1}}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client
         .Beta()
         .Threads()
@@ -1355,7 +1394,7 @@ async fn PinnedOrdinary1BB3435F23E58479() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client
         .Beta()
         .Threads()
@@ -1380,7 +1419,7 @@ async fn PinnedOrdinary1BB3435F23E58479() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -1406,6 +1445,10 @@ async fn PinnedOrdinary1BB3435F23E58479() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -1496,6 +1539,16 @@ async fn PinnedOrdinary1CFB07D4A3F1120D() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedOrdinary1DA83754C9D98C48() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.update")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Extra::GenBetaThreadsUpdateRequest = serde_json::from_str(
         r#"{"metadata":{"foo":"string"},"tool_resources":{"code_interpreter":{"file_ids":["string"]},"file_search":{"vector_store_ids":["string"]}}}"#,
     )?;
@@ -1505,7 +1558,7 @@ async fn PinnedOrdinary1DA83754C9D98C48() -> TestResult {
         r#"{"created_at":1,"id":"fixture","metadata":{"fixture":"value"},"object":"thread","tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"]}}}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client.Beta().Threads().Update("thread_id", &params).await?;
     CheckDecoded(
         serde_json::to_value(value)?,
@@ -1525,7 +1578,7 @@ async fn PinnedOrdinary1DA83754C9D98C48() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client
         .Beta()
         .Threads()
@@ -1551,7 +1604,7 @@ async fn PinnedOrdinary1DA83754C9D98C48() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -1579,6 +1632,10 @@ async fn PinnedOrdinary1DA83754C9D98C48() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -2009,6 +2066,13 @@ async fn PinnedOrdinary24E8A6ED6BEF9609() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedOrdinary261E56CF8A7FD7DE() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.assistants.create")
+        .expect("exact source notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Extra::GenBetaAssistantsCreateRequest = serde_json::from_str(
         r#"{"model":"gpt-4.1","description":"description","instructions":"instructions","metadata":{"foo":"string"},"name":"name","reasoning_effort":"none","response_format":"auto","temperature":1,"tool_resources":{"code_interpreter":{"file_ids":["string"]},"file_search":{"vector_store_ids":["string"],"vector_stores":[{"chunking_strategy":{"type":"auto"},"file_ids":["string"],"metadata":{"foo":"string"}}]}},"tools":[{"type":"code_interpreter"}],"top_p":1}"#,
     )?;
@@ -2018,7 +2082,7 @@ async fn PinnedOrdinary261E56CF8A7FD7DE() -> TestResult {
         r#"{"created_at":1,"description":"fixture","id":"fixture","instructions":"fixture","metadata":{"fixture":"value"},"model":"fixture","name":"fixture","object":"assistant","response_format":{"fixture":true},"temperature":0.5,"tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"]}},"tools":[{"fixture":true}],"top_p":0.5}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client.Beta().Assistants().Create(&params).await?;
     CheckDecoded(
         serde_json::to_value(value)?,
@@ -2038,7 +2102,7 @@ async fn PinnedOrdinary261E56CF8A7FD7DE() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client.Beta().Assistants().PrepareCreate(&params)?;
     let raw = plan.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
@@ -2061,7 +2125,7 @@ async fn PinnedOrdinary261E56CF8A7FD7DE() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -2089,10 +2153,24 @@ async fn PinnedOrdinary261E56CF8A7FD7DE() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
 async fn PinnedOrdinary288D9C8728304B77() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.messages.create")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Extra::GenBetaThreadsMessagesCreateRequest = serde_json::from_str(
         r#"{"content":"string","role":"user","attachments":[{"file_id":"file_id","tools":[{"type":"code_interpreter"}]}],"metadata":{"foo":"string"}}"#,
     )?;
@@ -2102,7 +2180,7 @@ async fn PinnedOrdinary288D9C8728304B77() -> TestResult {
         r#"{"assistant_id":"fixture","attachments":[{"file_id":"fixture","tools":[{"fixture":true}]}],"completed_at":1,"content":[{"fixture":true}],"created_at":1,"id":"fixture","incomplete_at":1,"incomplete_details":{"reason":"content_filter"},"metadata":{"fixture":"value"},"object":"thread.message","role":"user","run_id":"fixture","status":"in_progress","thread_id":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client
         .Beta()
         .Threads()
@@ -2127,7 +2205,7 @@ async fn PinnedOrdinary288D9C8728304B77() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client
         .Beta()
         .Threads()
@@ -2154,7 +2232,7 @@ async fn PinnedOrdinary288D9C8728304B77() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -2182,6 +2260,10 @@ async fn PinnedOrdinary288D9C8728304B77() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -2675,13 +2757,23 @@ async fn PinnedOrdinary36A538BD15190FF5() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedOrdinary37B34859799D3AF6() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.retrieve")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let response = if false {
         ""
     } else {
         r#"{"created_at":1,"id":"fixture","metadata":{"fixture":"value"},"object":"thread","tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"]}}}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client.Beta().Threads().Retrieve("thread_id").await?;
     CheckDecoded(
         serde_json::to_value(value)?,
@@ -2699,7 +2791,7 @@ async fn PinnedOrdinary37B34859799D3AF6() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client.Beta().Threads().PrepareRetrieve("thread_id")?;
     let raw = plan.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
@@ -2720,7 +2812,7 @@ async fn PinnedOrdinary37B34859799D3AF6() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -2746,6 +2838,10 @@ async fn PinnedOrdinary37B34859799D3AF6() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -2909,6 +3005,16 @@ async fn PinnedOrdinary3BBCB07F9EF9615A() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedOrdinary3D02B8FEB2E9A88C() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.update")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Extra::GenBetaThreadsRunsUpdateRequest = serde_json::from_str(r#"{}"#)?;
     let response = if false {
         ""
@@ -2916,7 +3022,7 @@ async fn PinnedOrdinary3D02B8FEB2E9A88C() -> TestResult {
         r#"{"assistant_id":"fixture","cancelled_at":1,"completed_at":1,"created_at":1,"expires_at":1,"failed_at":1,"id":"fixture","incomplete_details":{"reason":"max_completion_tokens"},"instructions":"fixture","last_error":{"code":"server_error","message":"fixture"},"max_completion_tokens":1,"max_prompt_tokens":1,"metadata":{"fixture":"value"},"model":"fixture","object":"thread.run","parallel_tool_calls":true,"required_action":{"submit_tool_outputs":{"tool_calls":[{"fixture":true}]},"type":"submit_tool_outputs"},"response_format":{"fixture":true},"started_at":1,"status":"queued","temperature":0.5,"thread_id":"fixture","tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"truncation_strategy":{"last_messages":1,"type":"auto"},"usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1}}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client
         .Beta()
         .Threads()
@@ -2939,7 +3045,7 @@ async fn PinnedOrdinary3D02B8FEB2E9A88C() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client
         .Beta()
         .Threads()
@@ -2964,7 +3070,7 @@ async fn PinnedOrdinary3D02B8FEB2E9A88C() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -2990,6 +3096,10 @@ async fn PinnedOrdinary3D02B8FEB2E9A88C() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -5090,13 +5200,23 @@ async fn PinnedOrdinary719E534880199211() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedOrdinary73265C6D5E584EF1() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.messages.delete")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let response = if false {
         ""
     } else {
         r#"{"deleted":true,"id":"fixture","object":"thread.message.deleted"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client
         .Beta()
         .Threads()
@@ -5119,7 +5239,7 @@ async fn PinnedOrdinary73265C6D5E584EF1() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client
         .Beta()
         .Threads()
@@ -5144,7 +5264,7 @@ async fn PinnedOrdinary73265C6D5E584EF1() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -5170,6 +5290,10 @@ async fn PinnedOrdinary73265C6D5E584EF1() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -5531,13 +5655,23 @@ async fn PinnedOrdinary7CFCA8BB1F2436F0() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedOrdinary7EA3ABBEECF269E0() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.cancel")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let response = if false {
         ""
     } else {
         r#"{"assistant_id":"fixture","cancelled_at":1,"completed_at":1,"created_at":1,"expires_at":1,"failed_at":1,"id":"fixture","incomplete_details":{"reason":"max_completion_tokens"},"instructions":"fixture","last_error":{"code":"server_error","message":"fixture"},"max_completion_tokens":1,"max_prompt_tokens":1,"metadata":{"fixture":"value"},"model":"fixture","object":"thread.run","parallel_tool_calls":true,"required_action":{"submit_tool_outputs":{"tool_calls":[{"fixture":true}]},"type":"submit_tool_outputs"},"response_format":{"fixture":true},"started_at":1,"status":"queued","temperature":0.5,"thread_id":"fixture","tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"truncation_strategy":{"last_messages":1,"type":"auto"},"usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1}}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client
         .Beta()
         .Threads()
@@ -5560,7 +5694,7 @@ async fn PinnedOrdinary7EA3ABBEECF269E0() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client
         .Beta()
         .Threads()
@@ -5585,7 +5719,7 @@ async fn PinnedOrdinary7EA3ABBEECF269E0() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -5611,6 +5745,10 @@ async fn PinnedOrdinary7EA3ABBEECF269E0() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -6908,6 +7046,16 @@ async fn PinnedOrdinaryA012C63B6FB77B0C() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedOrdinaryA16B9851F45CB198() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.evals.create")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Indexed::GenEvalsCreateRequest = serde_json::from_str(
         r#"{"data_source_config":{"item_schema":{"foo":"bar"},"type":"custom"},"testing_criteria":[{"input":[{"content":"content","role":"role"}],"labels":["string"],"model":"model","name":"name","passing_labels":["string"],"type":"label_model"}]}"#,
     )?;
@@ -6917,7 +7065,7 @@ async fn PinnedOrdinaryA16B9851F45CB198() -> TestResult {
         r#"{"created_at":1,"data_source_config":{"fixture":true},"id":"fixture","metadata":{"fixture":"value"},"name":"fixture","object":"eval","testing_criteria":[{"fixture":true}]}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client.Evals().Create(&params).await?;
     CheckDecoded(
         serde_json::to_value(value)?,
@@ -6937,7 +7085,7 @@ async fn PinnedOrdinaryA16B9851F45CB198() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client.Evals().PrepareCreate(&params)?;
     let raw = plan.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
@@ -6960,7 +7108,7 @@ async fn PinnedOrdinaryA16B9851F45CB198() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -6988,6 +7136,10 @@ async fn PinnedOrdinaryA16B9851F45CB198() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -7047,6 +7199,13 @@ async fn PinnedOrdinaryA1EEDE4E2D58CF08() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedOrdinaryA363CA7C6A290179() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.assistants.list")
+        .expect("exact source notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Extra::GenBetaAssistantsListRequest = serde_json::from_str(r#"{}"#)?;
     let response = if false {
         ""
@@ -7054,7 +7213,7 @@ async fn PinnedOrdinaryA363CA7C6A290179() -> TestResult {
         r#"{"data":[{"created_at":1,"description":"fixture","id":"fixture","instructions":"fixture","metadata":{"fixture":"value"},"model":"fixture","name":"fixture","object":"assistant","response_format":{"fixture":true},"temperature":0.5,"tool_resources":{"code_interpreter":{"file_ids":["fixture"]},"file_search":{"vector_store_ids":["fixture"]}},"tools":[{"fixture":true}],"top_p":0.5}],"has_more":false,"object":"list"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client.Beta().Assistants().List(&params).await?;
     CheckDecoded(
         serde_json::to_value(value)?,
@@ -7072,7 +7231,7 @@ async fn PinnedOrdinaryA363CA7C6A290179() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client.Beta().Assistants().PrepareList(&params)?;
     let raw = plan.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
@@ -7093,7 +7252,7 @@ async fn PinnedOrdinaryA363CA7C6A290179() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -7119,6 +7278,10 @@ async fn PinnedOrdinaryA363CA7C6A290179() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -8188,13 +8351,24 @@ async fn PinnedOrdinaryC2DC818553DAB581() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedOrdinaryC4D62911DE577A24() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.evals.runs.output_items.retrieve")
+            .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let response = if false {
         ""
     } else {
         r#"{"created_at":1,"datasource_item":{"fixture":{"fixture":true}},"datasource_item_id":1,"eval_id":"fixture","id":"fixture","object":"eval.run.output_item","results":[{"name":"fixture","passed":true,"sample":{"fixture":{"fixture":true}},"score":0.5,"type":"fixture"}],"run_id":"fixture","sample":{"error":{"code":"fixture","message":"fixture"},"finish_reason":"fixture","input":[{"fixture":true}],"max_completion_tokens":1,"model":"fixture","output":[{"fixture":true}],"seed":1,"temperature":0.5,"top_p":0.5,"usage":{"cached_tokens":1,"completion_tokens":1,"prompt_tokens":1,"total_tokens":1}},"status":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client
         .Evals()
         .Runs()
@@ -8217,7 +8391,7 @@ async fn PinnedOrdinaryC4D62911DE577A24() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client.Evals().Runs().OutputItems().PrepareRetrieve(
         "eval_id",
         "run_id",
@@ -8242,7 +8416,7 @@ async fn PinnedOrdinaryC4D62911DE577A24() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -8268,6 +8442,10 @@ async fn PinnedOrdinaryC4D62911DE577A24() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -8360,6 +8538,16 @@ async fn PinnedOrdinaryC59AA852ACC2F5F4() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedOrdinaryC6060D9FEFE7F31A() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.update")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Extra::GenBetaThreadsRunsUpdateRequest =
         serde_json::from_str(r#"{"metadata":{"foo":"string"}}"#)?;
     let response = if false {
@@ -8368,7 +8556,7 @@ async fn PinnedOrdinaryC6060D9FEFE7F31A() -> TestResult {
         r#"{"assistant_id":"fixture","cancelled_at":1,"completed_at":1,"created_at":1,"expires_at":1,"failed_at":1,"id":"fixture","incomplete_details":{"reason":"max_completion_tokens"},"instructions":"fixture","last_error":{"code":"server_error","message":"fixture"},"max_completion_tokens":1,"max_prompt_tokens":1,"metadata":{"fixture":"value"},"model":"fixture","object":"thread.run","parallel_tool_calls":true,"required_action":{"submit_tool_outputs":{"tool_calls":[{"fixture":true}]},"type":"submit_tool_outputs"},"response_format":{"fixture":true},"started_at":1,"status":"queued","temperature":0.5,"thread_id":"fixture","tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"truncation_strategy":{"last_messages":1,"type":"auto"},"usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1}}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client
         .Beta()
         .Threads()
@@ -8391,7 +8579,7 @@ async fn PinnedOrdinaryC6060D9FEFE7F31A() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client
         .Beta()
         .Threads()
@@ -8416,7 +8604,7 @@ async fn PinnedOrdinaryC6060D9FEFE7F31A() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -8442,6 +8630,10 @@ async fn PinnedOrdinaryC6060D9FEFE7F31A() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -8713,13 +8905,23 @@ async fn PinnedOrdinaryCAE3B8A631729D5F() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedOrdinaryCCBEEEAC38F041A9() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.evals.delete")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let response = if false {
         ""
     } else {
         r#"{"deleted":true,"eval_id":"fixture","object":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client.Evals().Delete("eval_id").await?;
     CheckDecoded(
         serde_json::to_value(value)?,
@@ -8735,7 +8937,7 @@ async fn PinnedOrdinaryCCBEEEAC38F041A9() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client.Evals().PrepareDelete("eval_id")?;
     let raw = plan.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
@@ -8754,7 +8956,7 @@ async fn PinnedOrdinaryCCBEEEAC38F041A9() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -8778,6 +8980,10 @@ async fn PinnedOrdinaryCCBEEEAC38F041A9() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -9134,13 +9340,23 @@ async fn PinnedOrdinaryD4B83D55A2B30C14() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedOrdinaryD6CDFB9CE5E007C9() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.videos.delete")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Sora API is scheduled to permanently shut down on September 24, 2026."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let response = if false {
         ""
     } else {
         r#"{"deleted":true,"id":"fixture","object":"video.deleted"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client.Videos().Delete("video_123").await?;
     CheckDecoded(
         serde_json::to_value(value)?,
@@ -9156,7 +9372,7 @@ async fn PinnedOrdinaryD6CDFB9CE5E007C9() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client.Videos().PrepareDelete("video_123")?;
     let raw = plan.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
@@ -9175,7 +9391,7 @@ async fn PinnedOrdinaryD6CDFB9CE5E007C9() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -9199,6 +9415,10 @@ async fn PinnedOrdinaryD6CDFB9CE5E007C9() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -9538,13 +9758,23 @@ async fn PinnedOrdinaryDE029DADF3231691() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedOrdinaryDF6AF65B685C73BA() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.delete")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let response = if false {
         ""
     } else {
         r#"{"deleted":true,"id":"fixture","object":"thread.deleted"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client.Beta().Threads().Delete("thread_id").await?;
     CheckDecoded(
         serde_json::to_value(value)?,
@@ -9560,7 +9790,7 @@ async fn PinnedOrdinaryDF6AF65B685C73BA() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client.Beta().Threads().PrepareDelete("thread_id")?;
     let raw = plan.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
@@ -9579,7 +9809,7 @@ async fn PinnedOrdinaryDF6AF65B685C73BA() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -9603,6 +9833,10 @@ async fn PinnedOrdinaryDF6AF65B685C73BA() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]

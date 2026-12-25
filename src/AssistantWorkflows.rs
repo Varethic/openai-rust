@@ -78,6 +78,8 @@ impl GenBetaThreadsRunsResource<'_> {
         poll: PollOptions,
         options: RequestOptions,
     ) -> Result<GenBetaThreadsRun, Error> {
+        self.client
+            .ReportDeprecation("client.beta.threads.runs.poll");
         PollRun(self.client, threadId, runId, poll, options).await
     }
     /// Observe the actual bounded sleep before each pending Run retrieval.
@@ -104,6 +106,8 @@ impl GenBetaThreadsRunsResource<'_> {
         options: RequestOptions,
         onDelay: impl FnMut(Duration),
     ) -> Result<GenBetaThreadsRun, Error> {
+        self.client
+            .ReportDeprecation("client.beta.threads.runs.poll");
         PollRunObserved(self.client, threadId, runId, query, poll, options, onDelay).await
     }
     pub async fn CreateAndPoll(
@@ -113,6 +117,8 @@ impl GenBetaThreadsRunsResource<'_> {
         poll: PollOptions,
         options: RequestOptions,
     ) -> Result<GenBetaThreadsRun, Error> {
+        self.client
+            .ReportDeprecation("client.beta.threads.runs.create_and_poll");
         poll.Validate()?;
         EncodeSegment(threadId)?;
         let mut request = request.clone();
@@ -133,6 +139,8 @@ impl GenBetaThreadsRunsResource<'_> {
         poll: PollOptions,
         options: RequestOptions,
     ) -> Result<GenBetaThreadsRun, Error> {
+        self.client
+            .ReportDeprecation("client.beta.threads.runs.submit_tool_outputs_and_poll");
         poll.Validate()?;
         EncodeSegment(threadId)?;
         EncodeSegment(runId)?;
@@ -151,6 +159,8 @@ impl GenBetaThreadsRunsResource<'_> {
         threadId: &str,
         request: &GenBetaThreadsRunsCreateRequest,
     ) -> Result<AssistantRunStream, Error> {
+        self.client
+            .ReportDeprecation("client.beta.threads.runs.stream");
         Ok(AssistantRunStream::New(
             self.CreateStream(threadId, request).await?,
             Some(threadId.to_owned()),
@@ -161,6 +171,8 @@ impl GenBetaThreadsRunsResource<'_> {
         threadId: &str,
         request: &GenBetaThreadsRunsCreateRequest,
     ) -> Result<AssistantRunStream, Error> {
+        self.client
+            .ReportDeprecation("client.beta.threads.runs.create_and_stream");
         self.Stream(threadId, request).await
     }
     pub async fn SubmitToolOutputsManagedStream(
@@ -169,6 +181,8 @@ impl GenBetaThreadsRunsResource<'_> {
         runId: &str,
         request: &GenBetaThreadsRunsSubmitToolOutputsRequest,
     ) -> Result<AssistantRunStream, Error> {
+        self.client
+            .ReportDeprecation("client.beta.threads.runs.submit_tool_outputs_stream");
         let mut stream = AssistantRunStream::New(
             self.SubmitToolOutputsStream(threadId, runId, request)
                 .await?,
@@ -185,6 +199,8 @@ impl GenBetaThreadsResource<'_> {
         poll: PollOptions,
         options: RequestOptions,
     ) -> Result<GenBetaThreadsRun, Error> {
+        self.client
+            .ReportDeprecation("client.beta.threads.create_and_run_poll");
         poll.Validate()?;
         let mut request = request.clone();
         request.stream = Optional::Value(false);
@@ -200,6 +216,8 @@ impl GenBetaThreadsResource<'_> {
         &self,
         request: &GenBetaThreadsCreateAndRunRequest,
     ) -> Result<AssistantRunStream, Error> {
+        self.client
+            .ReportDeprecation("client.beta.threads.create_and_run_stream");
         Ok(AssistantRunStream::New(
             self.CreateAndRunStream(request).await?,
             None,

@@ -136,11 +136,13 @@ def Generate(repo,archive,*,strictStable=False,strictContracts=None,warningPaths
         cases=[dict(**record,test=names[i]) for i,record in sorted(groups.items())],unrendered=[dict(upstream=key,reason=value) for key,value in sorted(unrendered.items())],
         caveat="Candidates only until exact native gate passes; no credit for omitted or non-pure source assertions.")
     return source,manifest
+from InstrumentDeprecationFixtures import Apply
+
 def Main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--check",action="store_true");p.add_argument("--strict-stable",action="store_true");p.add_argument("--warning-paths",action="store_true");p.add_argument("--strict-contracts",type=Path);p.add_argument("--output",type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--check",action="store_true");p.add_argument("--strict-stable",action="store_true");p.add_argument("--warning-paths",action="store_true");p.add_argument("--strict-contracts",type=Path);p.add_argument("--output",type=Path);p.add_argument("--notice-selection",type=Path);a=p.parse_args()
     source,manifest=Generate(a.repo,a.upstream_archive,strictStable=a.strict_stable,strictContracts=a.strict_contracts,warningPaths=a.warning_paths)
     stem="PinnedWarningPath" if a.warning_paths else "PinnedStrictStablePath" if a.strict_stable else "PinnedEmptyPath"
-    files={f"tests/{stem}Tests.rs":source,f"docs/{stem}Cases.json":audit.Json(manifest)};out=a.output or a.repo
+    files={f"tests/{stem}Tests.rs":source,f"docs/{stem}Cases.json":audit.Json(manifest)};files=Apply(files,a.repo,a.notice_selection);out=a.output or a.repo
     for p,value in files.items():
         path=out/p
         if a.check:

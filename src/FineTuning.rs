@@ -530,12 +530,16 @@ impl FineTuningJobsResource<'_> {
         &self,
         request: &FineTuningJobCreateRequest,
     ) -> Result<FineTuningJob, Error> {
+        self.client
+            .ReportDeprecation("client.fine_tuning.jobs.create");
         let body = request.Body()?;
         self.client
             .Request(Method::POST, "fine_tuning/jobs", &[], Some(&body))
             .await
     }
     pub async fn Retrieve(&self, jobId: &str) -> Result<FineTuningJob, Error> {
+        self.client
+            .ReportDeprecation("client.fine_tuning.jobs.retrieve");
         self.client
             .Request(Method::GET, &JobPath(jobId)?, &[], None)
             .await
@@ -544,12 +548,16 @@ impl FineTuningJobsResource<'_> {
         &self,
         query: &FineTuningJobListQuery,
     ) -> Result<CursorPage<FineTuningJob>, Error> {
+        self.client
+            .ReportDeprecation("client.fine_tuning.jobs.list");
         let pairs = query.Pairs();
         self.client
             .Request(Method::GET, "fine_tuning/jobs", &BorrowPairs(&pairs), None)
             .await
     }
     pub async fn Cancel(&self, jobId: &str) -> Result<FineTuningJob, Error> {
+        self.client
+            .ReportDeprecation("client.fine_tuning.jobs.cancel");
         let path = format!("{}/cancel", JobPath(jobId)?);
         self.client.Request(Method::POST, &path, &[], None).await
     }
@@ -558,6 +566,8 @@ impl FineTuningJobsResource<'_> {
         jobId: &str,
         query: &JobPageQuery,
     ) -> Result<CursorPage<FineTuningJobEvent>, Error> {
+        self.client
+            .ReportDeprecation("client.fine_tuning.jobs.list_events");
         let pairs = query.Pairs();
         let path = format!("{}/events", JobPath(jobId)?);
         self.client
@@ -565,10 +575,14 @@ impl FineTuningJobsResource<'_> {
             .await
     }
     pub async fn Pause(&self, jobId: &str) -> Result<FineTuningJob, Error> {
+        self.client
+            .ReportDeprecation("client.fine_tuning.jobs.pause");
         let path = format!("{}/pause", JobPath(jobId)?);
         self.client.Request(Method::POST, &path, &[], None).await
     }
     pub async fn Resume(&self, jobId: &str) -> Result<FineTuningJob, Error> {
+        self.client
+            .ReportDeprecation("client.fine_tuning.jobs.resume");
         let path = format!("{}/resume", JobPath(jobId)?);
         self.client.Request(Method::POST, &path, &[], None).await
     }
@@ -583,6 +597,8 @@ impl FineTuningCheckpointsResource<'_> {
         jobId: &str,
         query: &JobPageQuery,
     ) -> Result<CursorPage<FineTuningJobCheckpoint>, Error> {
+        self.client
+            .ReportDeprecation("client.fine_tuning.jobs.checkpoints.list");
         let pairs = query.Pairs();
         let path = format!("{}/checkpoints", JobPath(jobId)?);
         self.client
@@ -600,6 +616,8 @@ impl CheckpointPermissionsResource<'_> {
         checkpointId: &str,
         projectIds: &[String],
     ) -> Result<NonCursorPage<CheckpointPermission>, Error> {
+        self.client
+            .ReportDeprecation("client.fine_tuning.checkpoints.permissions.create");
         let body = json!({"project_ids":projectIds});
         self.client
             .Request(
@@ -615,6 +633,8 @@ impl CheckpointPermissionsResource<'_> {
         checkpointId: &str,
         query: &PermissionQuery,
     ) -> Result<PermissionRetrieveResponse, Error> {
+        self.client
+            .ReportDeprecation("client.fine_tuning.checkpoints.permissions.retrieve");
         let pairs = query.Pairs();
         self.client
             .Request(
@@ -630,6 +650,8 @@ impl CheckpointPermissionsResource<'_> {
         checkpointId: &str,
         query: &PermissionQuery,
     ) -> Result<PermissionCursorPage, Error> {
+        self.client
+            .ReportDeprecation("client.fine_tuning.checkpoints.permissions.list");
         let pairs = query.Pairs();
         self.client
             .Request(
@@ -645,6 +667,8 @@ impl CheckpointPermissionsResource<'_> {
         checkpointId: &str,
         permissionId: &str,
     ) -> Result<CheckpointPermissionDeleted, Error> {
+        self.client
+            .ReportDeprecation("client.fine_tuning.checkpoints.permissions.delete");
         let path = format!(
             "{}/{}",
             PermissionPath(checkpointId)?,
@@ -660,6 +684,8 @@ pub struct AlphaGradersResource<'a> {
 impl AlphaGradersResource<'_> {
     #[deprecated(note = "The pinned fine_tuning/alpha/graders endpoint is deprecated")]
     pub async fn Run(&self, request: &GraderRunRequest) -> Result<GraderRunResponse, Error> {
+        self.client
+            .ReportDeprecation("client.fine_tuning.alpha.graders.run");
         let body = serde_json::to_value(request)?;
         self.client
             .Request(
@@ -672,6 +698,8 @@ impl AlphaGradersResource<'_> {
     }
     #[deprecated(note = "The pinned fine_tuning/alpha/graders endpoint is deprecated")]
     pub async fn Validate(&self, grader: &GraderConfig) -> Result<GraderValidateResponse, Error> {
+        self.client
+            .ReportDeprecation("client.fine_tuning.alpha.graders.validate");
         let body = json!({"grader":grader});
         self.client
             .Request(

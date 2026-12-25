@@ -6,12 +6,33 @@ use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
-use std::fmt;
+use std::{
+    fmt,
+    io::{ErrorKind, Read},
+    path::Path,
+};
 
 const PartFieldName: &str = "data";
 const ChunkFilename: &str = "upload";
 const FallbackMime: &str = "application/octet-stream";
 
+/// Explicit in-memory upload metadata requires both the declared bytes and filename.
+/// The native construction boundary cannot omit either:
+///
+/// ```compile_fail
+/// use openai::{Files::FilePurpose, Uploads::UploadCreateRequest};
+/// let _ = UploadCreateRequest {
+///     bytes: 9, mimeType: "application/octet-stream".into(),
+///     purpose: FilePurpose::Assistants, expiresAfter: None,
+/// };
+/// ```
+/// ```compile_fail
+/// use openai::{Files::FilePurpose, Uploads::UploadCreateRequest};
+/// let _ = UploadCreateRequest {
+///     filename: "example.bin".into(), mimeType: "application/octet-stream".into(),
+///     purpose: FilePurpose::Assistants, expiresAfter: None,
+/// };
+/// ```
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct UploadCreateRequest {
     pub bytes: u64,
@@ -107,6 +128,26 @@ impl Default for ChunkUploadOptions {
     }
 }
 
+/// Metadata for an explicitly selected path. Absent values derive from the
+/// opened file; explicit size/filename are provider metadata, not read bounds.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct UploadPathMetadata {
+    pub filename: Option<String>,
+    pub declaredBytes: Option<u64>,
+    pub mimeType: String,
+    pub purpose: FilePurpose,
+}
+impl UploadPathMetadata {
+    pub fn New(mimeType: impl Into<String>, purpose: FilePurpose) -> Self {
+        Self {
+            filename: None,
+            declaredBytes: None,
+            mimeType: mimeType.into(),
+            purpose,
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum UploadStage {
     Validate,
@@ -155,6 +196,41 @@ impl std::error::Error for UploadWorkflowError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         Some(self.error.as_ref())
     }
+}
+
+// Each blocking read owns the selected reader, and relinquishes it to the
+// caller only after at most one bounded chunk. A dropped/failed join cannot
+// later schedule an HTTP request, nor expose the filesystem error path.
+async fn ReadUploadChunk<R: Read + Send + 'static>(
+    mut reader: R,
+    size: usize,
+) -> Result<(R, Vec<u8>), Error> {
+    tokio::task::spawn_blocking(move || {
+        let mut bytes = vec![0; size];
+        let mut filled = 0;
+        let mut interrupted = 0;
+        while filled < size {
+            match reader.read(&mut bytes[filled..]) {
+                Ok(0) => break,
+                Ok(n) if n <= size - filled => {
+                    filled += n;
+                    interrupted = 0;
+                }
+                Err(error) if error.kind() == ErrorKind::Interrupted && interrupted < 64 => {
+                    interrupted += 1
+                }
+                _ => {
+                    return Err(Error::InvalidRequest(
+                        "Could not read selected upload source".into(),
+                    ));
+                }
+            }
+        }
+        bytes.truncate(filled);
+        Ok((reader, bytes))
+    })
+    .await
+    .map_err(|_| Error::InvalidRequest("Selected upload source read worker failed".into()))?
 }
 
 pub struct UploadPartsResource<'a> {
@@ -249,6 +325,185 @@ impl<'a> UploadsResource<'a> {
         self.client
             .Request(Method::POST, &path, &[], Some(&body))
             .await
+    }
+
+    /// Sequential file upload with bounded reads from a caller-selected regular
+    /// path. Unlike the strict in-memory convenience, explicit metadata matches
+    /// the pinned helper even if the declared byte count differs from file size.
+    pub async fn UploadPathChunked(
+        &self,
+        path: &Path,
+        metadata: UploadPathMetadata,
+        options: ChunkUploadOptions,
+    ) -> Result<Upload, UploadWorkflowError> {
+        let bad = |error| UploadWorkflowError::New(UploadStage::Validate, None, &[], error);
+        let filename = metadata
+            .filename
+            .filter(|name| !name.is_empty())
+            .or_else(|| {
+                path.file_name()
+                    .and_then(|name| name.to_str())
+                    .map(str::to_owned)
+            })
+            .ok_or_else(|| {
+                bad(Error::InvalidRequest(
+                    "Selected upload path has no usable filename".into(),
+                ))
+            })?;
+        let selected = path.to_owned();
+        let (file, actualBytes) = tokio::task::spawn_blocking(move || {
+            let failed =
+                || Error::InvalidRequest("Unable to open selected regular upload file".into());
+            let before = std::fs::symlink_metadata(&selected).map_err(|_| failed())?;
+            if !before.is_file() || before.file_type().is_symlink() {
+                return Err(failed());
+            }
+            let file = std::fs::File::open(&selected).map_err(|_| failed())?;
+            let opened = file.metadata().map_err(|_| failed())?;
+            if !opened.is_file() {
+                return Err(failed());
+            }
+            Ok((file, opened.len()))
+        })
+        .await
+        .map_err(|_| {
+            bad(Error::InvalidRequest(
+                "Selected upload file open worker failed".into(),
+            ))
+        })?
+        .map_err(bad)?;
+        let request = UploadCreateRequest::New(
+            metadata.declaredBytes.unwrap_or(actualBytes),
+            filename,
+            metadata.mimeType,
+            metadata.purpose,
+        );
+        self.UploadReaderChunked(&request, file, actualBytes, options)
+            .await
+    }
+
+    /// Caller-supplied owned blocking reader, consumed by Tokio blocking
+    /// workers, with an independently known source byte bound. No implicit
+    /// remote cancellation or unbounded in-memory loading.
+    pub async fn UploadReaderChunked<R: Read + Send + 'static>(
+        &self,
+        request: &UploadCreateRequest,
+        mut reader: R,
+        actualBytes: u64,
+        options: ChunkUploadOptions,
+    ) -> Result<Upload, UploadWorkflowError> {
+        let bad = |error| UploadWorkflowError::New(UploadStage::Validate, None, &[], error);
+        request.Validate().map_err(bad)?;
+        if options.partSize == 0
+            || options.partSize > 64 * 1024 * 1024
+            || options.maxParts == 0
+            || options.maxParts > 10_000
+        {
+            return Err(bad(Error::InvalidRequest(
+                "Invalid chunk size or count".into(),
+            )));
+        }
+        let partSize = u64::try_from(options.partSize)
+            .map_err(|_| bad(Error::InvalidRequest("Invalid chunk size".into())))?;
+        let partCount = usize::try_from(actualBytes.div_ceil(partSize))
+            .map_err(|_| bad(Error::InvalidRequest("Invalid chunk count".into())))?;
+        if partCount > options.maxParts {
+            return Err(bad(Error::InvalidRequest("Invalid chunk count".into())));
+        }
+        let metadataBytes = PartFieldName.len() + ChunkFilename.len() + FallbackMime.len();
+        let largest = usize::try_from(actualBytes.min(partSize))
+            .map_err(|_| bad(Error::InvalidRequest("Invalid chunk length".into())))?;
+        if largest != 0
+            && largest
+                .checked_add(metadataBytes)
+                .is_none_or(|size| size > self.client.MaxUploadBytes())
+        {
+            return Err(bad(Error::InvalidRequest(
+                "Chunk upload would exceed configured multipart payload limit".into(),
+            )));
+        }
+        let upload = self
+            .Create(request)
+            .await
+            .map_err(|error| UploadWorkflowError::New(UploadStage::Create, None, &[], error))?;
+        let uploadId = upload.id;
+        if EncodeSegment(&uploadId).is_err() || upload.status != "pending" {
+            return Err(UploadWorkflowError::New(
+                UploadStage::Create,
+                Some(&uploadId),
+                &[],
+                Error::InvalidResponse(
+                    "Upload create response has incompatible identity or status",
+                ),
+            ));
+        }
+        let mut partIds = Vec::with_capacity(partCount);
+        let mut seen = BTreeSet::new();
+        let mut remaining = actualBytes;
+        while remaining > 0 {
+            let stage = UploadStage::Part {
+                index: partIds.len(),
+            };
+            let fail = |error| UploadWorkflowError::New(stage, Some(&uploadId), &partIds, error);
+            let want = usize::try_from(remaining.min(partSize))
+                .map_err(|_| fail(Error::InvalidRequest("Invalid chunk length".into())))?;
+            let (nextReader, chunk) = ReadUploadChunk(reader, want).await.map_err(fail)?;
+            reader = nextReader;
+            if chunk.len() != want {
+                return Err(fail(Error::InvalidRequest(
+                    "Selected upload source shrank before completion".into(),
+                )));
+            }
+            let part = self
+                .Parts()
+                .Create(&uploadId, FileData::New(ChunkFilename, chunk))
+                .await
+                .map_err(fail)?;
+            if part.id.is_empty() || part.uploadId != uploadId || !seen.insert(part.id.clone()) {
+                return Err(fail(Error::InvalidResponse(
+                    "Upload part response has incompatible identity",
+                )));
+            }
+            partIds.push(part.id);
+            remaining -= want as u64;
+        }
+        // Detect growth without allowing any undeclared extra local bytes onto the wire.
+        let fail = |error| {
+            UploadWorkflowError::New(
+                UploadStage::Part {
+                    index: partIds.len(),
+                },
+                Some(&uploadId),
+                &partIds,
+                error,
+            )
+        };
+        let (finalReader, extra) = ReadUploadChunk(reader, 1).await.map_err(fail)?;
+        drop(finalReader);
+        if !extra.is_empty() {
+            return Err(fail(Error::InvalidRequest(
+                "Selected upload source grew before completion".into(),
+            )));
+        }
+        let complete = UploadCompleteRequest {
+            partIds,
+            md5: options.md5,
+        };
+        let fail = |error| {
+            UploadWorkflowError::New(
+                UploadStage::Complete,
+                Some(&uploadId),
+                &complete.partIds,
+                error,
+            )
+        };
+        let result = self.Complete(&uploadId, &complete).await.map_err(fail)?;
+        if result.id != uploadId || result.status != "completed" {
+            return Err(fail(Error::InvalidResponse(
+                "Upload completion returned incompatible identity or status",
+            )));
+        }
+        Ok(result)
     }
 
     pub async fn UploadBytesChunked(

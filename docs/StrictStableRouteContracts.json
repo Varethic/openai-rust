@@ -3388,6 +3388,7 @@
         }
       },
       "responseType": "GenFineTuningAlphaGraderRunResponse",
+      "runtimeDeprecation": "deprecated",
       "sample": {
         "grader": {
           "input": "fixture",
@@ -3465,6 +3466,7 @@
         }
       },
       "responseType": "GenFineTuningAlphaGraderValidateResponse",
+      "runtimeDeprecation": "deprecated",
       "sample": {
         "grader": {
           "input": "fixture",
@@ -3538,6 +3540,7 @@
         "object": "list"
       },
       "responseType": "IndexedList<GenFineTuningCheckpointsPermissionCreateResponse>",
+      "runtimeDeprecation": "deprecated",
       "sample": {
         "project_ids": [
           "fixture"
@@ -3579,6 +3582,7 @@
         "object": "checkpoint.permission"
       },
       "responseType": "GenFineTuningCheckpointsPermissionDeleteResponse",
+      "runtimeDeprecation": "deprecated",
       "sample": {},
       "source": "src/openai/resources/fine_tuning/checkpoints/permissions.py",
       "stream": false,
@@ -3710,6 +3714,7 @@
         "object": "list"
       },
       "responseType": "IndexedPage<GenFineTuningCheckpointsPermissionListResponse,true>",
+      "runtimeDeprecation": "deprecated",
       "sample": {
         "after": "fixture",
         "limit": 1,
@@ -3847,6 +3852,7 @@
         "object": "list"
       },
       "responseType": "GenFineTuningCheckpointsPermissionRetrieveResponse",
+      "runtimeDeprecation": "Retrieve is deprecated. Please swap to the paginated list method instead.",
       "sample": {
         "after": "fixture",
         "limit": 1,
@@ -3984,6 +3990,7 @@
         "validation_file": "fixture"
       },
       "responseType": "GenFineTuningFineTuningJob",
+      "runtimeDeprecation": "deprecated",
       "sample": {},
       "source": "src/openai/resources/fine_tuning/jobs/jobs.py",
       "stream": false,
@@ -4082,6 +4089,7 @@
         "object": "list"
       },
       "responseType": "IndexedPage<GenFineTuningJobsFineTuningJobCheckpoint,false>",
+      "runtimeDeprecation": "deprecated",
       "sample": {
         "after": "fixture",
         "limit": 1
@@ -4525,6 +4533,7 @@
         "validation_file": "fixture"
       },
       "responseType": "GenFineTuningFineTuningJob",
+      "runtimeDeprecation": "deprecated",
       "sample": {
         "hyperparameters": {
           "batch_size": "auto",
@@ -4812,6 +4821,7 @@
         "object": "list"
       },
       "responseType": "IndexedPage<GenFineTuningFineTuningJob,false>",
+      "runtimeDeprecation": "deprecated",
       "sample": {
         "after": "fixture",
         "limit": 1,
@@ -4910,6 +4920,7 @@
         "object": "list"
       },
       "responseType": "IndexedPage<GenFineTuningFineTuningJobEvent,false>",
+      "runtimeDeprecation": "deprecated",
       "sample": {
         "after": "fixture",
         "limit": 1
@@ -5045,6 +5056,7 @@
         "validation_file": "fixture"
       },
       "responseType": "GenFineTuningFineTuningJob",
+      "runtimeDeprecation": "deprecated",
       "sample": {},
       "source": "src/openai/resources/fine_tuning/jobs/jobs.py",
       "stream": false,
@@ -5177,6 +5189,7 @@
         "validation_file": "fixture"
       },
       "responseType": "GenFineTuningFineTuningJob",
+      "runtimeDeprecation": "deprecated",
       "sample": {},
       "source": "src/openai/resources/fine_tuning/jobs/jobs.py",
       "stream": false,
@@ -5309,6 +5322,7 @@
         "validation_file": "fixture"
       },
       "responseType": "GenFineTuningFineTuningJob",
+      "runtimeDeprecation": "deprecated",
       "sample": {},
       "source": "src/openai/resources/fine_tuning/jobs/jobs.py",
       "stream": false,

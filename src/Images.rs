@@ -674,6 +674,8 @@ impl ImagesResource<'_> {
         request: ImageVariationRequest,
         options: &RequestOptions,
     ) -> Result<RawResponse, Error> {
+        self.client
+            .ReportDeprecation("client.images.create_variation");
         let form = request.Multipart()?;
         self.client
             .RequestMultipartRawWithOptions(Method::POST, "images/variations", &[], &form, options)
@@ -684,6 +686,8 @@ impl ImagesResource<'_> {
         request: ImageVariationRequest,
         options: &RequestOptions,
     ) -> Result<BinaryStream, Error> {
+        self.client
+            .ReportDeprecation("client.images.create_variation");
         let form = request.Multipart()?;
         self.client
             .OpenMultipartRawWithOptions(Method::POST, "images/variations", &[], &form, options)

@@ -271,6 +271,8 @@ impl FilesResource<'_> {
         Ok(String::from_utf8_lossy(content.Body()).into_owned())
     }
     async fn LegacyContentRaw(&self, id: &str) -> Result<RawResponse, Error> {
+        self.client
+            .ReportDeprecation("client.files.retrieve_content");
         let path = format!("files/{}/content", FileId(id)?);
         self.client.RequestRaw(Method::GET, &path, &[], None).await
     }
@@ -280,6 +282,8 @@ impl FilesResource<'_> {
     }
     #[deprecated(note = "Use Content or OpenContent for byte-accurate file data")]
     pub async fn OpenRetrieveContent(&self, id: &str) -> Result<BinaryStream, Error> {
+        self.client
+            .ReportDeprecation("client.files.retrieve_content");
         let path = format!("files/{}/content", FileId(id)?);
         self.client
             .OpenRawWithOptions(Method::GET, &path, &[], None, &RequestOptions::New())

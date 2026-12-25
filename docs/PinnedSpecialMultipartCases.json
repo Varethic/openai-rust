@@ -245,7 +245,8 @@
         "PinnedSpecialLiteralBC68DE9ED6FE4D3D"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/containers/test_files.py::TestAsyncFiles::test_method_create"
+      "upstream": "tests/api_resources/containers/test_files.py::TestAsyncFiles::test_method_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -256,7 +257,8 @@
         "PinnedSpecialLiteral55439B2481FB4EAC"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/containers/test_files.py::TestAsyncFiles::test_method_create_with_all_params"
+      "upstream": "tests/api_resources/containers/test_files.py::TestAsyncFiles::test_method_create_with_all_params",
+      "warningObserverCandidate": false
     },
     {
       "observed": [],
@@ -265,7 +267,8 @@
         "PinnedSpecialLiteralBD4C4669BAAE4186"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/containers/test_files.py::TestAsyncFiles::test_path_params_create"
+      "upstream": "tests/api_resources/containers/test_files.py::TestAsyncFiles::test_path_params_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -278,7 +281,8 @@
         "PinnedSpecialLiteralBC68DE9ED6FE4D3D"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/containers/test_files.py::TestAsyncFiles::test_raw_response_create"
+      "upstream": "tests/api_resources/containers/test_files.py::TestAsyncFiles::test_raw_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -291,7 +295,8 @@
         "PinnedSpecialLiteralBC68DE9ED6FE4D3D"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/containers/test_files.py::TestAsyncFiles::test_streaming_response_create"
+      "upstream": "tests/api_resources/containers/test_files.py::TestAsyncFiles::test_streaming_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -302,7 +307,8 @@
         "PinnedSpecialLiteralBC68DE9ED6FE4D3D"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/containers/test_files.py::TestFiles::test_method_create"
+      "upstream": "tests/api_resources/containers/test_files.py::TestFiles::test_method_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -313,7 +319,8 @@
         "PinnedSpecialLiteral55439B2481FB4EAC"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/containers/test_files.py::TestFiles::test_method_create_with_all_params"
+      "upstream": "tests/api_resources/containers/test_files.py::TestFiles::test_method_create_with_all_params",
+      "warningObserverCandidate": false
     },
     {
       "observed": [],
@@ -322,7 +329,8 @@
         "PinnedSpecialLiteralBD4C4669BAAE4186"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/containers/test_files.py::TestFiles::test_path_params_create"
+      "upstream": "tests/api_resources/containers/test_files.py::TestFiles::test_path_params_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -335,7 +343,8 @@
         "PinnedSpecialLiteralBC68DE9ED6FE4D3D"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/containers/test_files.py::TestFiles::test_raw_response_create"
+      "upstream": "tests/api_resources/containers/test_files.py::TestFiles::test_raw_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -348,7 +357,8 @@
         "PinnedSpecialLiteralBC68DE9ED6FE4D3D"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/containers/test_files.py::TestFiles::test_streaming_response_create"
+      "upstream": "tests/api_resources/containers/test_files.py::TestFiles::test_streaming_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [],
@@ -360,7 +370,8 @@
         "call.json() == {'foo': 'bar'}",
         "isinstance(call, _legacy_response.HttpxBinaryResponseContent)"
       ],
-      "upstream": "tests/api_resources/realtime/test_calls.py::TestAsyncCalls::test_method_create"
+      "upstream": "tests/api_resources/realtime/test_calls.py::TestAsyncCalls::test_method_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [],
@@ -372,7 +383,8 @@
         "call.json() == {'foo': 'bar'}",
         "isinstance(call, _legacy_response.HttpxBinaryResponseContent)"
       ],
-      "upstream": "tests/api_resources/realtime/test_calls.py::TestAsyncCalls::test_method_create_with_all_params"
+      "upstream": "tests/api_resources/realtime/test_calls.py::TestAsyncCalls::test_method_create_with_all_params",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -385,7 +397,8 @@
         "PinnedSpecialLiteralEF3E640F761E28F3"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/realtime/test_calls.py::TestAsyncCalls::test_raw_response_create"
+      "upstream": "tests/api_resources/realtime/test_calls.py::TestAsyncCalls::test_raw_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -398,7 +411,8 @@
         "PinnedSpecialLiteralEF3E640F761E28F3"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/realtime/test_calls.py::TestAsyncCalls::test_streaming_response_create"
+      "upstream": "tests/api_resources/realtime/test_calls.py::TestAsyncCalls::test_streaming_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [],
@@ -410,7 +424,8 @@
         "call.json() == {'foo': 'bar'}",
         "isinstance(call, _legacy_response.HttpxBinaryResponseContent)"
       ],
-      "upstream": "tests/api_resources/realtime/test_calls.py::TestCalls::test_method_create"
+      "upstream": "tests/api_resources/realtime/test_calls.py::TestCalls::test_method_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [],
@@ -422,7 +437,8 @@
         "call.json() == {'foo': 'bar'}",
         "isinstance(call, _legacy_response.HttpxBinaryResponseContent)"
       ],
-      "upstream": "tests/api_resources/realtime/test_calls.py::TestCalls::test_method_create_with_all_params"
+      "upstream": "tests/api_resources/realtime/test_calls.py::TestCalls::test_method_create_with_all_params",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -435,7 +451,8 @@
         "PinnedSpecialLiteralEF3E640F761E28F3"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/realtime/test_calls.py::TestCalls::test_raw_response_create"
+      "upstream": "tests/api_resources/realtime/test_calls.py::TestCalls::test_raw_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -448,7 +465,8 @@
         "PinnedSpecialLiteralEF3E640F761E28F3"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/realtime/test_calls.py::TestCalls::test_streaming_response_create"
+      "upstream": "tests/api_resources/realtime/test_calls.py::TestCalls::test_streaming_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -459,7 +477,8 @@
         "PinnedSpecialLiteralFA75F1042D27C4EF"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/skills/test_versions.py::TestAsyncVersions::test_method_create"
+      "upstream": "tests/api_resources/skills/test_versions.py::TestAsyncVersions::test_method_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -470,7 +489,8 @@
         "PinnedSpecialLiteralE5C190C6A997EF91"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/skills/test_versions.py::TestAsyncVersions::test_method_create_with_all_params"
+      "upstream": "tests/api_resources/skills/test_versions.py::TestAsyncVersions::test_method_create_with_all_params",
+      "warningObserverCandidate": false
     },
     {
       "observed": [],
@@ -479,7 +499,8 @@
         "PinnedSpecialLiteral4895CBA8619A63CB"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/skills/test_versions.py::TestAsyncVersions::test_path_params_create"
+      "upstream": "tests/api_resources/skills/test_versions.py::TestAsyncVersions::test_path_params_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -492,7 +513,8 @@
         "PinnedSpecialLiteralFA75F1042D27C4EF"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/skills/test_versions.py::TestAsyncVersions::test_raw_response_create"
+      "upstream": "tests/api_resources/skills/test_versions.py::TestAsyncVersions::test_raw_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -505,7 +527,8 @@
         "PinnedSpecialLiteralFA75F1042D27C4EF"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/skills/test_versions.py::TestAsyncVersions::test_streaming_response_create"
+      "upstream": "tests/api_resources/skills/test_versions.py::TestAsyncVersions::test_streaming_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -516,7 +539,8 @@
         "PinnedSpecialLiteralFA75F1042D27C4EF"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/skills/test_versions.py::TestVersions::test_method_create"
+      "upstream": "tests/api_resources/skills/test_versions.py::TestVersions::test_method_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -527,7 +551,8 @@
         "PinnedSpecialLiteralE5C190C6A997EF91"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/skills/test_versions.py::TestVersions::test_method_create_with_all_params"
+      "upstream": "tests/api_resources/skills/test_versions.py::TestVersions::test_method_create_with_all_params",
+      "warningObserverCandidate": false
     },
     {
       "observed": [],
@@ -536,7 +561,8 @@
         "PinnedSpecialLiteral4895CBA8619A63CB"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/skills/test_versions.py::TestVersions::test_path_params_create"
+      "upstream": "tests/api_resources/skills/test_versions.py::TestVersions::test_path_params_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -549,7 +575,8 @@
         "PinnedSpecialLiteralFA75F1042D27C4EF"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/skills/test_versions.py::TestVersions::test_raw_response_create"
+      "upstream": "tests/api_resources/skills/test_versions.py::TestVersions::test_raw_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -562,7 +589,8 @@
         "PinnedSpecialLiteralFA75F1042D27C4EF"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/skills/test_versions.py::TestVersions::test_streaming_response_create"
+      "upstream": "tests/api_resources/skills/test_versions.py::TestVersions::test_streaming_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -573,20 +601,8 @@
         "PinnedSpecialLiteral4165AB54F0FC420F"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/test_content_provenance_checks.py::TestAsyncContentProvenanceChecks::test_method_create"
-    },
-    {
-      "observed": [
-        "closure",
-        "language",
-        "typed"
-      ],
-      "statusCandidate": "verified-alternate",
-      "tests": [
-        "PinnedSpecialLiteral4165AB54F0FC420F"
-      ],
-      "unmapped": [],
-      "upstream": "tests/api_resources/test_content_provenance_checks.py::TestAsyncContentProvenanceChecks::test_raw_response_create"
+      "upstream": "tests/api_resources/test_content_provenance_checks.py::TestAsyncContentProvenanceChecks::test_method_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -599,18 +615,8 @@
         "PinnedSpecialLiteral4165AB54F0FC420F"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/test_content_provenance_checks.py::TestAsyncContentProvenanceChecks::test_streaming_response_create"
-    },
-    {
-      "observed": [
-        "typed"
-      ],
-      "statusCandidate": "verified-alternate",
-      "tests": [
-        "PinnedSpecialLiteral4165AB54F0FC420F"
-      ],
-      "unmapped": [],
-      "upstream": "tests/api_resources/test_content_provenance_checks.py::TestContentProvenanceChecks::test_method_create"
+      "upstream": "tests/api_resources/test_content_provenance_checks.py::TestAsyncContentProvenanceChecks::test_raw_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -623,7 +629,20 @@
         "PinnedSpecialLiteral4165AB54F0FC420F"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/test_content_provenance_checks.py::TestContentProvenanceChecks::test_raw_response_create"
+      "upstream": "tests/api_resources/test_content_provenance_checks.py::TestAsyncContentProvenanceChecks::test_streaming_response_create",
+      "warningObserverCandidate": false
+    },
+    {
+      "observed": [
+        "typed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "tests": [
+        "PinnedSpecialLiteral4165AB54F0FC420F"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_content_provenance_checks.py::TestContentProvenanceChecks::test_method_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -636,7 +655,22 @@
         "PinnedSpecialLiteral4165AB54F0FC420F"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/test_content_provenance_checks.py::TestContentProvenanceChecks::test_streaming_response_create"
+      "upstream": "tests/api_resources/test_content_provenance_checks.py::TestContentProvenanceChecks::test_raw_response_create",
+      "warningObserverCandidate": false
+    },
+    {
+      "observed": [
+        "closure",
+        "language",
+        "typed"
+      ],
+      "statusCandidate": "verified-alternate",
+      "tests": [
+        "PinnedSpecialLiteral4165AB54F0FC420F"
+      ],
+      "unmapped": [],
+      "upstream": "tests/api_resources/test_content_provenance_checks.py::TestContentProvenanceChecks::test_streaming_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -647,7 +681,8 @@
         "PinnedSpecialLiteralDDDB9BBEA241CD25"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/test_skills.py::TestAsyncSkills::test_method_create"
+      "upstream": "tests/api_resources/test_skills.py::TestAsyncSkills::test_method_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -658,7 +693,8 @@
         "PinnedSpecialLiteral9AD141F99E43D4CC"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/test_skills.py::TestAsyncSkills::test_method_create_with_all_params"
+      "upstream": "tests/api_resources/test_skills.py::TestAsyncSkills::test_method_create_with_all_params",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -671,7 +707,8 @@
         "PinnedSpecialLiteralDDDB9BBEA241CD25"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/test_skills.py::TestAsyncSkills::test_raw_response_create"
+      "upstream": "tests/api_resources/test_skills.py::TestAsyncSkills::test_raw_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -684,7 +721,8 @@
         "PinnedSpecialLiteralDDDB9BBEA241CD25"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/test_skills.py::TestAsyncSkills::test_streaming_response_create"
+      "upstream": "tests/api_resources/test_skills.py::TestAsyncSkills::test_streaming_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -695,7 +733,8 @@
         "PinnedSpecialLiteralDDDB9BBEA241CD25"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/test_skills.py::TestSkills::test_method_create"
+      "upstream": "tests/api_resources/test_skills.py::TestSkills::test_method_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -706,7 +745,8 @@
         "PinnedSpecialLiteral9AD141F99E43D4CC"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/test_skills.py::TestSkills::test_method_create_with_all_params"
+      "upstream": "tests/api_resources/test_skills.py::TestSkills::test_method_create_with_all_params",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -719,7 +759,8 @@
         "PinnedSpecialLiteralDDDB9BBEA241CD25"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/test_skills.py::TestSkills::test_raw_response_create"
+      "upstream": "tests/api_resources/test_skills.py::TestSkills::test_raw_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -732,7 +773,8 @@
         "PinnedSpecialLiteralDDDB9BBEA241CD25"
       ],
       "unmapped": [],
-      "upstream": "tests/api_resources/test_skills.py::TestSkills::test_streaming_response_create"
+      "upstream": "tests/api_resources/test_skills.py::TestSkills::test_streaming_response_create",
+      "warningObserverCandidate": false
     },
     {
       "observed": [
@@ -745,7 +787,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_create"
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_create",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -758,7 +801,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_create_character"
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_create_character",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -771,7 +815,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_create_with_all_params"
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_create_with_all_params",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -784,7 +829,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_edit"
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_edit",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -797,7 +843,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_extend"
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_extend",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -812,7 +859,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_create"
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_create",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -827,7 +875,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_create_character"
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_create_character",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -842,7 +891,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_edit"
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_edit",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -857,7 +907,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_extend"
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_extend",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -872,7 +923,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_create"
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_create",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -887,7 +939,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_create_character"
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_create_character",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -902,7 +955,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_edit"
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_edit",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -917,7 +971,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_extend"
+      "upstream": "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_extend",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -930,7 +985,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_method_create"
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_method_create",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -943,7 +999,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_method_create_character"
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_method_create_character",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -956,7 +1013,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_method_create_with_all_params"
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_method_create_with_all_params",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -969,7 +1027,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_method_edit"
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_method_edit",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -982,7 +1041,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_method_extend"
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_method_extend",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -997,7 +1057,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_raw_response_create"
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_raw_response_create",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -1012,7 +1073,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_raw_response_create_character"
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_raw_response_create_character",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -1027,7 +1089,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_raw_response_edit"
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_raw_response_edit",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -1042,7 +1105,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_raw_response_extend"
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_raw_response_extend",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -1057,7 +1121,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_create"
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_create",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -1072,7 +1137,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_create_character"
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_create_character",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -1087,7 +1153,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_edit"
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_edit",
+      "warningObserverCandidate": true
     },
     {
       "observed": [
@@ -1102,7 +1169,8 @@
       "unmapped": [
         "pytest.warns"
       ],
-      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_extend"
+      "upstream": "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_extend",
+      "warningObserverCandidate": true
     }
   ]
 }

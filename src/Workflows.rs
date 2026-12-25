@@ -499,6 +499,7 @@ impl VectorFileBatchesResource<'_> {
 }
 impl GenVideosResource<'_> {
     pub async fn Poll(&self, videoId: &str, options: PollOptions) -> Result<GenVideo, Error> {
+        self.client.ReportDeprecation("client.videos.poll");
         let path = format!("videos/{}", EncodeSegment(videoId)?);
         PollRaw(self.client, &path, options, |video: &GenVideo| {
             matches!(
@@ -522,6 +523,8 @@ impl GenVideosResource<'_> {
         poll: PollOptions,
         create: RequestOptions,
     ) -> Result<GenVideo, Error> {
+        self.client
+            .ReportDeprecation("client.videos.create_and_poll");
         poll.Validate()?;
         let video = self
             .PrepareCreate(request)?

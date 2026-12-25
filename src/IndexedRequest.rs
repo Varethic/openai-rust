@@ -18,6 +18,7 @@ pub struct IndexedRequest<T> {
     neverRetry: bool,
     fixedAccept: Option<&'static str>,
     pinnedIdempotency: Option<String>,
+    operationNotice: Option<crate::Deprecation::DeprecationNotice>,
     result: PhantomData<fn() -> T>,
 }
 
@@ -34,6 +35,7 @@ impl<T> Clone for IndexedRequest<T> {
             neverRetry: self.neverRetry,
             fixedAccept: self.fixedAccept,
             pinnedIdempotency: self.pinnedIdempotency.clone(),
+            operationNotice: self.operationNotice,
             result: PhantomData,
         }
     }
@@ -78,6 +80,7 @@ impl<T> IndexedRequest<T> {
             neverRetry: self.neverRetry,
             fixedAccept: self.fixedAccept,
             pinnedIdempotency: self.pinnedIdempotency,
+            operationNotice: self.operationNotice,
             result: PhantomData,
         }
     }
@@ -110,6 +113,22 @@ impl<T> IndexedRequest<T> {
         }
         self.pinnedIdempotency = value;
         Ok(self)
+    }
+
+    pub fn OperationNotice(&self) -> Option<crate::Deprecation::DeprecationNotice> {
+        self.operationNotice
+    }
+    pub(crate) fn WithOperationNotice(
+        mut self,
+        notice: Option<crate::Deprecation::DeprecationNotice>,
+    ) -> Self {
+        self.operationNotice = notice;
+        self
+    }
+    fn NotifyDeprecation(&self, client: &Client) {
+        if let Some(notice) = self.operationNotice {
+            client.ReportDeprecationNotice(notice);
+        }
     }
 
     fn Options(&self, includeAccept: bool) -> Result<RequestOptions, Error> {
@@ -145,6 +164,7 @@ impl<T> IndexedRequest<T> {
     }
 
     pub async fn SendRaw(&self, client: &Client) -> Result<RawResponse, Error> {
+        self.NotifyDeprecation(client);
         let query = crate::Models::BorrowPairs(&self.query);
         client
             .RequestRawWithOptions(
@@ -158,6 +178,7 @@ impl<T> IndexedRequest<T> {
     }
 
     pub async fn OpenRaw(&self, client: &Client) -> Result<BinaryStream, Error> {
+        self.NotifyDeprecation(client);
         let query = crate::Models::BorrowPairs(&self.query);
         client
             .OpenRawWithOptions(
@@ -171,6 +192,7 @@ impl<T> IndexedRequest<T> {
     }
 
     pub async fn OpenEvents(&self, client: &Client) -> Result<SseStream, Error> {
+        self.NotifyDeprecation(client);
         let query = crate::Models::BorrowPairs(&self.query);
         client
             .OpenWithOptions(
@@ -396,6 +418,7 @@ pub(crate) fn PrepareIndexed<T>(
         neverRetry: false,
         fixedAccept: None,
         pinnedIdempotency: None,
+        operationNotice: None,
         result: PhantomData,
     })
 }

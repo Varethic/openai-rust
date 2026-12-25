@@ -3,6 +3,7 @@
   "cases": [
     {
       "case": "043028327d994a26",
+      "deprecationObserverCandidate": false,
       "nativeMode": "typed/raw/open",
       "params": {
         "dimensions": 1,
@@ -17,6 +18,7 @@
     },
     {
       "case": "08212c82d79b880f",
+      "deprecationObserverCandidate": true,
       "nativeMode": "predispatch",
       "params": {
         "run_id": "",
@@ -32,6 +34,7 @@
     },
     {
       "case": "0a9e629f3067f440",
+      "deprecationObserverCandidate": false,
       "nativeMode": "sse",
       "params": {
         "chunking_strategy": "auto",
@@ -69,6 +72,7 @@
     },
     {
       "case": "129fabfaa4b783d2",
+      "deprecationObserverCandidate": false,
       "nativeMode": "binary/raw/open",
       "params": {
         "input": "input",
@@ -85,6 +89,7 @@
     },
     {
       "case": "15671cd38e27af2a",
+      "deprecationObserverCandidate": false,
       "nativeMode": "predispatch",
       "params": {
         "data": {
@@ -98,6 +103,7 @@
     },
     {
       "case": "2e863bbf0dd54296",
+      "deprecationObserverCandidate": true,
       "nativeMode": "predispatch",
       "params": {
         "run_id": "run_id",
@@ -113,6 +119,7 @@
     },
     {
       "case": "34915bec2c1df677",
+      "deprecationObserverCandidate": false,
       "nativeMode": "typed/raw/open",
       "params": {
         "audio_sample": {
@@ -128,6 +135,7 @@
     },
     {
       "case": "3c60c2997f63cdeb",
+      "deprecationObserverCandidate": true,
       "nativeMode": "predispatch",
       "params": {
         "assistant_id": "assistant_id",
@@ -140,6 +148,7 @@
     },
     {
       "case": "3f8247d6a04173bf",
+      "deprecationObserverCandidate": false,
       "nativeMode": "predispatch",
       "params": {
         "response_id": "",
@@ -151,6 +160,7 @@
     },
     {
       "case": "40e43679592c3655",
+      "deprecationObserverCandidate": false,
       "nativeMode": "typed/raw/open",
       "params": {
         "expires_after": {
@@ -168,6 +178,7 @@
     },
     {
       "case": "4253d970eb5a6195",
+      "deprecationObserverCandidate": false,
       "nativeMode": "typed/raw/open",
       "params": {
         "file": {
@@ -181,6 +192,7 @@
     },
     {
       "case": "459bfe5de3e2dc96",
+      "deprecationObserverCandidate": false,
       "nativeMode": "typed/raw/open",
       "params": {
         "input": "The quick brown fox jumped over the lazy dog",
@@ -192,6 +204,7 @@
     },
     {
       "case": "5605902f32566392",
+      "deprecationObserverCandidate": false,
       "nativeMode": "typed/raw/open",
       "params": {
         "audio_sample": {
@@ -206,6 +219,7 @@
     },
     {
       "case": "5d4aac32f619df92",
+      "deprecationObserverCandidate": false,
       "nativeMode": "typed/raw/open",
       "params": {
         "data": {
@@ -219,6 +233,7 @@
     },
     {
       "case": "621c8714a28ef863",
+      "deprecationObserverCandidate": false,
       "nativeMode": "sse",
       "params": {
         "model": "gpt-image-2.6-flare",
@@ -234,6 +249,7 @@
     },
     {
       "case": "6275a5c2dc2a45a0",
+      "deprecationObserverCandidate": false,
       "nativeMode": "typed/raw/open",
       "params": {
         "name": "x",
@@ -246,6 +262,7 @@
     },
     {
       "case": "67a4141e80c453d0",
+      "deprecationObserverCandidate": false,
       "nativeMode": "typed/raw/open",
       "params": {
         "model": "auto",
@@ -260,6 +277,7 @@
     },
     {
       "case": "6b164a7a5b46764d",
+      "deprecationObserverCandidate": false,
       "nativeMode": "sse",
       "params": {
         "file": {
@@ -274,6 +292,7 @@
     },
     {
       "case": "80e2ba1983cdf7f2",
+      "deprecationObserverCandidate": true,
       "nativeMode": "typed/raw/open",
       "params": {
         "image": {
@@ -291,6 +310,7 @@
     },
     {
       "case": "8e2e0c75e2051544",
+      "deprecationObserverCandidate": false,
       "nativeMode": "sse",
       "params": {
         "background": "transparent",
@@ -342,6 +362,7 @@
     },
     {
       "case": "98f7d5787e8a8f89",
+      "deprecationObserverCandidate": false,
       "nativeMode": "binary/raw/open",
       "params": {
         "input": "input",
@@ -354,6 +375,7 @@
     },
     {
       "case": "99663443f9b40f24",
+      "deprecationObserverCandidate": false,
       "nativeMode": "predispatch",
       "params": {
         "response_id": "",
@@ -365,6 +387,7 @@
     },
     {
       "case": "a83038c6631512c4",
+      "deprecationObserverCandidate": false,
       "nativeMode": "typed/raw/open",
       "params": {
         "language": "language",
@@ -379,6 +402,7 @@
     },
     {
       "case": "b90f070752b4e270",
+      "deprecationObserverCandidate": false,
       "nativeMode": "typed/raw/open",
       "params": {
         "model": "gpt-image-2.6-flare",
@@ -393,6 +417,7 @@
     },
     {
       "case": "ba09e4d010d99203",
+      "deprecationObserverCandidate": false,
       "nativeMode": "typed/raw/open",
       "params": {
         "background": "transparent",
@@ -444,6 +469,7 @@
     },
     {
       "case": "c08d6564c093be07",
+      "deprecationObserverCandidate": false,
       "nativeMode": "typed/raw/open",
       "params": {
         "chunking_strategy": "auto",
@@ -481,6 +507,7 @@
     },
     {
       "case": "c4e51e3b65f8d672",
+      "deprecationObserverCandidate": true,
       "nativeMode": "typed/raw/open",
       "params": {
         "file": {
@@ -497,6 +524,7 @@
     },
     {
       "case": "dfb57d4a35dcc952",
+      "deprecationObserverCandidate": false,
       "nativeMode": "typed/raw/open",
       "params": {
         "file": {
@@ -510,6 +538,7 @@
     },
     {
       "case": "e24f518c3488e3ca",
+      "deprecationObserverCandidate": true,
       "nativeMode": "typed/raw/open",
       "params": {
         "image": {
@@ -522,6 +551,7 @@
     },
     {
       "case": "e5d72a532607b8d5",
+      "deprecationObserverCandidate": true,
       "nativeMode": "typed/raw/open",
       "params": {
         "file": {
@@ -537,7 +567,7 @@
   "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
   "rows": [
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "binary/raw/open"
       ],
@@ -551,10 +581,11 @@
         "PinnedManualLiteral98F7D5787E8A8F89"
       ],
       "upstream": "tests/api_resources/audio/test_speech.py::TestAsyncSpeech::test_method_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "binary/raw/open"
       ],
@@ -568,10 +599,11 @@
         "PinnedManualLiteral129FABFAA4B783D2"
       ],
       "upstream": "tests/api_resources/audio/test_speech.py::TestAsyncSpeech::test_method_create_with_all_params",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "binary/raw/open"
       ],
@@ -586,10 +618,11 @@
         "PinnedManualLiteral98F7D5787E8A8F89"
       ],
       "upstream": "tests/api_resources/audio/test_speech.py::TestAsyncSpeech::test_raw_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "binary/raw/open"
       ],
@@ -604,10 +637,11 @@
         "PinnedManualLiteral98F7D5787E8A8F89"
       ],
       "upstream": "tests/api_resources/audio/test_speech.py::TestAsyncSpeech::test_streaming_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "binary/raw/open"
       ],
@@ -621,10 +655,11 @@
         "PinnedManualLiteral98F7D5787E8A8F89"
       ],
       "upstream": "tests/api_resources/audio/test_speech.py::TestSpeech::test_method_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "binary/raw/open"
       ],
@@ -638,10 +673,11 @@
         "PinnedManualLiteral129FABFAA4B783D2"
       ],
       "upstream": "tests/api_resources/audio/test_speech.py::TestSpeech::test_method_create_with_all_params",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "binary/raw/open"
       ],
@@ -656,10 +692,11 @@
         "PinnedManualLiteral98F7D5787E8A8F89"
       ],
       "upstream": "tests/api_resources/audio/test_speech.py::TestSpeech::test_raw_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "binary/raw/open"
       ],
@@ -674,10 +711,11 @@
         "PinnedManualLiteral98F7D5787E8A8F89"
       ],
       "upstream": "tests/api_resources/audio/test_speech.py::TestSpeech::test_streaming_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -690,10 +728,11 @@
         "PinnedManualLiteral4253D970EB5A6195"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestAsyncTranscriptions::test_method_create_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -704,10 +743,11 @@
         "PinnedManualLiteral6B164A7A5B46764D"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestAsyncTranscriptions::test_method_create_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -720,10 +760,11 @@
         "PinnedManualLiteralC08D6564C093BE07"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestAsyncTranscriptions::test_method_create_with_all_params_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -734,10 +775,11 @@
         "PinnedManualLiteral0A9E629F3067F440"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestAsyncTranscriptions::test_method_create_with_all_params_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -752,10 +794,11 @@
         "PinnedManualLiteral4253D970EB5A6195"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestAsyncTranscriptions::test_raw_response_create_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -770,10 +813,11 @@
         "PinnedManualLiteral6B164A7A5B46764D"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestAsyncTranscriptions::test_raw_response_create_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -788,10 +832,11 @@
         "PinnedManualLiteral4253D970EB5A6195"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestAsyncTranscriptions::test_streaming_response_create_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -807,10 +852,11 @@
         "PinnedManualLiteral6B164A7A5B46764D"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestAsyncTranscriptions::test_streaming_response_create_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -823,10 +869,11 @@
         "PinnedManualLiteral4253D970EB5A6195"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestTranscriptions::test_method_create_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -837,10 +884,11 @@
         "PinnedManualLiteral6B164A7A5B46764D"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestTranscriptions::test_method_create_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -853,10 +901,11 @@
         "PinnedManualLiteralC08D6564C093BE07"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestTranscriptions::test_method_create_with_all_params_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -867,10 +916,11 @@
         "PinnedManualLiteral0A9E629F3067F440"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestTranscriptions::test_method_create_with_all_params_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -885,10 +935,11 @@
         "PinnedManualLiteral4253D970EB5A6195"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestTranscriptions::test_raw_response_create_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -903,10 +954,11 @@
         "PinnedManualLiteral6B164A7A5B46764D"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestTranscriptions::test_raw_response_create_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -921,10 +973,11 @@
         "PinnedManualLiteral4253D970EB5A6195"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestTranscriptions::test_streaming_response_create_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -940,10 +993,11 @@
         "PinnedManualLiteral6B164A7A5B46764D"
       ],
       "upstream": "tests/api_resources/audio/test_transcriptions.py::TestTranscriptions::test_streaming_response_create_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -958,10 +1012,11 @@
         "PinnedManualLiteralE5D72A532607B8D5"
       ],
       "upstream": "tests/api_resources/audio/test_translations.py::TestAsyncTranslations::test_method_create",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -976,10 +1031,11 @@
         "PinnedManualLiteralC4E51E3B65F8D672"
       ],
       "upstream": "tests/api_resources/audio/test_translations.py::TestAsyncTranslations::test_method_create_with_all_params",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -996,10 +1052,11 @@
         "PinnedManualLiteralE5D72A532607B8D5"
       ],
       "upstream": "tests/api_resources/audio/test_translations.py::TestAsyncTranslations::test_raw_response_create",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1016,10 +1073,11 @@
         "PinnedManualLiteralE5D72A532607B8D5"
       ],
       "upstream": "tests/api_resources/audio/test_translations.py::TestAsyncTranslations::test_streaming_response_create",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1034,10 +1092,11 @@
         "PinnedManualLiteralE5D72A532607B8D5"
       ],
       "upstream": "tests/api_resources/audio/test_translations.py::TestTranslations::test_method_create",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1052,10 +1111,11 @@
         "PinnedManualLiteralC4E51E3B65F8D672"
       ],
       "upstream": "tests/api_resources/audio/test_translations.py::TestTranslations::test_method_create_with_all_params",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1072,10 +1132,11 @@
         "PinnedManualLiteralE5D72A532607B8D5"
       ],
       "upstream": "tests/api_resources/audio/test_translations.py::TestTranslations::test_raw_response_create",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1092,10 +1153,11 @@
         "PinnedManualLiteralE5D72A532607B8D5"
       ],
       "upstream": "tests/api_resources/audio/test_translations.py::TestTranslations::test_streaming_response_create",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1108,10 +1170,11 @@
         "PinnedManualLiteralA83038C6631512C4"
       ],
       "upstream": "tests/api_resources/audio/test_voice_consents.py::TestAsyncVoiceConsents::test_method_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1126,10 +1189,11 @@
         "PinnedManualLiteralA83038C6631512C4"
       ],
       "upstream": "tests/api_resources/audio/test_voice_consents.py::TestAsyncVoiceConsents::test_raw_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1144,10 +1208,11 @@
         "PinnedManualLiteralA83038C6631512C4"
       ],
       "upstream": "tests/api_resources/audio/test_voice_consents.py::TestAsyncVoiceConsents::test_streaming_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1160,10 +1225,11 @@
         "PinnedManualLiteralA83038C6631512C4"
       ],
       "upstream": "tests/api_resources/audio/test_voice_consents.py::TestVoiceConsents::test_method_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1178,10 +1244,11 @@
         "PinnedManualLiteralA83038C6631512C4"
       ],
       "upstream": "tests/api_resources/audio/test_voice_consents.py::TestVoiceConsents::test_raw_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1196,10 +1263,11 @@
         "PinnedManualLiteralA83038C6631512C4"
       ],
       "upstream": "tests/api_resources/audio/test_voice_consents.py::TestVoiceConsents::test_streaming_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1212,10 +1280,11 @@
         "PinnedManualLiteral5605902F32566392"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestAsyncVoices::test_method_create_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1228,10 +1297,11 @@
         "PinnedManualLiteral6275A5C2DC2A45A0"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestAsyncVoices::test_method_create_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1244,10 +1314,11 @@
         "PinnedManualLiteral34915BEC2C1DF677"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestAsyncVoices::test_method_create_with_all_params_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1260,10 +1331,11 @@
         "PinnedManualLiteral67A4141E80C453D0"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestAsyncVoices::test_method_create_with_all_params_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1278,10 +1350,11 @@
         "PinnedManualLiteral5605902F32566392"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestAsyncVoices::test_raw_response_create_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1296,10 +1369,11 @@
         "PinnedManualLiteral6275A5C2DC2A45A0"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestAsyncVoices::test_raw_response_create_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1314,10 +1388,11 @@
         "PinnedManualLiteral5605902F32566392"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestAsyncVoices::test_streaming_response_create_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1332,10 +1407,11 @@
         "PinnedManualLiteral6275A5C2DC2A45A0"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestAsyncVoices::test_streaming_response_create_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1348,10 +1424,11 @@
         "PinnedManualLiteral5605902F32566392"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestVoices::test_method_create_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1364,10 +1441,11 @@
         "PinnedManualLiteral6275A5C2DC2A45A0"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestVoices::test_method_create_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1380,10 +1458,11 @@
         "PinnedManualLiteral34915BEC2C1DF677"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestVoices::test_method_create_with_all_params_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1396,10 +1475,11 @@
         "PinnedManualLiteral67A4141E80C453D0"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestVoices::test_method_create_with_all_params_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1414,10 +1494,11 @@
         "PinnedManualLiteral5605902F32566392"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestVoices::test_raw_response_create_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1432,10 +1513,11 @@
         "PinnedManualLiteral6275A5C2DC2A45A0"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestVoices::test_raw_response_create_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1450,10 +1532,11 @@
         "PinnedManualLiteral5605902F32566392"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestVoices::test_streaming_response_create_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1468,10 +1551,11 @@
         "PinnedManualLiteral6275A5C2DC2A45A0"
       ],
       "upstream": "tests/api_resources/audio/test_voices.py::TestVoices::test_streaming_response_create_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "predispatch"
       ],
@@ -1482,10 +1566,11 @@
         "PinnedManualLiteral99663443F9B40F24"
       ],
       "upstream": "tests/api_resources/beta/test_responses.py::TestAsyncResponses::test_path_params_retrieve_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "predispatch"
       ],
@@ -1496,10 +1581,11 @@
         "PinnedManualLiteral99663443F9B40F24"
       ],
       "upstream": "tests/api_resources/beta/test_responses.py::TestResponses::test_path_params_retrieve_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "predispatch"
       ],
@@ -1512,10 +1598,11 @@
         "PinnedManualLiteral3C60C2997F63CDEB"
       ],
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_create_overload_2",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "predispatch"
       ],
@@ -1529,10 +1616,11 @@
         "PinnedManualLiteral2E863BBF0DD54296"
       ],
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_submit_tool_outputs_overload_2",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "predispatch"
       ],
@@ -1545,10 +1633,11 @@
         "PinnedManualLiteral3C60C2997F63CDEB"
       ],
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_create_overload_2",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "predispatch"
       ],
@@ -1562,10 +1651,11 @@
         "PinnedManualLiteral2E863BBF0DD54296"
       ],
       "upstream": "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_submit_tool_outputs_overload_2",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1578,10 +1668,11 @@
         "PinnedManualLiteral459BFE5DE3E2DC96"
       ],
       "upstream": "tests/api_resources/test_embeddings.py::TestAsyncEmbeddings::test_method_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1594,10 +1685,11 @@
         "PinnedManualLiteral043028327D994A26"
       ],
       "upstream": "tests/api_resources/test_embeddings.py::TestAsyncEmbeddings::test_method_create_with_all_params",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1612,10 +1704,11 @@
         "PinnedManualLiteral459BFE5DE3E2DC96"
       ],
       "upstream": "tests/api_resources/test_embeddings.py::TestAsyncEmbeddings::test_raw_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1630,10 +1723,11 @@
         "PinnedManualLiteral459BFE5DE3E2DC96"
       ],
       "upstream": "tests/api_resources/test_embeddings.py::TestAsyncEmbeddings::test_streaming_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1646,10 +1740,11 @@
         "PinnedManualLiteral459BFE5DE3E2DC96"
       ],
       "upstream": "tests/api_resources/test_embeddings.py::TestEmbeddings::test_method_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1662,10 +1757,11 @@
         "PinnedManualLiteral043028327D994A26"
       ],
       "upstream": "tests/api_resources/test_embeddings.py::TestEmbeddings::test_method_create_with_all_params",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1680,10 +1776,11 @@
         "PinnedManualLiteral459BFE5DE3E2DC96"
       ],
       "upstream": "tests/api_resources/test_embeddings.py::TestEmbeddings::test_raw_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1698,10 +1795,11 @@
         "PinnedManualLiteral459BFE5DE3E2DC96"
       ],
       "upstream": "tests/api_resources/test_embeddings.py::TestEmbeddings::test_streaming_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1714,10 +1812,11 @@
         "PinnedManualLiteralDFB57D4A35DCC952"
       ],
       "upstream": "tests/api_resources/test_files.py::TestAsyncFiles::test_method_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1730,10 +1829,11 @@
         "PinnedManualLiteral40E43679592C3655"
       ],
       "upstream": "tests/api_resources/test_files.py::TestAsyncFiles::test_method_create_with_all_params",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1748,10 +1848,11 @@
         "PinnedManualLiteralDFB57D4A35DCC952"
       ],
       "upstream": "tests/api_resources/test_files.py::TestAsyncFiles::test_raw_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1766,10 +1867,11 @@
         "PinnedManualLiteralDFB57D4A35DCC952"
       ],
       "upstream": "tests/api_resources/test_files.py::TestAsyncFiles::test_streaming_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1782,10 +1884,11 @@
         "PinnedManualLiteralDFB57D4A35DCC952"
       ],
       "upstream": "tests/api_resources/test_files.py::TestFiles::test_method_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1798,10 +1901,11 @@
         "PinnedManualLiteral40E43679592C3655"
       ],
       "upstream": "tests/api_resources/test_files.py::TestFiles::test_method_create_with_all_params",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1816,10 +1920,11 @@
         "PinnedManualLiteralDFB57D4A35DCC952"
       ],
       "upstream": "tests/api_resources/test_files.py::TestFiles::test_raw_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1834,10 +1939,11 @@
         "PinnedManualLiteralDFB57D4A35DCC952"
       ],
       "upstream": "tests/api_resources/test_files.py::TestFiles::test_streaming_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1852,10 +1958,11 @@
         "PinnedManualLiteralE24F518C3488E3CA"
       ],
       "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_method_create_variation",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1870,10 +1977,11 @@
         "PinnedManualLiteral80E2BA1983CDF7F2"
       ],
       "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_method_create_variation_with_all_params",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1886,10 +1994,11 @@
         "PinnedManualLiteralB90F070752B4E270"
       ],
       "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_method_edit_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -1900,10 +2009,11 @@
         "PinnedManualLiteral621C8714A28EF863"
       ],
       "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_method_edit_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1916,10 +2026,11 @@
         "PinnedManualLiteralBA09E4D010D99203"
       ],
       "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_method_edit_with_all_params_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -1930,10 +2041,11 @@
         "PinnedManualLiteral8E2E0C75E2051544"
       ],
       "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_method_edit_with_all_params_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1950,10 +2062,11 @@
         "PinnedManualLiteralE24F518C3488E3CA"
       ],
       "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_raw_response_create_variation",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -1968,10 +2081,11 @@
         "PinnedManualLiteralB90F070752B4E270"
       ],
       "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_raw_response_edit_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -1986,10 +2100,11 @@
         "PinnedManualLiteral621C8714A28EF863"
       ],
       "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_raw_response_edit_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2006,10 +2121,11 @@
         "PinnedManualLiteralE24F518C3488E3CA"
       ],
       "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_streaming_response_create_variation",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2024,10 +2140,11 @@
         "PinnedManualLiteralB90F070752B4E270"
       ],
       "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_streaming_response_edit_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -2043,10 +2160,11 @@
         "PinnedManualLiteral621C8714A28EF863"
       ],
       "upstream": "tests/api_resources/test_images.py::TestAsyncImages::test_streaming_response_edit_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2061,10 +2179,11 @@
         "PinnedManualLiteralE24F518C3488E3CA"
       ],
       "upstream": "tests/api_resources/test_images.py::TestImages::test_method_create_variation",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2079,10 +2198,11 @@
         "PinnedManualLiteral80E2BA1983CDF7F2"
       ],
       "upstream": "tests/api_resources/test_images.py::TestImages::test_method_create_variation_with_all_params",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2095,10 +2215,11 @@
         "PinnedManualLiteralB90F070752B4E270"
       ],
       "upstream": "tests/api_resources/test_images.py::TestImages::test_method_edit_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -2109,10 +2230,11 @@
         "PinnedManualLiteral621C8714A28EF863"
       ],
       "upstream": "tests/api_resources/test_images.py::TestImages::test_method_edit_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2125,10 +2247,11 @@
         "PinnedManualLiteralBA09E4D010D99203"
       ],
       "upstream": "tests/api_resources/test_images.py::TestImages::test_method_edit_with_all_params_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -2139,10 +2262,11 @@
         "PinnedManualLiteral8E2E0C75E2051544"
       ],
       "upstream": "tests/api_resources/test_images.py::TestImages::test_method_edit_with_all_params_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2159,10 +2283,11 @@
         "PinnedManualLiteralE24F518C3488E3CA"
       ],
       "upstream": "tests/api_resources/test_images.py::TestImages::test_raw_response_create_variation",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2177,10 +2302,11 @@
         "PinnedManualLiteralB90F070752B4E270"
       ],
       "upstream": "tests/api_resources/test_images.py::TestImages::test_raw_response_edit_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -2195,10 +2321,11 @@
         "PinnedManualLiteral621C8714A28EF863"
       ],
       "upstream": "tests/api_resources/test_images.py::TestImages::test_raw_response_edit_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2215,10 +2342,11 @@
         "PinnedManualLiteralE24F518C3488E3CA"
       ],
       "upstream": "tests/api_resources/test_images.py::TestImages::test_streaming_response_create_variation",
+      "warningObserverCandidate": true,
       "warnings": true
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2233,10 +2361,11 @@
         "PinnedManualLiteralB90F070752B4E270"
       ],
       "upstream": "tests/api_resources/test_images.py::TestImages::test_streaming_response_edit_overload_1",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "sse"
       ],
@@ -2252,10 +2381,11 @@
         "PinnedManualLiteral621C8714A28EF863"
       ],
       "upstream": "tests/api_resources/test_images.py::TestImages::test_streaming_response_edit_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "predispatch"
       ],
@@ -2266,10 +2396,11 @@
         "PinnedManualLiteral3F8247D6A04173BF"
       ],
       "upstream": "tests/api_resources/test_responses.py::TestAsyncResponses::test_path_params_retrieve_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "predispatch"
       ],
@@ -2280,10 +2411,11 @@
         "PinnedManualLiteral3F8247D6A04173BF"
       ],
       "upstream": "tests/api_resources/test_responses.py::TestResponses::test_path_params_retrieve_overload_2",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2296,10 +2428,11 @@
         "PinnedManualLiteral5D4AAC32F619DF92"
       ],
       "upstream": "tests/api_resources/uploads/test_parts.py::TestAsyncParts::test_method_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "predispatch"
       ],
@@ -2310,10 +2443,11 @@
         "PinnedManualLiteral15671CD38E27AF2A"
       ],
       "upstream": "tests/api_resources/uploads/test_parts.py::TestAsyncParts::test_path_params_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2328,10 +2462,11 @@
         "PinnedManualLiteral5D4AAC32F619DF92"
       ],
       "upstream": "tests/api_resources/uploads/test_parts.py::TestAsyncParts::test_raw_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2346,10 +2481,11 @@
         "PinnedManualLiteral5D4AAC32F619DF92"
       ],
       "upstream": "tests/api_resources/uploads/test_parts.py::TestAsyncParts::test_streaming_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2362,10 +2498,11 @@
         "PinnedManualLiteral5D4AAC32F619DF92"
       ],
       "upstream": "tests/api_resources/uploads/test_parts.py::TestParts::test_method_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "predispatch"
       ],
@@ -2376,10 +2513,11 @@
         "PinnedManualLiteral15671CD38E27AF2A"
       ],
       "upstream": "tests/api_resources/uploads/test_parts.py::TestParts::test_path_params_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2394,10 +2532,11 @@
         "PinnedManualLiteral5D4AAC32F619DF92"
       ],
       "upstream": "tests/api_resources/uploads/test_parts.py::TestParts::test_raw_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     },
     {
-      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
+      "limits": "Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.",
       "modes": [
         "typed/raw/open"
       ],
@@ -2412,6 +2551,7 @@
         "PinnedManualLiteral5D4AAC32F619DF92"
       ],
       "upstream": "tests/api_resources/uploads/test_parts.py::TestParts::test_streaming_response_create",
+      "warningObserverCandidate": false,
       "warnings": false
     }
   ]

@@ -2,7 +2,7 @@
 """Render exact source literal fixture candidates from audited pinned AST inputs."""
 import base64, collections, hashlib, json, pathlib, re
 
-def Generate(doc):
+def Generate(doc, notices):
     Quote = lambda x: json.dumps(x, ensure_ascii=False)
     Literal = lambda x: 'r#"' + json.dumps(x, ensure_ascii=False, separators=(',', ':')) + '"#'
     Body = lambda x: 'serde_json::from_str(' + Literal(x) + ')?'
@@ -52,12 +52,36 @@ def Generate(doc):
     cases = []
     mapping = {}
 
+    testStart = 0
+    observedCases = set()
     def StartTest(c, name):
+        nonlocal testStart
+        testStart = len(lines)
         lines.extend(['#[tokio::test]', f'async fn {name}()->TestResult{{'])
 
     def Finish(c, name, kind):
+        if c['route'] in notices:
+            notice = notices[c['route']]
+            block = lines[testStart+2:]
+            expected = 1 if kind == 'predispatch' else 3
+            actual = sum(line.count('mock.Client()?') for line in block)
+            if kind == 'predispatch':
+                if actual or sum('assert!(matches!(' in line for line in block)!=1:raise ValueError('Unexpected deprecated path fixture')
+                block=[line.replace('Client::New(Config::New("fixture")?.WithBaseUrl(', 'Client::New(config.WithBaseUrl(') for line in block]
+            else:
+                if actual!=expected:raise ValueError('Unexpected deprecated invocation count')
+                block=[line.replace('mock.Client()?','mock.ClientWith(config.clone())?') for line in block]
+            lines[testStart+2:]=[
+                f'    let notice=*openai::Deprecation::OperationDeprecation({Quote(c["route"])}).expect("exact source notice");',
+                f'    assert_eq!(notice.message,{Quote(notice)});',
+                '    let observed=std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));',
+                '    let captured=observed.clone();',
+                '    let config=Config::New("fixture")?.WithDeprecationObserver(move |event|captured.lock().expect("observer lock").push(event));',
+                *block,
+                f'    assert_eq!(observed.lock().expect("observer lock").as_slice(),&[notice;{expected}]);']
+            observedCases.add(c['case'])
         lines.extend(['    Ok(())', '}'])
-        cases.append({**c, 'test': name, 'nativeMode': kind})
+        cases.append({**c, 'test': name, 'nativeMode': kind, 'deprecationObserverCandidate': c['case'] in observedCases})
         mapping[c['case']] = name
 
     def Modes(typ, endpoint, path, request, wire, response, direct, buffered, opened, conversion=None):
@@ -209,5 +233,5 @@ def Generate(doc):
         if not all((c in mapping for c in row['cases'])):
             continue
         warn = 'pytest.warns' in row['source']
-        rows.append(dict(upstream=row['upstream'], tests=sorted({mapping[c] for c in row['cases']}), statusCandidate='partial' if warn else 'verified-alternate', modes=sorted({bycase[c]['nativeMode'] for c in row['cases']}), warnings=warn, sourceAssertions=row['observed'], sourceUnmapped=row['unmapped'], limits='Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Warning assertions are not implemented by this slice; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.'))
+        rows.append(dict(upstream=row['upstream'], tests=sorted({mapping[c] for c in row['cases']}), statusCandidate='partial' if warn else 'verified-alternate', modes=sorted({bycase[c]['nativeMode'] for c in row['cases']}), warnings=warn, warningObserverCandidate=warn and all(c in observedCases for c in row['cases']), sourceAssertions=row['observed'], sourceUnmapped=row['unmapped'], limits='Rust explicit typed/raw/owned stream APIs and async-only execution are native alternates, not Python runtime object identity or transport engines. Exact opt-in native notice callbacks are candidate fixtures where mapped; Python warning filter/class behavior remains distinct; multipart temperature uses typed decimal spelling. Candidate only until native verification and per-case review.'))
     return ('\n'.join(lines) + '\n', dict(pin=doc['pin'], archiveSha256=doc['archiveSha256'], cases=cases, rows=rows))

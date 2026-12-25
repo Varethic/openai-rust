@@ -169,6 +169,13 @@ async fn PinnedStrictStable14332C9A7D718312() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedStrictStable1DC63D29C564A67E() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.fine_tuning.alpha.graders.run")
+        .expect("exact source notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: StrictStable::GenFineTuningAlphaGradersRunRequest = serde_json::from_str(
         r#"{"grader":{"input":"input","name":"name","operation":"eq","reference":"reference","type":"string_check"},"model_sample":"model_sample","item":{}}"#,
     )?;
@@ -178,7 +185,7 @@ async fn PinnedStrictStable1DC63D29C564A67E() -> TestResult {
         r#"{"metadata":{"fixture":"value"},"model_grader_token_usage_per_model":{"fixture":{"fixture":true}},"reward":0.5,"sub_rewards":{"fixture":{"fixture":true}}}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client
         .StrictStable()
         .FineTuning()
@@ -204,7 +211,7 @@ async fn PinnedStrictStable1DC63D29C564A67E() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client
         .StrictStable()
         .FineTuning()
@@ -232,7 +239,7 @@ async fn PinnedStrictStable1DC63D29C564A67E() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -260,6 +267,10 @@ async fn PinnedStrictStable1DC63D29C564A67E() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -450,6 +461,13 @@ async fn PinnedStrictStable3030E6C5479B659E() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedStrictStable3DB6A4FA4282EDF0() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.fine_tuning.jobs.create")
+        .expect("exact source notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: StrictStable::GenFineTuningJobsCreateRequest = serde_json::from_str(
         r#"{"model":"gpt-4.1-mini-2025-04-14","training_file":"file-abc123"}"#,
     )?;
@@ -459,7 +477,7 @@ async fn PinnedStrictStable3DB6A4FA4282EDF0() -> TestResult {
         r#"{"created_at":1,"error":{"code":"fixture","message":"fixture","param":"fixture"},"estimated_finish":1,"fine_tuned_model":"fixture","finished_at":1,"hyperparameters":{"batch_size":"auto","learning_rate_multiplier":"auto","n_epochs":"auto"},"id":"fixture","integrations":[{"type":"wandb","wandb":{"entity":"fixture","name":"fixture","project":"fixture","tags":["fixture"]}}],"metadata":{"fixture":"value"},"method":{"dpo":{"hyperparameters":{"batch_size":{"fixture":true},"beta":{"fixture":true},"learning_rate_multiplier":{"fixture":true},"n_epochs":{"fixture":true}}},"reinforcement":{"grader":{"fixture":true},"hyperparameters":{"batch_size":{"fixture":true},"compute_multiplier":{"fixture":true},"eval_interval":{"fixture":true},"eval_samples":{"fixture":true},"learning_rate_multiplier":{"fixture":true},"n_epochs":{"fixture":true},"reasoning_effort":"default"}},"supervised":{"hyperparameters":{"batch_size":{"fixture":true},"learning_rate_multiplier":{"fixture":true},"n_epochs":{"fixture":true}}},"type":"supervised"},"model":"fixture","object":"fine_tuning.job","organization_id":"fixture","result_files":["fixture"],"seed":1,"status":"validating_files","trained_tokens":1,"training_file":"fixture","validation_file":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client
         .StrictStable()
         .FineTuning()
@@ -484,7 +502,7 @@ async fn PinnedStrictStable3DB6A4FA4282EDF0() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client
         .StrictStable()
         .FineTuning()
@@ -511,7 +529,7 @@ async fn PinnedStrictStable3DB6A4FA4282EDF0() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -539,10 +557,22 @@ async fn PinnedStrictStable3DB6A4FA4282EDF0() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
 async fn PinnedStrictStable49BE81389B815DA5() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.fine_tuning.jobs.checkpoints.list")
+            .expect("exact source notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: StrictStable::GenFineTuningJobsCheckpointsListRequest =
         serde_json::from_str(r#"{"after":"after","limit":0}"#)?;
     let response = if false {
@@ -551,7 +581,7 @@ async fn PinnedStrictStable49BE81389B815DA5() -> TestResult {
         r#"{"data":[{"created_at":1,"fine_tuned_model_checkpoint":"fixture","fine_tuning_job_id":"fixture","id":"fixture","metrics":{"full_valid_loss":0.5,"full_valid_mean_token_accuracy":0.5,"step":0.5,"train_loss":0.5,"train_mean_token_accuracy":0.5,"valid_loss":0.5,"valid_mean_token_accuracy":0.5},"object":"fine_tuning.job.checkpoint","step_number":1}],"has_more":false,"object":"list"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client
         .StrictStable()
         .FineTuning()
@@ -575,7 +605,7 @@ async fn PinnedStrictStable49BE81389B815DA5() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client
         .StrictStable()
         .FineTuning()
@@ -602,7 +632,7 @@ async fn PinnedStrictStable49BE81389B815DA5() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -628,6 +658,10 @@ async fn PinnedStrictStable49BE81389B815DA5() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -1216,6 +1250,18 @@ async fn PinnedStrictStable93E341ABBE3EBE09() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedStrictStable9EED2C4A659B55F1() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation(
+        "client.fine_tuning.checkpoints.permissions.retrieve",
+    )
+    .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "Retrieve is deprecated. Please swap to the paginated list method instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: StrictStable::GenFineTuningCheckpointsPermissionsRetrieveRequest =
         serde_json::from_str(
             r#"{"after":"after","limit":0,"order":"ascending","project_id":"project_id"}"#,
@@ -1226,7 +1272,7 @@ async fn PinnedStrictStable9EED2C4A659B55F1() -> TestResult {
         r#"{"data":[{"created_at":1,"id":"fixture","object":"checkpoint.permission","project_id":"fixture"}],"first_id":"fixture","has_more":true,"last_id":"fixture","object":"list"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client
         .StrictStable()
         .FineTuning()
@@ -1252,7 +1298,7 @@ async fn PinnedStrictStable9EED2C4A659B55F1() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client
         .StrictStable()
         .FineTuning()
@@ -1280,7 +1326,7 @@ async fn PinnedStrictStable9EED2C4A659B55F1() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -1308,6 +1354,10 @@ async fn PinnedStrictStable9EED2C4A659B55F1() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -1396,6 +1446,13 @@ async fn PinnedStrictStableABD68F340FE01D94() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedStrictStableB348E05574A62815() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.fine_tuning.jobs.create")
+        .expect("exact source notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: StrictStable::GenFineTuningJobsCreateRequest = serde_json::from_str(
         r#"{"model":"gpt-4.1-mini-2025-04-14","training_file":"file-abc123","hyperparameters":{"batch_size":"auto","learning_rate_multiplier":"auto","n_epochs":"auto"},"integrations":[{"type":"wandb","wandb":{"project":"my-wandb-project","entity":"entity","name":"name","tags":["custom-tag"]}}],"metadata":{"foo":"string"},"method":{"type":"supervised","dpo":{"hyperparameters":{"batch_size":"auto","beta":"auto","learning_rate_multiplier":"auto","n_epochs":"auto"}},"reinforcement":{"grader":{"input":"input","name":"name","operation":"eq","reference":"reference","type":"string_check"},"hyperparameters":{"batch_size":"auto","compute_multiplier":"auto","eval_interval":"auto","eval_samples":"auto","learning_rate_multiplier":"auto","n_epochs":"auto","reasoning_effort":"default"}},"supervised":{"hyperparameters":{"batch_size":"auto","learning_rate_multiplier":"auto","n_epochs":"auto"}}},"seed":42,"suffix":"x","validation_file":"file-abc123"}"#,
     )?;
@@ -1405,7 +1462,7 @@ async fn PinnedStrictStableB348E05574A62815() -> TestResult {
         r#"{"created_at":1,"error":{"code":"fixture","message":"fixture","param":"fixture"},"estimated_finish":1,"fine_tuned_model":"fixture","finished_at":1,"hyperparameters":{"batch_size":"auto","learning_rate_multiplier":"auto","n_epochs":"auto"},"id":"fixture","integrations":[{"type":"wandb","wandb":{"entity":"fixture","name":"fixture","project":"fixture","tags":["fixture"]}}],"metadata":{"fixture":"value"},"method":{"dpo":{"hyperparameters":{"batch_size":{"fixture":true},"beta":{"fixture":true},"learning_rate_multiplier":{"fixture":true},"n_epochs":{"fixture":true}}},"reinforcement":{"grader":{"fixture":true},"hyperparameters":{"batch_size":{"fixture":true},"compute_multiplier":{"fixture":true},"eval_interval":{"fixture":true},"eval_samples":{"fixture":true},"learning_rate_multiplier":{"fixture":true},"n_epochs":{"fixture":true},"reasoning_effort":"default"}},"supervised":{"hyperparameters":{"batch_size":{"fixture":true},"learning_rate_multiplier":{"fixture":true},"n_epochs":{"fixture":true}}},"type":"supervised"},"model":"fixture","object":"fine_tuning.job","organization_id":"fixture","result_files":["fixture"],"seed":1,"status":"validating_files","trained_tokens":1,"training_file":"fixture","validation_file":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let value = client
         .StrictStable()
         .FineTuning()
@@ -1430,7 +1487,7 @@ async fn PinnedStrictStableB348E05574A62815() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config.clone())?;
     let plan = client
         .StrictStable()
         .FineTuning()
@@ -1457,7 +1514,7 @@ async fn PinnedStrictStableB348E05574A62815() -> TestResult {
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.ClientWith(openai::Config::New("fixture")?)?;
+    let client = mock.ClientWith(config)?;
     let mut body = plan.OpenRaw(&client).await?;
     assert!(!body.IsClosed());
     let mut bytes = vec![];
@@ -1485,6 +1542,10 @@ async fn PinnedStrictStableB348E05574A62815() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("application/json", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]

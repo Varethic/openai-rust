@@ -169,9 +169,12 @@ def Generate(repo,archive,*,strictStable=False,strictContracts=None):
         unrendered=[dict(upstream=key,reason=reason) for key,reason in sorted(unrendered.items())],caveat="Candidate source literal coverage, not released behavior evidence. Only actual passed fixture cases may count. Whole-definition candidate requires modeled output and every portable source assertion; synthetic provider responses, Python-specific modes and source wire differences are disclosed.")
     files[f"docs/{fileStem}.json"]=audit.Json(manifest)
     return files,manifest
+from InstrumentDeprecationFixtures import Apply
+
 def Main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--check",action="store_true");p.add_argument("--strict-stable",action="store_true");p.add_argument("--strict-contracts",type=Path);p.add_argument("--output",type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--check",action="store_true");p.add_argument("--strict-stable",action="store_true");p.add_argument("--strict-contracts",type=Path);p.add_argument("--output",type=Path);p.add_argument("--notice-selection",type=Path);a=p.parse_args()
     files,m=Generate(a.repo,a.upstream_archive,strictStable=a.strict_stable,strictContracts=a.strict_contracts)
+    files=Apply(files,a.repo,a.notice_selection)
     out=a.output or a.repo
     for rel,value in files.items():
         path=out/rel

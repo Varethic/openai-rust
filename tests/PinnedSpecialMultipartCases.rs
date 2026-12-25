@@ -148,16 +148,23 @@ async fn RawOpen<T: DeserializeOwned + Serialize>(
     response: &str,
     path: &str,
     wire: &ExpectedWire,
+    config: Option<&Config>,
 ) -> TestResult {
     let expected: Value = serde_json::from_str(response)?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = match config {
+        Some(config) => mock.ClientWith(config.clone())?,
+        None => mock.Client()?,
+    };
     let raw = plan.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckDecoded(serde_json::to_value(raw.Parse::<T>()?)?, expected.clone())?;
     CheckExpected(mock.Finish()?, path, wire)?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = match config {
+        Some(config) => mock.ClientWith(config.clone())?,
+        None => mock.Client()?,
+    };
     let mut opened = plan.OpenRaw(&client).await?;
     assert!(!opened.IsClosed());
     let mut bytes = Vec::new();
@@ -207,6 +214,16 @@ async fn SdpModes(request: RealtimeCallCreateRequest, wire: ExpectedWire) -> Tes
 
 #[tokio::test]
 async fn PinnedSpecialLiteral20FF106ADCD97D1E() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.videos.create")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Sora API is scheduled to permanently shut down on September 24, 2026."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let request = VideoCreateRequest {
         prompt: "x".into(),
         inputReference: Some(VideoInputReference::File(
@@ -222,7 +239,7 @@ async fn PinnedSpecialLiteral20FF106ADCD97D1E() -> TestResult {
     )?);
     let response = r#"{"created_at":1,"id":"fixture","model":"sora-2","object":"video","progress":1,"seconds":"4","size":"720x1280","status":"queued"}"#;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Videos();
     let direct = resource.Create(&request).await?;
     CheckDecoded(
@@ -231,7 +248,13 @@ async fn PinnedSpecialLiteral20FF106ADCD97D1E() -> TestResult {
     )?;
     let plan = resource.PrepareCreate(&request)?;
     CheckExpected(mock.Finish()?, "/v1/videos", &wire)?;
-    RawOpen(&plan, response, "/v1/videos", &wire).await
+    assert_eq!(plan.OperationNotice(), Some(notice));
+    RawOpen(&plan, response, "/v1/videos", &wire, Some(&config)).await?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    Ok(())
 }
 #[tokio::test]
 async fn PinnedSpecialLiteral306FC96E24C4A806() -> TestResult {
@@ -255,10 +278,27 @@ async fn PinnedSpecialLiteral4165AB54F0FC420F() -> TestResult {
     )?;
     let plan = resource.PrepareCreate(&request)?;
     CheckExpected(mock.Finish()?, "/v1/content_provenance_checks", &wire)?;
-    RawOpen(&plan, response, "/v1/content_provenance_checks", &wire).await
+    RawOpen(
+        &plan,
+        response,
+        "/v1/content_provenance_checks",
+        &wire,
+        None,
+    )
+    .await
 }
 #[tokio::test]
 async fn PinnedSpecialLiteral4835C070E325AB8B() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.videos.edit")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Sora API is scheduled to permanently shut down on September 24, 2026."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let request = VideoEditRequest {
         prompt: "x".into(),
         video: VideoSource::File(
@@ -271,7 +311,7 @@ async fn PinnedSpecialLiteral4835C070E325AB8B() -> TestResult {
     )?);
     let response = r#"{"created_at":1,"id":"fixture","model":"sora-2","object":"video","progress":1,"seconds":"4","size":"720x1280","status":"queued"}"#;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Videos();
     let direct = resource.Edit(&request).await?;
     CheckDecoded(
@@ -280,7 +320,13 @@ async fn PinnedSpecialLiteral4835C070E325AB8B() -> TestResult {
     )?;
     let plan = resource.PrepareEdit(&request)?;
     CheckExpected(mock.Finish()?, "/v1/videos/edits", &wire)?;
-    RawOpen(&plan, response, "/v1/videos/edits", &wire).await
+    assert_eq!(plan.OperationNotice(), Some(notice));
+    RawOpen(&plan, response, "/v1/videos/edits", &wire, Some(&config)).await?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    Ok(())
 }
 #[tokio::test]
 async fn PinnedSpecialLiteral4895CBA8619A63CB() -> TestResult {
@@ -319,7 +365,14 @@ async fn PinnedSpecialLiteral55439B2481FB4EAC() -> TestResult {
     )?;
     let plan = resource.PrepareCreate("container_id", &request)?;
     CheckExpected(mock.Finish()?, "/v1/containers/container_id/files", &wire)?;
-    RawOpen(&plan, response, "/v1/containers/container_id/files", &wire).await
+    RawOpen(
+        &plan,
+        response,
+        "/v1/containers/container_id/files",
+        &wire,
+        None,
+    )
+    .await
 }
 #[tokio::test]
 async fn PinnedSpecialLiteral9AD141F99E43D4CC() -> TestResult {
@@ -343,10 +396,20 @@ async fn PinnedSpecialLiteral9AD141F99E43D4CC() -> TestResult {
     )?;
     let plan = resource.PrepareCreate(&request)?;
     CheckExpected(mock.Finish()?, "/v1/skills", &wire)?;
-    RawOpen(&plan, response, "/v1/skills", &wire).await
+    RawOpen(&plan, response, "/v1/skills", &wire, None).await
 }
 #[tokio::test]
 async fn PinnedSpecialLiteralAF0A625F52860EE1() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.videos.extend")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Sora API is scheduled to permanently shut down on September 24, 2026."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let request = VideoExtendRequest {
         prompt: "x".into(),
         seconds: VideoExtensionSeconds::Four,
@@ -360,7 +423,7 @@ async fn PinnedSpecialLiteralAF0A625F52860EE1() -> TestResult {
     )?);
     let response = r#"{"created_at":1,"id":"fixture","model":"sora-2","object":"video","progress":1,"seconds":"4","size":"720x1280","status":"queued"}"#;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Videos();
     let direct = resource.Extend(&request).await?;
     CheckDecoded(
@@ -369,7 +432,20 @@ async fn PinnedSpecialLiteralAF0A625F52860EE1() -> TestResult {
     )?;
     let plan = resource.PrepareExtend(&request)?;
     CheckExpected(mock.Finish()?, "/v1/videos/extensions", &wire)?;
-    RawOpen(&plan, response, "/v1/videos/extensions", &wire).await
+    assert_eq!(plan.OperationNotice(), Some(notice));
+    RawOpen(
+        &plan,
+        response,
+        "/v1/videos/extensions",
+        &wire,
+        Some(&config),
+    )
+    .await?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    Ok(())
 }
 #[tokio::test]
 async fn PinnedSpecialLiteralBC68DE9ED6FE4D3D() -> TestResult {
@@ -389,7 +465,14 @@ async fn PinnedSpecialLiteralBC68DE9ED6FE4D3D() -> TestResult {
     )?;
     let plan = resource.PrepareCreate("container_id", &request)?;
     CheckExpected(mock.Finish()?, "/v1/containers/container_id/files", &wire)?;
-    RawOpen(&plan, response, "/v1/containers/container_id/files", &wire).await
+    RawOpen(
+        &plan,
+        response,
+        "/v1/containers/container_id/files",
+        &wire,
+        None,
+    )
+    .await
 }
 #[tokio::test]
 async fn PinnedSpecialLiteralBD4C4669BAAE4186() -> TestResult {
@@ -407,6 +490,16 @@ async fn PinnedSpecialLiteralBD4C4669BAAE4186() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedSpecialLiteralC965472D5D2C6A5F() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.videos.create_character")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Sora API is scheduled to permanently shut down on September 24, 2026."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let request = VideoCreateCharacterRequest {
         name: "x".into(),
         video: FileData::New("upload", b"Example data".to_vec())
@@ -417,7 +510,7 @@ async fn PinnedSpecialLiteralC965472D5D2C6A5F() -> TestResult {
     )?);
     let response = r#"{"created_at":1,"id":"fixture","name":"x"}"#;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Videos();
     let direct = resource.CreateCharacter(&request).await?;
     CheckDecoded(
@@ -426,7 +519,20 @@ async fn PinnedSpecialLiteralC965472D5D2C6A5F() -> TestResult {
     )?;
     let plan = resource.PrepareCreateCharacter(&request)?;
     CheckExpected(mock.Finish()?, "/v1/videos/characters", &wire)?;
-    RawOpen(&plan, response, "/v1/videos/characters", &wire).await
+    assert_eq!(plan.OperationNotice(), Some(notice));
+    RawOpen(
+        &plan,
+        response,
+        "/v1/videos/characters",
+        &wire,
+        Some(&config),
+    )
+    .await?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    Ok(())
 }
 #[tokio::test]
 async fn PinnedSpecialLiteralDDDB9BBEA241CD25() -> TestResult {
@@ -443,7 +549,7 @@ async fn PinnedSpecialLiteralDDDB9BBEA241CD25() -> TestResult {
     )?;
     let plan = resource.PrepareCreate(&request)?;
     CheckExpected(mock.Finish()?, "/v1/skills", &wire)?;
-    RawOpen(&plan, response, "/v1/skills", &wire).await
+    RawOpen(&plan, response, "/v1/skills", &wire, None).await
 }
 #[tokio::test]
 async fn PinnedSpecialLiteralE5C190C6A997EF91() -> TestResult {
@@ -468,10 +574,27 @@ async fn PinnedSpecialLiteralE5C190C6A997EF91() -> TestResult {
     )?;
     let plan = resource.PrepareCreate("skill_123", &request)?;
     CheckExpected(mock.Finish()?, "/v1/skills/skill_123/versions", &wire)?;
-    RawOpen(&plan, response, "/v1/skills/skill_123/versions", &wire).await
+    RawOpen(
+        &plan,
+        response,
+        "/v1/skills/skill_123/versions",
+        &wire,
+        None,
+    )
+    .await
 }
 #[tokio::test]
 async fn PinnedSpecialLiteralEC6E4D9CA93ABDD1() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.videos.create")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Sora API is scheduled to permanently shut down on September 24, 2026."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let request = VideoCreateRequest {
         prompt: "x".into(),
         inputReference: None,
@@ -482,7 +605,7 @@ async fn PinnedSpecialLiteralEC6E4D9CA93ABDD1() -> TestResult {
     let wire = ExpectedWire::Multipart(serde_json::from_str(r#"[{"name":"prompt","body":"x"}]"#)?);
     let response = r#"{"created_at":1,"id":"fixture","model":"sora-2","object":"video","progress":1,"seconds":"4","size":"720x1280","status":"queued"}"#;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let resource = client.Videos();
     let direct = resource.Create(&request).await?;
     CheckDecoded(
@@ -491,7 +614,13 @@ async fn PinnedSpecialLiteralEC6E4D9CA93ABDD1() -> TestResult {
     )?;
     let plan = resource.PrepareCreate(&request)?;
     CheckExpected(mock.Finish()?, "/v1/videos", &wire)?;
-    RawOpen(&plan, response, "/v1/videos", &wire).await
+    assert_eq!(plan.OperationNotice(), Some(notice));
+    RawOpen(&plan, response, "/v1/videos", &wire, Some(&config)).await?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    Ok(())
 }
 #[tokio::test]
 async fn PinnedSpecialLiteralEF3E640F761E28F3() -> TestResult {
@@ -522,5 +651,12 @@ async fn PinnedSpecialLiteralFA75F1042D27C4EF() -> TestResult {
     )?;
     let plan = resource.PrepareCreate("skill_123", &request)?;
     CheckExpected(mock.Finish()?, "/v1/skills/skill_123/versions", &wire)?;
-    RawOpen(&plan, response, "/v1/skills/skill_123/versions", &wire).await
+    RawOpen(
+        &plan,
+        response,
+        "/v1/skills/skill_123/versions",
+        &wire,
+        None,
+    )
+    .await
 }

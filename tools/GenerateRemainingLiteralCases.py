@@ -7,14 +7,16 @@ import InventoryRemainingGenerated as Inventory
 import RenderSpecialMultipartCases as Special
 import RenderManualMediaCases as Manual
 
-def Generate(repo,archive):
+def Generate(repo,archive,noticeCatalog=None):
+    source=noticeCatalog or repo/"docs/DeprecationNotices.json"
+    notices={row["operation"]:row["message"] for row in json.loads(source.read_text(encoding="utf8"))["rows"]}
     selection=json.loads((repo/"docs/PinnedRemainingLiteralSelection.json").read_text(encoding="utf8"))
     doc=json.loads(Audit.Json(Inventory.Generate(repo,archive,selection)))
     if (doc["remaining"],len(doc["rows"]),len(doc["cases"]),len(doc["unrendered"]))!=(179,178,46,1):
         raise ValueError("Remaining exact source matrix drift")
     files={};mapped=set()
     for name,renderer in (("PinnedSpecialMultipartCases",Special),("PinnedManualMediaCases",Manual)):
-        source,manifest=renderer.Generate(doc)
+        source,manifest=renderer.Generate(doc,notices)
         current={row["upstream"] for row in manifest["rows"]}
         if mapped & current:raise ValueError("Duplicate native mapping")
         mapped|=current
@@ -25,8 +27,8 @@ def Generate(repo,archive):
     return files,doc
 
 def Main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--output",type=Path);p.add_argument("--check",action="store_true");a=p.parse_args()
-    files,doc=Generate(a.repo,a.upstream_archive)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--output",type=Path);p.add_argument("--check",action="store_true");p.add_argument("--notice-catalog",type=Path);a=p.parse_args()
+    files,doc=Generate(a.repo,a.upstream_archive,a.notice_catalog)
     target=a.output or a.repo
     for rel,text in files.items():
         path=target/rel

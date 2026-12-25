@@ -1,6 +1,29 @@
 use crate::Error;
-use reqwest::{Url, header::HeaderValue};
+use reqwest::{
+    Url,
+    header::{HeaderMap, HeaderName, HeaderValue},
+};
 use std::{fmt, time::Duration};
+
+/// An explicit, mutually exclusive update to client-scoped extra headers or flat query pairs.
+/// The type admits exactly one update mode for each category. Merge and replace
+/// cannot be supplied together for the same header category:
+///
+/// ```compile_fail
+/// use openai::{Config, DefaultUpdate};
+/// let config = Config::New("synthetic").unwrap();
+/// let _ = config.WithDefaults(
+///     DefaultUpdate::Merge(&[("x-foo","bar")]),
+///     DefaultUpdate::Replace(&[]),
+///     DefaultUpdate::Keep,
+/// );
+/// ```
+#[derive(Clone, Copy)]
+pub enum DefaultUpdate<'a> {
+    Keep,
+    Merge(&'a [(&'a str, &'a str)]),
+    Replace(&'a [(&'a str, &'a str)]),
+}
 
 #[derive(Clone)]
 pub struct Config {
@@ -8,9 +31,12 @@ pub struct Config {
     pub(crate) adminKey: Option<HeaderValue>,
     pub(crate) provider: Option<crate::Providers::ProviderConfig>,
     pub(crate) webhookVerifier: Option<std::sync::Arc<crate::Webhook::WebhookVerifier>>,
+    pub(crate) deprecationObserver: Option<crate::Deprecation::DeprecationObserver>,
     pub(crate) baseUrl: Url,
     pub(crate) organization: Option<HeaderValue>,
     pub(crate) project: Option<HeaderValue>,
+    pub(crate) defaultHeaders: HeaderMap,
+    pub(crate) defaultQuery: Vec<(String, String)>,
     pub(crate) timeout: Duration,
     pub(crate) maxRetries: u32,
     pub(crate) maxResponseBytes: usize,
@@ -32,7 +58,13 @@ impl fmt::Debug for Config {
                     .map(crate::Providers::ProviderConfig::Name),
             )
             .field("hasWebhookVerifier", &self.webhookVerifier.is_some())
+            .field(
+                "hasDeprecationObserver",
+                &self.deprecationObserver.is_some(),
+            )
             .field("baseUrl", &self.baseUrl.origin().ascii_serialization())
+            .field("defaultHeaderCount", &self.defaultHeaders.len())
+            .field("defaultQueryCount", &self.defaultQuery.len())
             .field("timeout", &self.timeout)
             .field("maxRetries", &self.maxRetries)
             .field("maxResponseBytes", &self.maxResponseBytes)
@@ -52,6 +84,46 @@ pub(crate) fn CheckedHeader(value: &str, label: &str) -> Result<HeaderValue, Err
         return Err(Error::InvalidRequest(format!("Invalid {label}")));
     }
     HeaderValue::from_str(value).map_err(|_| Error::InvalidRequest(format!("Invalid {label}")))
+}
+
+pub(crate) fn CheckedCustomHeader(
+    name: &str,
+    value: &str,
+) -> Result<(HeaderName, HeaderValue), Error> {
+    let name = HeaderName::from_bytes(name.as_bytes())
+        .map_err(|_| Error::InvalidRequest("Invalid header name".into()))?;
+    if matches!(
+        name.as_str(),
+        "authorization"
+            | "api-key"
+            | "x-amz-date"
+            | "x-amz-content-sha256"
+            | "x-amz-security-token"
+            | "proxy-authorization"
+            | "cookie"
+            | "set-cookie"
+            | "host"
+            | "content-length"
+            | "transfer-encoding"
+            | "connection"
+            | "upgrade"
+            | "te"
+            | "trailer"
+            | "expect"
+            | "content-type"
+            | "accept"
+            | "idempotency-key"
+            | "openai-organization"
+            | "openai-project"
+            | "user-agent"
+            | "x-stainless-lang"
+            | "x-stainless-package-version"
+    ) {
+        return Err(Error::InvalidRequest("Reserved request header".into()));
+    }
+    let mut value = CheckedHeader(value, "header value")?;
+    value.set_sensitive(true);
+    Ok((name, value))
 }
 
 pub(crate) fn ParseBaseUrl(value: &str) -> Result<Url, Error> {
@@ -128,6 +200,19 @@ impl Config {
         Ok(self)
     }
 
+    // An explicit per-client synchronous observer receives source-pinned static notices. Default is silent.
+    pub fn WithDeprecationObserver(
+        mut self,
+        observer: impl Fn(crate::Deprecation::DeprecationNotice) + Send + Sync + 'static,
+    ) -> Self {
+        self.deprecationObserver = Some(std::sync::Arc::new(observer));
+        self
+    }
+    pub fn WithoutDeprecationObserver(mut self) -> Self {
+        self.deprecationObserver = None;
+        self
+    }
+
     fn WithCredentials(
         apiKey: Option<HeaderValue>,
         adminKey: Option<HeaderValue>,
@@ -153,9 +238,12 @@ impl Config {
             adminKey,
             provider: None,
             webhookVerifier: None,
+            deprecationObserver: None,
             baseUrl: ParseBaseUrl("https://api.openai.com/v1")?,
             organization: None,
             project: None,
+            defaultHeaders: HeaderMap::new(),
+            defaultQuery: Vec::new(),
             timeout: Duration::from_secs(600),
             maxRetries: 2,
             maxResponseBytes: 32 * 1024 * 1024,
@@ -198,6 +286,76 @@ impl Config {
             }
         }
         Ok(config)
+    }
+
+    /// Merge or replace caller-controlled defaults; protected transport/auth headers
+    /// remain owned by the SDK. Repeated query pairs retain their supplied order.
+    pub fn WithDefaults(
+        mut self,
+        headers: DefaultUpdate<'_>,
+        query: DefaultUpdate<'_>,
+    ) -> Result<Self, Error> {
+        if let DefaultUpdate::Merge(pairs) | DefaultUpdate::Replace(pairs) = headers {
+            if pairs.len() > 64 {
+                return Err(Error::InvalidRequest("Too many default headers".into()));
+            }
+            if matches!(headers, DefaultUpdate::Replace(_)) {
+                self.defaultHeaders.clear();
+            }
+            for (name, value) in pairs {
+                let (name, value) = CheckedCustomHeader(name, value)?;
+                self.defaultHeaders.insert(name, value);
+            }
+            if self.defaultHeaders.len() > 64
+                || self
+                    .defaultHeaders
+                    .iter()
+                    .map(|(name, value)| name.as_str().len() + value.as_bytes().len())
+                    .sum::<usize>()
+                    > 65536
+            {
+                return Err(Error::InvalidRequest(
+                    "Default headers exceed configured bounds".into(),
+                ));
+            }
+        }
+        if let DefaultUpdate::Merge(pairs) | DefaultUpdate::Replace(pairs) = query {
+            if pairs.len() > 256
+                || pairs.iter().any(|(name, value)| {
+                    name.is_empty()
+                        || name.len() > 1024
+                        || value.len() > 8192
+                        || name.chars().any(char::is_control)
+                        || value.chars().any(char::is_control)
+                })
+            {
+                return Err(Error::InvalidRequest("Invalid default query pairs".into()));
+            }
+            if matches!(query, DefaultUpdate::Replace(_)) {
+                self.defaultQuery.clear();
+            } else {
+                self.defaultQuery
+                    .retain(|(name, _)| !pairs.iter().any(|(key, _)| *key == name.as_str()));
+            }
+            self.defaultQuery.extend(
+                pairs
+                    .iter()
+                    .map(|(name, value)| (name.to_string(), value.to_string())),
+            );
+            if self.defaultQuery.len() > 256
+                || self
+                    .defaultQuery
+                    .iter()
+                    .map(|(name, value)| name.len() + value.len())
+                    .sum::<usize>()
+                    > 65536
+            {
+                return Err(Error::InvalidRequest(
+                    "Default query exceeds configured bounds".into(),
+                ));
+            }
+        }
+        Ok(self)
     }
 
     pub fn WithBaseUrl(mut self, url: &str) -> Result<Self, Error> {

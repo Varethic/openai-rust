@@ -11104,6 +11104,7 @@
         "top_p": 0.5
       },
       "responseType": "GenBetaAssistant",
+      "runtimeDeprecation": "deprecated",
       "sample": {
         "description": "fixture",
         "instructions": "fixture",
@@ -11178,6 +11179,7 @@
         "object": "assistant.deleted"
       },
       "responseType": "GenBetaAssistantDeleted",
+      "runtimeDeprecation": "deprecated",
       "sample": {},
       "source": "src/openai/resources/beta/assistants.py",
       "stream": false,
@@ -11332,6 +11334,7 @@
         "object": "list"
       },
       "responseType": "IndexedPage<GenBetaAssistant,false>",
+      "runtimeDeprecation": "deprecated",
       "sample": {
         "after": "fixture",
         "before": "fixture",
@@ -11402,6 +11405,7 @@
         "top_p": 0.5
       },
       "responseType": "GenBetaAssistant",
+      "runtimeDeprecation": "deprecated",
       "sample": {},
       "source": "src/openai/resources/beta/assistants.py",
       "stream": false,
@@ -11710,6 +11714,7 @@
         "top_p": 0.5
       },
       "responseType": "GenBetaAssistant",
+      "runtimeDeprecation": "deprecated",
       "sample": {
         "description": "fixture",
         "instructions": "fixture",
@@ -12614,6 +12619,7 @@
         }
       },
       "responseType": "GenBetaThread",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {
         "messages": [
           {
@@ -13122,6 +13128,7 @@
         }
       },
       "responseType": "GenBetaThreadsRun",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {
         "assistant_id": "fixture",
         "instructions": "fixture",
@@ -13218,6 +13225,7 @@
         "object": "thread.deleted"
       },
       "responseType": "GenBetaThreadDeleted",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {},
       "source": "src/openai/resources/beta/threads/threads.py",
       "stream": false,
@@ -13373,6 +13381,7 @@
         "thread_id": "fixture"
       },
       "responseType": "GenBetaThreadsMessage",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {
         "attachments": [
           {
@@ -13427,6 +13436,7 @@
         "object": "thread.message.deleted"
       },
       "responseType": "GenBetaThreadsMessageDeleted",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {},
       "source": "src/openai/resources/beta/threads/messages.py",
       "stream": false,
@@ -13606,6 +13616,7 @@
         "object": "list"
       },
       "responseType": "IndexedPage<GenBetaThreadsMessage,false>",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {
         "after": "fixture",
         "before": "fixture",
@@ -13678,6 +13689,7 @@
         "thread_id": "fixture"
       },
       "responseType": "GenBetaThreadsMessage",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {},
       "source": "src/openai/resources/beta/threads/messages.py",
       "stream": false,
@@ -13769,6 +13781,7 @@
         "thread_id": "fixture"
       },
       "responseType": "GenBetaThreadsMessage",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {
         "metadata": {
           "fixture": "value"
@@ -13824,6 +13837,7 @@
         }
       },
       "responseType": "GenBetaThread",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {},
       "source": "src/openai/resources/beta/threads/threads.py",
       "stream": false,
@@ -13917,6 +13931,7 @@
         }
       },
       "responseType": "GenBetaThreadsRun",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {},
       "source": "src/openai/resources/beta/threads/runs/runs.py",
       "stream": false,
@@ -14413,6 +14428,7 @@
         }
       },
       "responseType": "GenBetaThreadsRun",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {
         "additional_instructions": "fixture",
         "additional_messages": [
@@ -14650,6 +14666,7 @@
         "object": "list"
       },
       "responseType": "IndexedPage<GenBetaThreadsRun,false>",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {
         "after": "fixture",
         "before": "fixture",
@@ -14748,6 +14765,7 @@
         }
       },
       "responseType": "GenBetaThreadsRun",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {},
       "source": "src/openai/resources/beta/threads/runs/runs.py",
       "stream": false,
@@ -14928,6 +14946,7 @@
         "object": "list"
       },
       "responseType": "IndexedPage<GenBetaThreadsRunsRunStep,false>",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {
         "after": "fixture",
         "before": "fixture",
@@ -15030,6 +15049,7 @@
         }
       },
       "responseType": "GenBetaThreadsRunsRunStep",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {
         "include": [
           {
@@ -15177,6 +15197,7 @@
         }
       },
       "responseType": "GenBetaThreadsRun",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {
         "stream": false,
         "tool_outputs": [
@@ -15303,6 +15324,7 @@
         }
       },
       "responseType": "GenBetaThreadsRun",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {
         "metadata": {
           "fixture": "value"
@@ -15424,6 +15446,7 @@
         }
       },
       "responseType": "GenBetaThread",
+      "runtimeDeprecation": "The Assistants API is deprecated in favor of the Responses API",
       "sample": {
         "metadata": {
           "fixture": "value"
@@ -17927,6 +17950,7 @@
         "object": "video.deleted"
       },
       "responseType": "GenVideoDeleteResponse",
+      "runtimeDeprecation": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
       "sample": {},
       "source": "src/openai/resources/videos.py",
       "stream": false,
@@ -17962,6 +17986,7 @@
         "name": "fixture"
       },
       "responseType": "GenVideoGetCharacterResponse",
+      "runtimeDeprecation": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
       "sample": {},
       "source": "src/openai/resources/videos.py",
       "stream": false,
@@ -18094,6 +18119,7 @@
         "object": "list"
       },
       "responseType": "IndexedPage<GenVideo,true>",
+      "runtimeDeprecation": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
       "sample": {
         "after": "fixture",
         "limit": 1,
@@ -18179,6 +18205,7 @@
         "status": "queued"
       },
       "responseType": "GenVideo",
+      "runtimeDeprecation": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
       "sample": {
         "prompt": "fixture"
       },
@@ -18244,6 +18271,7 @@
         "status": "queued"
       },
       "responseType": "GenVideo",
+      "runtimeDeprecation": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
       "sample": {},
       "source": "src/openai/resources/videos.py",
       "stream": false,

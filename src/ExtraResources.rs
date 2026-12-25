@@ -8774,32 +8774,35 @@ impl<'a> GenBetaAssistantsResource<'a> {
         &self,
         params: &GenBetaAssistantsCreateRequest,
     ) -> Result<IndexedRequest<GenBetaAssistant>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/assistants",
-                pathArgs: &[],
-                fixedQuery: &[],
-                bodyKeys: &[
-                    "model",
-                    "description",
-                    "instructions",
-                    "metadata",
-                    "name",
-                    "reasoning_effort",
-                    "response_format",
-                    "temperature",
-                    "tool_resources",
-                    "tools",
-                    "top_p",
-                ],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.assistants.create", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/assistants",
+                        pathArgs: &[],
+                        fixedQuery: &[],
+                        bodyKeys: &[
+                            "model",
+                            "description",
+                            "instructions",
+                            "metadata",
+                            "name",
+                            "reasoning_effort",
+                            "response_format",
+                            "temperature",
+                            "tool_resources",
+                            "tools",
+                            "top_p",
+                        ],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Create(
         &self,
@@ -8811,20 +8814,23 @@ impl<'a> GenBetaAssistantsResource<'a> {
         &self,
         assistantId: &str,
     ) -> Result<IndexedRequest<GenBetaAssistantDeleted>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::DELETE,
-                path: "/assistants/{assistant_id}",
-                pathArgs: &[("assistant_id", assistantId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.assistants.delete", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::DELETE,
+                        path: "/assistants/{assistant_id}",
+                        pathArgs: &[("assistant_id", assistantId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Delete(&self, assistantId: &str) -> Result<GenBetaAssistantDeleted, Error> {
         self.PrepareDelete(assistantId)?.Send(self.client).await
@@ -8833,20 +8839,23 @@ impl<'a> GenBetaAssistantsResource<'a> {
         &self,
         params: &GenBetaAssistantsListRequest,
     ) -> Result<IndexedRequest<IndexedPage<GenBetaAssistant, false>>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/assistants",
-                pathArgs: &[],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &["after", "before", "limit", "order"],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.assistants.list", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/assistants",
+                        pathArgs: &[],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &["after", "before", "limit", "order"],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn List(
         &self,
@@ -8858,20 +8867,23 @@ impl<'a> GenBetaAssistantsResource<'a> {
         &self,
         assistantId: &str,
     ) -> Result<IndexedRequest<GenBetaAssistant>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/assistants/{assistant_id}",
-                pathArgs: &[("assistant_id", assistantId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.assistants.retrieve", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/assistants/{assistant_id}",
+                        pathArgs: &[("assistant_id", assistantId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Retrieve(&self, assistantId: &str) -> Result<GenBetaAssistant, Error> {
         self.PrepareRetrieve(assistantId)?.Send(self.client).await
@@ -8881,32 +8893,35 @@ impl<'a> GenBetaAssistantsResource<'a> {
         assistantId: &str,
         params: &GenBetaAssistantsUpdateRequest,
     ) -> Result<IndexedRequest<GenBetaAssistant>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/assistants/{assistant_id}",
-                pathArgs: &[("assistant_id", assistantId)],
-                fixedQuery: &[],
-                bodyKeys: &[
-                    "model",
-                    "description",
-                    "instructions",
-                    "metadata",
-                    "name",
-                    "reasoning_effort",
-                    "response_format",
-                    "temperature",
-                    "tool_resources",
-                    "tools",
-                    "top_p",
-                ],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.assistants.update", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/assistants/{assistant_id}",
+                        pathArgs: &[("assistant_id", assistantId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[
+                            "model",
+                            "description",
+                            "instructions",
+                            "metadata",
+                            "name",
+                            "reasoning_effort",
+                            "response_format",
+                            "temperature",
+                            "tool_resources",
+                            "tools",
+                            "top_p",
+                        ],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Update(
         &self,
@@ -9107,20 +9122,23 @@ impl<'a> GenBetaThreadsResource<'a> {
         &self,
         params: &GenBetaThreadsCreateRequest,
     ) -> Result<IndexedRequest<GenBetaThread>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/threads",
-                pathArgs: &[],
-                fixedQuery: &[],
-                bodyKeys: &["messages", "metadata", "tool_resources"],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.create", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/threads",
+                        pathArgs: &[],
+                        fixedQuery: &[],
+                        bodyKeys: &["messages", "metadata", "tool_resources"],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Create(
         &self,
@@ -9132,40 +9150,43 @@ impl<'a> GenBetaThreadsResource<'a> {
         &self,
         params: &GenBetaThreadsCreateAndRunRequest,
     ) -> Result<IndexedRequest<GenBetaThreadsRun>, Error> {
-        let values = serde_json::to_value(params)?;
-        if values.get("stream").and_then(Value::as_bool) == Some(true) {
-            return Err(Error::InvalidRequest("Use the streaming operation".into()));
-        }
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/threads/runs",
-                pathArgs: &[],
-                fixedQuery: &[],
-                bodyKeys: &[
-                    "model",
-                    "stream",
-                    "assistant_id",
-                    "instructions",
-                    "max_completion_tokens",
-                    "max_prompt_tokens",
-                    "metadata",
-                    "parallel_tool_calls",
-                    "response_format",
-                    "temperature",
-                    "thread",
-                    "tool_choice",
-                    "tool_resources",
-                    "tools",
-                    "top_p",
-                    "truncation_strategy",
-                ],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.create_and_run", || {
+                let values = serde_json::to_value(params)?;
+                if values.get("stream").and_then(Value::as_bool) == Some(true) {
+                    return Err(Error::InvalidRequest("Use the streaming operation".into()));
+                }
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/threads/runs",
+                        pathArgs: &[],
+                        fixedQuery: &[],
+                        bodyKeys: &[
+                            "model",
+                            "stream",
+                            "assistant_id",
+                            "instructions",
+                            "max_completion_tokens",
+                            "max_prompt_tokens",
+                            "metadata",
+                            "parallel_tool_calls",
+                            "response_format",
+                            "temperature",
+                            "thread",
+                            "tool_choice",
+                            "tool_resources",
+                            "tools",
+                            "top_p",
+                            "truncation_strategy",
+                        ],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn CreateAndRun(
         &self,
@@ -9177,6 +9198,8 @@ impl<'a> GenBetaThreadsResource<'a> {
         &self,
         params: &GenBetaThreadsCreateAndRunRequest,
     ) -> Result<SseStream, Error> {
+        self.client
+            .ReportDeprecation("client.beta.threads.create_and_run");
         let mut values = serde_json::to_value(params)?;
         values
             .as_object_mut()
@@ -9219,39 +9242,45 @@ impl<'a> GenBetaThreadsResource<'a> {
         &self,
         threadId: &str,
     ) -> Result<IndexedRequest<GenBetaThreadDeleted>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::DELETE,
-                path: "/threads/{thread_id}",
-                pathArgs: &[("thread_id", threadId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.delete", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::DELETE,
+                        path: "/threads/{thread_id}",
+                        pathArgs: &[("thread_id", threadId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Delete(&self, threadId: &str) -> Result<GenBetaThreadDeleted, Error> {
         self.PrepareDelete(threadId)?.Send(self.client).await
     }
     pub fn PrepareRetrieve(&self, threadId: &str) -> Result<IndexedRequest<GenBetaThread>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/threads/{thread_id}",
-                pathArgs: &[("thread_id", threadId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.retrieve", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/threads/{thread_id}",
+                        pathArgs: &[("thread_id", threadId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Retrieve(&self, threadId: &str) -> Result<GenBetaThread, Error> {
         self.PrepareRetrieve(threadId)?.Send(self.client).await
@@ -9261,20 +9290,23 @@ impl<'a> GenBetaThreadsResource<'a> {
         threadId: &str,
         params: &GenBetaThreadsUpdateRequest,
     ) -> Result<IndexedRequest<GenBetaThread>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/threads/{thread_id}",
-                pathArgs: &[("thread_id", threadId)],
-                fixedQuery: &[],
-                bodyKeys: &["metadata", "tool_resources"],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.update", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/threads/{thread_id}",
+                        pathArgs: &[("thread_id", threadId)],
+                        fixedQuery: &[],
+                        bodyKeys: &["metadata", "tool_resources"],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Update(
         &self,
@@ -9293,20 +9325,23 @@ impl<'a> GenBetaThreadsMessagesResource<'a> {
         threadId: &str,
         params: &GenBetaThreadsMessagesCreateRequest,
     ) -> Result<IndexedRequest<GenBetaThreadsMessage>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/threads/{thread_id}/messages",
-                pathArgs: &[("thread_id", threadId)],
-                fixedQuery: &[],
-                bodyKeys: &["content", "role", "attachments", "metadata"],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.messages.create", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/threads/{thread_id}/messages",
+                        pathArgs: &[("thread_id", threadId)],
+                        fixedQuery: &[],
+                        bodyKeys: &["content", "role", "attachments", "metadata"],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Create(
         &self,
@@ -9322,20 +9357,23 @@ impl<'a> GenBetaThreadsMessagesResource<'a> {
         threadId: &str,
         messageId: &str,
     ) -> Result<IndexedRequest<GenBetaThreadsMessageDeleted>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::DELETE,
-                path: "/threads/{thread_id}/messages/{message_id}",
-                pathArgs: &[("thread_id", threadId), ("message_id", messageId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.messages.delete", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::DELETE,
+                        path: "/threads/{thread_id}/messages/{message_id}",
+                        pathArgs: &[("thread_id", threadId), ("message_id", messageId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Delete(
         &self,
@@ -9351,20 +9389,23 @@ impl<'a> GenBetaThreadsMessagesResource<'a> {
         threadId: &str,
         params: &GenBetaThreadsMessagesListRequest,
     ) -> Result<IndexedRequest<IndexedPage<GenBetaThreadsMessage, false>>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/threads/{thread_id}/messages",
-                pathArgs: &[("thread_id", threadId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &["after", "before", "limit", "order", "run_id"],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.messages.list", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/threads/{thread_id}/messages",
+                        pathArgs: &[("thread_id", threadId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &["after", "before", "limit", "order", "run_id"],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn List(
         &self,
@@ -9378,20 +9419,23 @@ impl<'a> GenBetaThreadsMessagesResource<'a> {
         threadId: &str,
         messageId: &str,
     ) -> Result<IndexedRequest<GenBetaThreadsMessage>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/threads/{thread_id}/messages/{message_id}",
-                pathArgs: &[("thread_id", threadId), ("message_id", messageId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.messages.retrieve", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/threads/{thread_id}/messages/{message_id}",
+                        pathArgs: &[("thread_id", threadId), ("message_id", messageId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Retrieve(
         &self,
@@ -9408,20 +9452,23 @@ impl<'a> GenBetaThreadsMessagesResource<'a> {
         messageId: &str,
         params: &GenBetaThreadsMessagesUpdateRequest,
     ) -> Result<IndexedRequest<GenBetaThreadsMessage>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/threads/{thread_id}/messages/{message_id}",
-                pathArgs: &[("thread_id", threadId), ("message_id", messageId)],
-                fixedQuery: &[],
-                bodyKeys: &["metadata"],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.messages.update", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/threads/{thread_id}/messages/{message_id}",
+                        pathArgs: &[("thread_id", threadId), ("message_id", messageId)],
+                        fixedQuery: &[],
+                        bodyKeys: &["metadata"],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Update(
         &self,
@@ -9446,20 +9493,23 @@ impl<'a> GenBetaThreadsRunsResource<'a> {
         threadId: &str,
         runId: &str,
     ) -> Result<IndexedRequest<GenBetaThreadsRun>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/threads/{thread_id}/runs/{run_id}/cancel",
-                pathArgs: &[("thread_id", threadId), ("run_id", runId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.runs.cancel", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/threads/{thread_id}/runs/{run_id}/cancel",
+                        pathArgs: &[("thread_id", threadId), ("run_id", runId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Cancel(&self, threadId: &str, runId: &str) -> Result<GenBetaThreadsRun, Error> {
         self.PrepareCancel(threadId, runId)?.Send(self.client).await
@@ -9469,41 +9519,44 @@ impl<'a> GenBetaThreadsRunsResource<'a> {
         threadId: &str,
         params: &GenBetaThreadsRunsCreateRequest,
     ) -> Result<IndexedRequest<GenBetaThreadsRun>, Error> {
-        let values = serde_json::to_value(params)?;
-        if values.get("stream").and_then(Value::as_bool) == Some(true) {
-            return Err(Error::InvalidRequest("Use the streaming operation".into()));
-        }
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/threads/{thread_id}/runs",
-                pathArgs: &[("thread_id", threadId)],
-                fixedQuery: &[],
-                bodyKeys: &[
-                    "model",
-                    "stream",
-                    "assistant_id",
-                    "additional_instructions",
-                    "additional_messages",
-                    "instructions",
-                    "max_completion_tokens",
-                    "max_prompt_tokens",
-                    "metadata",
-                    "parallel_tool_calls",
-                    "reasoning_effort",
-                    "response_format",
-                    "temperature",
-                    "tool_choice",
-                    "tools",
-                    "top_p",
-                    "truncation_strategy",
-                ],
-                queryKeys: &["include"],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.runs.create", || {
+                let values = serde_json::to_value(params)?;
+                if values.get("stream").and_then(Value::as_bool) == Some(true) {
+                    return Err(Error::InvalidRequest("Use the streaming operation".into()));
+                }
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/threads/{thread_id}/runs",
+                        pathArgs: &[("thread_id", threadId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[
+                            "model",
+                            "stream",
+                            "assistant_id",
+                            "additional_instructions",
+                            "additional_messages",
+                            "instructions",
+                            "max_completion_tokens",
+                            "max_prompt_tokens",
+                            "metadata",
+                            "parallel_tool_calls",
+                            "reasoning_effort",
+                            "response_format",
+                            "temperature",
+                            "tool_choice",
+                            "tools",
+                            "top_p",
+                            "truncation_strategy",
+                        ],
+                        queryKeys: &["include"],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Create(
         &self,
@@ -9519,6 +9572,8 @@ impl<'a> GenBetaThreadsRunsResource<'a> {
         threadId: &str,
         params: &GenBetaThreadsRunsCreateRequest,
     ) -> Result<SseStream, Error> {
+        self.client
+            .ReportDeprecation("client.beta.threads.runs.create");
         let mut values = serde_json::to_value(params)?;
         values
             .as_object_mut()
@@ -9563,20 +9618,23 @@ impl<'a> GenBetaThreadsRunsResource<'a> {
         threadId: &str,
         params: &GenBetaThreadsRunsListRequest,
     ) -> Result<IndexedRequest<IndexedPage<GenBetaThreadsRun, false>>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/threads/{thread_id}/runs",
-                pathArgs: &[("thread_id", threadId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &["after", "before", "limit", "order"],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.runs.list", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/threads/{thread_id}/runs",
+                        pathArgs: &[("thread_id", threadId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &["after", "before", "limit", "order"],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn List(
         &self,
@@ -9590,20 +9648,23 @@ impl<'a> GenBetaThreadsRunsResource<'a> {
         threadId: &str,
         runId: &str,
     ) -> Result<IndexedRequest<GenBetaThreadsRun>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/threads/{thread_id}/runs/{run_id}",
-                pathArgs: &[("thread_id", threadId), ("run_id", runId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.runs.retrieve", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/threads/{thread_id}/runs/{run_id}",
+                        pathArgs: &[("thread_id", threadId), ("run_id", runId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Retrieve(&self, threadId: &str, runId: &str) -> Result<GenBetaThreadsRun, Error> {
         self.PrepareRetrieve(threadId, runId)?
@@ -9616,23 +9677,26 @@ impl<'a> GenBetaThreadsRunsResource<'a> {
         runId: &str,
         params: &GenBetaThreadsRunsSubmitToolOutputsRequest,
     ) -> Result<IndexedRequest<GenBetaThreadsRun>, Error> {
-        let values = serde_json::to_value(params)?;
-        if values.get("stream").and_then(Value::as_bool) == Some(true) {
-            return Err(Error::InvalidRequest("Use the streaming operation".into()));
-        }
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/threads/{thread_id}/runs/{run_id}/submit_tool_outputs",
-                pathArgs: &[("thread_id", threadId), ("run_id", runId)],
-                fixedQuery: &[],
-                bodyKeys: &["stream", "tool_outputs"],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.runs.submit_tool_outputs", || {
+                let values = serde_json::to_value(params)?;
+                if values.get("stream").and_then(Value::as_bool) == Some(true) {
+                    return Err(Error::InvalidRequest("Use the streaming operation".into()));
+                }
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/threads/{thread_id}/runs/{run_id}/submit_tool_outputs",
+                        pathArgs: &[("thread_id", threadId), ("run_id", runId)],
+                        fixedQuery: &[],
+                        bodyKeys: &["stream", "tool_outputs"],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn SubmitToolOutputs(
         &self,
@@ -9650,6 +9714,8 @@ impl<'a> GenBetaThreadsRunsResource<'a> {
         runId: &str,
         params: &GenBetaThreadsRunsSubmitToolOutputsRequest,
     ) -> Result<SseStream, Error> {
+        self.client
+            .ReportDeprecation("client.beta.threads.runs.submit_tool_outputs");
         let mut values = serde_json::to_value(params)?;
         values
             .as_object_mut()
@@ -9677,20 +9743,23 @@ impl<'a> GenBetaThreadsRunsResource<'a> {
         runId: &str,
         params: &GenBetaThreadsRunsUpdateRequest,
     ) -> Result<IndexedRequest<GenBetaThreadsRun>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/threads/{thread_id}/runs/{run_id}",
-                pathArgs: &[("thread_id", threadId), ("run_id", runId)],
-                fixedQuery: &[],
-                bodyKeys: &["metadata"],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.runs.update", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/threads/{thread_id}/runs/{run_id}",
+                        pathArgs: &[("thread_id", threadId), ("run_id", runId)],
+                        fixedQuery: &[],
+                        bodyKeys: &["metadata"],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Update(
         &self,
@@ -9711,20 +9780,23 @@ impl<'a> GenBetaThreadsRunsStepsResource<'a> {
         runId: &str,
         params: &GenBetaThreadsRunsStepsListRequest,
     ) -> Result<IndexedRequest<IndexedPage<GenBetaThreadsRunsRunStep, false>>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/threads/{thread_id}/runs/{run_id}/steps",
-                pathArgs: &[("thread_id", threadId), ("run_id", runId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &["after", "before", "include", "limit", "order"],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.runs.steps.list", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/threads/{thread_id}/runs/{run_id}/steps",
+                        pathArgs: &[("thread_id", threadId), ("run_id", runId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &["after", "before", "include", "limit", "order"],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn List(
         &self,
@@ -9743,24 +9815,27 @@ impl<'a> GenBetaThreadsRunsStepsResource<'a> {
         stepId: &str,
         params: &GenBetaThreadsRunsStepsRetrieveRequest,
     ) -> Result<IndexedRequest<GenBetaThreadsRunsRunStep>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/threads/{thread_id}/runs/{run_id}/steps/{step_id}",
-                pathArgs: &[
-                    ("thread_id", threadId),
-                    ("run_id", runId),
-                    ("step_id", stepId),
-                ],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &["include"],
-                betaKey: None,
-            },
-            values,
-        )
-        .map(|plan| plan.FixedBeta("assistants=v2"))
+        self.client
+            .PrepareDeprecated("client.beta.threads.runs.steps.retrieve", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/threads/{thread_id}/runs/{run_id}/steps/{step_id}",
+                        pathArgs: &[
+                            ("thread_id", threadId),
+                            ("run_id", runId),
+                            ("step_id", stepId),
+                        ],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &["include"],
+                        betaKey: None,
+                    },
+                    values,
+                )
+                .map(|plan| plan.FixedBeta("assistants=v2"))
+            })
     }
     pub async fn Retrieve(
         &self,
@@ -10512,19 +10587,21 @@ impl<'a> GenVideosResource<'a> {
         &self,
         videoId: &str,
     ) -> Result<IndexedRequest<GenVideoDeleteResponse>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::DELETE,
-                path: "/videos/{video_id}",
-                pathArgs: &[("video_id", videoId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client.PrepareDeprecated("client.videos.delete", || {
+            let values = serde_json::json!({});
+            PrepareIndexed(
+                IndexedRoute {
+                    method: Method::DELETE,
+                    path: "/videos/{video_id}",
+                    pathArgs: &[("video_id", videoId)],
+                    fixedQuery: &[],
+                    bodyKeys: &[],
+                    queryKeys: &[],
+                    betaKey: None,
+                },
+                values,
+            )
+        })
     }
     pub async fn Delete(&self, videoId: &str) -> Result<GenVideoDeleteResponse, Error> {
         self.PrepareDelete(videoId)?.Send(self.client).await
@@ -10533,19 +10610,22 @@ impl<'a> GenVideosResource<'a> {
         &self,
         characterId: &str,
     ) -> Result<IndexedRequest<GenVideoGetCharacterResponse>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/videos/characters/{character_id}",
-                pathArgs: &[("character_id", characterId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.videos.get_character", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/videos/characters/{character_id}",
+                        pathArgs: &[("character_id", characterId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn GetCharacter(
         &self,
@@ -10559,19 +10639,21 @@ impl<'a> GenVideosResource<'a> {
         &self,
         params: &GenVideosListRequest,
     ) -> Result<IndexedRequest<IndexedPage<GenVideo, true>>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/videos",
-                pathArgs: &[],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &["after", "limit", "order"],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client.PrepareDeprecated("client.videos.list", || {
+            let values = serde_json::to_value(params)?;
+            PrepareIndexed(
+                IndexedRoute {
+                    method: Method::GET,
+                    path: "/videos",
+                    pathArgs: &[],
+                    fixedQuery: &[],
+                    bodyKeys: &[],
+                    queryKeys: &["after", "limit", "order"],
+                    betaKey: None,
+                },
+                values,
+            )
+        })
     }
     pub async fn List(
         &self,
@@ -10584,19 +10666,21 @@ impl<'a> GenVideosResource<'a> {
         videoId: &str,
         params: &GenVideosRemixRequest,
     ) -> Result<IndexedRequest<GenVideo>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/videos/{video_id}/remix",
-                pathArgs: &[("video_id", videoId)],
-                fixedQuery: &[],
-                bodyKeys: &["prompt"],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client.PrepareDeprecated("client.videos.remix", || {
+            let values = serde_json::to_value(params)?;
+            PrepareIndexed(
+                IndexedRoute {
+                    method: Method::POST,
+                    path: "/videos/{video_id}/remix",
+                    pathArgs: &[("video_id", videoId)],
+                    fixedQuery: &[],
+                    bodyKeys: &["prompt"],
+                    queryKeys: &[],
+                    betaKey: None,
+                },
+                values,
+            )
+        })
     }
     pub async fn Remix(
         &self,
@@ -10606,19 +10690,21 @@ impl<'a> GenVideosResource<'a> {
         self.PrepareRemix(videoId, params)?.Send(self.client).await
     }
     pub fn PrepareRetrieve(&self, videoId: &str) -> Result<IndexedRequest<GenVideo>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/videos/{video_id}",
-                pathArgs: &[("video_id", videoId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client.PrepareDeprecated("client.videos.retrieve", || {
+            let values = serde_json::json!({});
+            PrepareIndexed(
+                IndexedRoute {
+                    method: Method::GET,
+                    path: "/videos/{video_id}",
+                    pathArgs: &[("video_id", videoId)],
+                    fixedQuery: &[],
+                    bodyKeys: &[],
+                    queryKeys: &[],
+                    betaKey: None,
+                },
+                values,
+            )
+        })
     }
     pub async fn Retrieve(&self, videoId: &str) -> Result<GenVideo, Error> {
         self.PrepareRetrieve(videoId)?.Send(self.client).await

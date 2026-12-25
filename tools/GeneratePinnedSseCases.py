@@ -90,9 +90,11 @@ def Generate(repo,archive,*,strictStable=False):
     manifest=dict(pin=audit.Pin,archiveSha256=audit.ArchiveSha,eligible=rows,cases=[dict(case=key,**value) for key,value in sorted(cases.items())],unrendered=unrendered,caveat="Actual typed Rust owned SSE reader, exact source literal request and close assertions; Python separate raw/stream wrappers and deprecation warnings not presumed equivalent. Synthetic event proves ownership/lifecycle, not event model shape.")
     return {f"tests/{stem}.rs":fmt,f"docs/{stem}.json":audit.Json(manifest)},manifest
 
+from InstrumentDeprecationFixtures import Apply
+
 def Main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);parser.add_argument("--upstream-archive",type=Path,required=True);parser.add_argument("--check",action="store_true");parser.add_argument("--strict-stable",action="store_true");parser.add_argument("--output",type=Path);args=parser.parse_args()
-    files,m=Generate(args.repo,args.upstream_archive,strictStable=args.strict_stable);out=args.output or args.repo
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);parser.add_argument("--upstream-archive",type=Path,required=True);parser.add_argument("--check",action="store_true");parser.add_argument("--strict-stable",action="store_true");parser.add_argument("--output",type=Path);parser.add_argument("--notice-selection",type=Path);args=parser.parse_args()
+    files,m=Generate(args.repo,args.upstream_archive,strictStable=args.strict_stable);files=Apply(files,args.repo,args.notice_selection);out=args.output or args.repo
     for name,value in files.items():
         target=out/name
         if args.check:

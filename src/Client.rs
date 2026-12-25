@@ -1,8 +1,10 @@
-use crate::ConfigModule::CheckedHeader;
-use crate::{ApiError, BinaryStream, Config, Error, MultipartBody, SseStream, TransportKind};
+use crate::ConfigModule::{CheckedCustomHeader, CheckedHeader};
+use crate::{
+    ApiError, BinaryStream, Config, DefaultUpdate, Error, MultipartBody, SseStream, TransportKind,
+};
 use reqwest::{
     Method, Response, Url,
-    header::{HeaderMap, HeaderName, HeaderValue},
+    header::{HeaderMap, HeaderValue},
 };
 use serde::de::DeserializeOwned;
 use serde_json::Value;
@@ -53,39 +55,7 @@ impl RequestOptions {
     }
 
     pub fn WithHeader(mut self, name: &str, value: &str) -> Result<Self, Error> {
-        let name = HeaderName::from_bytes(name.as_bytes())
-            .map_err(|_| Error::InvalidRequest("Invalid header name".into()))?;
-        if matches!(
-            name.as_str(),
-            "authorization"
-                | "api-key"
-                | "x-amz-date"
-                | "x-amz-content-sha256"
-                | "x-amz-security-token"
-                | "proxy-authorization"
-                | "cookie"
-                | "set-cookie"
-                | "host"
-                | "content-length"
-                | "transfer-encoding"
-                | "connection"
-                | "upgrade"
-                | "te"
-                | "trailer"
-                | "expect"
-                | "content-type"
-                | "accept"
-                | "idempotency-key"
-                | "openai-organization"
-                | "openai-project"
-                | "user-agent"
-                | "x-stainless-lang"
-                | "x-stainless-package-version"
-        ) {
-            return Err(Error::InvalidRequest("Reserved request header".into()));
-        }
-        let mut value = CheckedHeader(value, "header value")?;
-        value.set_sensitive(true);
+        let (name, value) = CheckedCustomHeader(name, value)?;
         self.headers.insert(name, value);
         Ok(self)
     }
@@ -380,6 +350,34 @@ impl fmt::Debug for Client {
 }
 
 impl Client {
+    // Notice delivery is pre-dispatch and never includes request parameters or credentials.
+    pub(crate) fn ReportDeprecationNotice(&self, notice: crate::Deprecation::DeprecationNotice) {
+        if let Some(observer) = &self.config.deprecationObserver {
+            observer(notice);
+        }
+    }
+    pub(crate) fn ReportDeprecation(&self, operation: &str) {
+        if let Some(notice) = crate::Deprecation::OperationDeprecation(operation) {
+            self.ReportDeprecationNotice(*notice);
+        }
+    }
+    pub(crate) fn PrepareDeprecated<T>(
+        &self,
+        operation: &str,
+        build: impl FnOnce() -> Result<crate::IndexedRequest<T>, Error>,
+    ) -> Result<crate::IndexedRequest<T>, Error> {
+        let notice = crate::Deprecation::OperationDeprecation(operation).copied();
+        match build() {
+            Ok(plan) => Ok(plan.WithOperationNotice(notice)),
+            Err(error) => {
+                if let Some(notice) = notice {
+                    self.ReportDeprecationNotice(notice);
+                }
+                Err(error)
+            }
+        }
+    }
+
     pub fn New(config: Config) -> Result<Self, Error> {
         let transport = reqwest::Client::builder()
             .redirect(reqwest::redirect::Policy::none())
@@ -389,6 +387,20 @@ impl Client {
             .build()
             .map_err(Error::FromTransport)?;
         Ok(Self { config, transport })
+    }
+
+    /// Preserve the same credential, origin, transport and all other options while
+    /// independently merging or replacing caller-provided client defaults.
+    pub fn WithDefaults(
+        &self,
+        headers: DefaultUpdate<'_>,
+        query: DefaultUpdate<'_>,
+    ) -> Result<Self, Error> {
+        let config = self.config.clone().WithDefaults(headers, query)?;
+        Ok(Self {
+            config,
+            transport: self.transport.clone(),
+        })
     }
 
     pub fn FromEnvironment() -> Result<Self, Error> {
@@ -419,6 +431,21 @@ impl Client {
         options: &RequestOptions,
         accept: &'static str,
     ) -> Result<Response, Error> {
+        // Explicit request pairs replace all defaults for the exact same key.
+        // Merge before provider routing/signing so that the effective URI is authoritative.
+        let mut effectiveQuery = self
+            .config
+            .defaultQuery
+            .iter()
+            .filter(|(name, _)| !query.iter().any(|(key, _)| *key == name.as_str()))
+            .map(|(name, value)| (name.as_str(), value.as_str()))
+            .collect::<Vec<_>>();
+        effectiveQuery.extend_from_slice(query);
+        let query = effectiveQuery.as_slice();
+        let mut effectiveHeaders = self.config.defaultHeaders.clone();
+        for (name, value) in &options.headers {
+            effectiveHeaders.insert(name.clone(), value.clone());
+        }
         let url = if let Some(provider) = &self.config.provider {
             if options.adminAuth {
                 return Err(Error::InvalidRequest(
@@ -522,7 +549,7 @@ impl Client {
                 .header("X-Stainless-Lang", "rust")
                 .header("X-Stainless-Package-Version", env!("CARGO_PKG_VERSION"))
                 .header("Accept", options.fixedAccept.unwrap_or(accept))
-                .headers(options.headers.clone())
+                .headers(effectiveHeaders.clone())
                 .headers(providerHeaders);
             if let Some(value) = &authorization {
                 request = request.header("Authorization", value.clone());

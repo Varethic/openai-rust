@@ -1,0 +1,672 @@
+{
+  "archiveSha256": "8835c08e1bc2499fbe74a81007f5397e16e669eecaf14c44a65d225e0cea8949",
+  "caveat": "Source runtime deprecation messages only; not an assertion about current hosted endpoint availability or automatic Rust runtime diagnostics.",
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "rows": [
+    {
+      "kind": "route",
+      "lines": [
+        137
+      ],
+      "message": "deprecated",
+      "operation": "client.audio.translations.create",
+      "source": "src/openai/resources/audio/translations.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        58
+      ],
+      "message": "deprecated",
+      "operation": "client.beta.assistants.create",
+      "source": "src/openai/resources/beta/assistants.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        594
+      ],
+      "message": "deprecated",
+      "operation": "client.beta.assistants.delete",
+      "source": "src/openai/resources/beta/assistants.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        525
+      ],
+      "message": "deprecated",
+      "operation": "client.beta.assistants.list",
+      "source": "src/openai/resources/beta/assistants.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        262
+      ],
+      "message": "deprecated",
+      "operation": "client.beta.assistants.retrieve",
+      "source": "src/openai/resources/beta/assistants.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        304
+      ],
+      "message": "deprecated",
+      "operation": "client.beta.assistants.update",
+      "source": "src/openai/resources/beta/assistants.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        257
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.create",
+      "source": "src/openai/resources/beta/threads/threads.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        1097
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.create_and_run",
+      "source": "src/openai/resources/beta/threads/threads.py"
+    },
+    {
+      "kind": "helper",
+      "lines": [
+        100
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.create_and_run_poll",
+      "source": "src/openai/resources/beta/threads/threads.py"
+    },
+    {
+      "kind": "helper",
+      "lines": [
+        153,
+        180,
+        207
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.create_and_run_stream",
+      "source": "src/openai/resources/beta/threads/threads.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        426
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.delete",
+      "source": "src/openai/resources/beta/threads/threads.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        51
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.messages.create",
+      "source": "src/openai/resources/beta/threads/messages.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        298
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.messages.delete",
+      "source": "src/openai/resources/beta/threads/messages.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        222
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.messages.list",
+      "source": "src/openai/resources/beta/threads/messages.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        124
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.messages.retrieve",
+      "source": "src/openai/resources/beta/threads/messages.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        169
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.messages.update",
+      "source": "src/openai/resources/beta/threads/messages.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        322
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.retrieve",
+      "source": "src/openai/resources/beta/threads/threads.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        1421
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.runs.cancel",
+      "source": "src/openai/resources/beta/threads/runs/runs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        1180
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.runs.create",
+      "source": "src/openai/resources/beta/threads/runs/runs.py"
+    },
+    {
+      "kind": "helper",
+      "lines": [
+        97
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.runs.create_and_poll",
+      "source": "src/openai/resources/beta/threads/runs/runs.py"
+    },
+    {
+      "kind": "helper",
+      "lines": [
+        156,
+        185,
+        214
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.runs.create_and_stream",
+      "source": "src/openai/resources/beta/threads/runs/runs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        1349
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.runs.list",
+      "source": "src/openai/resources/beta/threads/runs/runs.py"
+    },
+    {
+      "kind": "helper",
+      "lines": [
+        268
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.runs.poll",
+      "source": "src/openai/resources/beta/threads/runs/runs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        1251
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.runs.retrieve",
+      "source": "src/openai/resources/beta/threads/runs/runs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        112
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.runs.steps.list",
+      "source": "src/openai/resources/beta/threads/runs/steps.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        49
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.runs.steps.retrieve",
+      "source": "src/openai/resources/beta/threads/runs/steps.py"
+    },
+    {
+      "kind": "helper",
+      "lines": [
+        294,
+        324,
+        354
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.runs.stream",
+      "source": "src/openai/resources/beta/threads/runs/runs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        1594
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.runs.submit_tool_outputs",
+      "source": "src/openai/resources/beta/threads/runs/runs.py"
+    },
+    {
+      "kind": "helper",
+      "lines": [
+        410
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.runs.submit_tool_outputs_and_poll",
+      "source": "src/openai/resources/beta/threads/runs/runs.py"
+    },
+    {
+      "kind": "helper",
+      "lines": [
+        439,
+        456,
+        473
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.runs.submit_tool_outputs_stream",
+      "source": "src/openai/resources/beta/threads/runs/runs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        1296
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.runs.update",
+      "source": "src/openai/resources/beta/threads/runs/runs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        364
+      ],
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "operation": "client.beta.threads.update",
+      "source": "src/openai/resources/beta/threads/threads.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        556
+      ],
+      "message": "deprecated",
+      "operation": "client.completions.create",
+      "source": "src/openai/resources/completions.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        68
+      ],
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "operation": "client.evals.create",
+      "source": "src/openai/resources/evals/evals.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        309
+      ],
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "operation": "client.evals.delete",
+      "source": "src/openai/resources/evals/evals.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        245
+      ],
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "operation": "client.evals.list",
+      "source": "src/openai/resources/evals/evals.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        142
+      ],
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "operation": "client.evals.retrieve",
+      "source": "src/openai/resources/evals/evals.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        293
+      ],
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "operation": "client.evals.runs.cancel",
+      "source": "src/openai/resources/evals/runs/runs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        68
+      ],
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "operation": "client.evals.runs.create",
+      "source": "src/openai/resources/evals/runs/runs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        247
+      ],
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "operation": "client.evals.runs.delete",
+      "source": "src/openai/resources/evals/runs/runs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        180
+      ],
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "operation": "client.evals.runs.list",
+      "source": "src/openai/resources/evals/runs/runs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        104
+      ],
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "operation": "client.evals.runs.output_items.list",
+      "source": "src/openai/resources/evals/runs/output_items.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        50
+      ],
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "operation": "client.evals.runs.output_items.retrieve",
+      "source": "src/openai/resources/evals/runs/output_items.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        134
+      ],
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "operation": "client.evals.runs.retrieve",
+      "source": "src/openai/resources/evals/runs/runs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        185
+      ],
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "operation": "client.evals.update",
+      "source": "src/openai/resources/evals/evals.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        332
+      ],
+      "message": "The `.content()` method should be used instead",
+      "operation": "client.files.retrieve_content",
+      "source": "src/openai/resources/files.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        46
+      ],
+      "message": "deprecated",
+      "operation": "client.fine_tuning.alpha.graders.run",
+      "source": "src/openai/resources/fine_tuning/alpha/graders.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        110
+      ],
+      "message": "deprecated",
+      "operation": "client.fine_tuning.alpha.graders.validate",
+      "source": "src/openai/resources/fine_tuning/alpha/graders.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        54
+      ],
+      "message": "deprecated",
+      "operation": "client.fine_tuning.checkpoints.permissions.create",
+      "source": "src/openai/resources/fine_tuning/checkpoints/permissions.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        259
+      ],
+      "message": "deprecated",
+      "operation": "client.fine_tuning.checkpoints.permissions.delete",
+      "source": "src/openai/resources/fine_tuning/checkpoints/permissions.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        185
+      ],
+      "message": "deprecated",
+      "operation": "client.fine_tuning.checkpoints.permissions.list",
+      "source": "src/openai/resources/fine_tuning/checkpoints/permissions.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        112
+      ],
+      "message": "Retrieve is deprecated. Please swap to the paginated list method instead.",
+      "operation": "client.fine_tuning.checkpoints.permissions.retrieve",
+      "source": "src/openai/resources/fine_tuning/checkpoints/permissions.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        316
+      ],
+      "message": "deprecated",
+      "operation": "client.fine_tuning.jobs.cancel",
+      "source": "src/openai/resources/fine_tuning/jobs/jobs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        46
+      ],
+      "message": "deprecated",
+      "operation": "client.fine_tuning.jobs.checkpoints.list",
+      "source": "src/openai/resources/fine_tuning/jobs/checkpoints.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        63
+      ],
+      "message": "deprecated",
+      "operation": "client.fine_tuning.jobs.create",
+      "source": "src/openai/resources/fine_tuning/jobs/jobs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        252
+      ],
+      "message": "deprecated",
+      "operation": "client.fine_tuning.jobs.list",
+      "source": "src/openai/resources/fine_tuning/jobs/jobs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        359
+      ],
+      "message": "deprecated",
+      "operation": "client.fine_tuning.jobs.list_events",
+      "source": "src/openai/resources/fine_tuning/jobs/jobs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        416
+      ],
+      "message": "deprecated",
+      "operation": "client.fine_tuning.jobs.pause",
+      "source": "src/openai/resources/fine_tuning/jobs/jobs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        459
+      ],
+      "message": "deprecated",
+      "operation": "client.fine_tuning.jobs.resume",
+      "source": "src/openai/resources/fine_tuning/jobs/jobs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        207
+      ],
+      "message": "deprecated",
+      "operation": "client.fine_tuning.jobs.retrieve",
+      "source": "src/openai/resources/fine_tuning/jobs/jobs.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        52
+      ],
+      "message": "deprecated",
+      "operation": "client.images.create_variation",
+      "source": "src/openai/resources/images.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        70
+      ],
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "operation": "client.videos.create",
+      "source": "src/openai/resources/videos.py"
+    },
+    {
+      "kind": "helper",
+      "lines": [
+        565
+      ],
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "operation": "client.videos.create_and_poll",
+      "source": "src/openai/resources/videos.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        269
+      ],
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "operation": "client.videos.create_character",
+      "source": "src/openai/resources/videos.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        231
+      ],
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "operation": "client.videos.delete",
+      "source": "src/openai/resources/videos.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        324
+      ],
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "operation": "client.videos.download_content",
+      "source": "src/openai/resources/videos.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        369
+      ],
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "operation": "client.videos.edit",
+      "source": "src/openai/resources/videos.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        425
+      ],
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "operation": "client.videos.extend",
+      "source": "src/openai/resources/videos.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        485
+      ],
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "operation": "client.videos.get_character",
+      "source": "src/openai/resources/videos.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        177
+      ],
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "operation": "client.videos.list",
+      "source": "src/openai/resources/videos.py"
+    },
+    {
+      "kind": "helper",
+      "lines": [
+        598
+      ],
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "operation": "client.videos.poll",
+      "source": "src/openai/resources/videos.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        523
+      ],
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "operation": "client.videos.remix",
+      "source": "src/openai/resources/videos.py"
+    },
+    {
+      "kind": "route",
+      "lines": [
+        139
+      ],
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "operation": "client.videos.retrieve",
+      "source": "src/openai/resources/videos.py"
+    }
+  ]
+}

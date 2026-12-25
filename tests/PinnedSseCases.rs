@@ -40,6 +40,17 @@ async fn PinnedSse03D11188278F5208() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedSse040C43200DD30801() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.submit_tool_outputs")
+            .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Extra::GenBetaThreadsRunsSubmitToolOutputsRequest =
         serde_json::from_str(r#"{"stream":true,"tool_outputs":[{}]}"#)?;
     let fixture = format!(
@@ -47,7 +58,7 @@ async fn PinnedSse040C43200DD30801() -> TestResult {
         json!({"fixture":true})
     );
     let mock = Mock::Sse(&fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config)?;
     let mut stream: SseStream = client
         .Beta()
         .Threads()
@@ -70,10 +81,24 @@ async fn PinnedSse040C43200DD30801() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("text/event-stream", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 1]
+    );
     Ok(())
 }
 #[tokio::test]
 async fn PinnedSse1750467F85A23726() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.create_and_run")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Extra::GenBetaThreadsCreateAndRunRequest = serde_json::from_str(
         r#"{"assistant_id":"assistant_id","stream":true,"instructions":"instructions","max_completion_tokens":256,"max_prompt_tokens":256,"metadata":{"foo":"string"},"model":"gpt-4.1","parallel_tool_calls":true,"response_format":"auto","temperature":1,"thread":{"messages":[{"content":"string","role":"user","attachments":[{"file_id":"file_id","tools":[{"type":"code_interpreter"}]}],"metadata":{"foo":"string"}}],"metadata":{"foo":"string"},"tool_resources":{"code_interpreter":{"file_ids":["string"]},"file_search":{"vector_store_ids":["string"],"vector_stores":[{"chunking_strategy":{"type":"auto"},"file_ids":["string"],"metadata":{"foo":"string"}}]}}},"tool_choice":"none","tool_resources":{"code_interpreter":{"file_ids":["string"]},"file_search":{"vector_store_ids":["string"]}},"tools":[{"type":"code_interpreter"}],"top_p":1,"truncation_strategy":{"type":"auto","last_messages":1}}"#,
     )?;
@@ -82,7 +107,7 @@ async fn PinnedSse1750467F85A23726() -> TestResult {
         json!({"fixture":true})
     );
     let mock = Mock::Sse(&fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config)?;
     let mut stream: SseStream = client.Beta().Threads().CreateAndRunStream(&params).await?;
     assert!(!stream.IsClosed());
     assert_eq!(
@@ -102,10 +127,24 @@ async fn PinnedSse1750467F85A23726() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("text/event-stream", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 1]
+    );
     Ok(())
 }
 #[tokio::test]
 async fn PinnedSse21ACAC76F7366489() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.create")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Extra::GenBetaThreadsRunsCreateRequest =
         serde_json::from_str(r#"{"assistant_id":"assistant_id","stream":true}"#)?;
     let fixture = format!(
@@ -113,7 +152,7 @@ async fn PinnedSse21ACAC76F7366489() -> TestResult {
         json!({"fixture":true})
     );
     let mock = Mock::Sse(&fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config)?;
     let mut stream: SseStream = client
         .Beta()
         .Threads()
@@ -136,10 +175,24 @@ async fn PinnedSse21ACAC76F7366489() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("text/event-stream", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 1]
+    );
     Ok(())
 }
 #[tokio::test]
 async fn PinnedSse282F4D10919D22BC() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.runs.create")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Extra::GenBetaThreadsRunsCreateRequest = serde_json::from_str(
         r#"{"assistant_id":"assistant_id","stream":true,"include":["step_details.tool_calls[*].file_search.results[*].content"],"additional_instructions":"additional_instructions","additional_messages":[{"content":"string","role":"user","attachments":[{"file_id":"file_id","tools":[{"type":"code_interpreter"}]}],"metadata":{"foo":"string"}}],"instructions":"instructions","max_completion_tokens":256,"max_prompt_tokens":256,"metadata":{"foo":"string"},"model":"gpt-4.1","parallel_tool_calls":true,"reasoning_effort":"none","response_format":"auto","temperature":1,"tool_choice":"none","tools":[{"type":"code_interpreter"}],"top_p":1,"truncation_strategy":{"type":"auto","last_messages":1}}"#,
     )?;
@@ -148,7 +201,7 @@ async fn PinnedSse282F4D10919D22BC() -> TestResult {
         json!({"fixture":true})
     );
     let mock = Mock::Sse(&fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config)?;
     let mut stream: SseStream = client
         .Beta()
         .Threads()
@@ -175,6 +228,10 @@ async fn PinnedSse282F4D10919D22BC() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("text/event-stream", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 1]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -213,6 +270,16 @@ async fn PinnedSse309CD93C70664F0E() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedSse36C14321B2F9D248() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.beta.threads.create_and_run")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Assistants API is deprecated in favor of the Responses API"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Extra::GenBetaThreadsCreateAndRunRequest =
         serde_json::from_str(r#"{"assistant_id":"assistant_id","stream":true}"#)?;
     let fixture = format!(
@@ -220,7 +287,7 @@ async fn PinnedSse36C14321B2F9D248() -> TestResult {
         json!({"fixture":true})
     );
     let mock = Mock::Sse(&fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config)?;
     let mut stream: SseStream = client.Beta().Threads().CreateAndRunStream(&params).await?;
     assert!(!stream.IsClosed());
     assert_eq!(
@@ -238,10 +305,21 @@ async fn PinnedSse36C14321B2F9D248() -> TestResult {
         serde_json::from_str(r#""assistants=v2""#)?,
         ("text/event-stream", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 1]
+    );
     Ok(())
 }
 #[tokio::test]
 async fn PinnedSse4EA17B71CDE3A76B() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.completions.create")
+        .expect("exact source notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Indexed::GenCompletionsCreateRequest = serde_json::from_str(
         r#"{"model":"gpt-3.5-turbo-instruct","prompt":"This is a test.","stream":true}"#,
     )?;
@@ -250,7 +328,7 @@ async fn PinnedSse4EA17B71CDE3A76B() -> TestResult {
         json!({"fixture":true})
     );
     let mock = Mock::Sse(&fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config)?;
     let mut stream: SseStream = client.Completions().CreateStream(&params).await?;
     assert!(!stream.IsClosed());
     assert_eq!(
@@ -270,6 +348,10 @@ async fn PinnedSse4EA17B71CDE3A76B() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("text/event-stream", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 1]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -380,6 +462,13 @@ async fn PinnedSseC58219F12D6F02D7() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedSseD160B7C2F7F1C22B() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.completions.create")
+        .expect("exact source notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = openai::Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let params: Indexed::GenCompletionsCreateRequest = serde_json::from_str(
         r#"{"model":"gpt-3.5-turbo-instruct","prompt":"This is a test.","stream":true,"best_of":0,"echo":true,"frequency_penalty":-2,"logit_bias":{"foo":0},"logprobs":0,"max_tokens":16,"n":1,"presence_penalty":-2,"seed":0,"stop":"\n","stream_options":{"include_obfuscation":true,"include_usage":true},"suffix":"test.","temperature":1,"top_p":1,"user":"user-1234"}"#,
     )?;
@@ -388,7 +477,7 @@ async fn PinnedSseD160B7C2F7F1C22B() -> TestResult {
         json!({"fixture":true})
     );
     let mock = Mock::Sse(&fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config)?;
     let mut stream: SseStream = client.Completions().CreateStream(&params).await?;
     assert!(!stream.IsClosed());
     assert_eq!(
@@ -408,6 +497,10 @@ async fn PinnedSseD160B7C2F7F1C22B() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("text/event-stream", serde_json::from_str(r#"null"#)?),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 1]
+    );
     Ok(())
 }
 #[tokio::test]

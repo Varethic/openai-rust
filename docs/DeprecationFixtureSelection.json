@@ -1,0 +1,2294 @@
+{
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "sourceDefinitions": 526,
+  "fixtures": [
+    {
+      "file": "tests/PinnedBinaryCases.rs",
+      "test": "PinnedBinary5C2DFF18F28330C1",
+      "operation": "client.videos.download_content",
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "cd7961c0cb99ad16f185c681861455909a6904b78b78649a68521f63d64b1df5",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_download_content_with_all_params",
+        "tests/api_resources/test_videos.py::TestVideos::test_method_download_content_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedBinaryCases.rs",
+      "test": "PinnedBinary687DD647C470146C",
+      "operation": "client.videos.download_content",
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "ee6e3de05f153c65fe145022919d00cf3b451ed35a09771cd65e39590fbbbe8a",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_download_content",
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_download_content",
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_download_content",
+        "tests/api_resources/test_videos.py::TestVideos::test_method_download_content",
+        "tests/api_resources/test_videos.py::TestVideos::test_raw_response_download_content",
+        "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_download_content"
+      ]
+    },
+    {
+      "file": "tests/PinnedBinaryCases.rs",
+      "test": "PinnedBinary985204E4651C855A",
+      "operation": "client.videos.download_content",
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "expectedInvocations": 3,
+      "mode": "predispatch",
+      "bodySha256": "963cc7fed1198b9d17a5c27ed4aa4092903821d86f65190ee59e6f00a3baca91",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_path_params_download_content",
+        "tests/api_resources/test_videos.py::TestVideos::test_path_params_download_content"
+      ]
+    },
+    {
+      "file": "tests/PinnedBinaryCases.rs",
+      "test": "PinnedBinaryC347FAA334E92BF5",
+      "operation": "client.files.retrieve_content",
+      "message": "The `.content()` method should be used instead",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "c1a8721b3b4250ee89d239f29b7c8c68c2a3f239ad0f86e2740d90b32674af11",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_files.py::TestAsyncFiles::test_method_retrieve_content",
+        "tests/api_resources/test_files.py::TestAsyncFiles::test_raw_response_retrieve_content",
+        "tests/api_resources/test_files.py::TestAsyncFiles::test_streaming_response_retrieve_content",
+        "tests/api_resources/test_files.py::TestFiles::test_method_retrieve_content",
+        "tests/api_resources/test_files.py::TestFiles::test_raw_response_retrieve_content",
+        "tests/api_resources/test_files.py::TestFiles::test_streaming_response_retrieve_content"
+      ]
+    },
+    {
+      "file": "tests/PinnedBinaryCases.rs",
+      "test": "PinnedBinaryC47F93D9D8AB7271",
+      "operation": "client.files.retrieve_content",
+      "message": "The `.content()` method should be used instead",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "30563764ca2b2751649d856156910a91223ca5b2520d691b3f90cf10c6150247",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_files.py::TestAsyncFiles::test_path_params_retrieve_content",
+        "tests/api_resources/test_files.py::TestFiles::test_path_params_retrieve_content"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinary001B87159A8C224E",
+      "operation": "client.evals.runs.output_items.list",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "3254765b5a2ed3bd573caa247d7b683cafc2d4dfe7010a3b26ef1b02a256e17a",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/runs/test_output_items.py::TestAsyncOutputItems::test_method_list",
+        "tests/api_resources/evals/runs/test_output_items.py::TestAsyncOutputItems::test_raw_response_list",
+        "tests/api_resources/evals/runs/test_output_items.py::TestAsyncOutputItems::test_streaming_response_list",
+        "tests/api_resources/evals/runs/test_output_items.py::TestOutputItems::test_method_list",
+        "tests/api_resources/evals/runs/test_output_items.py::TestOutputItems::test_raw_response_list",
+        "tests/api_resources/evals/runs/test_output_items.py::TestOutputItems::test_streaming_response_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinary198BF6AEAA304DA1",
+      "operation": "client.beta.threads.runs.submit_tool_outputs",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "079768db7c4cc7ac83b172ec19e35e0a285991fe30cbf7a2fe141f09f14743de",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_submit_tool_outputs_with_all_params_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_submit_tool_outputs_with_all_params_overload_1"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinary1BB3435F23E58479",
+      "operation": "client.beta.threads.runs.create",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "07db8503cda8e1cbeddb4eabf07d38cd09c58196c34473cd8cb314429b42eaa9",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_create_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_raw_response_create_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_streaming_response_create_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_create_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_raw_response_create_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_streaming_response_create_overload_1"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinary1DA83754C9D98C48",
+      "operation": "client.beta.threads.update",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "53e0816c98a3212b1b387fe3d77131b433663f4b4ccac143e07329520f8f03e9",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_method_update_with_all_params",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_method_update_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinary261E56CF8A7FD7DE",
+      "operation": "client.beta.assistants.create",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "389aa32e088168187c9ba5ec91b30b8350c6356b3e72f4e96f10b1146a8bf0ad",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_method_create_with_all_params",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_method_create_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinary288D9C8728304B77",
+      "operation": "client.beta.threads.messages.create",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "3c204ce6eb13a1a7304732aa0033284e65ec4d5a41b4eb81de627337ce70763a",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_method_create_with_all_params",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_method_create_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinary37B34859799D3AF6",
+      "operation": "client.beta.threads.retrieve",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "a5f1f57b17306b5e6f9393a9a438907fe346acc4c8b73247d23f7def44474b66",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_method_retrieve",
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_raw_response_retrieve",
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_streaming_response_retrieve",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_method_retrieve",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_raw_response_retrieve",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_streaming_response_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinary3D02B8FEB2E9A88C",
+      "operation": "client.beta.threads.runs.update",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "ccae2315adba3bd421d557a8ab4c7ee1ca2356eade4c1a22c3c897e06b0d9f41",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_update",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_raw_response_update",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_streaming_response_update",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_update",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_raw_response_update",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_streaming_response_update"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinary73265C6D5E584EF1",
+      "operation": "client.beta.threads.messages.delete",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "430b12dc70341e3f393c54b7d86dda388ca776dd3f410f4860db3fd7e79b1d95",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_method_delete",
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_raw_response_delete",
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_streaming_response_delete",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_method_delete",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_raw_response_delete",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_streaming_response_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinary7EA3ABBEECF269E0",
+      "operation": "client.beta.threads.runs.cancel",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "efea49e70ae674840f37f9a755a3395aa1f8d870606a424495e34d197241cdf9",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_cancel",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_raw_response_cancel",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_streaming_response_cancel",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_cancel",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_raw_response_cancel",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_streaming_response_cancel"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinaryA16B9851F45CB198",
+      "operation": "client.evals.create",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "883f13d8febc4b9e3482a9d6d8cc87a877c7cf019673fb59d8a955218e4f76a6",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_method_create",
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_raw_response_create",
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_streaming_response_create",
+        "tests/api_resources/test_evals.py::TestEvals::test_method_create",
+        "tests/api_resources/test_evals.py::TestEvals::test_raw_response_create",
+        "tests/api_resources/test_evals.py::TestEvals::test_streaming_response_create"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinaryA363CA7C6A290179",
+      "operation": "client.beta.assistants.list",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "6c215700a2c75326d4e5fcea40c47ed6efd582e46a04deb1e3e281f6212500e1",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_method_list",
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_raw_response_list",
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_streaming_response_list",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_method_list",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_raw_response_list",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_streaming_response_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinaryC4D62911DE577A24",
+      "operation": "client.evals.runs.output_items.retrieve",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "3bc87adc35a4337c2d64e71288322117d20d93573092e78e2e1e8ef1b5341b2b",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/runs/test_output_items.py::TestAsyncOutputItems::test_method_retrieve",
+        "tests/api_resources/evals/runs/test_output_items.py::TestAsyncOutputItems::test_raw_response_retrieve",
+        "tests/api_resources/evals/runs/test_output_items.py::TestAsyncOutputItems::test_streaming_response_retrieve",
+        "tests/api_resources/evals/runs/test_output_items.py::TestOutputItems::test_method_retrieve",
+        "tests/api_resources/evals/runs/test_output_items.py::TestOutputItems::test_raw_response_retrieve",
+        "tests/api_resources/evals/runs/test_output_items.py::TestOutputItems::test_streaming_response_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinaryC6060D9FEFE7F31A",
+      "operation": "client.beta.threads.runs.update",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "f6abff22c6316861a08baa55017585f5fd785c042445fcff45adb7b856bfb986",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_update_with_all_params",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_update_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinaryCCBEEEAC38F041A9",
+      "operation": "client.evals.delete",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "8de40dfe66da53fa0d0b3417507a7ff27e856767e53c5dee7e868d080d15a2c5",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_method_delete",
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_raw_response_delete",
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_streaming_response_delete",
+        "tests/api_resources/test_evals.py::TestEvals::test_method_delete",
+        "tests/api_resources/test_evals.py::TestEvals::test_raw_response_delete",
+        "tests/api_resources/test_evals.py::TestEvals::test_streaming_response_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinaryD6CDFB9CE5E007C9",
+      "operation": "client.videos.delete",
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "bc4dc1eabe809ed43727ede63923e0ebe66c006bd289b0aa78d836b12d7250c5",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_delete",
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_delete",
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_delete",
+        "tests/api_resources/test_videos.py::TestVideos::test_method_delete",
+        "tests/api_resources/test_videos.py::TestVideos::test_raw_response_delete",
+        "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases1.rs",
+      "test": "PinnedOrdinaryDF6AF65B685C73BA",
+      "operation": "client.beta.threads.delete",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "28ac4355a1639384fc105f7d4c4dd31d139f410bf14c8ff1908e391027a4ec32",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_method_delete",
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_raw_response_delete",
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_streaming_response_delete",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_method_delete",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_raw_response_delete",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_streaming_response_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinary0CD381833A95BEF5",
+      "operation": "client.beta.threads.runs.create",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "9081fefe872911418c7c6ada46cc9e99062704af5f15623ee97a594b18fbc3fa",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_create_with_all_params_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_create_with_all_params_overload_1"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinary125A9843DB89B6A9",
+      "operation": "client.beta.threads.messages.create",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "6b066e30d84c5198b0227cd82e8d982c29c9df60e0a89ec8db2a1fc83ecdbf91",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_method_create",
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_raw_response_create",
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_streaming_response_create",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_method_create",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_raw_response_create",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_streaming_response_create"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinary147817F7E4F88F5E",
+      "operation": "client.videos.retrieve",
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "3515aed6167ee26a3f677f31ec8f5df74a991b3ceeba117fb1afe3357f7c6275",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_retrieve",
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_retrieve",
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_retrieve",
+        "tests/api_resources/test_videos.py::TestVideos::test_method_retrieve",
+        "tests/api_resources/test_videos.py::TestVideos::test_raw_response_retrieve",
+        "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinary2E4430277C487284",
+      "operation": "client.evals.list",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "da31bbaef215932688cfdd0b79ea9b81ee0d6bffd0eb3600c7779cdce2d9a499",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_method_list",
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_raw_response_list",
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_streaming_response_list",
+        "tests/api_resources/test_evals.py::TestEvals::test_method_list",
+        "tests/api_resources/test_evals.py::TestEvals::test_raw_response_list",
+        "tests/api_resources/test_evals.py::TestEvals::test_streaming_response_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinary35659728F3E47B91",
+      "operation": "client.beta.threads.messages.list",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "484b2dcdc79965855c4d5008f388d23f758833524b7032e755a06022d81aad2d",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_method_list",
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_raw_response_list",
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_streaming_response_list",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_method_list",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_raw_response_list",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_streaming_response_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinary3807548904D9E5F6",
+      "operation": "client.beta.threads.runs.steps.list",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "f89c3575bef8b2415b5348905e5402f62c79ddca99ccd102db49e46f52c3c9ed",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_method_list_with_all_params",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_method_list_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinary480C00B6918802E6",
+      "operation": "client.evals.create",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "60565554de5139cc11b43433288c47cf9f470f9972e728361399f6515b7d5de0",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_method_create_with_all_params",
+        "tests/api_resources/test_evals.py::TestEvals::test_method_create_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinary4FDFCE2582609597",
+      "operation": "client.evals.runs.create",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "c69f7ff4d0634713c177887b21453e9cdfa56e8947c7ce69f98fbd22923a44cd",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_method_create_with_all_params",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_method_create_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinary5F320288147C448C",
+      "operation": "client.videos.get_character",
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "bf7122f24492b1799fcf7a6bb367ddb2535857fb4423775ab8e359e045d47d7c",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_get_character",
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_get_character",
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_get_character",
+        "tests/api_resources/test_videos.py::TestVideos::test_method_get_character",
+        "tests/api_resources/test_videos.py::TestVideos::test_raw_response_get_character",
+        "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_get_character"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinary672EF6A400BDDB6B",
+      "operation": "client.beta.threads.update",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "950b6389127803da5927925cfd320c0ff3d60b39e56ca8cceaaa25114e3ecceb",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_method_update",
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_raw_response_update",
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_streaming_response_update",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_method_update",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_raw_response_update",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_streaming_response_update"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinary69B7CA94EA3D56E4",
+      "operation": "client.beta.assistants.list",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "c07306cc5f7f84aa1549b76125f0debf8de27e23e3d35253e7ee21d809d7cdfc",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_method_list_with_all_params",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_method_list_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinary7846472C6E6F4D74",
+      "operation": "client.beta.threads.runs.list",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "c61ec551ec0d4b8d9e7c3a58af917cd81ffc0ae7ae8625b50d0b28fd8e656878",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_list",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_raw_response_list",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_streaming_response_list",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_list",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_raw_response_list",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_streaming_response_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinary7EC80C0638A4F508",
+      "operation": "client.evals.retrieve",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "a1a1503bfba57a979957268aab6a6917881c5904b845ad52af8f0bf8f16a746a",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_method_retrieve",
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_raw_response_retrieve",
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_streaming_response_retrieve",
+        "tests/api_resources/test_evals.py::TestEvals::test_method_retrieve",
+        "tests/api_resources/test_evals.py::TestEvals::test_raw_response_retrieve",
+        "tests/api_resources/test_evals.py::TestEvals::test_streaming_response_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinaryA04F7AD58B6D6CB1",
+      "operation": "client.beta.threads.runs.steps.retrieve",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "4b6b6552b07e75339d5b47e9f452a3d4776e1fe698300243707e4c7d933c551b",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_method_retrieve_with_all_params",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_method_retrieve_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinaryA20852C7EEE04498",
+      "operation": "client.beta.assistants.update",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "39238e4b3a9d727d93068d75f26b66ae6106276ffe4cfd2199e3267c3271bd2b",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_method_update",
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_raw_response_update",
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_streaming_response_update",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_method_update",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_raw_response_update",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_streaming_response_update"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinaryA5BE9B6858ECF2B0",
+      "operation": "client.evals.update",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "091925d79da4bb081647040fe5202fa1dd423bb2a7537f5b58e40c379e2e6ae7",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_method_update_with_all_params",
+        "tests/api_resources/test_evals.py::TestEvals::test_method_update_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinaryA99933F3CF19D2E5",
+      "operation": "client.evals.runs.delete",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "8250ff5aadff477f6caf871ccda649d289050c9cc7b70eaec25d0efc291d5773",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_method_delete",
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_raw_response_delete",
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_streaming_response_delete",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_method_delete",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_raw_response_delete",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_streaming_response_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinaryB7311C05771A878D",
+      "operation": "client.beta.threads.create",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "cba035ed9b12a5c48cc4c454117cf7bd68e975026ef9b08b904aa26730f72fe1",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_method_create_with_all_params",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_method_create_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinaryCBC189FE92EA1331",
+      "operation": "client.beta.threads.create_and_run",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "1554b490840944bf32e4c6077f08328b59dfe6eae0aaee589068f6679353fb1a",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_method_create_and_run_with_all_params_overload_1",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_method_create_and_run_with_all_params_overload_1"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinaryCE67BB86DB1A7B9E",
+      "operation": "client.evals.update",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "6df718849ee5c26b0f067a4008b471cdbd33d00620d48eedb78a66f53392ff4c",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_method_update",
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_raw_response_update",
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_streaming_response_update",
+        "tests/api_resources/test_evals.py::TestEvals::test_method_update",
+        "tests/api_resources/test_evals.py::TestEvals::test_raw_response_update",
+        "tests/api_resources/test_evals.py::TestEvals::test_streaming_response_update"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinaryDBEA9152E52D16F9",
+      "operation": "client.beta.threads.messages.update",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "d6b73eda00193bc2949985bef31f9fdeabbac02a76b2c6475e8a2b0178859c21",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_method_update",
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_raw_response_update",
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_streaming_response_update",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_method_update",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_raw_response_update",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_streaming_response_update"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases2.rs",
+      "test": "PinnedOrdinaryE4CD6D20C3088A0C",
+      "operation": "client.beta.assistants.update",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "9954757859864d549e3f9698067a969ff1b41962e9913730a136ae747469b0b1",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_method_update_with_all_params",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_method_update_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases3.rs",
+      "test": "PinnedOrdinary108C9E60705C5DC7",
+      "operation": "client.beta.threads.runs.retrieve",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "7fd0f24c402b5e65938d4a3dc2bdbc69abe604a4115b5c7854bd842765a931e5",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_retrieve",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_raw_response_retrieve",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_streaming_response_retrieve",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_retrieve",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_raw_response_retrieve",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_streaming_response_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases3.rs",
+      "test": "PinnedOrdinary39B9071E8CC1B86B",
+      "operation": "client.evals.runs.create",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "b8caf81422975ac4b004cf002fa324a793d1480320fd747ee37ea7710eee669b",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_method_create",
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_raw_response_create",
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_streaming_response_create",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_method_create",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_raw_response_create",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_streaming_response_create"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases3.rs",
+      "test": "PinnedOrdinary3BDEDE78279C25B4",
+      "operation": "client.beta.threads.runs.submit_tool_outputs",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "29e98cea34fbfd03e62d56965811532d7daed676be0b4c30d0435c2e134a6228",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_submit_tool_outputs_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_raw_response_submit_tool_outputs_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_streaming_response_submit_tool_outputs_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_submit_tool_outputs_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_raw_response_submit_tool_outputs_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_streaming_response_submit_tool_outputs_overload_1"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases3.rs",
+      "test": "PinnedOrdinary4513F942AF2A05D5",
+      "operation": "client.beta.threads.create",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "4a7016e3b053e392d7ff2d54ab47bb4c7daf212fb6d807899d777147df57b48a",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_method_create",
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_raw_response_create",
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_streaming_response_create",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_method_create",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_raw_response_create",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_streaming_response_create"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases3.rs",
+      "test": "PinnedOrdinary4BD821971C0F562A",
+      "operation": "client.videos.remix",
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "61f6a99ac3aaee09d41e77f6d1be3e5b0a4ec55c86a459d2194282b321e9f896",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_remix",
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_remix",
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_remix",
+        "tests/api_resources/test_videos.py::TestVideos::test_method_remix",
+        "tests/api_resources/test_videos.py::TestVideos::test_raw_response_remix",
+        "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_remix"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases3.rs",
+      "test": "PinnedOrdinary7593805FAA5BDD15",
+      "operation": "client.beta.assistants.create",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "f723ff3b4d4166da5474351ccb5bd9102dd43bebdde2341e1f01ce16de690ee4",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_method_create",
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_raw_response_create",
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_streaming_response_create",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_method_create",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_raw_response_create",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_streaming_response_create"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases3.rs",
+      "test": "PinnedOrdinaryC28054EA94450351",
+      "operation": "client.evals.runs.list",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "6e72a9d697a01684b148648ea8d6b5343aed25fd658772e7c08f20705faad0bd",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_method_list",
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_raw_response_list",
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_streaming_response_list",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_method_list",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_raw_response_list",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_streaming_response_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases3.rs",
+      "test": "PinnedOrdinaryE3D7FA27B7EC06D8",
+      "operation": "client.beta.threads.create_and_run",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "4f55f8ad7c6d434e377a5f227962115975b89071712e04fa64312cb3800971b7",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_method_create_and_run_overload_1",
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_raw_response_create_and_run_overload_1",
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_streaming_response_create_and_run_overload_1",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_method_create_and_run_overload_1",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_raw_response_create_and_run_overload_1",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_streaming_response_create_and_run_overload_1"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases3.rs",
+      "test": "PinnedOrdinaryE6924EAC3286186C",
+      "operation": "client.completions.create",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "c15efa0745ee79de906569d6759d9384f57469bbfefdb8f03a8f567455e9debd",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_completions.py::TestAsyncCompletions::test_method_create_overload_1",
+        "tests/api_resources/test_completions.py::TestAsyncCompletions::test_raw_response_create_overload_1",
+        "tests/api_resources/test_completions.py::TestAsyncCompletions::test_streaming_response_create_overload_1",
+        "tests/api_resources/test_completions.py::TestCompletions::test_method_create_overload_1",
+        "tests/api_resources/test_completions.py::TestCompletions::test_raw_response_create_overload_1",
+        "tests/api_resources/test_completions.py::TestCompletions::test_streaming_response_create_overload_1"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases3.rs",
+      "test": "PinnedOrdinaryFE07D3B0A5411E3E",
+      "operation": "client.videos.list",
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "8bb43744425c04971fce0aaab9fd7db3dc842fa79e84fa6b9c14ceacc953c85f",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_list",
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_raw_response_list",
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_streaming_response_list",
+        "tests/api_resources/test_videos.py::TestVideos::test_method_list",
+        "tests/api_resources/test_videos.py::TestVideos::test_raw_response_list",
+        "tests/api_resources/test_videos.py::TestVideos::test_streaming_response_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinary00FAA8E5E66FF9AA",
+      "operation": "client.evals.runs.output_items.list",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "9fa13e1feaf401607db1a41475354981f1f1da9f2b86e188e1626fd455ce1c99",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/runs/test_output_items.py::TestAsyncOutputItems::test_method_list_with_all_params",
+        "tests/api_resources/evals/runs/test_output_items.py::TestOutputItems::test_method_list_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinary3694FCB8F35924C1",
+      "operation": "client.beta.threads.runs.steps.retrieve",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "552774e29fc10ca7ef455d68e2eb8993d283f7c4e1006810237bcdb4bc858bb5",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_method_retrieve",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_raw_response_retrieve",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_streaming_response_retrieve",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_method_retrieve",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_raw_response_retrieve",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_streaming_response_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinary4ED08C1CD87E041A",
+      "operation": "client.evals.list",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "2b3867412526f95cea9828a7db622ca2745680a4b1d93f3fca3f9e3be6a5df6b",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_method_list_with_all_params",
+        "tests/api_resources/test_evals.py::TestEvals::test_method_list_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinary52E2995DC7C335C4",
+      "operation": "client.videos.list",
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "785cfbbafdd58d140fd9eb79012cfadb9153807a81de782a0754d925f5ecfb32",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_method_list_with_all_params",
+        "tests/api_resources/test_videos.py::TestVideos::test_method_list_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinary54D5D5D904F72BA3",
+      "operation": "client.evals.runs.cancel",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "5dd69ebaafac3c6082adf632915ddb926fc50c309fad6cafe7051f85726c00ed",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_method_cancel",
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_raw_response_cancel",
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_streaming_response_cancel",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_method_cancel",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_raw_response_cancel",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_streaming_response_cancel"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinary620C9AC19DCA3515",
+      "operation": "client.beta.threads.messages.list",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "d9eec8cf8bd82de4b18a13f6e93b3a7124d31152ef70aff7ac714f67dfc90b0f",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_method_list_with_all_params",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_method_list_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinary6A7B2E941E88FC8A",
+      "operation": "client.completions.create",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "4457bf99dd8865bd5a6c9d90b81e1d92487b52e9bc9f72910cd0ce63dc7f6629",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_completions.py::TestAsyncCompletions::test_method_create_with_all_params_overload_1",
+        "tests/api_resources/test_completions.py::TestCompletions::test_method_create_with_all_params_overload_1"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinary74A709B7433E4142",
+      "operation": "client.evals.runs.retrieve",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "ad5f28bdea3d5a51a5cd8029d5a28c225694e1e8ee6fe710543e1a9793c78de1",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_method_retrieve",
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_raw_response_retrieve",
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_streaming_response_retrieve",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_method_retrieve",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_raw_response_retrieve",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_streaming_response_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinary75C25760AA61BFB4",
+      "operation": "client.beta.threads.runs.steps.list",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "13591e63e92146e9d28d469445a86486a8cd5e73fc3b209e769f75abaf59794d",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_method_list",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_raw_response_list",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_streaming_response_list",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_method_list",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_raw_response_list",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_streaming_response_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinary77AF633263CEA765",
+      "operation": "client.beta.threads.messages.update",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "0693f3c327c01c4bf7fcf8880e2c58e134cc5f8730d06196fb3373eeec4566e8",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_method_update_with_all_params",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_method_update_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinary931D351FE97825AC",
+      "operation": "client.beta.threads.runs.list",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "b40411bb90d29367221f214371948527dea84b02317cad0ee602c1e9a7b6d164",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_list_with_all_params",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_list_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinaryA1E32CC1B26251DC",
+      "operation": "client.evals.runs.list",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "f9ca1853e777ef820476998c3312d570c3c01f0a903117d77eba84b01b4868e0",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_method_list_with_all_params",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_method_list_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinaryAC7A849E87FAE21C",
+      "operation": "client.beta.threads.messages.retrieve",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "8c4c658b0287dd599431736816d14ef637ed3a378cbfe59f7b2b2b79719263a8",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_method_retrieve",
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_raw_response_retrieve",
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_streaming_response_retrieve",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_method_retrieve",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_raw_response_retrieve",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_streaming_response_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinaryB691F14C6AE75545",
+      "operation": "client.beta.assistants.delete",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "6ab85ab10b6d3f008ecbf14665513fa1afc867dc7456599c3d7300338a936f51",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_method_delete",
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_raw_response_delete",
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_streaming_response_delete",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_method_delete",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_raw_response_delete",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_streaming_response_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedOrdinaryCases4.rs",
+      "test": "PinnedOrdinaryDF2C0D0A9DFB00A8",
+      "operation": "client.beta.assistants.retrieve",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "20bea67dd4dad4a266c8b84823579fd28a674615110b8f8929c107b184ac3d26",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_method_retrieve",
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_raw_response_retrieve",
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_streaming_response_retrieve",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_method_retrieve",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_raw_response_retrieve",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_streaming_response_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedSseCases.rs",
+      "test": "PinnedSse040C43200DD30801",
+      "operation": "client.beta.threads.runs.submit_tool_outputs",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 1,
+      "mode": "mock",
+      "bodySha256": "1eb6dc674da090a687461cf3e77002348b2bc17e1b103ec7a8fe8538941861df",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_submit_tool_outputs_overload_2",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_raw_response_submit_tool_outputs_overload_2",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_streaming_response_submit_tool_outputs_overload_2",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_submit_tool_outputs_overload_2",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_raw_response_submit_tool_outputs_overload_2",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_streaming_response_submit_tool_outputs_overload_2"
+      ]
+    },
+    {
+      "file": "tests/PinnedSseCases.rs",
+      "test": "PinnedSse1750467F85A23726",
+      "operation": "client.beta.threads.create_and_run",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 1,
+      "mode": "mock",
+      "bodySha256": "a2ca060836e4472c76923df0a84d3aadf806869c79351ed84cce5c3f0615570b",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_method_create_and_run_with_all_params_overload_2",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_method_create_and_run_with_all_params_overload_2"
+      ]
+    },
+    {
+      "file": "tests/PinnedSseCases.rs",
+      "test": "PinnedSse21ACAC76F7366489",
+      "operation": "client.beta.threads.runs.create",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 1,
+      "mode": "mock",
+      "bodySha256": "3951886b2dda98a267bc221811b2de4463696cf65e9524c8768d2d82ca902106",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_create_overload_2",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_raw_response_create_overload_2",
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_streaming_response_create_overload_2",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_create_overload_2",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_raw_response_create_overload_2",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_streaming_response_create_overload_2"
+      ]
+    },
+    {
+      "file": "tests/PinnedSseCases.rs",
+      "test": "PinnedSse282F4D10919D22BC",
+      "operation": "client.beta.threads.runs.create",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 1,
+      "mode": "mock",
+      "bodySha256": "55bff82f992000fcc1d1a2121ecdd9ba30055e1d3032874fb02fa90cea06225a",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_method_create_with_all_params_overload_2",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_method_create_with_all_params_overload_2"
+      ]
+    },
+    {
+      "file": "tests/PinnedSseCases.rs",
+      "test": "PinnedSse36C14321B2F9D248",
+      "operation": "client.beta.threads.create_and_run",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 1,
+      "mode": "mock",
+      "bodySha256": "b51c6a77a7b243a9baac33524d19c99de4f132b5293f9a2156e82eb7e908ce1d",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_method_create_and_run_overload_2",
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_raw_response_create_and_run_overload_2",
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_streaming_response_create_and_run_overload_2",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_method_create_and_run_overload_2",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_raw_response_create_and_run_overload_2",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_streaming_response_create_and_run_overload_2"
+      ]
+    },
+    {
+      "file": "tests/PinnedSseCases.rs",
+      "test": "PinnedSse4EA17B71CDE3A76B",
+      "operation": "client.completions.create",
+      "message": "deprecated",
+      "expectedInvocations": 1,
+      "mode": "mock",
+      "bodySha256": "87af805d640c76e5fbbacfa02e006bd496a1eb1becf1a479db398f33cfdbde0b",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_completions.py::TestAsyncCompletions::test_method_create_overload_2",
+        "tests/api_resources/test_completions.py::TestAsyncCompletions::test_raw_response_create_overload_2",
+        "tests/api_resources/test_completions.py::TestAsyncCompletions::test_streaming_response_create_overload_2",
+        "tests/api_resources/test_completions.py::TestCompletions::test_method_create_overload_2",
+        "tests/api_resources/test_completions.py::TestCompletions::test_raw_response_create_overload_2",
+        "tests/api_resources/test_completions.py::TestCompletions::test_streaming_response_create_overload_2"
+      ]
+    },
+    {
+      "file": "tests/PinnedSseCases.rs",
+      "test": "PinnedSseD160B7C2F7F1C22B",
+      "operation": "client.completions.create",
+      "message": "deprecated",
+      "expectedInvocations": 1,
+      "mode": "mock",
+      "bodySha256": "aa920fa3878bc5b2adcb4437ed44002a66c1abb9df5e75f83ce90e5a4152161c",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_completions.py::TestAsyncCompletions::test_method_create_with_all_params_overload_2",
+        "tests/api_resources/test_completions.py::TestCompletions::test_method_create_with_all_params_overload_2"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases1.rs",
+      "test": "PinnedStrictStable137199607D3F1730",
+      "operation": "client.fine_tuning.checkpoints.permissions.delete",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "079f3e7172f9238a3d8904bf96da03aa78ada2c593d4d6113755f9fbd144cefc",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_method_delete",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_raw_response_delete",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_streaming_response_delete",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_method_delete",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_raw_response_delete",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_streaming_response_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases1.rs",
+      "test": "PinnedStrictStable1877819A41458C2A",
+      "operation": "client.fine_tuning.jobs.cancel",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "9301b9d47d1aed494840740ee442652b35bac48abe097e43ee7ae73a67dab058",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_method_cancel",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_raw_response_cancel",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_streaming_response_cancel",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_method_cancel",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_raw_response_cancel",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_streaming_response_cancel"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases1.rs",
+      "test": "PinnedStrictStable99A5CF1518A75805",
+      "operation": "client.fine_tuning.checkpoints.permissions.list",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "a4b27c74cdb37092864180c79fe5aad60ffa7497c6e35dd3881551053d6684ff",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_method_list",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_raw_response_list",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_streaming_response_list",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_method_list",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_raw_response_list",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_streaming_response_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases1.rs",
+      "test": "PinnedStrictStableDD4D0A74E7DBA385",
+      "operation": "client.fine_tuning.jobs.list",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "583d6a942805e351c21a54f515a848d718294e6e1fc23d17a579f7cd8d059b2f",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_method_list_with_all_params",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_method_list_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases1.rs",
+      "test": "PinnedStrictStableE136EF61EB41A8C9",
+      "operation": "client.fine_tuning.checkpoints.permissions.list",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "45576806e84d6e55cdec6eece2db300d78f057723c9bb9fc70c373ff3595a5c5",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_method_list_with_all_params",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_method_list_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases2.rs",
+      "test": "PinnedStrictStable1DC63D29C564A67E",
+      "operation": "client.fine_tuning.alpha.graders.run",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "6906710b390f4c69436ff04fedea3d9a58b8db661c2578228707c03e96fcf9b4",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestAsyncGraders::test_method_run_with_all_params",
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestGraders::test_method_run_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases2.rs",
+      "test": "PinnedStrictStable3DB6A4FA4282EDF0",
+      "operation": "client.fine_tuning.jobs.create",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "bb76fe8f6d6fec5d49a15723aeb8e39423d6d0ce5a87894971fa213c6e28c6d3",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_method_create",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_raw_response_create",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_streaming_response_create",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_method_create",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_raw_response_create",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_streaming_response_create"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases2.rs",
+      "test": "PinnedStrictStable49BE81389B815DA5",
+      "operation": "client.fine_tuning.jobs.checkpoints.list",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "34ee8d24f4f72a241e6334ad02f66187dee076117f2c5a5dadbc302823cbdb8c",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/jobs/test_checkpoints.py::TestAsyncCheckpoints::test_method_list_with_all_params",
+        "tests/api_resources/fine_tuning/jobs/test_checkpoints.py::TestCheckpoints::test_method_list_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases2.rs",
+      "test": "PinnedStrictStable9EED2C4A659B55F1",
+      "operation": "client.fine_tuning.checkpoints.permissions.retrieve",
+      "message": "Retrieve is deprecated. Please swap to the paginated list method instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "f6a71eef658a736f3e55b5dc34b7ce451db38376a9a2da4f5882df155755ca81",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_method_retrieve_with_all_params",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_method_retrieve_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases2.rs",
+      "test": "PinnedStrictStableB348E05574A62815",
+      "operation": "client.fine_tuning.jobs.create",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "b0668abde4d81c2c40bdfb16ca9ac7a55d2e133d17482f1cc27938eeeb5ec2fe",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_method_create_with_all_params",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_method_create_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases3.rs",
+      "test": "PinnedStrictStable0B6B1C20D8ED306A",
+      "operation": "client.fine_tuning.jobs.list_events",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "3211112cec2254d3b6d1eddaf2412dd10b3a3080e574d069cae7b4ad36a3c60f",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_method_list_events",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_raw_response_list_events",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_streaming_response_list_events",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_method_list_events",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_raw_response_list_events",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_streaming_response_list_events"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases3.rs",
+      "test": "PinnedStrictStable16892BCF3D870B30",
+      "operation": "client.fine_tuning.checkpoints.permissions.create",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "b88cde4c620ee0342c6795badc03653af1afb5c24f58223d599fac4e8a65440a",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_method_create",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_raw_response_create",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_streaming_response_create",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_method_create",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_raw_response_create",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_streaming_response_create"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases3.rs",
+      "test": "PinnedStrictStable59A6D985BDDE2701",
+      "operation": "client.fine_tuning.jobs.checkpoints.list",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "14e97c7e8ee56def6f3d49a1937178172158f6484b49a8f40e1e8d6ae208fe4f",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/jobs/test_checkpoints.py::TestAsyncCheckpoints::test_method_list",
+        "tests/api_resources/fine_tuning/jobs/test_checkpoints.py::TestAsyncCheckpoints::test_raw_response_list",
+        "tests/api_resources/fine_tuning/jobs/test_checkpoints.py::TestAsyncCheckpoints::test_streaming_response_list",
+        "tests/api_resources/fine_tuning/jobs/test_checkpoints.py::TestCheckpoints::test_method_list",
+        "tests/api_resources/fine_tuning/jobs/test_checkpoints.py::TestCheckpoints::test_raw_response_list",
+        "tests/api_resources/fine_tuning/jobs/test_checkpoints.py::TestCheckpoints::test_streaming_response_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases3.rs",
+      "test": "PinnedStrictStable7D3B8528F418B03E",
+      "operation": "client.fine_tuning.jobs.pause",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "a2131757bb7e2341d952f9025b5fc99c10e48e5aad1bcdc5d66176302ab9d823",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_method_pause",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_raw_response_pause",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_streaming_response_pause",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_method_pause",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_raw_response_pause",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_streaming_response_pause"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases3.rs",
+      "test": "PinnedStrictStableBA8921AB2D6478A0",
+      "operation": "client.fine_tuning.alpha.graders.run",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "63b99a89f659eed2d7ee66eb90eb2c819c61eddeb043888f236838b3b9f5e51c",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestAsyncGraders::test_method_run",
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestAsyncGraders::test_raw_response_run",
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestAsyncGraders::test_streaming_response_run",
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestGraders::test_method_run",
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestGraders::test_raw_response_run",
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestGraders::test_streaming_response_run"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases3.rs",
+      "test": "PinnedStrictStableDAE637E981864C1A",
+      "operation": "client.fine_tuning.alpha.graders.validate",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "726d2b4650988c1081a5cc775b14630b9ae958f7df30109b39438549288b10cb",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestAsyncGraders::test_method_validate",
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestAsyncGraders::test_method_validate_with_all_params",
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestAsyncGraders::test_raw_response_validate",
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestAsyncGraders::test_streaming_response_validate",
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestGraders::test_method_validate",
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestGraders::test_method_validate_with_all_params",
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestGraders::test_raw_response_validate",
+        "tests/api_resources/fine_tuning/alpha/test_graders.py::TestGraders::test_streaming_response_validate"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases4.rs",
+      "test": "PinnedStrictStable17134BC34863D517",
+      "operation": "client.fine_tuning.checkpoints.permissions.retrieve",
+      "message": "Retrieve is deprecated. Please swap to the paginated list method instead.",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "719f7809fba49a30556a95d4dcef7114c1ebf8cad9a3eb640b21e7dffcf8fe3a",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_method_retrieve",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_raw_response_retrieve",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_streaming_response_retrieve",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_method_retrieve",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_raw_response_retrieve",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_streaming_response_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases4.rs",
+      "test": "PinnedStrictStable53943B7CE499C9DD",
+      "operation": "client.fine_tuning.jobs.resume",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "2d6ba2e4511621a4b74214d3ddb2a0d245517786ca643be2681db72cf608aa8a",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_method_resume",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_raw_response_resume",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_streaming_response_resume",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_method_resume",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_raw_response_resume",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_streaming_response_resume"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases4.rs",
+      "test": "PinnedStrictStable83F48F6E939DC830",
+      "operation": "client.fine_tuning.jobs.list_events",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "d6b14cce102b3768f8c12ab05b5ab3eb1d744f1e8d95c74c92c38677e1c4755f",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_method_list_events_with_all_params",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_method_list_events_with_all_params"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases4.rs",
+      "test": "PinnedStrictStableA8A73AB687E945A4",
+      "operation": "client.fine_tuning.jobs.list",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "eaa75c9e0ac69ffdec14f501582918fc399622ad92c18aca2bbc3ef73ec70e65",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_method_list",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_raw_response_list",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_streaming_response_list",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_method_list",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_raw_response_list",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_streaming_response_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedStrictStableCases4.rs",
+      "test": "PinnedStrictStableC3E55280E62F921A",
+      "operation": "client.fine_tuning.jobs.retrieve",
+      "message": "deprecated",
+      "expectedInvocations": 3,
+      "mode": "mock",
+      "bodySha256": "7d84514a5b2e93735c559047d21335e0c9660f4ef78a6b10e08653a849211174",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_method_retrieve",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_raw_response_retrieve",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_streaming_response_retrieve",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_method_retrieve",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_raw_response_retrieve",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_streaming_response_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath0345185FA680C1AE",
+      "operation": "client.evals.runs.retrieve",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "5c1bedf2fcc452380b6fab8b36b6e9704ea1c11aaf1bc0f32d7ef22c07b7a562",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_path_params_retrieve",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath1264E17117FEE813",
+      "operation": "client.evals.runs.output_items.retrieve",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "f0b5549f436736ce5a09e201f785d7529e8e4725963fc4fbcc61ac357c416d7e",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/runs/test_output_items.py::TestAsyncOutputItems::test_path_params_retrieve",
+        "tests/api_resources/evals/runs/test_output_items.py::TestOutputItems::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath127B5E4CCE07EE9E",
+      "operation": "client.beta.threads.messages.retrieve",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "78d9192f2e82ec950b319b92385980add6054e01406cdd85e617335bf1f1ea7d",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_path_params_retrieve",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath179F2CCC52D5C214",
+      "operation": "client.evals.delete",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "3d4c224276185bc12c7eb898d1d9ccd7f2bea7f64faa59faac2fe1c4e21e1ee7",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_path_params_delete",
+        "tests/api_resources/test_evals.py::TestEvals::test_path_params_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath18D1B3FE179B3381",
+      "operation": "client.fine_tuning.jobs.checkpoints.list",
+      "message": "deprecated",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "bf1f46cd30c13bad875ee728ed09c1db4de86b456a38352bc1797b05d86760ec",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/jobs/test_checkpoints.py::TestAsyncCheckpoints::test_path_params_list",
+        "tests/api_resources/fine_tuning/jobs/test_checkpoints.py::TestCheckpoints::test_path_params_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath192CE9DCF219F64D",
+      "operation": "client.videos.retrieve",
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "0979e5b059595b842ba3139e317838ee0483ebeebc298915ae7cb7043a321ae3",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_path_params_retrieve",
+        "tests/api_resources/test_videos.py::TestVideos::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath1E53BB427359C9B9",
+      "operation": "client.evals.runs.cancel",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "d294c0dc3c746901158c9ab8cecacee801b686096e21a5ec674d9af2d37e88d9",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_path_params_cancel",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_path_params_cancel"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath2656A7BCCF490B82",
+      "operation": "client.evals.runs.output_items.list",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "385ea4f1f4b2659e07c7352b6db5aa69c58ce0eff8949535df84040197bf2526",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/runs/test_output_items.py::TestAsyncOutputItems::test_path_params_list",
+        "tests/api_resources/evals/runs/test_output_items.py::TestOutputItems::test_path_params_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath2D934F254CF8415E",
+      "operation": "client.fine_tuning.checkpoints.permissions.delete",
+      "message": "deprecated",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "402abff2f7688ebe2caafdba53d20581c0fafe0989edd5304f6b69c4de102c54",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_path_params_delete",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_path_params_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath2EF03F5BDAF998AD",
+      "operation": "client.beta.threads.messages.list",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "ac0606dc63b160a4af79989e798308198f20e4879672d00a85491caaca518b5f",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_path_params_list",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_path_params_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath3472107C298C2B44",
+      "operation": "client.evals.runs.list",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "e4e41a3d98829c0f1215924509633e384b707b86ea0acba4d34ecc7c9a4e1f74",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_path_params_list",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_path_params_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath371267685AB7FA4D",
+      "operation": "client.evals.runs.delete",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "5a3b05e6d87924e6f42663a61a788944de44729d22d555821df2bcd9704c7f98",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_path_params_delete",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_path_params_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath40D08136B726BED6",
+      "operation": "client.beta.threads.runs.submit_tool_outputs",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "015a3359ce960653ac42324b373dae3d539a483663040512c19c2ace85dd2945",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_submit_tool_outputs_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_submit_tool_outputs_overload_1"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath41E993E048766123",
+      "operation": "client.beta.threads.runs.cancel",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "fe2cf44b75156696089b6a61a0546e97548daccd1cd128dd9623223e6ecd5d61",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_cancel",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_cancel"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath44B6FF1686E32237",
+      "operation": "client.fine_tuning.checkpoints.permissions.delete",
+      "message": "deprecated",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "ffcb7502338c8c2efde86e52169b11368beae18c3cbfd67edd9361887a8bc43b",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_path_params_delete",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_path_params_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath49131A7E900FDEBA",
+      "operation": "client.beta.assistants.update",
+      "message": "deprecated",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "6d6be6e59ed37b0d7f92924c6515a6304fbc2f7826b3f1a6f9a367fb834d5aca",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_path_params_update",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_path_params_update"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath50B582C892C435C0",
+      "operation": "client.evals.retrieve",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "e29c91174e1bcfb1588c73ab75fbe4c51ecda2f19dc07232ba046b51079d6c66",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_path_params_retrieve",
+        "tests/api_resources/test_evals.py::TestEvals::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath56F3153ADD35F836",
+      "operation": "client.videos.delete",
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "1e59610cc1a01b36150bd42666c27cdf4445e52d27b6ef7ef5933dfbba64ee64",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_path_params_delete",
+        "tests/api_resources/test_videos.py::TestVideos::test_path_params_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath57CDBA58CFD4FC5D",
+      "operation": "client.beta.threads.delete",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "d0314144e43350517857d480ea9a6e4e9b4cf5e2768b9bea947edcf809d84ce8",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_path_params_delete",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_path_params_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath73C6E86CA414CB1F",
+      "operation": "client.fine_tuning.jobs.retrieve",
+      "message": "deprecated",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "1bf6bac20461d5398b27d1275e9080e9e53490f65252e326f1066c055be9851d",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_path_params_retrieve",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath78EDFCD85B8E48EB",
+      "operation": "client.beta.threads.runs.steps.retrieve",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "bb8209ddb7a28763fec95655c6ef634384374aabe325fffdc26a3c41bc9c5d61",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_path_params_retrieve",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath79A009B6B8BD5B34",
+      "operation": "client.beta.threads.runs.create",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "5549f4b35189239547655fa7f39115cb5d8abe5d78c1ebff3475e4b4fbde548a",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_create_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_create_overload_1"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath7F3D66F571973F15",
+      "operation": "client.beta.threads.update",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "bf59c92f80a12ff7a8ed383ff91f568eb1b7f8c2c62818f78e079a555689643e",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_path_params_update",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_path_params_update"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath831D2EA190AF66A2",
+      "operation": "client.evals.runs.output_items.retrieve",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "a2122c96f1fd78e9638dcb2a9bd520df31ba3b131e05ae0ba3b3b5c13790a78d",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/runs/test_output_items.py::TestAsyncOutputItems::test_path_params_retrieve",
+        "tests/api_resources/evals/runs/test_output_items.py::TestOutputItems::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath86A4C863DACEBFD7",
+      "operation": "client.beta.threads.runs.submit_tool_outputs",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "dbd1f1351d238bf2e82af3474879506a1c8e5fbc298d6e7ee08629f01552793f",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_submit_tool_outputs_overload_1",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_submit_tool_outputs_overload_1"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath9172239129594AD6",
+      "operation": "client.beta.threads.runs.update",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "21208079bb7f59b8fd5fa324f621564f5f1b4c7237538bccdbecf2c48bff97a4",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_update",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_update"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPath9294C384081F7633",
+      "operation": "client.fine_tuning.jobs.cancel",
+      "message": "deprecated",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "c68034878bc69ee221f0b6c99411074a3642decec9aa4e9b972f5b78a9c4302e",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_path_params_cancel",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_path_params_cancel"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathA2333B0A47FB02C9",
+      "operation": "client.videos.remix",
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "5d0b19b441d7d46baafddd0a7ddc30196fe2d84595cf55e07d16a73a18641aea",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_path_params_remix",
+        "tests/api_resources/test_videos.py::TestVideos::test_path_params_remix"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathA2FA64C899532C1B",
+      "operation": "client.beta.threads.runs.steps.retrieve",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "09888f1e8da5f576da694bb58c511460644ea6d89866b7b306f3a0a5c35bfe87",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_path_params_retrieve",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathA364611011B9278B",
+      "operation": "client.evals.runs.delete",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "da196c6f94d765b5aab75488d2d231ea2891f3a9ae875d4be6ce084b0efc3887",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_path_params_delete",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_path_params_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathA3C8D30315E9A475",
+      "operation": "client.evals.runs.retrieve",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "445d821ce1bc29b2f9e36adb27a489431a392dc2055bc1d44f7777abe0915e15",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_path_params_retrieve",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathAE63E874A91B4083",
+      "operation": "client.evals.runs.output_items.retrieve",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "d2ff4b1cae56caab5c0acb94194ff500a32d763248adf4a29c777a7baa868a02",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/runs/test_output_items.py::TestAsyncOutputItems::test_path_params_retrieve",
+        "tests/api_resources/evals/runs/test_output_items.py::TestOutputItems::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathB2111B48C894864B",
+      "operation": "client.beta.threads.runs.retrieve",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "4ec367c4fb7c9c21ea5fbf4f7f314778675648c1c9197867128ddecc4dc21fe1",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_retrieve",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathB57321CE4E7A20D1",
+      "operation": "client.beta.threads.runs.steps.list",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "5f17d02d5ddc5c4193d89ff1c90aaa065efe82a47518da6cddab14d46748b4eb",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_path_params_list",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_path_params_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathC97B4D04FDC3112F",
+      "operation": "client.beta.assistants.delete",
+      "message": "deprecated",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "70b3809a9446aa792dd3d656be151ec7cae637bcc8859dbf031c1cec00fd0acd",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_path_params_delete",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_path_params_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathCC8C52762EB00AEF",
+      "operation": "client.beta.threads.retrieve",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "634120fb54f81801a563b9660dbf3286887ac9db3c25e4166d4f213c0fd87a23",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_threads.py::TestAsyncThreads::test_path_params_retrieve",
+        "tests/api_resources/beta/test_threads.py::TestThreads::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathCD22D91317B55D39",
+      "operation": "client.fine_tuning.checkpoints.permissions.retrieve",
+      "message": "Retrieve is deprecated. Please swap to the paginated list method instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "d15d980cc4334bd8cc7676413eaf8b9aea9aea8934edbf1c7cc71511d230cb10",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_path_params_retrieve",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathCF326D6F5063F66B",
+      "operation": "client.fine_tuning.jobs.resume",
+      "message": "deprecated",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "16dce4f8f0c546ff057dcd79347a07289e7851c0b8e36c25c6ed04ee260e2a3e",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_path_params_resume",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_path_params_resume"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathCFA1C9060D8BC0DF",
+      "operation": "client.beta.threads.runs.steps.list",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "f72bf58f0ad79d255602f86bb5b7af95d9400c5256ee786d501da617d43382b2",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_path_params_list",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_path_params_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathCFAD5D3496CB50AD",
+      "operation": "client.beta.threads.runs.steps.retrieve",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "2b604b20ffd6bcaabc5023ca3e73c332aacd88b1fe66daf7a9d906b86f27e74d",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestAsyncSteps::test_path_params_retrieve",
+        "tests/api_resources/beta/threads/runs/test_steps.py::TestSteps::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathD10CD694B79FC334",
+      "operation": "client.beta.threads.messages.update",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "3091bfd5e2878b20618d2ba5eb76d06c7d730862a94ce5a9b1075187463adb2f",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_path_params_update",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_path_params_update"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathD7FFF96FD1F44BD0",
+      "operation": "client.fine_tuning.jobs.pause",
+      "message": "deprecated",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "03d64181b41ed2ae50a662697ba101b7af9bbc8f0a33bd1e2795870f2f37b84b",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_path_params_pause",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_path_params_pause"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathD907EFB19882900C",
+      "operation": "client.beta.threads.messages.create",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "90259ba47a29399404f2aefd37782594c699acc723f2a7459624d02161f6c7a3",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_path_params_create",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_path_params_create"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathD91E3A8F2A294085",
+      "operation": "client.videos.get_character",
+      "message": "The Sora API is scheduled to permanently shut down on September 24, 2026.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "adc0d03a422370fa1e03517584adc44c88e6934b77dd31d7b018fa8097243084",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_videos.py::TestAsyncVideos::test_path_params_get_character",
+        "tests/api_resources/test_videos.py::TestVideos::test_path_params_get_character"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathDB106FF48D1AD0BB",
+      "operation": "client.beta.threads.runs.list",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "5c9122c15da9431b1341e368fe5fb179f76c9cb1c3585edb7b670cdaec8da020",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_list",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathDB1720BA218474BA",
+      "operation": "client.fine_tuning.checkpoints.permissions.create",
+      "message": "deprecated",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "838d78bf77d480b71256ab9bf43817fd83f15ca90dfc31d92ece84e40efedc7b",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_path_params_create",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_path_params_create"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathDEB23305FC6C6382",
+      "operation": "client.evals.runs.output_items.list",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "d7796d1dfbb5f4c4c82fc860b6ed953c82c9724b7362d5a54b20a9182bccf955",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/runs/test_output_items.py::TestAsyncOutputItems::test_path_params_list",
+        "tests/api_resources/evals/runs/test_output_items.py::TestOutputItems::test_path_params_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathE5E1D8D8F011FAB7",
+      "operation": "client.beta.assistants.retrieve",
+      "message": "deprecated",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "b9948e5b317ab1f98e6cc3efc05203cfd6e17db3407a18781294c32307214b5b",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/test_assistants.py::TestAssistants::test_path_params_retrieve",
+        "tests/api_resources/beta/test_assistants.py::TestAsyncAssistants::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathE91793DB3215C046",
+      "operation": "client.beta.threads.runs.retrieve",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "7ea51257f78d01d258db0a54fa8e4ed8cc7dbf02dc84a5868637a2484e8dc4d5",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_retrieve",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_retrieve"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathE955A8DEAE1094FD",
+      "operation": "client.fine_tuning.checkpoints.permissions.list",
+      "message": "deprecated",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "186f3c0e0df6c57838e0ce9d04c2049ed7f3bcbb16051f160fe4e8bf5c9834ee",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestAsyncPermissions::test_path_params_list",
+        "tests/api_resources/fine_tuning/checkpoints/test_permissions.py::TestPermissions::test_path_params_list"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathF23610C895496DFF",
+      "operation": "client.beta.threads.runs.update",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "38b006ac2c27e3e766c3427cdac4a4f11a0b1938749905340594d843c1b187f5",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_update",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_update"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathF25B2D86746DEE7F",
+      "operation": "client.beta.threads.messages.delete",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "11963ea8b0caa919d3c4955e0ceede4762caa0cf7be83011bc908aef4e222b04",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_path_params_delete",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_path_params_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathF36B0E0098B88C8C",
+      "operation": "client.beta.threads.messages.delete",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "e583797af44c3c8fc396ad872da1788ea3e933f3042706bd04bcc0182d2e8ed1",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_path_params_delete",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_path_params_delete"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathF668FB454A5FFECA",
+      "operation": "client.beta.threads.messages.update",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "bcb73914df83ef067b9c4f989df889fa2476a59b5be61962ee091bb668671bc6",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_path_params_update",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_path_params_update"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathF88C046D003DADD2",
+      "operation": "client.beta.threads.runs.cancel",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "fa0d1e7632c78ae27aad71ce588c3ec3bfdc9d907189193205c7cb561dae1b5b",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_runs.py::TestAsyncRuns::test_path_params_cancel",
+        "tests/api_resources/beta/threads/test_runs.py::TestRuns::test_path_params_cancel"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathF9C90CA4C8815B03",
+      "operation": "client.fine_tuning.jobs.list_events",
+      "message": "deprecated",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "d8f3c110f2f55ac0f5bf68a925c8a86403d7e1f20adec3ad07a2d57f43731a8c",
+      "upstreamDefinitions": [
+        "tests/api_resources/fine_tuning/test_jobs.py::TestAsyncJobs::test_path_params_list_events",
+        "tests/api_resources/fine_tuning/test_jobs.py::TestJobs::test_path_params_list_events"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathFC12FB2454CFFB0D",
+      "operation": "client.evals.runs.create",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "9c50b5803743368bbdab1b065fe5f0e890a72cad233d39e0feabc9dd7427950d",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_path_params_create",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_path_params_create"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathFCA925B10B855490",
+      "operation": "client.evals.runs.cancel",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "d723706ff5845d5826ace733ec9f1adaff5577930bb82c865aff0758c3892565",
+      "upstreamDefinitions": [
+        "tests/api_resources/evals/test_runs.py::TestAsyncRuns::test_path_params_cancel",
+        "tests/api_resources/evals/test_runs.py::TestRuns::test_path_params_cancel"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathFDEDD31CE84870CD",
+      "operation": "client.evals.update",
+      "message": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "d32b87ae9c3ebb0b678c92f42dcc5cbda7ee7dc03bb0853f8997d46a2d30fcf1",
+      "upstreamDefinitions": [
+        "tests/api_resources/test_evals.py::TestAsyncEvals::test_path_params_update",
+        "tests/api_resources/test_evals.py::TestEvals::test_path_params_update"
+      ]
+    },
+    {
+      "file": "tests/PinnedWarningPathTests.rs",
+      "test": "PinnedWarningPathFE93F742114E7EF7",
+      "operation": "client.beta.threads.messages.retrieve",
+      "message": "The Assistants API is deprecated in favor of the Responses API",
+      "expectedInvocations": 2,
+      "mode": "predispatch",
+      "bodySha256": "913e3c9a1241ac9b77167689fa508c42f5181c53ae3b51a0902fbbeb747f26dc",
+      "upstreamDefinitions": [
+        "tests/api_resources/beta/threads/test_messages.py::TestAsyncMessages::test_path_params_retrieve",
+        "tests/api_resources/beta/threads/test_messages.py::TestMessages::test_path_params_retrieve"
+      ]
+    }
+  ],
+  "caveat": "Source-only frozen mapping of exact previously verified non-warning evidence. Observer assertions are native candidates, not Python warning filters/runtime identity; do not promote until actual native pass and material case review."
+}

@@ -33,6 +33,9 @@ fn Path(template: &str, args: &[(&str, &str)]) -> Result<String, Error> {
 #[derive(Clone, Debug)]
 pub struct BinaryRequest(IndexedRequest<Value>);
 impl BinaryRequest {
+    pub fn OperationNotice(&self) -> Option<crate::Deprecation::DeprecationNotice> {
+        self.0.OperationNotice()
+    }
     pub fn WithOptions(self, options: RequestOptions) -> Self {
         Self(self.0.WithOptions(options))
     }
@@ -75,6 +78,16 @@ fn Binary(
     } else {
         plan
     }))
+}
+
+fn DeprecatedBinary(
+    client: &Client,
+    operation: &str,
+    build: impl FnOnce() -> Result<BinaryRequest, Error>,
+) -> Result<BinaryRequest, Error> {
+    client
+        .PrepareDeprecated(operation, || build().map(|request| request.0))
+        .map(BinaryRequest)
 }
 
 impl GenBetaAgentsSessionsArtifactsResource<'_> {
@@ -292,14 +305,16 @@ impl GenVideosResource<'_> {
         videoId: &str,
         variant: Option<VideoDownloadVariant>,
     ) -> Result<BinaryRequest, Error> {
-        Binary(
-            "/videos/{video_id}/content",
-            &[("video_id", videoId)],
-            &["variant"],
-            json!({"variant":variant}),
-            "application/binary",
-            None,
-        )
+        DeprecatedBinary(self.client, "client.videos.download_content", || {
+            Binary(
+                "/videos/{video_id}/content",
+                &[("video_id", videoId)],
+                &["variant"],
+                json!({"variant":variant}),
+                "application/binary",
+                None,
+            )
+        })
     }
     pub async fn DownloadContent(
         &self,
@@ -333,6 +348,7 @@ pub struct UploadRequest<T> {
     accept: &'static str,
     options: RequestOptions,
     result: PhantomData<fn() -> T>,
+    operationNotice: Option<crate::Deprecation::DeprecationNotice>,
 }
 impl<T> fmt::Debug for UploadRequest<T> {
     fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -349,6 +365,15 @@ impl<T> UploadRequest<T> {
             accept: "application/json",
             options: RequestOptions::New(),
             result: PhantomData,
+            operationNotice: None,
+        }
+    }
+    pub fn OperationNotice(&self) -> Option<crate::Deprecation::DeprecationNotice> {
+        self.operationNotice
+    }
+    fn NotifyDeprecation(&self, client: &Client) {
+        if let Some(notice) = self.operationNotice {
+            client.ReportDeprecationNotice(notice);
         }
     }
     fn Sdp(mut self) -> Self {
@@ -363,6 +388,7 @@ impl<T> UploadRequest<T> {
         self
     }
     pub async fn SendRaw(&self, client: &Client) -> Result<RawResponse, Error> {
+        self.NotifyDeprecation(client);
         let options = self.options.clone().FixedAccept(self.accept);
         match &self.body {
             UploadBody::Json(value) => {
@@ -379,6 +405,7 @@ impl<T> UploadRequest<T> {
         }
     }
     pub async fn OpenRaw(&self, client: &Client) -> Result<BinaryStream, Error> {
+        self.NotifyDeprecation(client);
         let options = self.options.clone().FixedAccept(self.accept);
         match &self.body {
             UploadBody::Json(value) => {
@@ -392,6 +419,25 @@ impl<T> UploadRequest<T> {
                     .await
             }
             UploadBody::Sdp(bytes) => client.OpenSdpRaw(&self.path, bytes, &options).await,
+        }
+    }
+}
+fn DeprecatedUpload<T>(
+    client: &Client,
+    operation: &str,
+    build: impl FnOnce() -> Result<UploadRequest<T>, Error>,
+) -> Result<UploadRequest<T>, Error> {
+    let notice = crate::Deprecation::OperationDeprecation(operation).copied();
+    match build() {
+        Ok(mut plan) => {
+            plan.operationNotice = notice;
+            Ok(plan)
+        }
+        Err(error) => {
+            if let Some(notice) = notice {
+                client.ReportDeprecationNotice(notice);
+            }
+            Err(error)
         }
     }
 }
@@ -707,18 +753,20 @@ impl GenVideosResource<'_> {
         &self,
         request: &VideoCreateRequest,
     ) -> Result<UploadRequest<GenVideo>, Error> {
-        let mut fields = json!({"prompt":request.prompt,"model":request.model,"seconds":request.seconds,"size":request.size});
-        let form = match &request.inputReference {
-            Some(VideoInputReference::File(file)) => {
-                AddMediaFile(MediaForm(&fields)?, "input_reference", file.clone())?
-            }
-            Some(VideoInputReference::Image(reference)) => {
-                fields["input_reference"] = serde_json::to_value(reference)?;
-                MediaForm(&fields)?
-            }
-            None => MediaForm(&fields)?,
-        };
-        Ok(UploadRequest::New("videos".into(), UploadBody::Form(form)))
+        DeprecatedUpload(self.client, "client.videos.create", || {
+            let mut fields = json!({"prompt":request.prompt,"model":request.model,"seconds":request.seconds,"size":request.size});
+            let form = match &request.inputReference {
+                Some(VideoInputReference::File(file)) => {
+                    AddMediaFile(MediaForm(&fields)?, "input_reference", file.clone())?
+                }
+                Some(VideoInputReference::Image(reference)) => {
+                    fields["input_reference"] = serde_json::to_value(reference)?;
+                    MediaForm(&fields)?
+                }
+                None => MediaForm(&fields)?,
+            };
+            Ok(UploadRequest::New("videos".into(), UploadBody::Form(form)))
+        })
     }
     pub async fn Create(&self, request: &VideoCreateRequest) -> Result<GenVideo, Error> {
         self.PrepareCreate(request)?.Send(self.client).await
@@ -727,14 +775,16 @@ impl GenVideosResource<'_> {
         &self,
         request: &VideoCreateCharacterRequest,
     ) -> Result<UploadRequest<VideoCreateCharacterResponse>, Error> {
-        Ok(UploadRequest::New(
-            "videos/characters".into(),
-            UploadBody::Form(AddMediaFile(
-                MediaForm(&json!({"name":request.name}))?,
-                "video",
-                request.video.clone(),
-            )?),
-        ))
+        DeprecatedUpload(self.client, "client.videos.create_character", || {
+            Ok(UploadRequest::New(
+                "videos/characters".into(),
+                UploadBody::Form(AddMediaFile(
+                    MediaForm(&json!({"name":request.name}))?,
+                    "video",
+                    request.video.clone(),
+                )?),
+            ))
+        })
     }
     pub async fn CreateCharacter(
         &self,
@@ -748,13 +798,15 @@ impl GenVideosResource<'_> {
         &self,
         request: &VideoEditRequest,
     ) -> Result<UploadRequest<GenVideo>, Error> {
-        Ok(UploadRequest::New(
-            "videos/edits".into(),
-            UploadBody::Form(VideoSourceForm(
-                json!({"prompt":request.prompt}),
-                &request.video,
-            )?),
-        ))
+        DeprecatedUpload(self.client, "client.videos.edit", || {
+            Ok(UploadRequest::New(
+                "videos/edits".into(),
+                UploadBody::Form(VideoSourceForm(
+                    json!({"prompt":request.prompt}),
+                    &request.video,
+                )?),
+            ))
+        })
     }
     pub async fn Edit(&self, request: &VideoEditRequest) -> Result<GenVideo, Error> {
         self.PrepareEdit(request)?.Send(self.client).await
@@ -763,13 +815,15 @@ impl GenVideosResource<'_> {
         &self,
         request: &VideoExtendRequest,
     ) -> Result<UploadRequest<GenVideo>, Error> {
-        Ok(UploadRequest::New(
-            "videos/extensions".into(),
-            UploadBody::Form(VideoSourceForm(
-                json!({"prompt":request.prompt,"seconds":request.seconds}),
-                &request.video,
-            )?),
-        ))
+        DeprecatedUpload(self.client, "client.videos.extend", || {
+            Ok(UploadRequest::New(
+                "videos/extensions".into(),
+                UploadBody::Form(VideoSourceForm(
+                    json!({"prompt":request.prompt,"seconds":request.seconds}),
+                    &request.video,
+                )?),
+            ))
+        })
     }
     pub async fn Extend(&self, request: &VideoExtendRequest) -> Result<GenVideo, Error> {
         self.PrepareExtend(request)?.Send(self.client).await

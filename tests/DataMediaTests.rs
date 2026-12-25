@@ -12,9 +12,9 @@ use openai::Moderations::{
     ModerationCreateRequest, ModerationImageUrl, ModerationInput, ModerationPart,
 };
 use openai::Uploads::{
-    ChunkUploadOptions, UploadCompleteRequest, UploadCreateRequest, UploadStage,
+    ChunkUploadOptions, UploadCompleteRequest, UploadCreateRequest, UploadPathMetadata, UploadStage,
 };
-use openai::{Client, Config, Error, TransportKind};
+use openai::{Client, Config, DefaultUpdate, Error, TransportKind};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
 use std::error::Error as StdError;
@@ -204,12 +204,19 @@ struct Scripted {
 
 impl Scripted {
     fn New(replies: Vec<Reply>) -> Result<Self, Box<dyn StdError>> {
+        Self::NewObserved(replies, |_, _| Ok(()))
+    }
+
+    fn NewObserved(
+        replies: Vec<Reply>,
+        observe: impl Fn(usize, &Captured) -> Result<(), String> + Send + 'static,
+    ) -> Result<Self, Box<dyn StdError>> {
         let listener = TcpListener::bind(("127.0.0.1", 0))?;
         let address = listener.local_addr()?;
         listener.set_nonblocking(true)?;
         let worker = thread::spawn(move || {
             let mut requests = Vec::new();
-            for reply in replies {
+            for (index, reply) in replies.into_iter().enumerate() {
                 let deadline = Instant::now() + Duration::from_secs(5);
                 let mut stream = loop {
                     match listener.accept() {
@@ -223,7 +230,9 @@ impl Scripted {
                         Err(error) => return Err(format!("Fixture accept failed: {error}")),
                     }
                 };
-                requests.push(Read(&mut stream)?);
+                let captured = Read(&mut stream)?;
+                observe(index, &captured)?;
+                requests.push(captured);
                 stream
                     .set_write_timeout(Some(Duration::from_secs(5)))
                     .map_err(|error| error.to_string())?;
@@ -928,5 +937,394 @@ async fn DataMediaPreflightRejectsWithoutDispatch() -> TestResult {
             .await,
         Err(Error::InvalidRequest(_))
     ));
+    Ok(())
+}
+
+fn PinnedUploadResponse(status: &str) -> Value {
+    json!({"id":"upload-synthetic","object":"upload","bytes":8,"created_at":0,"expires_at":3600,"filename":"example.bin","purpose":"assistants","status":status})
+}
+fn PinnedUploadPart(id: &str) -> Value {
+    json!({"id":id,"object":"upload.part","created_at":0,"upload_id":"upload-synthetic"})
+}
+fn PinnedUploadFailure() -> Reply {
+    Reply {
+        status: "500 Internal Server Error",
+        contentType: "application/json",
+        body: b"{\"error\":{\"message\":\"synthetic part failure\"}}".to_vec(),
+    }
+}
+fn CheckPinnedUploadFailure(failure: openai::Uploads::UploadWorkflowError) -> TestResult {
+    assert_eq!(failure.stage, UploadStage::Part { index: 0 });
+    assert_eq!(failure.uploadId.as_deref(), Some("upload-synthetic"));
+    let Error::Api(api) = failure.error.as_ref() else {
+        return Err("expected typed API status".into());
+    };
+    assert_eq!(api.status.as_u16(), 500);
+    assert_eq!(
+        api.details
+            .as_ref()
+            .and_then(|detail| detail.message.as_deref()),
+        Some("synthetic part failure")
+    );
+    assert_eq!(
+        serde_json::from_slice::<Value>(api.Body())?,
+        json!({"error":{"message":"synthetic part failure"}})
+    );
+    Ok(())
+}
+struct SyntheticUploadPath {
+    directory: std::path::PathBuf,
+    path: std::path::PathBuf,
+}
+impl SyntheticUploadPath {
+    fn New(payload: &[u8]) -> Result<Self, Box<dyn StdError>> {
+        Self::NewNamed(payload, "source.bin")
+    }
+    fn NewNamed(payload: &[u8], filename: &'static str) -> Result<Self, Box<dyn StdError>> {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(0);
+        let directory = std::env::current_dir()?.join("target").join(format!(
+            "UploadSourceFixture-{}-{}",
+            std::process::id(),
+            NEXT.fetch_add(1, Ordering::Relaxed)
+        ));
+        std::fs::create_dir(&directory)?;
+        let path = directory.join(filename);
+        let result = Self { directory, path };
+        let mut file = std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&result.path)?;
+        file.write_all(payload)?;
+        drop(file);
+        Ok(result)
+    }
+}
+impl Drop for SyntheticUploadPath {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.path);
+        let _ = std::fs::remove_dir(&self.directory);
+    }
+}
+
+#[tokio::test]
+async fn PinnedChunkUploadExplicitSourcesMetadataAndClientDefaults() -> TestResult {
+    let configOptions = ChunkUploadOptions {
+        partSize: 3,
+        maxParts: 4,
+        md5: Some("synthetic-md5".into()),
+    };
+    for source in ["bytes", "path", "path-overrides", "empty"] {
+        let payload: &[u8] = if source == "empty" {
+            b""
+        } else {
+            &[b'a', b'b', 0, b'c', b'd', 255, b'g', b'h']
+        };
+        let file = if source.starts_with("path") {
+            Some(SyntheticUploadPath::New(payload)?)
+        } else {
+            None
+        };
+        let filename = match source {
+            "path" => "source.bin",
+            "path-overrides" => "override.bin",
+            _ => "example.bin",
+        };
+        let declared = if source == "path-overrides" {
+            123
+        } else {
+            payload.len() as u64
+        };
+        let mut replies = vec![Reply::Json(PinnedUploadResponse("pending"))];
+        let ids = payload
+            .chunks(3)
+            .enumerate()
+            .map(|(i, _)| format!("part-{}", i + 1))
+            .collect::<Vec<_>>();
+        for id in &ids {
+            replies.push(Reply::Json(PinnedUploadPart(id)));
+        }
+        replies.push(Reply::Json(PinnedUploadResponse("completed")));
+        let fixture = Scripted::New(replies)?;
+        let client = fixture.Client()?.WithDefaults(
+            DefaultUpdate::Merge(&[("x-test-option", "retained")]),
+            DefaultUpdate::Merge(&[("test-option", "retained")]),
+        )?;
+        let resource = client.Uploads();
+        let result = if source.starts_with("path") {
+            let mut metadata =
+                UploadPathMetadata::New("application/octet-stream", FilePurpose::Assistants);
+            if source == "path-overrides" {
+                metadata.filename = Some(filename.into());
+                metadata.declaredBytes = Some(declared);
+            }
+            resource
+                .UploadPathChunked(
+                    &file.as_ref().ok_or("missing synthetic path")?.path,
+                    metadata,
+                    configOptions.clone(),
+                )
+                .await?
+        } else {
+            let request = UploadCreateRequest::New(
+                declared,
+                filename,
+                "application/octet-stream",
+                FilePurpose::Assistants,
+            );
+            resource
+                .UploadReaderChunked(
+                    &request,
+                    std::io::Cursor::new(payload.to_vec()),
+                    payload.len() as u64,
+                    configOptions.clone(),
+                )
+                .await?
+        };
+        assert_eq!(result.id, "upload-synthetic");
+        assert_eq!(result.status, "completed");
+        let calls = fixture.Finish()?;
+        assert_eq!(calls.len(), ids.len() + 2);
+        for call in &calls {
+            assert_eq!(
+                call.headers.get("x-test-option").map(String::as_str),
+                Some("retained")
+            );
+            let url = reqwest::Url::parse(&format!("http://fixture{}", call.target))?;
+            assert_eq!(
+                url.query_pairs().into_owned().collect::<Vec<_>>(),
+                vec![("test-option".into(), "retained".into())]
+            );
+        }
+        calls[0].Route("POST", "/v1/uploads")?;
+        assert_eq!(
+            calls[0].Json()?,
+            json!({"bytes":declared,"filename":filename,"mime_type":"application/octet-stream","purpose":"assistants"})
+        );
+        for (i, part) in payload.chunks(3).enumerate() {
+            calls[i + 1].Route("POST", "/v1/uploads/upload-synthetic/parts")?;
+            let actual = calls[i + 1].Multipart()?;
+            assert_eq!(actual.len(), 1);
+            assert!(actual[0].headers.contains("name=\"data\""));
+            assert_eq!(actual[0].bytes, part);
+        }
+        let complete = calls.last().ok_or("missing completion")?;
+        complete.Route("POST", "/v1/uploads/upload-synthetic/complete")?;
+        assert_eq!(
+            complete.Json()?,
+            json!({"part_ids":ids,"md5":"synthetic-md5"})
+        );
+    }
+    Ok(())
+}
+
+struct TrackedUploadReader {
+    source: std::io::Cursor<Vec<u8>>,
+    dropped: std::sync::Arc<std::sync::atomic::AtomicBool>,
+}
+impl std::io::Read for TrackedUploadReader {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        std::io::Read::read(&mut self.source, buf)
+    }
+}
+impl Drop for TrackedUploadReader {
+    fn drop(&mut self) {
+        self.dropped
+            .store(true, std::sync::atomic::Ordering::SeqCst);
+    }
+}
+#[tokio::test]
+async fn ReaderOwnershipClosesBeforeCompletionAndOnPartFailure() -> TestResult {
+    use std::sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+    };
+    for failure in [false, true] {
+        let dropped = Arc::new(AtomicBool::new(false));
+        let observed = dropped.clone();
+        let mut replies = vec![
+            Reply::Json(PinnedUploadResponse("pending")),
+            if failure {
+                PinnedUploadFailure()
+            } else {
+                Reply::Json(PinnedUploadPart("one"))
+            },
+        ];
+        if !failure {
+            replies.push(Reply::Json(PinnedUploadResponse("completed")));
+        }
+        let fixture = Scripted::NewObserved(replies, move |index, _| {
+            if index == 1 && observed.load(Ordering::SeqCst) {
+                return Err("Reader closed before part dispatch".into());
+            }
+            if index == 2 && !observed.load(Ordering::SeqCst) {
+                return Err("Reader still open at completion".into());
+            }
+            Ok(())
+        })?;
+        let client = fixture.Client()?;
+        let reader = TrackedUploadReader {
+            source: std::io::Cursor::new(b"synthetic".to_vec()),
+            dropped: dropped.clone(),
+        };
+        let request = UploadCreateRequest::New(
+            9,
+            "example.bin",
+            "application/octet-stream",
+            FilePurpose::Assistants,
+        );
+        let result = client
+            .Uploads()
+            .UploadReaderChunked(&request, reader, 9, ChunkUploadOptions::default())
+            .await;
+        assert!(dropped.load(Ordering::SeqCst));
+        if failure {
+            CheckPinnedUploadFailure(result.unwrap_err())?;
+        } else {
+            assert_eq!(result?.status, "completed");
+        }
+        let calls = fixture.Finish()?;
+        assert_eq!(calls.len(), if failure { 2 } else { 3 });
+        if !failure {
+            assert_eq!(calls[2].Json()?, json!({"part_ids":["one"]}));
+        }
+    }
+    Ok(())
+}
+
+#[cfg(windows)]
+#[tokio::test]
+async fn WindowsSelectedPathHandleClosesBeforeCompleteAndFailure() -> TestResult {
+    use std::os::windows::fs::OpenOptionsExt;
+    for failure in [false, true] {
+        let file = SyntheticUploadPath::NewNamed(b"synthetic", "example.bin")?;
+        let testPath = file.path.clone();
+        let mut replies = vec![
+            Reply::Json(PinnedUploadResponse("pending")),
+            if failure {
+                PinnedUploadFailure()
+            } else {
+                Reply::Json(PinnedUploadPart("one"))
+            },
+        ];
+        if !failure {
+            replies.push(Reply::Json(PinnedUploadResponse("completed")));
+        }
+        let fixture = Scripted::NewObserved(replies, move |index, _| {
+            let exclusive = std::fs::OpenOptions::new()
+                .read(true)
+                .share_mode(0)
+                .open(&testPath)
+                .is_ok();
+            if index == 1 && exclusive {
+                return Err("File not held through part request".into());
+            }
+            if index == 2 && !exclusive {
+                return Err("File still held at complete request".into());
+            }
+            Ok(())
+        })?;
+        let client = fixture.Client()?;
+        let result = client
+            .Uploads()
+            .UploadPathChunked(
+                &file.path,
+                UploadPathMetadata::New("application/octet-stream", FilePurpose::Assistants),
+                ChunkUploadOptions::default(),
+            )
+            .await;
+        assert!(
+            std::fs::OpenOptions::new()
+                .read(true)
+                .share_mode(0)
+                .open(&file.path)
+                .is_ok()
+        );
+        if failure {
+            CheckPinnedUploadFailure(result.unwrap_err())?;
+        } else {
+            assert_eq!(result?.status, "completed");
+        }
+        let calls = fixture.Finish()?;
+        assert_eq!(calls.len(), if failure { 2 } else { 3 });
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn ReaderSizeChangesRefuseCompletionAndRetainConfirmedPrefix() -> TestResult {
+    for growth in [false, true] {
+        let mut replies = vec![Reply::Json(PinnedUploadResponse("pending"))];
+        if growth {
+            replies.push(Reply::Json(PinnedUploadPart("confirmed")));
+        }
+        let fixture = Scripted::New(replies)?;
+        let client = fixture.Client()?;
+        let request = UploadCreateRequest::New(
+            3,
+            "example.bin",
+            "application/octet-stream",
+            FilePurpose::Assistants,
+        );
+        let payload = if growth {
+            b"abcd".to_vec()
+        } else {
+            b"ab".to_vec()
+        };
+        let failure = client
+            .Uploads()
+            .UploadReaderChunked(
+                &request,
+                std::io::Cursor::new(payload),
+                3,
+                ChunkUploadOptions {
+                    partSize: 3,
+                    maxParts: 1,
+                    md5: None,
+                },
+            )
+            .await
+            .unwrap_err();
+        assert_eq!(
+            failure.stage,
+            UploadStage::Part {
+                index: usize::from(growth)
+            }
+        );
+        assert_eq!(failure.uploadId.as_deref(), Some("upload-synthetic"));
+        assert_eq!(
+            failure.completedPartIds,
+            if growth {
+                vec!["confirmed".to_owned()]
+            } else {
+                vec![]
+            }
+        );
+        let calls = fixture.Finish()?;
+        assert_eq!(calls.len(), if growth { 2 } else { 1 });
+        if growth {
+            assert_eq!(calls[1].Multipart()?[0].bytes, b"abc");
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn PinnedUploadMetadataRequiredBeforeRequest() -> TestResult {
+    let constructor: fn(u64, String, String, FilePurpose) -> UploadCreateRequest =
+        UploadCreateRequest::New;
+    let valid = constructor(
+        9,
+        "example.bin".into(),
+        "application/octet-stream".into(),
+        FilePurpose::Assistants,
+    );
+    for missing in ["filename", "bytes"] {
+        let mut wire = serde_json::to_value(&valid)?;
+        wire.as_object_mut()
+            .ok_or("expected upload parameter object")?
+            .remove(missing);
+        assert!(serde_json::from_value::<UploadCreateRequest>(wire).is_err());
+    }
     Ok(())
 }

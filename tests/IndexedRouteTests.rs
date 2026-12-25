@@ -488,6 +488,18 @@ async fn PinnedBetaResponsesRetrieveRoute() -> TestResult {
 
 #[tokio::test]
 async fn PinnedCompletionsCreateRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.completions.create")
+        .expect("exact notice");
+    assert_eq!(notice.message, "deprecated");
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenCompletionsCreateRequest = serde_json::from_str(
         r#"{"model":"fixture","prompt":"fixture","best_of":1,"echo":true,"frequency_penalty":0.5,"logit_bias":{"fixture":1},"logprobs":1,"max_tokens":1,"n":1,"presence_penalty":0.5,"seed":1,"stop":"fixture","stream_options":{"include_obfuscation":true,"include_usage":true},"suffix":"fixture","temperature":0.5,"top_p":0.5,"user":"fixture","stream":false}"#,
     )?;
@@ -497,7 +509,7 @@ async fn PinnedCompletionsCreateRoute() -> TestResult {
         r#"{"id":"fixture","choices":[{"finish_reason":"stop","index":1,"logprobs":{"fixture":true},"text":"fixture"}],"created":1,"model":"fixture","object":"text_completion","system_fingerprint":"fixture","usage":{"completion_tokens":1,"prompt_tokens":1,"total_tokens":1,"completion_tokens_details":{"accepted_prediction_tokens":1,"audio_tokens":1,"reasoning_tokens":1,"rejected_prediction_tokens":1,"text_tokens":1},"prompt_tokens_details":{"audio_tokens":1,"cache_write_tokens":1,"cached_tokens":1,"image_tokens":1,"text_tokens":1}}}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client.Completions().Create(&params).await?;
     CheckDecoded(
         serde_json::to_value(actual)?,
@@ -516,8 +528,9 @@ async fn PinnedCompletionsCreateRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Completions().PrepareCreate(&params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckWire(
@@ -531,7 +544,7 @@ async fn PinnedCompletionsCreateRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -549,6 +562,14 @@ async fn PinnedCompletionsCreateRoute() -> TestResult {
         )?,
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 
@@ -1138,6 +1159,21 @@ async fn PinnedDecisionsCreateRoute() -> TestResult {
 
 #[tokio::test]
 async fn PinnedEvalsCreateRoute() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.evals.create").expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenEvalsCreateRequest = serde_json::from_str(
         r#"{"data_source_config":{"fixture":true},"testing_criteria":[{"fixture":true}],"metadata":{"fixture":"value"},"name":"fixture"}"#,
     )?;
@@ -1147,7 +1183,7 @@ async fn PinnedEvalsCreateRoute() -> TestResult {
         r#"{"id":"fixture","created_at":1,"data_source_config":{"fixture":true},"metadata":{"fixture":"value"},"name":"fixture","object":"eval","testing_criteria":[{"fixture":true}]}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client.Evals().Create(&params).await?;
     CheckDecoded(
         serde_json::to_value(actual)?,
@@ -1166,8 +1202,9 @@ async fn PinnedEvalsCreateRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Evals().PrepareCreate(&params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckWire(
@@ -1181,7 +1218,7 @@ async fn PinnedEvalsCreateRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -1199,18 +1236,41 @@ async fn PinnedEvalsCreateRoute() -> TestResult {
         )?,
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedEvalsDeleteRoute() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.evals.delete").expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"deleted":true,"eval_id":"fixture","object":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client.Evals().Delete("fixture-eval_id/+").await?;
     CheckDecoded(
         serde_json::to_value(actual)?,
@@ -1227,8 +1287,9 @@ async fn PinnedEvalsDeleteRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Evals().PrepareDelete("fixture-eval_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckWire(
@@ -1240,7 +1301,7 @@ async fn PinnedEvalsDeleteRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -1256,11 +1317,35 @@ async fn PinnedEvalsDeleteRoute() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(client.Evals().PrepareDelete("").is_err());
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedEvalsListRoute() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.evals.list").expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenEvalsListRequest = serde_json::from_str(
         r#"{"after":"fixture","limit":1,"order":"asc","order_by":"created_at"}"#,
     )?;
@@ -1270,7 +1355,7 @@ async fn PinnedEvalsListRoute() -> TestResult {
         r#"{"data":[{"id":"fixture","created_at":1,"data_source_config":{"fixture":true},"metadata":{"fixture":"value"},"name":"fixture","object":"eval","testing_criteria":[{"fixture":true}]}],"object":"list","has_more":false}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client.Evals().List(&params).await?;
     CheckDecoded(
         serde_json::to_value(actual)?,
@@ -1289,8 +1374,9 @@ async fn PinnedEvalsListRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Evals().PrepareList(&params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckWire(
@@ -1304,7 +1390,7 @@ async fn PinnedEvalsListRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -1322,18 +1408,41 @@ async fn PinnedEvalsListRoute() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedEvalsRetrieveRoute() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.evals.retrieve").expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","created_at":1,"data_source_config":{"fixture":true},"metadata":{"fixture":"value"},"name":"fixture","object":"eval","testing_criteria":[{"fixture":true}]}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client.Evals().Retrieve("fixture-eval_id/+").await?;
     CheckDecoded(
         serde_json::to_value(actual)?,
@@ -1350,8 +1459,9 @@ async fn PinnedEvalsRetrieveRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Evals().PrepareRetrieve("fixture-eval_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckWire(
@@ -1363,7 +1473,7 @@ async fn PinnedEvalsRetrieveRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -1379,18 +1489,42 @@ async fn PinnedEvalsRetrieveRoute() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(client.Evals().PrepareRetrieve("").is_err());
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedEvalsRunsCancelRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.evals.runs.cancel")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","created_at":1,"data_source":{"fixture":true},"error":{"code":"fixture","message":"fixture"},"eval_id":"fixture","metadata":{"fixture":"value"},"model":"fixture","name":"fixture","object":"eval.run","per_model_usage":[{"cached_tokens":1,"completion_tokens":1,"invocation_count":1,"model_name":"fixture","prompt_tokens":1,"total_tokens":1}],"per_testing_criteria_results":[{"failed":1,"passed":1,"testing_criteria":"fixture"}],"report_url":"fixture","result_counts":{"errored":1,"failed":1,"passed":1,"total":1},"status":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Evals()
         .Runs()
@@ -1411,11 +1545,12 @@ async fn PinnedEvalsRunsCancelRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Evals()
         .Runs()
         .PrepareCancel("fixture-eval_id/+", "fixture-run_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckWire(
@@ -1427,7 +1562,7 @@ async fn PinnedEvalsRunsCancelRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -1443,11 +1578,48 @@ async fn PinnedEvalsRunsCancelRoute() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Evals()
+            .Runs()
+            .PrepareCancel("", "fixture-run_id/+")
+            .is_err()
+    );
+    assert!(
+        client
+            .Evals()
+            .Runs()
+            .PrepareCancel("fixture-eval_id/+", "")
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 5]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedEvalsRunsCreateRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.evals.runs.create")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenEvalsRunsCreateRequest = serde_json::from_str(
         r#"{"data_source":{"fixture":true},"metadata":{"fixture":"value"},"name":"fixture"}"#,
     )?;
@@ -1457,7 +1629,7 @@ async fn PinnedEvalsRunsCreateRoute() -> TestResult {
         r#"{"id":"fixture","created_at":1,"data_source":{"fixture":true},"error":{"code":"fixture","message":"fixture"},"eval_id":"fixture","metadata":{"fixture":"value"},"model":"fixture","name":"fixture","object":"eval.run","per_model_usage":[{"cached_tokens":1,"completion_tokens":1,"invocation_count":1,"model_name":"fixture","prompt_tokens":1,"total_tokens":1}],"per_testing_criteria_results":[{"failed":1,"passed":1,"testing_criteria":"fixture"}],"report_url":"fixture","result_counts":{"errored":1,"failed":1,"passed":1,"total":1},"status":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Evals()
         .Runs()
@@ -1480,11 +1652,12 @@ async fn PinnedEvalsRunsCreateRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Evals()
         .Runs()
         .PrepareCreate("fixture-eval_id/+", &params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckWire(
@@ -1498,7 +1671,7 @@ async fn PinnedEvalsRunsCreateRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -1516,18 +1689,42 @@ async fn PinnedEvalsRunsCreateRoute() -> TestResult {
         )?,
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(client.Evals().Runs().PrepareCreate("", &params).is_err());
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedEvalsRunsDeleteRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.evals.runs.delete")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"deleted":true,"object":"fixture","run_id":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Evals()
         .Runs()
@@ -1546,11 +1743,12 @@ async fn PinnedEvalsRunsDeleteRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Evals()
         .Runs()
         .PrepareDelete("fixture-eval_id/+", "fixture-run_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckWire(
@@ -1562,7 +1760,7 @@ async fn PinnedEvalsRunsDeleteRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -1578,11 +1776,48 @@ async fn PinnedEvalsRunsDeleteRoute() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Evals()
+            .Runs()
+            .PrepareDelete("", "fixture-run_id/+")
+            .is_err()
+    );
+    assert!(
+        client
+            .Evals()
+            .Runs()
+            .PrepareDelete("fixture-eval_id/+", "")
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 5]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedEvalsRunsListRoute() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.evals.runs.list").expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenEvalsRunsListRequest =
         serde_json::from_str(r#"{"after":"fixture","limit":1,"order":"asc","status":"queued"}"#)?;
     let response = if false {
@@ -1591,7 +1826,7 @@ async fn PinnedEvalsRunsListRoute() -> TestResult {
         r#"{"data":[{"id":"fixture","created_at":1,"data_source":{"fixture":true},"error":{"code":"fixture","message":"fixture"},"eval_id":"fixture","metadata":{"fixture":"value"},"model":"fixture","name":"fixture","object":"eval.run","per_model_usage":[{"cached_tokens":1,"completion_tokens":1,"invocation_count":1,"model_name":"fixture","prompt_tokens":1,"total_tokens":1}],"per_testing_criteria_results":[{"failed":1,"passed":1,"testing_criteria":"fixture"}],"report_url":"fixture","result_counts":{"errored":1,"failed":1,"passed":1,"total":1},"status":"fixture"}],"object":"list","has_more":false}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Evals()
         .Runs()
@@ -1614,11 +1849,12 @@ async fn PinnedEvalsRunsListRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Evals()
         .Runs()
         .PrepareList("fixture-eval_id/+", &params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckWire(
@@ -1632,7 +1868,7 @@ async fn PinnedEvalsRunsListRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -1650,11 +1886,35 @@ async fn PinnedEvalsRunsListRoute() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(client.Evals().Runs().PrepareList("", &params).is_err());
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedEvalsRunsOutputItemsListRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.evals.runs.output_items.list")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenEvalsRunsOutputItemsListRequest =
         serde_json::from_str(r#"{"after":"fixture","limit":1,"order":"asc","status":"fail"}"#)?;
     let response = if false {
@@ -1663,7 +1923,7 @@ async fn PinnedEvalsRunsOutputItemsListRoute() -> TestResult {
         r#"{"data":[{"id":"fixture","created_at":1,"datasource_item":{"fixture":{"fixture":true}},"datasource_item_id":1,"eval_id":"fixture","object":"eval.run.output_item","results":[{"name":"fixture","passed":true,"score":0.5,"sample":{"fixture":{"fixture":true}},"type":"fixture"}],"run_id":"fixture","sample":{"error":{"code":"fixture","message":"fixture"},"finish_reason":"fixture","input":[{"fixture":true}],"max_completion_tokens":1,"model":"fixture","output":[{"fixture":true}],"seed":1,"temperature":0.5,"top_p":0.5,"usage":{"cached_tokens":1,"completion_tokens":1,"prompt_tokens":1,"total_tokens":1}},"status":"fixture"}],"object":"list","has_more":false}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Evals()
         .Runs()
@@ -1687,12 +1947,13 @@ async fn PinnedEvalsRunsOutputItemsListRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Evals().Runs().OutputItems().PrepareList(
         "fixture-eval_id/+",
         "fixture-run_id/+",
         &params,
     )?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckWire(
@@ -1706,7 +1967,7 @@ async fn PinnedEvalsRunsOutputItemsListRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -1724,18 +1985,58 @@ async fn PinnedEvalsRunsOutputItemsListRoute() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Evals()
+            .Runs()
+            .OutputItems()
+            .PrepareList("", "fixture-run_id/+", &params)
+            .is_err()
+    );
+    assert!(
+        client
+            .Evals()
+            .Runs()
+            .OutputItems()
+            .PrepareList("fixture-eval_id/+", "", &params)
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 5]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedEvalsRunsOutputItemsRetrieveRoute() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.evals.runs.output_items.retrieve")
+            .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","created_at":1,"datasource_item":{"fixture":{"fixture":true}},"datasource_item_id":1,"eval_id":"fixture","object":"eval.run.output_item","results":[{"name":"fixture","passed":true,"score":0.5,"sample":{"fixture":{"fixture":true}},"type":"fixture"}],"run_id":"fixture","sample":{"error":{"code":"fixture","message":"fixture"},"finish_reason":"fixture","input":[{"fixture":true}],"max_completion_tokens":1,"model":"fixture","output":[{"fixture":true}],"seed":1,"temperature":0.5,"top_p":0.5,"usage":{"cached_tokens":1,"completion_tokens":1,"prompt_tokens":1,"total_tokens":1}},"status":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Evals()
         .Runs()
@@ -1761,12 +2062,13 @@ async fn PinnedEvalsRunsOutputItemsRetrieveRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Evals().Runs().OutputItems().PrepareRetrieve(
         "fixture-eval_id/+",
         "fixture-run_id/+",
         "fixture-output_item_id/+",
     )?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckWire(
@@ -1778,7 +2080,7 @@ async fn PinnedEvalsRunsOutputItemsRetrieveRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -1794,18 +2096,65 @@ async fn PinnedEvalsRunsOutputItemsRetrieveRoute() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Evals()
+            .Runs()
+            .OutputItems()
+            .PrepareRetrieve("", "fixture-run_id/+", "fixture-output_item_id/+")
+            .is_err()
+    );
+    assert!(
+        client
+            .Evals()
+            .Runs()
+            .OutputItems()
+            .PrepareRetrieve("fixture-eval_id/+", "", "fixture-output_item_id/+")
+            .is_err()
+    );
+    assert!(
+        client
+            .Evals()
+            .Runs()
+            .OutputItems()
+            .PrepareRetrieve("fixture-eval_id/+", "fixture-run_id/+", "")
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 6]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedEvalsRunsRetrieveRoute() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.evals.runs.retrieve")
+        .expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let response = if false {
         ""
     } else {
         r#"{"id":"fixture","created_at":1,"data_source":{"fixture":true},"error":{"code":"fixture","message":"fixture"},"eval_id":"fixture","metadata":{"fixture":"value"},"model":"fixture","name":"fixture","object":"eval.run","per_model_usage":[{"cached_tokens":1,"completion_tokens":1,"invocation_count":1,"model_name":"fixture","prompt_tokens":1,"total_tokens":1}],"per_testing_criteria_results":[{"failed":1,"passed":1,"testing_criteria":"fixture"}],"report_url":"fixture","result_counts":{"errored":1,"failed":1,"passed":1,"total":1},"status":"fixture"}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client
         .Evals()
         .Runs()
@@ -1826,11 +2175,12 @@ async fn PinnedEvalsRunsRetrieveRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client
         .Evals()
         .Runs()
         .PrepareRetrieve("fixture-eval_id/+", "fixture-run_id/+")?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckWire(
@@ -1842,7 +2192,7 @@ async fn PinnedEvalsRunsRetrieveRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -1858,11 +2208,48 @@ async fn PinnedEvalsRunsRetrieveRoute() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(
+        client
+            .Evals()
+            .Runs()
+            .PrepareRetrieve("", "fixture-run_id/+")
+            .is_err()
+    );
+    assert!(
+        client
+            .Evals()
+            .Runs()
+            .PrepareRetrieve("fixture-eval_id/+", "")
+            .is_err()
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 5]
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn PinnedEvalsUpdateRoute() -> TestResult {
+    let notice =
+        *openai::Deprecation::OperationDeprecation("client.evals.update").expect("exact notice");
+    assert_eq!(
+        notice.message,
+        "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let fixtureClient = |mock: &Mock| -> Result<openai::Client, openai::Error> {
+        let captured = observed.clone();
+        mock.ClientWith(
+            openai::Config::New("fixture")?.WithDeprecationObserver(move |event| {
+                captured.lock().expect("observer lock").push(event)
+            }),
+        )
+    };
     let params: GenEvalsUpdateRequest =
         serde_json::from_str(r#"{"metadata":{"fixture":"value"},"name":"fixture"}"#)?;
     let response = if false {
@@ -1871,7 +2258,7 @@ async fn PinnedEvalsUpdateRoute() -> TestResult {
         r#"{"id":"fixture","created_at":1,"data_source_config":{"fixture":true},"metadata":{"fixture":"value"},"name":"fixture","object":"eval","testing_criteria":[{"fixture":true}]}"#
     };
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let actual = client.Evals().Update("fixture-eval_id/+", &params).await?;
     CheckDecoded(
         serde_json::to_value(actual)?,
@@ -1888,8 +2275,9 @@ async fn PinnedEvalsUpdateRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let prepared = client.Evals().PrepareUpdate("fixture-eval_id/+", &params)?;
+    assert_eq!(prepared.OperationNotice(), Some(notice));
     let raw = prepared.SendRaw(&client).await?;
     assert_eq!(raw.Body(), response.as_bytes());
     CheckWire(
@@ -1901,7 +2289,7 @@ async fn PinnedEvalsUpdateRoute() -> TestResult {
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
     let mock = Mock::New(response)?;
-    let client = mock.Client()?;
+    let client = fixtureClient(&mock)?;
     let mut body = prepared.OpenRaw(&client).await?;
     let mut bytes = vec![];
     while let Some(part) = body.Next().await? {
@@ -1917,6 +2305,15 @@ async fn PinnedEvalsUpdateRoute() -> TestResult {
         serde_json::from_str(r#"{"metadata":{"fixture":"value"},"name":"fixture"}"#)?,
         serde_json::from_str::<Option<String>>(r#"null"#)?,
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
+    assert!(client.Evals().PrepareUpdate("", &params).is_err());
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 4]
+    );
     Ok(())
 }
 

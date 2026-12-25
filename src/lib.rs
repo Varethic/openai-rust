@@ -21,7 +21,7 @@ pub use BinaryModule::BinaryStream;
 pub(crate) use ClientModule::EncodeSegment;
 pub use ClientModule::{Client, RawResponse, RequestOptions};
 pub use ConcurrencyModule::RunBounded;
-pub use ConfigModule::Config;
+pub use ConfigModule::{Config, DefaultUpdate};
 pub use ErrorModule::{
     ApiError, ApiErrorBody, ApiErrorKind, ChatFinishFailure, ChatFinishReason, Error, TransportKind,
 };
@@ -86,4 +86,5 @@ pub use openai_rust_types_realtime::RealtimePublic2Types;
 pub use openai_rust_types_responses_one::ResponsePublic1Types;
 pub use openai_rust_types_responses_three::ResponsePublic3Types;
 pub use openai_rust_types_responses_two::ResponsePublic2Types;
+pub mod Deprecation;
 pub mod StrictStableResources;

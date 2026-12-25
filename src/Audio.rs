@@ -796,6 +796,8 @@ impl TranslationsResource<'_> {
         request: TranslationRequest,
         options: &RequestOptions,
     ) -> Result<RawResponse, Error> {
+        self.client
+            .ReportDeprecation("client.audio.translations.create");
         let form = request.Multipart()?;
         self.client
             .RequestMultipartRawWithOptions(Method::POST, "audio/translations", &[], &form, options)
@@ -806,6 +808,8 @@ impl TranslationsResource<'_> {
         request: TranslationRequest,
         options: &RequestOptions,
     ) -> Result<BinaryStream, Error> {
+        self.client
+            .ReportDeprecation("client.audio.translations.create");
         let form = request.Multipart()?;
         self.client
             .OpenMultipartRawWithOptions(Method::POST, "audio/translations", &[], &form, options)

@@ -28,6 +28,10 @@ All remaining 200 source-qualified Beta references are structurally mapped and n
 
 The [remaining exact literal source matrix](RemainingLiteralCases.md) maps 178 previously unreviewed generated source declarations to 46 passing native fixtures, plus one passing native shared request-type check for Video create/create-and-poll. The [retry policy](RetryPolicy.md) prevents excessive or overflowing positive HTTP Retry-After hints from silently scheduling an earlier retry, preserves original API error response headers, and passes exact pinned retry parameter probes. The 52-source retry-observer review remains conservative (22 partial, 28 missing, 2 unverified). The SDK-facing verified whole-definition evidence floor is **2,285/6,078 (37.5946%)**, 1,624 partial, 28 missing, 2 unverified and 2,139 not reviewed; all 3,793 generated resource source declarations are classified. No overall percent claim.
 
+## Verified milestone (v0.16.0)
+
+Explicit deprecation observer coverage, client default header/query copy/merge/replace, and bounded owned reader/selected path uploads passed the actual native, compile-negative, independent consumer and local package gates. Exact 583 updated definitions: 274 prior warning partials and nine newly audited definitions gained whole native-alternate evidence, 298 dynamic result rows stay partial and two new client default rows stay partial. The SDK-facing floor is now 2,568/6,078 (42.2507%), with 1,352 partial, 28 missing, two unverified, and 2,128 not reviewed. v0.16.0 passes 2,728 native tests, 6 documentation tests (including three new compile-negative cases), 18 independent consumer tests, strict Clippy, locked offline check/format and ten actual local package verifications. The same 170 external locked registry identities are retained. This is scoped review evidence, not general SDK parity.
+
 ## Durable evidence and reproduction
 
 - [ApiInventory.json](ApiInventory.json), [TypeInventory.json](TypeInventory.json), [BehaviorInventory.json](BehaviorInventory.json): exact source identities at the pin. Native test count is separate from Python test-definition count.

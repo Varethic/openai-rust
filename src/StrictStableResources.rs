@@ -7006,19 +7006,22 @@ impl<'a> GenFineTuningAlphaGradersResource<'a> {
         &self,
         params: &GenFineTuningAlphaGradersRunRequest,
     ) -> Result<IndexedRequest<GenFineTuningAlphaGraderRunResponse>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/fine_tuning/alpha/graders/run",
-                pathArgs: &[],
-                fixedQuery: &[],
-                bodyKeys: &["grader", "model_sample", "item"],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.fine_tuning.alpha.graders.run", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/fine_tuning/alpha/graders/run",
+                        pathArgs: &[],
+                        fixedQuery: &[],
+                        bodyKeys: &["grader", "model_sample", "item"],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn Run(
         &self,
@@ -7030,19 +7033,22 @@ impl<'a> GenFineTuningAlphaGradersResource<'a> {
         &self,
         params: &GenFineTuningAlphaGradersValidateRequest,
     ) -> Result<IndexedRequest<GenFineTuningAlphaGraderValidateResponse>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/fine_tuning/alpha/graders/validate",
-                pathArgs: &[],
-                fixedQuery: &[],
-                bodyKeys: &["grader"],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.fine_tuning.alpha.graders.validate", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/fine_tuning/alpha/graders/validate",
+                        pathArgs: &[],
+                        fixedQuery: &[],
+                        bodyKeys: &["grader"],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn Validate(
         &self,
@@ -7067,19 +7073,22 @@ impl<'a> GenFineTuningCheckpointsPermissionsResource<'a> {
         params: &GenFineTuningCheckpointsPermissionsCreateRequest,
     ) -> Result<IndexedRequest<IndexedList<GenFineTuningCheckpointsPermissionCreateResponse>>, Error>
     {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions",
-                pathArgs: &[("fine_tuned_model_checkpoint", fineTunedModelCheckpoint)],
-                fixedQuery: &[],
-                bodyKeys: &["project_ids"],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.fine_tuning.checkpoints.permissions.create", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions",
+                        pathArgs: &[("fine_tuned_model_checkpoint", fineTunedModelCheckpoint)],
+                        fixedQuery: &[],
+                        bodyKeys: &["project_ids"],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn Create(
         &self,
@@ -7095,22 +7104,10 @@ impl<'a> GenFineTuningCheckpointsPermissionsResource<'a> {
         fineTunedModelCheckpoint: &str,
         permissionId: &str,
     ) -> Result<IndexedRequest<GenFineTuningCheckpointsPermissionDeleteResponse>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::DELETE,
-                path: "/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions/{permission_id}",
-                pathArgs: &[
-                    ("fine_tuned_model_checkpoint", fineTunedModelCheckpoint),
-                    ("permission_id", permissionId),
-                ],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client.PrepareDeprecated("client.fine_tuning.checkpoints.permissions.delete", || {
+        let values=serde_json::json!({});
+        PrepareIndexed(IndexedRoute {method:Method::DELETE,path:"/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions/{permission_id}",pathArgs:&[("fine_tuned_model_checkpoint",fineTunedModelCheckpoint), ("permission_id",permissionId)],fixedQuery:&[],bodyKeys:&[],queryKeys:&[],betaKey:None},values)
+        })
     }
     pub async fn Delete(
         &self,
@@ -7129,19 +7126,22 @@ impl<'a> GenFineTuningCheckpointsPermissionsResource<'a> {
         IndexedRequest<IndexedPage<GenFineTuningCheckpointsPermissionListResponse, true>>,
         Error,
     > {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions",
-                pathArgs: &[("fine_tuned_model_checkpoint", fineTunedModelCheckpoint)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &["after", "limit", "order", "project_id"],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.fine_tuning.checkpoints.permissions.list", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions",
+                        pathArgs: &[("fine_tuned_model_checkpoint", fineTunedModelCheckpoint)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &["after", "limit", "order", "project_id"],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn List(
         &self,
@@ -7157,18 +7157,23 @@ impl<'a> GenFineTuningCheckpointsPermissionsResource<'a> {
         fineTunedModelCheckpoint: &str,
         params: &GenFineTuningCheckpointsPermissionsRetrieveRequest,
     ) -> Result<IndexedRequest<GenFineTuningCheckpointsPermissionRetrieveResponse>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions",
-                pathArgs: &[("fine_tuned_model_checkpoint", fineTunedModelCheckpoint)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &["after", "limit", "order", "project_id"],
-                betaKey: None,
+        self.client.PrepareDeprecated(
+            "client.fine_tuning.checkpoints.permissions.retrieve",
+            || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions",
+                        pathArgs: &[("fine_tuned_model_checkpoint", fineTunedModelCheckpoint)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &["after", "limit", "order", "project_id"],
+                        betaKey: None,
+                    },
+                    values,
+                )
             },
-            values,
         )
     }
     pub async fn Retrieve(
@@ -7192,19 +7197,22 @@ impl<'a> GenFineTuningJobsResource<'a> {
         &self,
         fineTuningJobId: &str,
     ) -> Result<IndexedRequest<GenFineTuningFineTuningJob>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/fine_tuning/jobs/{fine_tuning_job_id}/cancel",
-                pathArgs: &[("fine_tuning_job_id", fineTuningJobId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.fine_tuning.jobs.cancel", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/fine_tuning/jobs/{fine_tuning_job_id}/cancel",
+                        pathArgs: &[("fine_tuning_job_id", fineTuningJobId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn Cancel(&self, fineTuningJobId: &str) -> Result<GenFineTuningFineTuningJob, Error> {
         self.PrepareCancel(fineTuningJobId)?.Send(self.client).await
@@ -7213,29 +7221,32 @@ impl<'a> GenFineTuningJobsResource<'a> {
         &self,
         params: &GenFineTuningJobsCreateRequest,
     ) -> Result<IndexedRequest<GenFineTuningFineTuningJob>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/fine_tuning/jobs",
-                pathArgs: &[],
-                fixedQuery: &[],
-                bodyKeys: &[
-                    "model",
-                    "training_file",
-                    "hyperparameters",
-                    "integrations",
-                    "metadata",
-                    "method",
-                    "seed",
-                    "suffix",
-                    "validation_file",
-                ],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.fine_tuning.jobs.create", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/fine_tuning/jobs",
+                        pathArgs: &[],
+                        fixedQuery: &[],
+                        bodyKeys: &[
+                            "model",
+                            "training_file",
+                            "hyperparameters",
+                            "integrations",
+                            "metadata",
+                            "method",
+                            "seed",
+                            "suffix",
+                            "validation_file",
+                        ],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn Create(
         &self,
@@ -7247,19 +7258,22 @@ impl<'a> GenFineTuningJobsResource<'a> {
         &self,
         params: &GenFineTuningJobsListRequest,
     ) -> Result<IndexedRequest<IndexedPage<GenFineTuningFineTuningJob, false>>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/fine_tuning/jobs",
-                pathArgs: &[],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &["after", "limit", "metadata"],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.fine_tuning.jobs.list", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/fine_tuning/jobs",
+                        pathArgs: &[],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &["after", "limit", "metadata"],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn List(
         &self,
@@ -7272,19 +7286,22 @@ impl<'a> GenFineTuningJobsResource<'a> {
         fineTuningJobId: &str,
         params: &GenFineTuningJobsListEventsRequest,
     ) -> Result<IndexedRequest<IndexedPage<GenFineTuningFineTuningJobEvent, false>>, Error> {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/fine_tuning/jobs/{fine_tuning_job_id}/events",
-                pathArgs: &[("fine_tuning_job_id", fineTuningJobId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &["after", "limit"],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.fine_tuning.jobs.list_events", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/fine_tuning/jobs/{fine_tuning_job_id}/events",
+                        pathArgs: &[("fine_tuning_job_id", fineTuningJobId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &["after", "limit"],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn ListEvents(
         &self,
@@ -7299,19 +7316,22 @@ impl<'a> GenFineTuningJobsResource<'a> {
         &self,
         fineTuningJobId: &str,
     ) -> Result<IndexedRequest<GenFineTuningFineTuningJob>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/fine_tuning/jobs/{fine_tuning_job_id}/pause",
-                pathArgs: &[("fine_tuning_job_id", fineTuningJobId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.fine_tuning.jobs.pause", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/fine_tuning/jobs/{fine_tuning_job_id}/pause",
+                        pathArgs: &[("fine_tuning_job_id", fineTuningJobId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn Pause(&self, fineTuningJobId: &str) -> Result<GenFineTuningFineTuningJob, Error> {
         self.PreparePause(fineTuningJobId)?.Send(self.client).await
@@ -7320,19 +7340,22 @@ impl<'a> GenFineTuningJobsResource<'a> {
         &self,
         fineTuningJobId: &str,
     ) -> Result<IndexedRequest<GenFineTuningFineTuningJob>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::POST,
-                path: "/fine_tuning/jobs/{fine_tuning_job_id}/resume",
-                pathArgs: &[("fine_tuning_job_id", fineTuningJobId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.fine_tuning.jobs.resume", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::POST,
+                        path: "/fine_tuning/jobs/{fine_tuning_job_id}/resume",
+                        pathArgs: &[("fine_tuning_job_id", fineTuningJobId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn Resume(&self, fineTuningJobId: &str) -> Result<GenFineTuningFineTuningJob, Error> {
         self.PrepareResume(fineTuningJobId)?.Send(self.client).await
@@ -7341,19 +7364,22 @@ impl<'a> GenFineTuningJobsResource<'a> {
         &self,
         fineTuningJobId: &str,
     ) -> Result<IndexedRequest<GenFineTuningFineTuningJob>, Error> {
-        let values = serde_json::json!({});
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/fine_tuning/jobs/{fine_tuning_job_id}",
-                pathArgs: &[("fine_tuning_job_id", fineTuningJobId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &[],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.fine_tuning.jobs.retrieve", || {
+                let values = serde_json::json!({});
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/fine_tuning/jobs/{fine_tuning_job_id}",
+                        pathArgs: &[("fine_tuning_job_id", fineTuningJobId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &[],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn Retrieve(
         &self,
@@ -7372,19 +7398,22 @@ impl<'a> GenFineTuningJobsCheckpointsResource<'a> {
         params: &GenFineTuningJobsCheckpointsListRequest,
     ) -> Result<IndexedRequest<IndexedPage<GenFineTuningJobsFineTuningJobCheckpoint, false>>, Error>
     {
-        let values = serde_json::to_value(params)?;
-        PrepareIndexed(
-            IndexedRoute {
-                method: Method::GET,
-                path: "/fine_tuning/jobs/{fine_tuning_job_id}/checkpoints",
-                pathArgs: &[("fine_tuning_job_id", fineTuningJobId)],
-                fixedQuery: &[],
-                bodyKeys: &[],
-                queryKeys: &["after", "limit"],
-                betaKey: None,
-            },
-            values,
-        )
+        self.client
+            .PrepareDeprecated("client.fine_tuning.jobs.checkpoints.list", || {
+                let values = serde_json::to_value(params)?;
+                PrepareIndexed(
+                    IndexedRoute {
+                        method: Method::GET,
+                        path: "/fine_tuning/jobs/{fine_tuning_job_id}/checkpoints",
+                        pathArgs: &[("fine_tuning_job_id", fineTuningJobId)],
+                        fixedQuery: &[],
+                        bodyKeys: &[],
+                        queryKeys: &["after", "limit"],
+                        betaKey: None,
+                    },
+                    values,
+                )
+            })
     }
     pub async fn List(
         &self,

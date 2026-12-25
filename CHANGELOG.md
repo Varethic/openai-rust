@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.0
+
+- Add explicit source-pinned deprecation notice catalog (73 names), caller-owned per-client static notification callback and prepared/direct/raw/open helper boundaries; preserve silence by default. Actual source-derived warning fixtures passed without claiming Python warning runtime identity.
+- Add explicit client-scoped Keep/Merge/Replace query and safe custom header defaults; immutable client copy preserves credential/origin/transport, per-call same-key overrides and repeated-query ordering. Protected headers remain SDK-owned.
+- Add independently bounded owned blocking-reader and explicitly selected regular path chunk uploads with metadata overrides, ordered confirmed IDs, actual file closure, shrink/growth and no automatic remote cancellation. Retain existing strict in-memory API.
+- v0.16.0 passes 2,728 native tests, 6 documentation tests (including three new compile-negative cases), 18 independent consumer tests, strict Clippy, locked offline check/format and ten actual local package verifications. The same 170 external locked registry identities are retained. Exact 583 source definition updates: 274 prior warning partials and 9 newly reviewed definitions are verified native alternates; 298 warning rows remain dynamic response partials and two new client-default rows intentionally partial. SDK-facing whole-definition floor 2,568/6,078 (42.2507%), not general 1:1 behavioral parity. Indexed 429 routes, 30 partial helpers and 1,252 structural type references unchanged. No live API, CI or registry publication.
+
 ## 0.15.0
 
 - Add remaining two strict Beta source-qualified public model graphs covering 200 references and four inherited optional non-null wire async field cases; native-tested structural total 1,252/1,252 indexed reference structures (645 declared,557 partial,50 alternate). All twelve deterministic model cohort generators pass exact regeneration; all 200 new codec and four reserved-field native fixtures passed.

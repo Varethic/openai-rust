@@ -164,3 +164,142 @@ fn BetaPublic3PublicModule() -> TestResult {
         r#"{"agent":{"agent_name":"fixture"},"arguments":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call_arguments.done"}"#,
     )
 }
+
+#[allow(deprecated)]
+#[tokio::test]
+async fn ExternalClientDefaultsAndDeprecationCallbackThroughPublicResource() -> TestResult {
+    use openai::{Config, DefaultUpdate, Error};
+    use std::sync::{Arc, Mutex};
+    let mock =
+        Mock::New(r#"{"id":"model-fixture","created":1,"object":"model","owned_by":"fixture"}"#)?;
+    let observed = Arc::new(Mutex::new(Vec::new()));
+    let capture = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| capture.lock().expect("observer lock").push(event));
+    let client = mock.ClientWith(config)?.WithDefaults(
+        DefaultUpdate::Merge(&[("x-client-option", "retained")]),
+        DefaultUpdate::Merge(&[("client-query", "yes")]),
+    )?;
+    assert!(
+        matches!(client.Files().RetrieveContent("").await,Err(Error::InvalidRequest(message)) if message=="Expected a non-empty value for \u{60}file_id\u{60} but received ''")
+    );
+    let expected = *openai::Deprecation::OperationDeprecation("client.files.retrieve_content")
+        .ok_or("missing pinned notice")?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[expected]
+    );
+    let model = client.Models().Retrieve("model-fixture").await?;
+    assert_eq!(model.id, "model-fixture");
+    let record = mock.Finish()?;
+    assert_eq!(record.target, "/v1/models/model-fixture?client-query=yes");
+    assert_eq!(
+        record.headers.get("x-client-option").map(String::as_str),
+        Some("retained")
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[expected]
+    );
+    Ok(())
+}
+
+#[tokio::test]
+async fn ExternalOwnedReaderUploadCompletesWithActualLoopbackParts() -> TestResult {
+    use openai::{
+        Client, Config, DefaultUpdate,
+        Files::FilePurpose,
+        Uploads::{ChunkUploadOptions, UploadCreateRequest},
+    };
+    use std::{
+        io::Write,
+        net::TcpListener,
+        thread,
+        time::{Duration, Instant},
+    };
+    let listener = TcpListener::bind(("127.0.0.1", 0))?;
+    let address = listener.local_addr()?;
+    listener.set_nonblocking(true)?;
+    let worker = thread::spawn(move || -> Result<Vec<IndexedSupport::Recorded>, String> {
+        let mut requests = Vec::new();
+        for body in [
+            r#"{"id":"upload-external","object":"upload","bytes":3,"created_at":1,"expires_at":3600,"filename":"fixture.bin","purpose":"assistants","status":"pending"}"#,
+            r#"{"id":"part-external","object":"upload.part","created_at":1,"upload_id":"upload-external"}"#,
+            r#"{"id":"upload-external","object":"upload","bytes":3,"created_at":1,"expires_at":3600,"filename":"fixture.bin","purpose":"assistants","status":"completed"}"#,
+        ] {
+            let deadline = Instant::now() + Duration::from_secs(5);
+            let mut stream = loop {
+                match listener.accept() {
+                    Ok((stream, _)) => break stream,
+                    Err(e)
+                        if e.kind() == std::io::ErrorKind::WouldBlock
+                            && Instant::now() < deadline =>
+                    {
+                        thread::sleep(Duration::from_millis(5))
+                    }
+                    Err(_) => return Err("synthetic fixture accept failed".into()),
+                }
+            };
+            requests.push(IndexedSupport::ReadRequest(&mut stream)?);
+            stream
+                .set_write_timeout(Some(Duration::from_secs(3)))
+                .map_err(|e| e.to_string())?;
+            write!(stream,"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",body.len(),body).map_err(|e|e.to_string())?;
+            stream.flush().map_err(|e| e.to_string())?;
+        }
+        Ok(requests)
+    });
+    let client = Client::New(
+        Config::New("fixture")?
+            .WithBaseUrl(&format!("http://{address}/v1"))?
+            .WithMaxRetries(0)?
+            .WithDefaults(
+                DefaultUpdate::Merge(&[("x-client-option", "yes")]),
+                DefaultUpdate::Keep,
+            )?,
+    )?;
+    let request = UploadCreateRequest::New(
+        3,
+        "fixture.bin",
+        "application/octet-stream",
+        FilePurpose::Assistants,
+    );
+    let result = client
+        .Uploads()
+        .UploadReaderChunked(
+            &request,
+            std::io::Cursor::new(vec![0, 255, 42]),
+            3,
+            ChunkUploadOptions {
+                partSize: 3,
+                maxParts: 1,
+                md5: None,
+            },
+        )
+        .await?;
+    assert_eq!(result.id, "upload-external");
+    assert_eq!(result.status, "completed");
+    let records = worker
+        .join()
+        .map_err(|_| "fixture panicked")?
+        .map_err(|e| -> Box<dyn std::error::Error> { e.into() })?;
+    assert_eq!(records.len(), 3);
+    for (r, path) in records.iter().zip([
+        "/v1/uploads",
+        "/v1/uploads/upload-external/parts",
+        "/v1/uploads/upload-external/complete",
+    ]) {
+        assert_eq!(r.method, "POST");
+        assert_eq!(r.target, path);
+        assert_eq!(
+            r.headers.get("x-client-option").map(String::as_str),
+            Some("yes")
+        );
+    }
+    assert!(records[1].body.windows(3).any(|p| p == [0, 255, 42]));
+    assert_eq!(
+        serde_json::from_slice::<Value>(&records[2].body)?,
+        json!({"part_ids":["part-external"]})
+    );
+    Ok(())
+}

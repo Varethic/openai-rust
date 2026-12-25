@@ -181,9 +181,19 @@ async fn PinnedBinary2D820498F9236E1E() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedBinary5C2DFF18F28330C1() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.videos.download_content")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Sora API is scheduled to permanently shut down on September 24, 2026."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let fixture = r#"{"foo":"bar"}"#;
     let mock = Mock::New(fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let raw: RawResponse = client
         .Videos()
         .DownloadContent("video_123", Some(VideoDownloadVariant::Video))
@@ -200,7 +210,7 @@ async fn PinnedBinary5C2DFF18F28330C1() -> TestResult {
         ("application/binary", None),
     )?;
     let mock = Mock::New(fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let raw: RawResponse = client
         .Videos()
         .PrepareDownloadContent("video_123", Some(VideoDownloadVariant::Video))?
@@ -217,7 +227,7 @@ async fn PinnedBinary5C2DFF18F28330C1() -> TestResult {
         ("application/binary", None),
     )?;
     let mock = Mock::New(fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config)?;
     let mut stream: BinaryStream = client
         .Videos()
         .OpenDownloadContent("video_123", Some(VideoDownloadVariant::Video))
@@ -238,6 +248,10 @@ async fn PinnedBinary5C2DFF18F28330C1() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("application/binary", None),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -256,9 +270,19 @@ async fn PinnedBinary5F6431D3EA68FFC4() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedBinary687DD647C470146C() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.videos.download_content")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Sora API is scheduled to permanently shut down on September 24, 2026."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let fixture = r#"{"foo":"bar"}"#;
     let mock = Mock::New(fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let raw: RawResponse = client.Videos().DownloadContent("video_123", None).await?;
     assert_eq!(raw.Body(), fixture.as_bytes());
     assert_eq!(raw.Parse::<Value>()?, json!({"foo":"bar"}));
@@ -272,7 +296,7 @@ async fn PinnedBinary687DD647C470146C() -> TestResult {
         ("application/binary", None),
     )?;
     let mock = Mock::New(fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let raw: RawResponse = client
         .Videos()
         .PrepareDownloadContent("video_123", None)?
@@ -289,7 +313,7 @@ async fn PinnedBinary687DD647C470146C() -> TestResult {
         ("application/binary", None),
     )?;
     let mock = Mock::New(fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config)?;
     let mut stream: BinaryStream = client
         .Videos()
         .OpenDownloadContent("video_123", None)
@@ -310,6 +334,10 @@ async fn PinnedBinary687DD647C470146C() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("application/binary", None),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
@@ -390,7 +418,17 @@ async fn PinnedBinary83A154E67B62BF52() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedBinary985204E4651C855A() -> TestResult {
-    let client = Client::New(Config::New("fixture")?.WithBaseUrl("http://127.0.0.1:1/v1")?)?;
+    let notice = *openai::Deprecation::OperationDeprecation("client.videos.download_content")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The Sora API is scheduled to permanently shut down on September 24, 2026."
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
+    let client = Client::New(config.WithBaseUrl("http://127.0.0.1:1/v1")?)?;
     assert!(
         matches!(client.Videos().PrepareDownloadContent("", None),Err(Error::InvalidRequest(message)) if message=="Expected a non-empty value for `video_id` but received ''")
     );
@@ -399,6 +437,10 @@ async fn PinnedBinary985204E4651C855A() -> TestResult {
     );
     assert!(
         matches!(client.Videos().OpenDownloadContent("", None).await,Err(Error::InvalidRequest(message)) if message=="Expected a non-empty value for `video_id` but received ''")
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
     );
     Ok(())
 }
@@ -555,9 +597,19 @@ async fn PinnedBinaryC05551E8198074B8() -> TestResult {
 }
 #[tokio::test]
 async fn PinnedBinaryC347FAA334E92BF5() -> TestResult {
+    let notice = *openai::Deprecation::OperationDeprecation("client.files.retrieve_content")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The `.content()` method should be used instead"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
     let fixture = "fixture legacy content";
     let mock = Mock::New(fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     assert_eq!(client.Files().RetrieveContent("file_id").await?, fixture);
     CheckPinnedWire(
         mock.Finish()?,
@@ -569,7 +621,7 @@ async fn PinnedBinaryC347FAA334E92BF5() -> TestResult {
         ("application/json", None),
     )?;
     let mock = Mock::New(fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config.clone())?;
     let raw: RawResponse = client.Files().RetrieveContentRaw("file_id").await?;
     assert_eq!(raw.Body(), fixture.as_bytes());
     CheckPinnedWire(
@@ -582,7 +634,7 @@ async fn PinnedBinaryC347FAA334E92BF5() -> TestResult {
         ("application/json", None),
     )?;
     let mock = Mock::New(fixture)?;
-    let client = mock.Client()?;
+    let client = mock.ClientWith(config)?;
     let mut stream: BinaryStream = client.Files().OpenRetrieveContent("file_id").await?;
     assert!(!stream.IsClosed());
     let mut bytes = vec![];
@@ -600,16 +652,34 @@ async fn PinnedBinaryC347FAA334E92BF5() -> TestResult {
         serde_json::from_str(r#"null"#)?,
         ("application/json", None),
     )?;
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 3]
+    );
     Ok(())
 }
 #[tokio::test]
 async fn PinnedBinaryC47F93D9D8AB7271() -> TestResult {
-    let client = Client::New(Config::New("fixture")?.WithBaseUrl("http://127.0.0.1:1/v1")?)?;
+    let notice = *openai::Deprecation::OperationDeprecation("client.files.retrieve_content")
+        .expect("exact source notice");
+    assert_eq!(
+        notice.message,
+        "The `.content()` method should be used instead"
+    );
+    let observed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let captured = observed.clone();
+    let config = Config::New("fixture")?
+        .WithDeprecationObserver(move |event| captured.lock().expect("observer lock").push(event));
+    let client = Client::New(config.WithBaseUrl("http://127.0.0.1:1/v1")?)?;
     assert!(
         matches!(client.Files().RetrieveContent("").await,Err(Error::InvalidRequest(message)) if message=="Expected a non-empty value for `file_id` but received ''")
     );
     assert!(
         matches!(client.Files().OpenRetrieveContent("").await,Err(Error::InvalidRequest(message)) if message=="Expected a non-empty value for `file_id` but received ''")
+    );
+    assert_eq!(
+        observed.lock().expect("observer lock").as_slice(),
+        &[notice; 2]
     );
     Ok(())
 }

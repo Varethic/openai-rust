@@ -277,6 +277,21 @@ class Graph:
             return f"IndexedList<{typ}>",dict(data=[sample],object="list"),False
         return typ,sample,exact
 
+def RuntimeDeprecation(node,operation):
+    notices=[]
+    for decorator in node.decorator_list:
+        if not isinstance(decorator,ast.Call) or Last(decorator.func)!="deprecated":continue
+        category=next((k.value for k in decorator.keywords if k.arg=="category"),None)
+        if isinstance(category,ast.Constant) and category.value is None:continue
+        if category is not None and Last(category)!="DeprecationWarning":raise ValueError("Unmapped runtime warning category "+operation)
+        if not decorator.args:raise ValueError("Missing runtime notice "+operation)
+        message=ast.literal_eval(decorator.args[0])
+        if not isinstance(message,str):raise ValueError("Nonliteral runtime notice "+operation)
+        notices.append(message)
+    if len(set(notices))>1:raise ValueError("Conflicting runtime deprecations "+operation)
+    return notices[0] if notices else None
+
+
 def ExtractOperation(graph,row,extra=False):
     source=row["source"];name=row["upstream"].rsplit(".",1)[1]
     candidates=[]
@@ -415,6 +430,8 @@ def ExtractOperation(graph,row,extra=False):
     if admin and (security is None or ast.literal_eval(security)!={"admin_api_key_auth":True}):
         raise ValueError("Unverified admin authentication: "+row["upstream"])
     special={}
+    notice=RuntimeDeprecation(node,row["upstream"])
+    if notice is not None:special["runtimeDeprecation"]=notice
     if extra:
         if security is None or ast.literal_eval(security)!={"bearer_auth":True}:raise ValueError("Unverified bearer authorization "+row["upstream"])
         if fixedBeta:special["fixedBeta"]=fixedBeta
@@ -482,8 +499,9 @@ def Render(graph,ops,admin=False,extra=False):
             beta="Some("+RustString(op["betaKey"])+")" if op["betaKey"] else "None"
             params='serde_json::to_value(params)?' if op["fields"] else 'serde_json::json!({})'
             prepare=f'IndexedRoute {{method:Method::{op["method"]},path:{RustString(op["path"])},pathArgs:&[{args}],fixedQuery:&[{fixed}],bodyKeys:&[{body}],queryKeys:&[{query}],betaKey:{beta}}}'
-            lines+= [f"    pub fn Prepare{name}(&self{sig})->Result<IndexedRequest<{result}>,Error> {{",
-                      f"        let {'mut ' if op.get('pinnedIdempotency') else ''}values={params};"]
+            lines+= [f"    pub fn Prepare{name}(&self{sig})->Result<IndexedRequest<{result}>,Error> {{"]
+            if op.get("runtimeDeprecation") is not None:lines += [f"        self.client.PrepareDeprecated({RustString(op['upstream'])}, || {{"]
+            lines += [f"        let {'mut ' if op.get('pinnedIdempotency') else ''}values={params};"]
             if op.get("pinnedIdempotency"):
                 lines+=['        let idempotency=values.as_object_mut().ok_or_else(||Error::InvalidRequest("Expected parameters".into()))?.remove("idempotency_key").map(serde_json::from_value::<Option<String>>).transpose()?.flatten();']
             if op["stream"]:
@@ -495,12 +513,14 @@ def Render(graph,ops,admin=False,extra=False):
             if op.get("pinnedIdempotency"):
                 if op["stream"]:raise ValueError("Streaming idempotency requires explicit adapter")
                 adminAuth+=".and_then(|plan|plan.PinnedIdempotency(idempotency))"
-            lines += [f"        PrepareIndexed({prepare},values){adminAuth}","    }",
-                      f"    pub async fn {name}(&self{sig})->Result<{result},Error> {{",
+            lines += [f"        PrepareIndexed({prepare},values){adminAuth}"]
+            if op.get("runtimeDeprecation") is not None:lines += ["        })"]
+            lines += ["    }",f"    pub async fn {name}(&self{sig})->Result<{result},Error> {{",
                       f"        self.Prepare{name}({callargs})?.Send(self.client).await","    }"]
             if op["stream"]:
-                lines += [f"    pub async fn {name}Stream(&self{sig})->Result<SseStream,Error> {{",
-                           f"        let mut values={params};",
+                lines += [f"    pub async fn {name}Stream(&self{sig})->Result<SseStream,Error> {{"]
+                if op.get("runtimeDeprecation") is not None:lines += [f"        self.client.ReportDeprecation({RustString(op['upstream'])});"]
+                lines += [f"        let mut values={params};",
                            '        values.as_object_mut().ok_or_else(||Error::InvalidRequest("Expected params object".into()))?.insert("stream".into(),Value::Bool(true));',
                            f"        PrepareIndexed::<{result}>({prepare},values){adminAuth}?.OpenEvents(self.client).await","    }"]
         lines+=["}",""]
@@ -539,21 +559,38 @@ def RenderTests(ops,admin=False,extra=False):
             check="CheckAdvancedWire" if extra else "CheckWire"
             return f"    {check}(mock.Finish()?,{RustString(op['method'])},{RustString(op['expectedPath'])},serde_json::from_str({Raw(op['expectedQuery'])})?,serde_json::from_str({Raw(body)})?,{beta}{tail})?;"
         lines += [f'#[tokio::test]',f'async fn {op["test"]}()->TestResult {{']
+        notice=op.get("runtimeDeprecation")
+        clientSetup="let client=mock.Client()?;"
+        if notice is not None:
+            lines += [f"    let notice = *openai::Deprecation::OperationDeprecation({RustString(op['upstream'])}).expect(\"exact notice\");",
+                f"    assert_eq!(notice.message,{RustString(notice)});",
+                "    let observed=std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));",
+                "    let fixtureClient = |mock:&Mock| -> Result<openai::Client,openai::Error> { let captured=observed.clone(); mock.ClientWith(openai::Config::New(\"fixture\")?.WithDeprecationObserver(move |event| captured.lock().expect(\"observer lock\").push(event))) };" ]
+            clientSetup="let client=fixtureClient(&mock)?;"
         if op["fields"]:lines += [f"    let params:{op['requestName']}=serde_json::from_str({Raw(op['sample'])})?;"]
         lines += [f"    let response=if {str(isEmpty).lower()} {{\"\"}}else{{{response}}};",
-                  "    let mock=Mock::New(response)?;let client=mock.Client()?;",
+                  "    let mock=Mock::New(response)?;"+clientSetup,
                   f"    {'' if isEmpty else 'let actual='}{resource}.{name}({arg}).await?;",
                   f"    CheckDecoded(serde_json::to_value({'()' if isEmpty else 'actual'})?,serde_json::from_str::<Value>({response})?)?;",
                   wire(op["expectedBody"],f'serde_json::from_str::<Option<String>>({Raw(op["expectedBeta"])})?'),
-                  "    let mock=Mock::New(response)?;let client=mock.Client()?;",
+                  "    let mock=Mock::New(response)?;"+clientSetup,
                   f"    let prepared={resource}.Prepare{name}({arg})?;",
+                  *(["    assert_eq!(prepared.OperationNotice(),Some(notice));"] if notice is not None else []),
                   "    let raw=prepared.SendRaw(&client).await?;assert_eq!(raw.Body(),response.as_bytes());",
                   wire(op["expectedBody"],f'serde_json::from_str::<Option<String>>({Raw(op["expectedBeta"])})?'),
-                  "    let mock=Mock::New(response)?;let client=mock.Client()?;",
+                  "    let mock=Mock::New(response)?;"+clientSetup,
                   "    let mut body=prepared.OpenRaw(&client).await?;let mut bytes=vec![];while let Some(part)=body.Next().await?{bytes.extend(part);}",
                   "    assert_eq!(bytes,response.as_bytes());assert!(body.IsClosed());",
                   wire(op["expectedBody"],f'serde_json::from_str::<Option<String>>({Raw(op["expectedBeta"])})?'),
-                  "    Ok(())","}",""]
+                  ]
+        if notice is not None:
+            lines += ["    assert_eq!(observed.lock().expect(\"observer lock\").as_slice(), &[notice;3]);"]
+            for i in range(len(op["pathValues"])):
+                bad=[RustString(v) if j!=i else '\"\"' for j,v in enumerate(op["pathValues"].values())]
+                badArgs=", ".join(bad)+params
+                lines += [f"    assert!({resource}.Prepare{name}({badArgs}).is_err());"]
+            lines += [f"    assert_eq!(observed.lock().expect(\"observer lock\").as_slice(), &[notice;{3+len(op['pathValues'])}]);"]
+        lines += ["    Ok(())","}",""]
         for sample,test in zip(op.get("variantSamples",[])[1:],op.get("variantTests",[])):
             lines += [f'#[tokio::test]',f'async fn {test}()->TestResult {{',f"    let params:{op['requestName']}=serde_json::from_str({Raw(sample)})?;",
                       f"    let mock=Mock::New({response})?; let client=mock.Client()?;",
@@ -568,7 +605,7 @@ def CleanField(field):
     return {k:v for k,v in field.items() if k!="annotation"}
 
 def Main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--depth",type=int,default=1);p.add_argument("--cohort",choices=("initial","admin","extra"),default="initial");p.add_argument("--check",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--upstream-archive",type=Path,required=True);p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument("--depth",type=int,default=1);p.add_argument("--cohort",choices=("initial","admin","extra"),default="initial");p.add_argument("--check",action="store_true");p.add_argument("--output",type=Path);a=p.parse_args()
     if audit.Sha(a.upstream_archive.read_bytes())!=audit.ArchiveSha:raise ValueError("Wrong pinned archive SHA")
     source=json.loads((a.repo/"docs/ApiInventory.json").read_text(encoding="utf-8"))
     with tarfile.open(a.upstream_archive) as tar:
@@ -602,10 +639,10 @@ def Main():
     prefix="Admin" if admin else "Extra" if extra else "Indexed"
     files={f"src/{prefix}Resources.rs":FormatRust(Render(graph,ops,admin,extra)),f"tests/{prefix}RouteTests.rs":FormatRust(RenderTests(ops,admin,extra)),f"docs/{prefix}RouteContracts.json":audit.Json(manifest)}
     for rel,text in files.items():
-        path=a.repo/rel
+        path=(a.output or a.repo)/rel
         if a.check:
             if path.read_bytes()!=text.encode():raise ValueError("Generated source drift: "+rel)
-        else:path.write_bytes(text.encode())
+        else:path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(text.encode())
     print(f"Generated {len(ops)} concrete named typed route bindings, {len(graph.records)} bounded records, {len(graph.enums)} finite string enums, {len(graph.unions)} untagged unions, {len(graph.fallback)} explicit dynamic field paths")
 
 if __name__=="__main__":

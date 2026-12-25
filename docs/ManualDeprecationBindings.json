@@ -1,0 +1,257 @@
+{
+  "caveat": "Exact static notice at native logical boundary; nested helper retrieval callbacks and Python warning filters remain separate behavior.",
+  "rows": [
+    {
+      "file": "Audio.rs",
+      "method": "CreateRaw",
+      "mode": "report",
+      "operation": "client.audio.translations.create",
+      "resource": "TranslationsResource<'_>"
+    },
+    {
+      "file": "Audio.rs",
+      "method": "OpenCreate",
+      "mode": "report",
+      "operation": "client.audio.translations.create",
+      "resource": "TranslationsResource<'_>"
+    },
+    {
+      "file": "Images.rs",
+      "method": "CreateVariationRaw",
+      "mode": "report",
+      "operation": "client.images.create_variation",
+      "resource": "ImagesResource<'_>"
+    },
+    {
+      "file": "Images.rs",
+      "method": "OpenVariation",
+      "mode": "report",
+      "operation": "client.images.create_variation",
+      "resource": "ImagesResource<'_>"
+    },
+    {
+      "file": "Files.rs",
+      "method": "LegacyContentRaw",
+      "mode": "report",
+      "operation": "client.files.retrieve_content",
+      "resource": "FilesResource<'_>"
+    },
+    {
+      "file": "Files.rs",
+      "method": "OpenRetrieveContent",
+      "mode": "report",
+      "operation": "client.files.retrieve_content",
+      "resource": "FilesResource<'_>"
+    },
+    {
+      "file": "FineTuning.rs",
+      "method": "Create",
+      "mode": "report",
+      "operation": "client.fine_tuning.jobs.create",
+      "resource": "FineTuningJobsResource<'_>"
+    },
+    {
+      "file": "FineTuning.rs",
+      "method": "Retrieve",
+      "mode": "report",
+      "operation": "client.fine_tuning.jobs.retrieve",
+      "resource": "FineTuningJobsResource<'_>"
+    },
+    {
+      "file": "FineTuning.rs",
+      "method": "List",
+      "mode": "report",
+      "operation": "client.fine_tuning.jobs.list",
+      "resource": "FineTuningJobsResource<'_>"
+    },
+    {
+      "file": "FineTuning.rs",
+      "method": "Cancel",
+      "mode": "report",
+      "operation": "client.fine_tuning.jobs.cancel",
+      "resource": "FineTuningJobsResource<'_>"
+    },
+    {
+      "file": "FineTuning.rs",
+      "method": "ListEvents",
+      "mode": "report",
+      "operation": "client.fine_tuning.jobs.list_events",
+      "resource": "FineTuningJobsResource<'_>"
+    },
+    {
+      "file": "FineTuning.rs",
+      "method": "Pause",
+      "mode": "report",
+      "operation": "client.fine_tuning.jobs.pause",
+      "resource": "FineTuningJobsResource<'_>"
+    },
+    {
+      "file": "FineTuning.rs",
+      "method": "Resume",
+      "mode": "report",
+      "operation": "client.fine_tuning.jobs.resume",
+      "resource": "FineTuningJobsResource<'_>"
+    },
+    {
+      "file": "FineTuning.rs",
+      "method": "List",
+      "mode": "report",
+      "operation": "client.fine_tuning.jobs.checkpoints.list",
+      "resource": "FineTuningCheckpointsResource<'_>"
+    },
+    {
+      "file": "FineTuning.rs",
+      "method": "Create",
+      "mode": "report",
+      "operation": "client.fine_tuning.checkpoints.permissions.create",
+      "resource": "CheckpointPermissionsResource<'_>"
+    },
+    {
+      "file": "FineTuning.rs",
+      "method": "Retrieve",
+      "mode": "report",
+      "operation": "client.fine_tuning.checkpoints.permissions.retrieve",
+      "resource": "CheckpointPermissionsResource<'_>"
+    },
+    {
+      "file": "FineTuning.rs",
+      "method": "List",
+      "mode": "report",
+      "operation": "client.fine_tuning.checkpoints.permissions.list",
+      "resource": "CheckpointPermissionsResource<'_>"
+    },
+    {
+      "file": "FineTuning.rs",
+      "method": "Delete",
+      "mode": "report",
+      "operation": "client.fine_tuning.checkpoints.permissions.delete",
+      "resource": "CheckpointPermissionsResource<'_>"
+    },
+    {
+      "file": "FineTuning.rs",
+      "method": "Run",
+      "mode": "report",
+      "operation": "client.fine_tuning.alpha.graders.run",
+      "resource": "AlphaGradersResource<'_>"
+    },
+    {
+      "file": "FineTuning.rs",
+      "method": "Validate",
+      "mode": "report",
+      "operation": "client.fine_tuning.alpha.graders.validate",
+      "resource": "AlphaGradersResource<'_>"
+    },
+    {
+      "file": "SpecialResources.rs",
+      "method": "PrepareDownloadContent",
+      "mode": "binary",
+      "operation": "client.videos.download_content",
+      "resource": "GenVideosResource<'_>"
+    },
+    {
+      "file": "SpecialResources.rs",
+      "method": "PrepareCreate",
+      "mode": "upload",
+      "operation": "client.videos.create",
+      "resource": "GenVideosResource<'_>"
+    },
+    {
+      "file": "SpecialResources.rs",
+      "method": "PrepareCreateCharacter",
+      "mode": "upload",
+      "operation": "client.videos.create_character",
+      "resource": "GenVideosResource<'_>"
+    },
+    {
+      "file": "SpecialResources.rs",
+      "method": "PrepareEdit",
+      "mode": "upload",
+      "operation": "client.videos.edit",
+      "resource": "GenVideosResource<'_>"
+    },
+    {
+      "file": "SpecialResources.rs",
+      "method": "PrepareExtend",
+      "mode": "upload",
+      "operation": "client.videos.extend",
+      "resource": "GenVideosResource<'_>"
+    },
+    {
+      "file": "Workflows.rs",
+      "method": "Poll",
+      "mode": "report",
+      "operation": "client.videos.poll",
+      "resource": "GenVideosResource<'_>"
+    },
+    {
+      "file": "Workflows.rs",
+      "method": "CreateAndPollWithOptions",
+      "mode": "report",
+      "operation": "client.videos.create_and_poll",
+      "resource": "GenVideosResource<'_>"
+    },
+    {
+      "file": "AssistantWorkflows.rs",
+      "method": "Poll",
+      "mode": "report",
+      "operation": "client.beta.threads.runs.poll",
+      "resource": "GenBetaThreadsRunsResource<'_>"
+    },
+    {
+      "file": "AssistantWorkflows.rs",
+      "method": "PollObservedWithQuery",
+      "mode": "report",
+      "operation": "client.beta.threads.runs.poll",
+      "resource": "GenBetaThreadsRunsResource<'_>"
+    },
+    {
+      "file": "AssistantWorkflows.rs",
+      "method": "CreateAndPoll",
+      "mode": "report",
+      "operation": "client.beta.threads.runs.create_and_poll",
+      "resource": "GenBetaThreadsRunsResource<'_>"
+    },
+    {
+      "file": "AssistantWorkflows.rs",
+      "method": "SubmitToolOutputsAndPoll",
+      "mode": "report",
+      "operation": "client.beta.threads.runs.submit_tool_outputs_and_poll",
+      "resource": "GenBetaThreadsRunsResource<'_>"
+    },
+    {
+      "file": "AssistantWorkflows.rs",
+      "method": "Stream",
+      "mode": "report",
+      "operation": "client.beta.threads.runs.stream",
+      "resource": "GenBetaThreadsRunsResource<'_>"
+    },
+    {
+      "file": "AssistantWorkflows.rs",
+      "method": "CreateAndStream",
+      "mode": "report",
+      "operation": "client.beta.threads.runs.create_and_stream",
+      "resource": "GenBetaThreadsRunsResource<'_>"
+    },
+    {
+      "file": "AssistantWorkflows.rs",
+      "method": "SubmitToolOutputsManagedStream",
+      "mode": "report",
+      "operation": "client.beta.threads.runs.submit_tool_outputs_stream",
+      "resource": "GenBetaThreadsRunsResource<'_>"
+    },
+    {
+      "file": "AssistantWorkflows.rs",
+      "method": "CreateAndRunPoll",
+      "mode": "report",
+      "operation": "client.beta.threads.create_and_run_poll",
+      "resource": "GenBetaThreadsResource<'_>"
+    },
+    {
+      "file": "AssistantWorkflows.rs",
+      "method": "ManagedCreateAndRunStream",
+      "mode": "report",
+      "operation": "client.beta.threads.create_and_run_stream",
+      "resource": "GenBetaThreadsResource<'_>"
+    }
+  ]
+}

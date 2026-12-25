@@ -4137,6 +4137,7 @@
         }
       },
       "responseType": "GenCompletion",
+      "runtimeDeprecation": "deprecated",
       "sample": {
         "best_of": 1,
         "echo": true,
@@ -5077,6 +5078,7 @@
         ]
       },
       "responseType": "GenEvalCreateResponse",
+      "runtimeDeprecation": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
       "sample": {
         "data_source_config": {
           "fixture": true
@@ -5125,6 +5127,7 @@
         "object": "fixture"
       },
       "responseType": "GenEvalDeleteResponse",
+      "runtimeDeprecation": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
       "sample": {},
       "source": "src/openai/resources/evals/evals.py",
       "stream": false,
@@ -5262,6 +5265,7 @@
         "object": "list"
       },
       "responseType": "IndexedPage<GenEvalListResponse,false>",
+      "runtimeDeprecation": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
       "sample": {
         "after": "fixture",
         "limit": 1,
@@ -5314,6 +5318,7 @@
         ]
       },
       "responseType": "GenEvalRetrieveResponse",
+      "runtimeDeprecation": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
       "sample": {},
       "source": "src/openai/resources/evals/evals.py",
       "stream": false,
@@ -5389,6 +5394,7 @@
         "status": "fixture"
       },
       "responseType": "GenEvalsRunCancelResponse",
+      "runtimeDeprecation": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
       "sample": {},
       "source": "src/openai/resources/evals/runs/runs.py",
       "stream": false,
@@ -5526,6 +5532,7 @@
         "status": "fixture"
       },
       "responseType": "GenEvalsRunCreateResponse",
+      "runtimeDeprecation": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
       "sample": {
         "data_source": {
           "fixture": true
@@ -5571,6 +5578,7 @@
         "run_id": "fixture"
       },
       "responseType": "GenEvalsRunDeleteResponse",
+      "runtimeDeprecation": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
       "sample": {},
       "source": "src/openai/resources/evals/runs/runs.py",
       "stream": false,
@@ -5737,6 +5745,7 @@
         "object": "list"
       },
       "responseType": "IndexedPage<GenEvalsRunListResponse,false>",
+      "runtimeDeprecation": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
       "sample": {
         "after": "fixture",
         "limit": 1,
@@ -5922,6 +5931,7 @@
         "object": "list"
       },
       "responseType": "IndexedPage<GenEvalsRunsOutputItemListResponse,false>",
+      "runtimeDeprecation": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
       "sample": {
         "after": "fixture",
         "limit": 1,
@@ -6016,6 +6026,7 @@
         "status": "fixture"
       },
       "responseType": "GenEvalsRunsOutputItemRetrieveResponse",
+      "runtimeDeprecation": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
       "sample": {},
       "source": "src/openai/resources/evals/runs/output_items.py",
       "stream": false,
@@ -6091,6 +6102,7 @@
         "status": "fixture"
       },
       "responseType": "GenEvalsRunRetrieveResponse",
+      "runtimeDeprecation": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
       "sample": {},
       "source": "src/openai/resources/evals/runs/runs.py",
       "stream": false,
@@ -6181,6 +6193,7 @@
         ]
       },
       "responseType": "GenEvalUpdateResponse",
+      "runtimeDeprecation": "The Evals API is deprecated. OpenAI scheduled its shutdown for November 30, 2026. Use Promptfoo instead.",
       "sample": {
         "metadata": {
           "fixture": "value"
