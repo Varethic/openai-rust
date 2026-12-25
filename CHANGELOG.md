@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.0
+
+- Add explicit native bounded authenticated WebSocket transport, Rustls certificate and hostname verification with optional explicit bounded root store, and AWS SigV4 exact per-attempt signing with caller-supplied credentials. No insecure fallback, credential redirects, real provider connections or automatic replay.
+- Add bounded partial JSON, ordered typed Chat stream events, raw snapshots and explicit sparse terminal-choice projection without weakening strict defaults; exact duplicate-tool, logprobs and delta source fixtures.
+- Add opt-in monotonic HTTP 429 retry budget with bounded original-error snapshot, typed refusal and existing idempotency/timeout guardrails; strengthen exact public synthetic webhook source behaviors.
+- v0.19.0 passed 3,119 native tests, 6 documentation tests, 24 independent consumer tests, locked offline check/format, strict Clippy, and ten actual local package compilations. Both exact locked dependency graphs retain the previous 170 registry identities and add only the ten authenticated pinned socket dependencies (180 total). Exact 66 source-definition updates: 45 newly verified native alternates, 3 previously verified supplemental proofs, and 18 partial. SDK-facing whole-definition native-alternate floor 3,913/6,077 (64.3903%); 88 partial, 19 missing, two unverified, 2,055 unreviewed, one individually justified language-specific N/A. 4,023 of the 6,422 pinned source declarations reviewed; all 3,793 generated resource definitions verified native alternate. Not complete semantic parity. Actual localhost synthetic TLS/hostname/owned-close verification is distinct from production provider availability. No live credentials, CI or registry publication.
+
 ## 0.18.0
 
 - Add explicit retry and completion diagnostic callbacks, typed serializable events, fallible diagnostic isolation, immutable per-call raw/owned summaries and measured cancellation/attempts. Preserve explicit safe replay policy, typed decode outcome and post-handoff no replay.

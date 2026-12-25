@@ -3,6 +3,9 @@
 use crate::{
     ConfigModule::{CheckedHeader, ParseBaseUrl},
     EncodeSegment, Error,
+    SigV4::{
+        AwsCredentials, NormalizeSigningQuery, SignAt, SigningDate, SigningRequest, SigningService,
+    },
 };
 use reqwest::{
     Url,
@@ -27,15 +30,35 @@ impl fmt::Debug for ProviderTokenSource {
         out.write_str("ProviderTokenSource { .. }")
     }
 }
+type AwsFuture = Pin<Box<dyn Future<Output = Result<AwsCredentials, Error>> + Send + 'static>>;
+#[derive(Clone)]
+pub struct AwsCredentialSource(Arc<dyn Fn() -> AwsFuture + Send + Sync>);
+impl AwsCredentialSource {
+    pub fn New<F, Fut>(getter: F) -> Self
+    where
+        F: Fn() -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<AwsCredentials, Error>> + Send + 'static,
+    {
+        Self(Arc::new(move || Box::pin(getter())))
+    }
+}
+impl fmt::Debug for AwsCredentialSource {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        out.write_str("AwsCredentialSource { .. }")
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ProviderAuthKind {
     Bearer,
     AzureApiKey,
+    AwsSigV4,
 }
 #[derive(Clone)]
 enum CredentialValue {
     Static(HeaderValue),
     Refresh(ProviderTokenSource),
+    AwsStatic(AwsCredentials),
+    AwsRefresh(AwsCredentialSource),
 }
 #[derive(Clone)]
 pub struct ProviderCredential {
@@ -77,6 +100,41 @@ impl ProviderCredential {
             value: CredentialValue::Refresh(source),
         }
     }
+    pub fn AwsSigV4(credentials: AwsCredentials) -> Self {
+        Self {
+            kind: ProviderAuthKind::AwsSigV4,
+            value: CredentialValue::AwsStatic(credentials),
+        }
+    }
+    pub fn RefreshableAws(source: AwsCredentialSource) -> Self {
+        Self {
+            kind: ProviderAuthKind::AwsSigV4,
+            value: CredentialValue::AwsRefresh(source),
+        }
+    }
+    fn Validate(&self) -> Result<(), Error> {
+        let isAws = matches!(
+            &self.value,
+            CredentialValue::AwsStatic(_) | CredentialValue::AwsRefresh(_)
+        );
+        if isAws != (self.kind == ProviderAuthKind::AwsSigV4) {
+            return Err(Error::InvalidRequest(
+                "Use the explicit AWS credential source for SigV4".into(),
+            ));
+        }
+        Ok(())
+    }
+    async fn ResolveAws(&self) -> Result<AwsCredentials, Error> {
+        match &self.value {
+            CredentialValue::AwsStatic(v) => Ok(v.clone()),
+            CredentialValue::AwsRefresh(source) => (source.0)()
+                .await
+                .map_err(|_| Error::InvalidRequest("AWS credential callback failed".into())),
+            _ => Err(Error::InvalidRequest(
+                "AWS signing credential required".into(),
+            )),
+        }
+    }
     pub fn Kind(&self) -> ProviderAuthKind {
         self.kind
     }
@@ -89,9 +147,19 @@ impl ProviderCredential {
                 })?;
                 Key(&result)?
             }
+            _ => {
+                return Err(Error::InvalidRequest(
+                    "AWS SigV4 requires request-body signing".into(),
+                ));
+            }
         };
         let (name, value) = match self.kind {
             ProviderAuthKind::AzureApiKey => (HeaderName::from_static("api-key"), secret),
+            ProviderAuthKind::AwsSigV4 => {
+                return Err(Error::InvalidRequest(
+                    "AWS SigV4 requires request-body signing".into(),
+                ));
+            }
             ProviderAuthKind::Bearer => {
                 let mut bytes = b"Bearer ".to_vec();
                 bytes.extend_from_slice(secret.as_bytes());
@@ -253,6 +321,10 @@ impl ProviderConfig {
         deployment: Option<&str>,
         credential: ProviderCredential,
     ) -> Result<Self, Error> {
+        credential.Validate()?;
+        if credential.kind == ProviderAuthKind::AwsSigV4 {
+            return Err(Invalid());
+        }
         ApiVersion(apiVersion)?;
         let endpoint = ParseBaseUrl(endpoint)?;
         let root = endpoint.join("openai/").map_err(|_| Invalid())?;
@@ -281,7 +353,11 @@ impl ProviderConfig {
                 "Bedrock AWS region is invalid".into(),
             ));
         }
-        if credential.kind != ProviderAuthKind::Bearer {
+        credential.Validate()?;
+        if !matches!(
+            credential.kind,
+            ProviderAuthKind::Bearer | ProviderAuthKind::AwsSigV4
+        ) {
             return Err(Invalid());
         }
         let base = if let Some(url) = baseUrl {
@@ -318,6 +394,7 @@ impl ProviderConfig {
         baseUrl: Option<&str>,
         credential: ProviderCredential,
     ) -> Result<Self, Error> {
+        credential.Validate()?;
         if credential.kind != ProviderAuthKind::Bearer {
             return Err(Invalid());
         }
@@ -434,6 +511,73 @@ impl ProviderConfig {
             ));
         }
         Ok((base, query))
+    }
+    /// Same-origin Azure Realtime plan uses explicit configured API-version
+    /// and fixed or model-derived deployment query, never an auth query.
+    pub(crate) fn AzureSocketRoute(
+        &self,
+        model: &str,
+        mut query: Vec<(String, String)>,
+    ) -> Result<(Url, Vec<(String, String)>), Error> {
+        let Routing::Azure {
+            root,
+            deployment,
+            apiVersion,
+        } = &self.routing
+        else {
+            return Err(Invalid());
+        };
+        if model.trim().is_empty() {
+            return Err(Error::InvalidRequest(
+                "Model is required for Azure Realtime".into(),
+            ));
+        }
+        let selected = deployment.as_deref().unwrap_or(model);
+        EncodeSegment(selected)?;
+        query.retain(|(k, _)| !matches!(k.as_str(), "api-version" | "deployment" | "model"));
+        query.push(("api-version".into(), apiVersion.clone()));
+        query.push(("deployment".into(), selected.to_owned()));
+        Ok((root.clone(), query))
+    }
+    pub(crate) fn NeedsSigning(&self) -> bool {
+        self.credential.kind == ProviderAuthKind::AwsSigV4
+    }
+    pub(crate) async fn SignRequest(&self, request: &mut reqwest::Request) -> Result<(), Error> {
+        if request.url().origin() != self.base.origin() {
+            return Err(Error::InvalidRequest(
+                "Provider credential refused outside configured origin".into(),
+            ));
+        }
+        let Routing::Bedrock { endpoint, region } = &self.routing else {
+            return Err(Invalid());
+        };
+        NormalizeSigningQuery(request.url_mut());
+        let body = match request.body() {
+            None => &[][..],
+            Some(body) => body.as_bytes().ok_or_else(|| {
+                Error::InvalidRequest("AWS SigV4 requires a replayable body".into())
+            })?,
+        };
+        let service = match endpoint {
+            BedrockEndpoint::Mantle => SigningService::BedrockMantle,
+            BedrockEndpoint::Runtime => SigningService::BedrockRuntime,
+        };
+        let credential = self.credential.ResolveAws().await?;
+        let date = SigningDate::Now()?;
+        let signed = SignAt(
+            &credential,
+            region,
+            service,
+            &date,
+            SigningRequest {
+                method: request.method(),
+                url: request.url(),
+                headers: request.headers(),
+                body,
+            },
+        )?;
+        request.headers_mut().extend(signed.Headers().clone());
+        Ok(())
     }
     pub(crate) async fn Headers(&self, url: &Url) -> Result<HeaderMap, Error> {
         if url.origin() != self.base.origin() {

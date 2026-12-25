@@ -33,6 +33,7 @@ pub struct Config {
     pub(crate) webhookVerifier: Option<std::sync::Arc<crate::Webhook::WebhookVerifier>>,
     pub(crate) deprecationObserver: Option<crate::Deprecation::DeprecationObserver>,
     pub(crate) callObservers: crate::RetryObservation::CallObservers,
+    pub(crate) rateLimitBudget: Option<crate::RateLimitBudget>,
     pub(crate) baseUrl: Url,
     pub(crate) organization: Option<HeaderValue>,
     pub(crate) project: Option<HeaderValue>,
@@ -64,6 +65,7 @@ impl fmt::Debug for Config {
                 &self.deprecationObserver.is_some(),
             )
             .field("callObservers", &self.callObservers)
+            .field("hasRateLimitBudget", &self.rateLimitBudget.is_some())
             .field("baseUrl", &self.baseUrl.origin().ascii_serialization())
             .field("defaultHeaderCount", &self.defaultHeaders.len())
             .field("defaultQueryCount", &self.defaultQuery.len())
@@ -219,6 +221,15 @@ impl Config {
         self.callObservers = observers;
         self
     }
+    /// The configured deadline already started when the explicit scope was created.
+    pub fn WithRateLimitBudget(mut self, budget: crate::RateLimitBudget) -> Self {
+        self.rateLimitBudget = crate::RateLimitBudget::Combine(self.rateLimitBudget, Some(budget));
+        self
+    }
+    pub fn WithoutRateLimitBudget(mut self) -> Self {
+        self.rateLimitBudget = None;
+        self
+    }
 
     fn WithCredentials(
         apiKey: Option<HeaderValue>,
@@ -247,6 +258,7 @@ impl Config {
             webhookVerifier: None,
             deprecationObserver: None,
             callObservers: crate::RetryObservation::CallObservers::New(),
+            rateLimitBudget: None,
             baseUrl: ParseBaseUrl("https://api.openai.com/v1")?,
             organization: None,
             project: None,

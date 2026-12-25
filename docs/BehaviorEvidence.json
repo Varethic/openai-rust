@@ -55296,43 +55296,172 @@
       "upstream": "tests/lib/chat/test_completions.py::test_parse_strict_tools"
     },
     {
-      "evidence": "Actual native SSE accrues duplicate tool index ID/name/argument fragments and decodes typed function arguments.",
+      "evidence": "Actual passing native fixture evidence: Native nonstrict tool receives raw arguments without automatic parse; exact full source model/runtime snapshot incomplete.",
+      "fixtures": [
+        {
+          "file": "tests/ChatStreamEventTests.rs",
+          "test": "ManagedRichContentAndStrictNonstrictToolsEventLifecycle"
+        }
+      ],
+      "limitations": "Native nonstrict tool receives raw arguments without automatic parse; exact full source model/runtime snapshot incomplete.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/chat/test_completions_streaming.py::test_allows_non_strict_tools_but_no_parsing"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: All four exact loose raw payloads and source malformed type extra fields preserved; native raw mode retains reserved fields and does not pretend Pydantic model_fields_set equivalence.",
+      "fixtures": [
+        {
+          "file": "tests/ChatDeltaTests.rs",
+          "test": "PinnedLooseChunksNativeRawStreamPreservesWire"
+        }
+      ],
+      "limitations": "All four exact loose raw payloads and source malformed type extra fields preserved; native raw mode retains reserved fields and does not pretend Pydantic model_fields_set equivalence.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/chat/test_completions_streaming.py::test_chat_chunks_preserve_loose_fields"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Actual ordered chunk/delta/content and content logprobs updates with terminal snapshot; entire pinned remote-derived snapshot fixture not repeated.",
+      "fixtures": [
+        {
+          "file": "tests/ChatStreamEventTests.rs",
+          "test": "PinnedContentLogprobsEventSnapshotsAndFinalChoice"
+        }
+      ],
+      "limitations": "Actual ordered chunk/delta/content and content logprobs updates with terminal snapshot; entire pinned remote-derived snapshot fixture not repeated.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/chat/test_completions_streaming.py::test_content_logprobs_events"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact role/double x/terminal chunks without DONE, first chunk event and final stop/xx/two original logprobs; explicit completed EOF alternate.",
+      "fixtures": [
+        {
+          "file": "tests/ChatStreamEventTests.rs",
+          "test": "PinnedDrainAfterFirstChunkKeepsLogprobsWithoutDoneSentinel"
+        }
+      ],
+      "limitations": "Exact role/double x/terminal chunks without DONE, first chunk event and final stop/xx/two original logprobs; explicit completed EOF alternate.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/chat/test_completions_streaming.py::test_drain_after_first_chunk_keeps_logprobs"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Explicit schema trait, strict tool argument parsed delta and terminal; no Python reflection or exact snapshot of upstream full fixture.",
       "fixtures": [
         {
           "file": "tests/StructuredTests.rs",
           "test": "ChatManagedStreamDuplicateInitialToolIndexFragmentsAndUsage"
+        },
+        {
+          "file": "tests/ChatStreamEventTests.rs",
+          "test": "ManagedRichContentAndStrictNonstrictToolsEventLifecycle"
         }
       ],
-      "limitations": "No Python per-delta parsed argument events or complete source snapshots.",
+      "limitations": "Explicit schema trait, strict tool argument parsed delta and terminal; no Python reflection or exact snapshot of upstream full fixture.",
       "status": "partial",
-      "transport": "native-windows-loopback-http",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
       "upstream": "tests/lib/chat/test_completions_streaming.py::test_parse_pydantic_tool"
     },
     {
-      "evidence": "Actual merged message preserves extension fields and concatenated fragments, usage and tool state.",
+      "evidence": "Actual passing native fixture evidence: Strict tool direct schema and typed arguments/terminal event; specific pinned multi-tool source snapshots and Python type runtime not all repeated.",
+      "fixtures": [
+        {
+          "file": "tests/ChatStreamEventTests.rs",
+          "test": "ManagedRichContentAndStrictNonstrictToolsEventLifecycle"
+        }
+      ],
+      "limitations": "Strict tool direct schema and typed arguments/terminal event; specific pinned multi-tool source snapshots and Python type runtime not all repeated.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/chat/test_completions_streaming.py::test_parse_strict_tools"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Actual refusal delta/done and typed logprob snapshot plus EOF refusal; entire source snapshot and Pydantic model not reproduced.",
+      "fixtures": [
+        {
+          "file": "tests/ChatStreamEventTests.rs",
+          "test": "ManagedRefusalLogprobsEventsAndTerminalEofValidation"
+        }
+      ],
+      "limitations": "Actual refusal delta/done and typed logprob snapshot plus EOF refusal; entire source snapshot and Pydantic model not reproduced.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/chat/test_completions_streaming.py::test_refusal_logprobs_events"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact a/ab/abc independent snapshots, absent parsed and extra field preserved; Python runtime model_fields_set not equivalent.",
       "fixtures": [
         {
           "file": "tests/StructuredTests.rs",
           "test": "ChatManagedStreamDuplicateInitialToolIndexFragmentsAndUsage"
+        },
+        {
+          "file": "tests/ChatDeltaTests.rs",
+          "test": "PinnedPreviousMessagesAndNestedToolExtraFields"
         }
       ],
-      "limitations": "Exact all source fixture payloads and field-set introspection not reproduced.",
+      "limitations": "Exact a/ab/abc independent snapshots, absent parsed and extra field preserved; Python runtime model_fields_set not equivalent.",
       "status": "partial",
-      "transport": "native-windows-loopback-http",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
       "upstream": "tests/lib/chat/test_completions_streaming.py::test_stream_message_updates_keep_previous_values_and_extra_fields"
     },
     {
-      "evidence": "Typed raw chunks include obfuscation; accumulated projected completion omits it, explicit raw access remains.",
+      "evidence": "Actual passing native fixture evidence: Exact three obfuscation pair values; raw chunk unchanged with typed padding, no padding in independent snapshots, final text and both JSON projections omit padding.",
       "fixtures": [
         {
           "file": "tests/StructuredTests.rs",
           "test": "ChatManagedStreamDuplicateInitialToolIndexFragmentsAndUsage"
+        },
+        {
+          "file": "tests/ChatDeltaTests.rs",
+          "test": "PinnedAllThreePaddingCasesRawSnapshotFinal"
         }
       ],
-      "limitations": "Not every source event/callback snapshot; no Python runtime identity.",
-      "status": "partial",
-      "transport": "native-windows-loopback-http",
+      "limitations": "Exact three obfuscation pair values; raw chunk unchanged with typed padding, no padding in independent snapshots, final text and both JSON projections omit padding.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
       "upstream": "tests/lib/chat/test_completions_streaming.py::test_stream_obfuscation_stays_on_raw_chunks"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Both exact incomplete/complete typed nested tool projections, argument/extra preservation; Python nested field tracking differs.",
+      "fixtures": [
+        {
+          "file": "tests/ChatDeltaTests.rs",
+          "test": "PinnedPreviousMessagesAndNestedToolExtraFields"
+        }
+      ],
+      "limitations": "Both exact incomplete/complete typed nested tool projections, argument/extra preservation; Python nested field tracking differs.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/chat/test_completions_streaming.py::test_tool_snapshots_preserve_nested_field_sets"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedAllSixDuplicateToolCallStreamScenarios",
+      "fixtures": [
+        {
+          "file": "tests/PinnedChatDuplicateToolEvents.rs",
+          "test": "PinnedAllSixDuplicateToolCallStreamScenarios"
+        }
+      ],
+      "limitations": "Exact six tool-call stream scenarios, fragments, typed decoded args, exactly one done, raw chunks, final tool order. Explicit sparse result retains abandoned role-only choice in raw and final completed choices separately; no Python Pydantic/async backends.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/chat/test_tool_call_deltas.py::test_async_duplicate_tool_call_deltas"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedAllSixDuplicateToolCallStreamScenarios",
+      "fixtures": [
+        {
+          "file": "tests/PinnedChatDuplicateToolEvents.rs",
+          "test": "PinnedAllSixDuplicateToolCallStreamScenarios"
+        }
+      ],
+      "limitations": "Exact six tool-call stream scenarios, fragments, typed decoded args, exactly one done, raw chunks, final tool order. Explicit sparse result retains abandoned role-only choice in raw and final completed choices separately; no Python Pydantic/async backends.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/chat/test_tool_call_deltas.py::test_duplicate_tool_call_deltas"
     },
     {
       "evidence": "All six source literal parameter sets (mixed/all null, missing, strings, empty string/content) through actual Responses/CreateLoose loopback, exact provider raw JSON unchanged before/after null-safe concatenation.",
@@ -55780,6 +55909,71 @@
       "upstream": "tests/lib/test_bedrock.py::test_rejects_empty_explicit_bearer_token"
     },
     {
+      "evidence": "Actual passing native fixture evidence: Native nonreplayable multipart rejected before credential callback or TCP dispatch, but the entire raw byte/iterator/async input matrix not covered.",
+      "fixtures": [
+        {
+          "file": "tests/SigV4Tests.rs",
+          "test": "SigV4NonReplayableMultipartFailsBeforeCredentialResolution"
+        }
+      ],
+      "limitations": "Native nonreplayable multipart rejected before credential callback or TCP dispatch, but the entire raw byte/iterator/async input matrix not covered.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_bedrock_auth_conformance.py::test_body_replay_fixture"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Explicit nonreplayable multipart refusal before native credential callback and any network, not the Python async generator read-counter assertion.",
+      "fixtures": [
+        {
+          "file": "tests/SigV4Tests.rs",
+          "test": "SigV4NonReplayableMultipartFailsBeforeCredentialResolution"
+        }
+      ],
+      "limitations": "Explicit nonreplayable multipart refusal before native credential callback and any network, not the Python async generator read-counter assertion.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_bedrock_auth_conformance.py::test_non_replayable_async_body_fails_before_credentials_or_network"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Actual two loopback attempts and two refreshed credentials, original bytes, captured recomputed signing date and verified signature; injected fixed source timestamp progression and credential/provider runtime identity not repeated.",
+      "fixtures": [
+        {
+          "file": "tests/SigV4Tests.rs",
+          "test": "BedrockSigV4NativeRetryResolvesNewCredentialsAndSignsCapturedBody"
+        }
+      ],
+      "limitations": "Actual two loopback attempts and two refreshed credentials, original bytes, captured recomputed signing date and verified signature; injected fixed source timestamp progression and credential/provider runtime identity not repeated.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_bedrock_auth_conformance.py::test_retry_signing_fixture"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact public shared AWS vector service/payload/canonical hash, Authorization and x-amz-date assertions; pure explicit Rust signing instead of botocore monkeypatch.",
+      "fixtures": [
+        {
+          "file": "tests/SigV4Tests.rs",
+          "test": "PinnedSharedAndTwoBedrockAuthCanonicalSigV4Vectors"
+        }
+      ],
+      "limitations": "Exact public shared AWS vector service/payload/canonical hash, Authorization and x-amz-date assertions; pure explicit Rust signing instead of botocore monkeypatch.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_bedrock_auth_conformance.py::test_shared_sigv4_fixture_matches_node"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Both exact pinned SigV4 vector cases with source service/region/time/method, full expected header values and canonical/payload hash; native explicit clock instead of monkeypatch.",
+      "fixtures": [
+        {
+          "file": "tests/SigV4Tests.rs",
+          "test": "PinnedSharedAndTwoBedrockAuthCanonicalSigV4Vectors"
+        }
+      ],
+      "limitations": "Both exact pinned SigV4 vector cases with source service/region/time/method, full expected header values and canonical/payload hash; native explicit clock instead of monkeypatch.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_bedrock_auth_conformance.py::test_sigv4_fixture"
+    },
+    {
       "evidence": "Actual explicit bearer sent once to configured loopback root and typed Models list decodes.",
       "fixtures": [
         {
@@ -55941,6 +56135,45 @@
       "status": "verified-alternate",
       "transport": "native-windows-loopback-http; exact selected source-shaped synthetic requests or native behavior; no upstream execution or real credentials",
       "upstream": "tests/lib/test_embeddings.py::test_sync_create_uses_decoder"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedDuplicateIndexesInInitialList",
+      "fixtures": [
+        {
+          "file": "tests/ChatDeltaTests.rs",
+          "test": "PinnedDuplicateIndexesInInitialList"
+        }
+      ],
+      "limitations": "All exact pinned merge parameters and diagnostic texts; returned immutable JSON/typed Rust errors replace Python mutation/exception class.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_streaming_deltas.py::test_duplicate_indexes_in_initial_list"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedAllExistingDeltaSemantics",
+      "fixtures": [
+        {
+          "file": "tests/ChatDeltaTests.rs",
+          "test": "PinnedAllExistingDeltaSemantics"
+        }
+      ],
+      "limitations": "All exact pinned merge parameters and diagnostic texts; returned immutable JSON/typed Rust errors replace Python mutation/exception class.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_streaming_deltas.py::test_existing_delta_semantics"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedInvalidIndexedDeltaExactReasons",
+      "fixtures": [
+        {
+          "file": "tests/ChatDeltaTests.rs",
+          "test": "PinnedInvalidIndexedDeltaExactReasons"
+        }
+      ],
+      "limitations": "All exact pinned merge parameters and diagnostic texts; returned immutable JSON/typed Rust errors replace Python mutation/exception class.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_streaming_deltas.py::test_invalid_indexed_delta"
     },
     {
       "evidence": "Actual native chunked upload source-shape fixture passed: explicit owned bytes/reader or selected path as appropriate, metadata defaults/checks, bounded reads, confirmed part IDs in source order, MD5, close on completion/failure, original provider status/message and no completion after failed part where applicable. Typed metadata compile-negative docs both passed.",
@@ -56324,16 +56557,20 @@
       "upstream": "tests/lib/test_webhook_signature.py::test_non_ascii_signature_keeps_compare_error"
     },
     {
-      "evidence": "Configured synthetic key succeeds; all three explicit invalid/empty keys reject rather than falling back, preserving override precedence.",
+      "evidence": "Configured synthetic key succeeds; all three explicit invalid/empty keys reject rather than falling back, preserving override precedence. Supplemental exact fixture: Exact pinned source-shaped candidate fixture: PinnedWebhookSignatureEmptyExplicitSecretNeverFallsBack",
       "fixtures": [
         {
           "file": "tests/WebhookTests.rs",
           "test": "SecretPrecedenceInvalidUtf8AndErrorRedaction"
+        },
+        {
+          "file": "tests/PinnedWebhookSignatureBehavior.rs",
+          "test": "PinnedWebhookSignatureEmptyExplicitSecretNeverFallsBack"
         }
       ],
-      "limitations": "Native invalid-secret variant replaces Python ValueError.",
+      "limitations": "Native invalid-secret variant replaces Python ValueError.; Supplemental exact helper/display/empty-key signature proof for already reviewed native alternate. No additional whole-definition count;",
       "status": "verified-alternate",
-      "transport": "native-windows-in-process-no-network",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
       "upstream": "tests/lib/test_webhook_signature.py::test_rejects_empty_signing_key_even_with_client_secret"
     },
     {
@@ -56350,29 +56587,37 @@
       "upstream": "tests/lib/test_webhook_signature.py::test_replay_window_boundaries"
     },
     {
-      "evidence": "All three exact missing-header combinations rejected in required signature/timestamp/id order with typed missing header names.",
+      "evidence": "All three exact missing-header combinations rejected in required signature/timestamp/id order with typed missing header names. Supplemental exact fixture: Exact pinned source-shaped candidate fixture: PinnedWebhookSignatureExactHeaderOrderAndDisplay",
       "fixtures": [
         {
           "file": "tests/WebhookTests.rs",
           "test": "RequiredHeaderOrderAndInvalidTimestamp"
+        },
+        {
+          "file": "tests/PinnedWebhookSignatureBehavior.rs",
+          "test": "PinnedWebhookSignatureExactHeaderOrderAndDisplay"
         }
       ],
-      "limitations": "Native error enum replaces Python ValueError; duplicate-header rejection is intentionally stricter.",
+      "limitations": "Native error enum replaces Python ValueError; duplicate-header rejection is intentionally stricter.; Supplemental exact helper/display/empty-key signature proof for already reviewed native alternate. No additional whole-definition count;",
       "status": "verified-alternate",
-      "transport": "native-windows-in-process-no-network",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
       "upstream": "tests/lib/test_webhook_signature.py::test_required_header_order"
     },
     {
-      "evidence": "Independent pinned synthetic HMAC vector, raw/prefixed inputs, borrowed/owned UTF-8 bytes, bare/prefixed/multiple signatures and case-insensitive headers; actual resource and standalone checks.",
+      "evidence": "Independent pinned synthetic HMAC vector, raw/prefixed inputs, borrowed/owned UTF-8 bytes, bare/prefixed/multiple signatures and case-insensitive headers; actual resource and standalone checks. Supplemental exact fixture: Exact pinned source-shaped candidate fixture: PinnedWebhookSignatureHelperAllExactFormsAndSecretVariants",
       "fixtures": [
         {
           "file": "tests/WebhookTests.rs",
           "test": "SignatureFormsAndSecretEncodings"
+        },
+        {
+          "file": "tests/PinnedWebhookSignatureBehavior.rs",
+          "test": "PinnedWebhookSignatureHelperAllExactFormsAndSecretVariants"
         }
       ],
-      "limitations": "Rust borrowed/owned UTF-8 byte slices replace Python str/bytes and sync/async wrappers; no HTTP needed.",
+      "limitations": "Rust borrowed/owned UTF-8 byte slices replace Python str/bytes and sync/async wrappers; no HTTP needed.; Supplemental exact helper/display/empty-key signature proof for already reviewed native alternate. No additional whole-definition count;",
       "status": "verified-alternate",
-      "transport": "native-windows-in-process-no-network",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
       "upstream": "tests/lib/test_webhook_signature.py::test_signature_forms_and_secret_encodings"
     },
     {
@@ -56387,6 +56632,542 @@
       "status": "verified-alternate",
       "transport": "native-windows-in-process-no-network",
       "upstream": "tests/lib/test_webhook_signature.py::test_signature_uses_original_timestamp_text"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactAgentLifecycleEvents, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactAgentLifecycleEvents"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_unwrap_agent_environment_lifecycle_events"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactSafetyEventsAndTampering, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactSafetyEventsAndTampering"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_unwrap_safety_events"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactSipIncomingMediaSecurityAllTwelveCases, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactSipIncomingMediaSecurityAllTwelveCases"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_unwrap_sip_media_security"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactSignedResponseAndClientSecret, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactSignedResponseAndClientSecret"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_unwrap_with_client_secret"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactSignedResponseAndClientSecret, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactSignedResponseAndClientSecret"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_unwrap_with_secret"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMissingSecretAndEachSingleHeader, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMissingSecretAndEachSingleHeader"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_unwrap_without_secret"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMismatchAndMultipleSignatures, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMismatchAndMultipleSignatures"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_verify_signature_invalid"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMissingSecretAndEachSingleHeader, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMissingSecretAndEachSingleHeader"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_verify_signature_invalid_secret_format"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMissingSecretAndEachSingleHeader, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMissingSecretAndEachSingleHeader"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_verify_signature_missing_webhook_id_header"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMissingSecretAndEachSingleHeader, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMissingSecretAndEachSingleHeader"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_verify_signature_missing_webhook_signature_header"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMissingSecretAndEachSingleHeader, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMissingSecretAndEachSingleHeader"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_verify_signature_missing_webhook_timestamp_header"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMismatchAndMultipleSignatures, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMismatchAndMultipleSignatures"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_verify_signature_multiple_signatures_all_invalid"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMismatchAndMultipleSignatures, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMismatchAndMultipleSignatures"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_verify_signature_multiple_signatures_one_valid"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactSignedResponseAndClientSecret, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactSignedResponseAndClientSecret"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_verify_signature_payload_bytes"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactReplayAndCustomTolerance, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactReplayAndCustomTolerance"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_verify_signature_timestamp_too_new"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactReplayAndCustomTolerance, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactReplayAndCustomTolerance"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_verify_signature_timestamp_too_old"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactSignedResponseAndClientSecret, PinnedWebhookSameSynchronousVerificationInsideNativeTasks",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactSignedResponseAndClientSecret"
+        },
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookSameSynchronousVerificationInsideNativeTasks"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestAsyncWebhooks::test_verify_signature_valid"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactAgentLifecycleEvents",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactAgentLifecycleEvents"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_unwrap_agent_environment_lifecycle_events"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactSafetyEventsAndTampering",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactSafetyEventsAndTampering"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_unwrap_safety_events"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactSipIncomingMediaSecurityAllTwelveCases",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactSipIncomingMediaSecurityAllTwelveCases"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_unwrap_sip_media_security"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactSignedResponseAndClientSecret",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactSignedResponseAndClientSecret"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_unwrap_with_client_secret"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactSignedResponseAndClientSecret",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactSignedResponseAndClientSecret"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_unwrap_with_secret"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMissingSecretAndEachSingleHeader",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMissingSecretAndEachSingleHeader"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_unwrap_without_secret"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactReplayAndCustomTolerance",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactReplayAndCustomTolerance"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_verify_signature_custom_tolerance"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMismatchAndMultipleSignatures",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMismatchAndMultipleSignatures"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_verify_signature_invalid"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMissingSecretAndEachSingleHeader",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMissingSecretAndEachSingleHeader"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_verify_signature_invalid_secret_format"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMissingSecretAndEachSingleHeader",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMissingSecretAndEachSingleHeader"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_verify_signature_missing_webhook_id_header"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMissingSecretAndEachSingleHeader",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMissingSecretAndEachSingleHeader"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_verify_signature_missing_webhook_signature_header"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMissingSecretAndEachSingleHeader",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMissingSecretAndEachSingleHeader"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_verify_signature_missing_webhook_timestamp_header"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMismatchAndMultipleSignatures",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMismatchAndMultipleSignatures"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_verify_signature_multiple_signatures_all_invalid"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMismatchAndMultipleSignatures",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMismatchAndMultipleSignatures"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_verify_signature_multiple_signatures_one_valid"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactSignedResponseAndClientSecret",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactSignedResponseAndClientSecret"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_verify_signature_payload_bytes"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactMismatchAndMultipleSignatures",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactMismatchAndMultipleSignatures"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_verify_signature_recent_timestamp_succeeds"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactReplayAndCustomTolerance",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactReplayAndCustomTolerance"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_verify_signature_timestamp_too_new"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactReplayAndCustomTolerance",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactReplayAndCustomTolerance"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_verify_signature_timestamp_too_old"
+    },
+    {
+      "evidence": "Actual passing native fixture evidence: Exact pinned source-shaped candidate fixture: PinnedWebhookExactSignedResponseAndClientSecret",
+      "fixtures": [
+        {
+          "file": "tests/PinnedWebhookBehavior.rs",
+          "test": "PinnedWebhookExactSignedResponseAndClientSecret"
+        }
+      ],
+      "limitations": "Exact source literals and portable assertions via actual typed Rust event variants, explicit clock and errors; no Python exception identity, Pydantic model runtime, HTTP engine or real credential.",
+      "status": "verified-alternate",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
+      "upstream": "tests/lib/test_webhooks.py::TestWebhooks::test_verify_signature_valid"
     },
     {
       "evidence": "Actual native client copy/defaults fixture passed: explicit per-category keep/merge/replace/clear, exact repeated-key header/query precedence, unchanged original client/credential/origin and same transport; typed mutually exclusive update boundary has a passing compile-negative doc test where required. Also passed required Rust compile-negative doc fixture(s): DefaultUpdate compile_fail mutually exclusive merge/replace.",
@@ -56769,7 +57550,7 @@
       "upstream": "tests/test_retry_observers.py::test_audio_post_before_handoff"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "evidence": "Actual passing native fixture evidence: Bounded long validated server hint plus deadline/veto; not all Python injected client/http deadline variants.",
       "fixtures": [
         {
           "file": "tests/CoreTests.rs",
@@ -56778,11 +57559,15 @@
         {
           "file": "tests/CoreTests.rs",
           "test": "RetrySafeReadAndOptInMutation"
+        },
+        {
+          "file": "src/RateLimit.rs",
+          "test": "ExplicitScopeAdmitsLongValid429HintButRejectsUnsafeOrOverBudget"
         }
       ],
-      "limitations": "Actual deadline/retry control is native tested; custom timeout policy and independently bounded server-hint accounting missing.",
+      "limitations": "Bounded long validated server hint plus deadline/veto; not all Python injected client/http deadline variants.",
       "status": "partial",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
       "upstream": "tests/test_retry_observers.py::test_bounded_rate_limit_uses_the_timeout_policy"
     },
     {
@@ -56953,11 +57738,16 @@
       "upstream": "tests/test_retry_observers.py::test_interrupted_sync_handoff_closes_stream"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
-      "fixtures": [],
-      "limitations": "No rate-limit budget constructor; timeout validation not an equivalent separate policy.",
-      "status": "missing",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "evidence": "Actual passing native fixture evidence: Native duration/integer allowance and upper bound guard; Python negative/nonfinite/dynamic numeric parameters not expressible through typed API.",
+      "fixtures": [
+        {
+          "file": "src/RateLimit.rs",
+          "test": "NestedScopeCanOnlyTightenDeadlineAndAllowance"
+        }
+      ],
+      "limitations": "Native duration/integer allowance and upper bound guard; Python negative/nonfinite/dynamic numeric parameters not expressible through typed API.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
       "upstream": "tests/test_retry_observers.py::test_invalid_rate_limit_retry_budget"
     },
     {
@@ -56969,16 +57759,20 @@
       "upstream": "tests/test_retry_observers.py::test_invalid_saved_error_allowance"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "evidence": "Actual passing native fixture evidence: Bounded body capture absent or too large retaining status/header/request ID; complete streamed source sequence and exact payload time behavior not repeated.",
       "fixtures": [
         {
           "file": "tests/CoreTests.rs",
           "test": "BoundedResponseDecodeEmptyAndDeadline"
+        },
+        {
+          "file": "tests/RateLimitBudgetTests.rs",
+          "test": "Saved429BodyAllowanceIsCompleteOrExplicitlyAbsent"
         }
       ],
-      "limitations": "Bounded body reading is tested on success, not pinned large streamed rate-limit retention, stop policy, withheld partial body or event accounting.",
+      "limitations": "Bounded body capture absent or too large retaining status/header/request ID; complete streamed source sequence and exact payload time behavior not repeated.",
       "status": "partial",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
       "upstream": "tests/test_retry_observers.py::test_large_rate_limit_body_before_stream_retry"
     },
     {
@@ -57104,19 +57898,29 @@
       "upstream": "tests/test_retry_observers.py::test_rate_limit_budget_during_x509_token_exchange"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
-      "fixtures": [],
-      "limitations": "No notification hook, saved response across expiration or distinct budget.",
-      "status": "missing",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "evidence": "Actual passing native fixture evidence: Real callback overrun preserves original 429 and body, no next dispatch or sleep; source sleep/prepare overrun cases not all directly exercised.",
+      "fixtures": [
+        {
+          "file": "tests/RateLimitBudgetTests.rs",
+          "test": "ExpiryAfterObserverNotificationRetainsOriginal429WithoutReplay"
+        }
+      ],
+      "limitations": "Real callback overrun preserves original 429 and body, no next dispatch or sleep; source sleep/prepare overrun cases not all directly exercised.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
       "upstream": "tests/test_retry_observers.py::test_rate_limit_budget_expiring_after_notification"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
-      "fixtures": [],
-      "limitations": "No nested distinct rate limit context.",
-      "status": "missing",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "evidence": "Actual passing native fixture evidence: Explicit immutable nested scope deadline/allowance min, zero and bounds; not ambient Python context or reset semantics.",
+      "fixtures": [
+        {
+          "file": "src/RateLimit.rs",
+          "test": "NestedScopeCanOnlyTightenDeadlineAndAllowance"
+        }
+      ],
+      "limitations": "Explicit immutable nested scope deadline/allowance min, zero and bounds; not ambient Python context or reset semantics.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
       "upstream": "tests/test_retry_observers.py::test_rate_limit_budget_nests_and_resets_without_observers"
     },
     {
@@ -57141,11 +57945,16 @@
       "upstream": "tests/test_retry_observers.py::test_rate_limit_cancellation_while_preparing_the_next_attempt"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
-      "fixtures": [],
-      "limitations": "No customizable policy planning clock/dynamic elapsed hint accounting or saved 429.",
-      "status": "missing",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "evidence": "Actual passing native fixture evidence: Exact pure planner date delay shrinks as modeled time advances, relative hint unchanged; no complete source dispatch/observer parameter matrix.",
+      "fixtures": [
+        {
+          "file": "src/RateLimit.rs",
+          "test": "DateDelayShrinksButRelativeHintRemainsStable"
+        }
+      ],
+      "limitations": "Exact pure planner date delay shrinks as modeled time advances, relative hint unchanged; no complete source dispatch/observer parameter matrix.",
+      "status": "partial",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
       "upstream": "tests/test_retry_observers.py::test_rate_limit_date_includes_time_spent_planning"
     },
     {
@@ -57203,7 +58012,7 @@
       "upstream": "tests/test_retry_observers.py::test_rate_limit_respects_anyio_deadline"
     },
     {
-      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "evidence": "Actual passing native fixture evidence: Real 429 plus success and exact planned delay/call summary; upstream status/header/jitter/fake-clock matrix not all repeated.",
       "fixtures": [
         {
           "file": "tests/CoreTests.rs",
@@ -57212,11 +58021,15 @@
         {
           "file": "tests/CoreTests.rs",
           "test": "RejectRedirectAndHonorRetryVeto"
+        },
+        {
+          "file": "tests/RateLimitBudgetTests.rs",
+          "test": "Explicit429BudgetRetriesAndPreservesSummaryAndFirstHint"
         }
       ],
-      "limitations": "Explicit overall timeout and retry-veto tests, not nested rate-limit budget/absolute retry accounting.",
+      "limitations": "Real 429 plus success and exact planned delay/call summary; upstream status/header/jitter/fake-clock matrix not all repeated.",
       "status": "partial",
-      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "transport": "native-windows-explicit-offline-unit-or-synthetic-loopback; no upstream execution, real credentials or production provider calls",
       "upstream": "tests/test_retry_observers.py::test_rate_limit_retry_budget"
     },
     {

@@ -481,3 +481,112 @@ async fn ExternalEmbeddingRawParserPreservesWireAndNormalizesDefault() -> TestRe
     );
     Ok(())
 }
+
+#[tokio::test]
+async fn ExternalManagedSparseChatAndExplicitRateLimitScope() -> TestResult {
+    use openai::{
+        Chat::ChatCompletionCreateRequest, ChatStreamEvents::ChatStreamEvent, RateLimitBudget,
+        RequestOptions, Structured::SchemaLimits,
+    };
+    use std::time::Duration;
+    let roleOnly = json!({"id":"external","object":"chat.completion.chunk","created":0,"model":"test","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]});
+    let finalChunk = json!({"id":"external","object":"chat.completion.chunk","created":0,"model":"test","choices":[{"index":1,"delta":{"role":"assistant","content":"ok"},"finish_reason":"stop"}]});
+    let wire = format!("data: {roleOnly}\n\ndata: {finalChunk}\n\ndata: [DONE]\n\n");
+    let mock = Mock::Sse(&wire)?;
+    let scoped = mock
+        .Client()?
+        .WithRateLimitBudget(RateLimitBudget::New(Duration::ZERO, Some(1024))?);
+    let request = ChatCompletionCreateRequest::New("test", vec![]);
+    let mut stream = scoped
+        .ChatCompletions()
+        .StreamTools(&request, SchemaLimits::default(), RequestOptions::New())
+        .await?
+        .AllowSparseTerminalChoices()
+        .IntoEvents()?;
+    let batch = stream.NextBatch().await?.ok_or("missing role event")?;
+    let ChatStreamEvent::Chunk(update) = &batch[0] else {
+        return Err("expected source chunk event".into());
+    };
+    assert_eq!(update.raw, roleOnly);
+    let terminal = stream.CollectAvailable().await?;
+    assert_eq!(terminal.unfinishedChoiceIndices, vec![0]);
+    assert_eq!(terminal.raw["choices"][0]["message"]["role"], "assistant");
+    assert_eq!(terminal.complete.completion.choices[0].index, 1);
+    assert_eq!(
+        terminal.complete.completion.choices[0]
+            .message
+            .content
+            .as_deref(),
+        Some("ok")
+    );
+    let actual = mock.Finish()?;
+    assert_eq!(actual.target, "/v1/chat/completions");
+    assert_eq!(
+        serde_json::from_slice::<Value>(&actual.body)?["stream"],
+        true
+    );
+    Ok(())
+}
+#[tokio::test]
+async fn ExternalNativeSocketUsesScopedHandshakeAndOwnsClose() -> TestResult {
+    use futures_util::{SinkExt, StreamExt};
+    use openai::{
+        Client, Config,
+        Socket::{SocketOptions, SocketTarget},
+    };
+    use tokio::{
+        net::TcpListener,
+        time::{Duration, timeout},
+    };
+    use tokio_tungstenite::{
+        accept_hdr_async,
+        tungstenite::{
+            Message,
+            handshake::server::{Request, Response},
+        },
+    };
+    let listener = TcpListener::bind(("127.0.0.1", 0)).await?;
+    let endpoint = format!("http://{}/v1", listener.local_addr()?);
+    let server = tokio::spawn(async move {
+        let (tcp, _) = timeout(Duration::from_secs(3), listener.accept())
+            .await
+            .map_err(|e| e.to_string())?
+            .map_err(|e| e.to_string())?;
+        let mut ws = accept_hdr_async(tcp, |request: &Request, reply: Response| {
+            assert_eq!(request.uri().path(), "/v1/responses");
+            assert_eq!(
+                request.headers()["authorization"],
+                "Bearer synthetic-consumer"
+            );
+            Ok(reply)
+        })
+        .await
+        .map_err(|e| e.to_string())?;
+        ws.send(Message::Text(r#"{"type":"synthetic.completed"}"#.into()))
+            .await
+            .map_err(|e| e.to_string())?;
+        let done = timeout(Duration::from_secs(3), ws.next())
+            .await
+            .map_err(|e| e.to_string())?
+            .ok_or("missing close")?
+            .map_err(|e| e.to_string())?;
+        if !matches!(done, Message::Close(_)) {
+            return Err("expected close".to_string());
+        }
+        Ok::<(), String>(())
+    });
+    let client = Client::New(Config::New("synthetic-consumer")?.WithBaseUrl(&endpoint)?)?;
+    let mut socket = client
+        .ConnectSocket(
+            SocketTarget::Responses,
+            SocketOptions::New().WithTimeout(Duration::from_secs(3))?,
+        )
+        .await?;
+    assert_eq!(
+        socket.NextJson::<Value>().await?,
+        Some(json!({"type":"synthetic.completed"}))
+    );
+    socket.Close().await?;
+    server.await??;
+    Ok(())
+}

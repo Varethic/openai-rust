@@ -23,7 +23,8 @@ pub use ClientModule::{Client, RawResponse, RequestOptions};
 pub use ConcurrencyModule::RunBounded;
 pub use ConfigModule::{Config, DefaultUpdate};
 pub use ErrorModule::{
-    ApiError, ApiErrorBody, ApiErrorKind, ChatFinishFailure, ChatFinishReason, Error, TransportKind,
+    ApiError, ApiErrorBody, ApiErrorKind, ChatFinishFailure, ChatFinishReason, Error,
+    ErrorBodyRetention, TransportKind,
 };
 pub use MultipartModule::MultipartBody;
 pub use PaginationModule::PageCursor;
@@ -58,10 +59,12 @@ pub use IndexedRequestModule::{
 };
 
 pub mod AdminResources;
+pub mod ChatStreamEvents;
 pub mod ExtraResources;
 pub mod IndexedResources;
 #[path = "Omittable.rs"]
 mod OmittableModule;
+pub mod PartialJson;
 pub mod SpecialResources;
 pub mod Structured;
 pub mod StructuredChat;
@@ -87,7 +90,11 @@ pub use openai_rust_types_responses_one::ResponsePublic1Types;
 pub use openai_rust_types_responses_three::ResponsePublic3Types;
 pub use openai_rust_types_responses_two::ResponsePublic2Types;
 pub mod Deprecation;
+pub mod RateLimit;
 pub mod RetryObservation;
+pub use RateLimit::RateLimitBudget;
+pub mod SigV4;
+pub mod Socket;
 pub mod StrictStableResources;
 
 pub mod WireContract;

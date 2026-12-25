@@ -33,6 +33,15 @@ pub struct ApiErrorBody {
     pub param: Option<serde_json::Value>,
 }
 
+/// Whether the original error body's complete decoded bytes were retained.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ErrorBodyRetention {
+    Complete,
+    Omitted,
+    TooLarge,
+    Deadline,
+    Incomplete,
+}
 #[derive(Clone)]
 pub struct ApiError {
     pub status: StatusCode,
@@ -40,6 +49,7 @@ pub struct ApiError {
     pub details: Option<ApiErrorBody>,
     body: Vec<u8>,
     headers: HeaderMap,
+    retention: ErrorBodyRetention,
 }
 
 impl ApiError {
@@ -57,6 +67,7 @@ impl ApiError {
             details,
             body,
             headers: HeaderMap::new(),
+            retention: ErrorBodyRetention::Complete,
         }
     }
 
@@ -72,6 +83,13 @@ impl ApiError {
 
     pub fn Body(&self) -> &[u8] {
         &self.body
+    }
+    pub fn BodyRetention(&self) -> ErrorBodyRetention {
+        self.retention
+    }
+    pub(crate) fn WithRetention(mut self, retention: ErrorBodyRetention) -> Self {
+        self.retention = retention;
+        self
     }
 
     pub fn Kind(&self) -> ApiErrorKind {
@@ -96,6 +114,7 @@ impl fmt::Debug for ApiError {
             .field("status", &self.status)
             .field("kind", &self.Kind())
             .field("bodyBytes", &self.body.len())
+            .field("bodyRetention", &self.retention)
             .finish_non_exhaustive()
     }
 }

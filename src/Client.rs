@@ -1,4 +1,5 @@
 use crate::ConfigModule::{CheckedCustomHeader, CheckedHeader};
+use crate::RateLimit::{Capture429, Plan429, RateLimitBudget};
 use crate::RetryObservation::{
     CallFinishedEvent, CallObservation, CallObservers, CallOutcome, RetryDelaySource, RetryReason,
     RetrySchedule, RetryStopReason,
@@ -30,6 +31,7 @@ pub struct RequestOptions {
     maxUploadBytes: Option<usize>,
     maxDownloadBytes: Option<usize>,
     maxStreamEventBytes: Option<usize>,
+    rateLimitBudget: Option<RateLimitBudget>,
 }
 
 impl fmt::Debug for RequestOptions {
@@ -39,6 +41,7 @@ impl fmt::Debug for RequestOptions {
             .field("timeout", &self.timeout)
             .field("maxRetries", &self.maxRetries)
             .field("hasIdempotencyKey", &self.idempotencyKey.is_some())
+            .field("hasRateLimitBudget", &self.rateLimitBudget.is_some())
             .finish()
     }
 }
@@ -46,6 +49,11 @@ impl fmt::Debug for RequestOptions {
 impl RequestOptions {
     pub fn New() -> Self {
         Self::default()
+    }
+    /// Explicit per-call deadline; cannot widen a configured or prior scope.
+    pub fn WithRateLimitBudget(mut self, budget: RateLimitBudget) -> Self {
+        self.rateLimitBudget = RateLimitBudget::Combine(self.rateLimitBudget, Some(budget));
+        self
     }
 
     pub(crate) fn FixedAccept(mut self, value: &'static str) -> Self {
@@ -243,7 +251,7 @@ pub(crate) fn EncodeSegment(value: &str) -> Result<String, Error> {
     Ok(encoded)
 }
 
-fn BuildUrl(base: &Url, path: &str, query: &[(&str, &str)]) -> Result<Url, Error> {
+pub(crate) fn BuildUrl(base: &Url, path: &str, query: &[(&str, &str)]) -> Result<Url, Error> {
     if path.is_empty()
         || path.starts_with('/')
         || path.contains(['?', '#', '\\'])
@@ -435,6 +443,9 @@ impl Client {
     pub fn BaseUrl(&self) -> &Url {
         self.config.BaseUrl()
     }
+    pub(crate) fn SocketConfiguration(&self) -> &Config {
+        &self.config
+    }
 
     pub(crate) fn ValidateMultipart(
         &self,
@@ -445,6 +456,22 @@ impl Client {
     }
     pub fn MaxUploadBytes(&self) -> usize {
         self.config.maxUploadBytes
+    }
+
+    fn RejectExpired429(
+        pending: &mut Option<ApiError>,
+        budget: Option<RateLimitBudget>,
+        deadline: Instant,
+        observation: &mut CallObservation,
+    ) -> Result<(), Error> {
+        if budget.is_some_and(|scope| !scope.CanWait(Duration::ZERO, deadline))
+            && let Some(error) = pending.take()
+        {
+            observation.Response(error.status.as_u16(), error.requestId.clone());
+            observation.Stop(RetryStopReason::RetryDelayExceeded);
+            return Err(Error::Api(Box::new(error)));
+        }
+        Ok(())
     }
 
     async fn Send(
@@ -509,6 +536,8 @@ impl Client {
         };
         let timeout = options.timeout.unwrap_or(self.config.timeout);
         let deadline = Instant::now() + timeout;
+        let budget = RateLimitBudget::Combine(self.config.rateLimitBudget, options.rateLimitBudget);
+        let mut pending429: Option<ApiError> = None;
         let safeToRetry = matches!(method, Method::GET | Method::HEAD | Method::OPTIONS)
             || options.idempotencyKey.is_some();
         let retries = if safeToRetry {
@@ -535,6 +564,17 @@ impl Client {
         } else {
             None
         };
+        let providerSigning = self
+            .config
+            .provider
+            .as_ref()
+            .is_some_and(crate::Providers::ProviderConfig::NeedsSigning);
+        if providerSigning && matches!(body, WireBody::Multipart(_)) {
+            return Err(Error::InvalidRequest(
+                "AWS SigV4 requires replayable body bytes; multipart streams are unsupported"
+                    .into(),
+            ));
+        }
         let json = match body {
             WireBody::Json(value) => value.map(serde_json::to_vec).transpose()?,
             WireBody::Multipart(form) => {
@@ -552,14 +592,17 @@ impl Client {
         };
         let mut attempt = 0;
         loop {
+            Self::RejectExpired429(&mut pending429, budget, deadline, observation)?;
             let remaining = deadline.saturating_duration_since(Instant::now());
             if remaining.is_zero() {
                 return Err(Error::Transport(TransportKind::Timeout));
             }
-            let providerHeaders = if let Some(provider) = &self.config.provider {
-                tokio::time::timeout(remaining, provider.Headers(&url))
-                    .await
-                    .map_err(|_| Error::Transport(TransportKind::Timeout))??
+            let providerHeaders = if let Some(provider) = &self.config.provider
+                && !providerSigning
+            {
+                let result = tokio::time::timeout(remaining, provider.Headers(&url)).await;
+                Self::RejectExpired429(&mut pending429, budget, deadline, observation)?;
+                result.map_err(|_| Error::Transport(TransportKind::Timeout))??
             } else {
                 reqwest::header::HeaderMap::new()
             };
@@ -605,12 +648,102 @@ impl Client {
                     .header("Content-Type", "application/sdp")
                     .body(bytes.to_vec());
             }
-            observation.BeginSend();
-            match request.send().await {
+            let response = if providerSigning {
+                let mut request = request.build().map_err(Error::FromTransport)?;
+                let provider = self
+                    .config
+                    .provider
+                    .as_ref()
+                    .ok_or_else(|| Error::InvalidRequest("Missing signing provider".into()))?;
+                let result =
+                    tokio::time::timeout_at(deadline, provider.SignRequest(&mut request)).await;
+                Self::RejectExpired429(&mut pending429, budget, deadline, observation)?;
+                result.map_err(|_| Error::Transport(TransportKind::Timeout))??;
+                let remaining = deadline.saturating_duration_since(Instant::now());
+                if remaining.is_zero() {
+                    return Err(Error::Transport(TransportKind::Timeout));
+                }
+                *request.timeout_mut() = Some(remaining);
+                Self::RejectExpired429(&mut pending429, budget, deadline, observation)?;
+                pending429 = None;
+                observation.BeginSend();
+                self.transport.execute(request).await
+            } else {
+                Self::RejectExpired429(&mut pending429, budget, deadline, observation)?;
+                pending429 = None;
+                observation.BeginSend();
+                request.send().await
+            };
+            match response {
                 Ok(response) => {
                     observation.Response(response.status().as_u16(), RequestId(response.headers()));
                     if response.status().is_success() {
                         return Ok(response);
+                    }
+                    // An explicit immutable scope can relax only HTTP 429's
+                    // ordinary server-delay cap, never mutation replay policy or
+                    // the request's own deadline. Keep the complete original
+                    // response when possible until the next real dispatch.
+                    if response.status().as_u16() == 429
+                        && let Some(scope) = budget
+                    {
+                        let now = SystemTime::now();
+                        let plan = if !safeToRetry {
+                            Err(RetryStopReason::NonRetryable)
+                        } else if attempt >= retries {
+                            Err(RetryStopReason::RetriesExhausted)
+                        } else {
+                            Plan429(
+                                scope,
+                                response.headers(),
+                                attempt,
+                                RetryJitter(),
+                                now,
+                                deadline,
+                            )
+                        };
+                        let window = scope.CaptureWindow(
+                            plan.as_ref().ok().map(|wait| wait.Delay(now)),
+                            deadline,
+                        );
+                        let original = Capture429(
+                            response,
+                            scope,
+                            options.ResponseLimit(&self.config),
+                            window,
+                        )
+                        .await;
+                        let wait = match plan {
+                            Ok(wait) => wait,
+                            Err(stop) => {
+                                observation.Stop(stop);
+                                return Err(Error::Api(Box::new(original)));
+                            }
+                        };
+                        let planned = wait.Delay(SystemTime::now());
+                        if !scope.CanWait(planned, deadline) {
+                            observation.Stop(RetryStopReason::RetryDelayExceeded);
+                            return Err(Error::Api(Box::new(original)));
+                        }
+                        observation.BeforeRetry(RetrySchedule {
+                            attempt,
+                            maxRetries: retries,
+                            reason: RetryReason::Http,
+                            serverDelay: wait.serverDelay,
+                            planned,
+                            source: wait.source,
+                        })?;
+                        // Relative hints remain relative; HTTP-date delay
+                        // accounts for time spent in the user observer.
+                        let delay = wait.Delay(SystemTime::now());
+                        if !scope.CanWait(delay, deadline) {
+                            observation.Stop(RetryStopReason::RetryDelayExceeded);
+                            return Err(Error::Api(Box::new(original)));
+                        }
+                        pending429 = Some(original);
+                        observation.Wait(delay).await;
+                        attempt += 1;
+                        continue;
                     }
                     let now = SystemTime::now();
                     let advice = crate::RetryPolicyModule::Plan(
@@ -729,6 +862,17 @@ impl Client {
     pub fn WithCallObservers(&self, observers: CallObservers) -> Self {
         let mut client = self.clone();
         client.config.callObservers = observers;
+        client
+    }
+    /// New scoped client shares the underlying transport and credentials.
+    pub fn WithRateLimitBudget(&self, budget: RateLimitBudget) -> Self {
+        let mut client = self.clone();
+        client.config = client.config.WithRateLimitBudget(budget);
+        client
+    }
+    pub fn WithoutRateLimitBudget(&self) -> Self {
+        let mut client = self.clone();
+        client.config = client.config.WithoutRateLimitBudget();
         client
     }
 
