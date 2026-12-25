@@ -1,0 +1,7 @@
+# Explicit typed canonical item results
+
+All eight previously dynamic public result slots now have additive PrepareListCanonical/ListCanonical or PrepareRetrieveCanonical/RetrieveCanonical variants, using the same actual credential-free indexed plan with its existing method, path, query, header, response mode and ownership options. The existing Value-returning methods remain intact. The four native public item union mappings already exist at the pinned source identity; no new indexed REST or public type-name counts are implied.
+
+Seven typed pages preserve standard versus opaque last_id continuation; the eighth returns the typed Conversations item union. Sixteen generated passing native fixtures from all 64 source declarations use nonempty pinned public union item samples (not just empty pages), verify typed variant selection and cursor behavior, exact original literal HTTP wire, direct/validated raw/owned-open result decode and full pinned raw rule. The native alternatives are explicit APIs; ordinary legacy Value-returning methods and nested bounded model semantics are not silently claimed equivalent.
+
+GenerateCanonicalItemCases.py regenerates the exact selection/crosswalk and 16 fixture functions from checked source inventories. Actual native execution and byte-exact regeneration passed, with 64 source declarations gaining verified whole native-alternate evidence via explicit canonical typed calls.

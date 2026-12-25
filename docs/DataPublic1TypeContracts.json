@@ -847,7 +847,6 @@
     },
     {
       "exactNonNullRequired": [
-        "metadata",
         "reward"
       ],
       "optionalNonNull": [],
@@ -862,7 +861,32 @@
       "samples": [
         {
           "metadata": {
-            "fixture": "value"
+            "errors": {
+              "formula_parse_error": true,
+              "invalid_variable_error": true,
+              "model_grader_parse_error": true,
+              "model_grader_refusal_error": true,
+              "model_grader_server_error": true,
+              "model_grader_server_error_details": "fixture",
+              "other_error": true,
+              "python_grader_runtime_error": true,
+              "python_grader_runtime_error_details": "fixture",
+              "python_grader_server_error": true,
+              "python_grader_server_error_type": "fixture",
+              "sample_parse_error": true,
+              "truncated_observation_error": true,
+              "unresponsive_reward_error": true
+            },
+            "execution_time": 0.5,
+            "name": "fixture",
+            "sampled_model_name": "fixture",
+            "scores": {
+              "fixture": {
+                "fixture": true
+              }
+            },
+            "token_usage": 1,
+            "type": "fixture"
           },
           "model_grader_token_usage_per_model": {
             "fixture": {
@@ -1711,7 +1735,7 @@
       "upstream": "openai.types.webhooks.WebhookEndpointList"
     }
   ],
-  "recordCount": 55,
+  "recordCount": 57,
   "records": [
     {
       "canonical": "src/openai/types/admin/organization/aws_external_storage_provider.py:AwsExternalStorageProvider",
@@ -2861,16 +2885,41 @@
         {
           "annotationText": "Metadata",
           "attrs": [],
-          "exact": true,
+          "exact": false,
           "field": "metadata",
           "name": "metadata",
           "nullable": false,
           "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
           "required": true,
           "sample": {
-            "fixture": "value"
+            "errors": {
+              "formula_parse_error": true,
+              "invalid_variable_error": true,
+              "model_grader_parse_error": true,
+              "model_grader_refusal_error": true,
+              "model_grader_server_error": true,
+              "model_grader_server_error_details": "fixture",
+              "other_error": true,
+              "python_grader_runtime_error": true,
+              "python_grader_runtime_error_details": "fixture",
+              "python_grader_server_error": true,
+              "python_grader_server_error_type": "fixture",
+              "sample_parse_error": true,
+              "truncated_observation_error": true,
+              "unresponsive_reward_error": true
+            },
+            "execution_time": 0.5,
+            "name": "fixture",
+            "sampled_model_name": "fixture",
+            "scores": {
+              "fixture": {
+                "fixture": true
+              }
+            },
+            "token_usage": 1,
+            "type": "fixture"
           },
-          "type": "BTreeMap<String,String>",
+          "type": "Box<GenFineTuningAlphaGraderRunResponseMetadata>",
           "typed": false,
           "wire": "metadata"
         },
@@ -2930,6 +2979,377 @@
         }
       ],
       "rustType": "GenFineTuningAlphaGraderRunResponse"
+    },
+    {
+      "canonical": "src/openai/types/fine_tuning/alpha/grader_run_response.py:Metadata",
+      "fields": [
+        {
+          "annotationText": "MetadataErrors",
+          "attrs": [],
+          "exact": true,
+          "field": "errors",
+          "name": "errors",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": {
+            "formula_parse_error": true,
+            "invalid_variable_error": true,
+            "model_grader_parse_error": true,
+            "model_grader_refusal_error": true,
+            "model_grader_server_error": true,
+            "model_grader_server_error_details": "fixture",
+            "other_error": true,
+            "python_grader_runtime_error": true,
+            "python_grader_runtime_error_details": "fixture",
+            "python_grader_server_error": true,
+            "python_grader_server_error_type": "fixture",
+            "sample_parse_error": true,
+            "truncated_observation_error": true,
+            "unresponsive_reward_error": true
+          },
+          "type": "Box<GenFineTuningAlphaGraderRunResponseMetadataErrors>",
+          "typed": false,
+          "wire": "errors"
+        },
+        {
+          "annotationText": "float",
+          "attrs": [
+            "rename = \"execution_time\""
+          ],
+          "exact": true,
+          "field": "executionTime",
+          "name": "execution_time",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": 0.5,
+          "type": "f64",
+          "typed": false,
+          "wire": "execution_time"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [],
+          "exact": true,
+          "field": "name",
+          "name": "name",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "name"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"sampled_model_name\""
+          ],
+          "exact": true,
+          "field": "sampledModelName",
+          "name": "sampled_model_name",
+          "nullable": true,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "sampled_model_name"
+        },
+        {
+          "annotationText": "Dict[str, object]",
+          "attrs": [],
+          "exact": false,
+          "field": "scores",
+          "name": "scores",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": {
+            "fixture": {
+              "fixture": true
+            }
+          },
+          "type": "BTreeMap<String,Value>",
+          "typed": false,
+          "wire": "scores"
+        },
+        {
+          "annotationText": "Optional[int]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"token_usage\""
+          ],
+          "exact": true,
+          "field": "tokenUsage",
+          "name": "token_usage",
+          "nullable": true,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": false,
+          "sample": 1,
+          "type": "Optional<i64>",
+          "typed": false,
+          "wire": "token_usage"
+        },
+        {
+          "annotationText": "str",
+          "attrs": [
+            "rename = \"type\""
+          ],
+          "exact": true,
+          "field": "wireType",
+          "name": "type",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": "fixture",
+          "type": "String",
+          "typed": false,
+          "wire": "type"
+        }
+      ],
+      "rustType": "GenFineTuningAlphaGraderRunResponseMetadata"
+    },
+    {
+      "canonical": "src/openai/types/fine_tuning/alpha/grader_run_response.py:MetadataErrors",
+      "fields": [
+        {
+          "annotationText": "bool",
+          "attrs": [
+            "rename = \"formula_parse_error\""
+          ],
+          "exact": true,
+          "field": "formulaParseError",
+          "name": "formula_parse_error",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": true,
+          "type": "bool",
+          "typed": false,
+          "wire": "formula_parse_error"
+        },
+        {
+          "annotationText": "bool",
+          "attrs": [
+            "rename = \"invalid_variable_error\""
+          ],
+          "exact": true,
+          "field": "invalidVariableError",
+          "name": "invalid_variable_error",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": true,
+          "type": "bool",
+          "typed": false,
+          "wire": "invalid_variable_error"
+        },
+        {
+          "annotationText": "bool",
+          "attrs": [
+            "rename = \"model_grader_parse_error\""
+          ],
+          "exact": true,
+          "field": "apiModelGraderParseError",
+          "name": "api_model_grader_parse_error",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": true,
+          "type": "bool",
+          "typed": false,
+          "wire": "model_grader_parse_error"
+        },
+        {
+          "annotationText": "bool",
+          "attrs": [
+            "rename = \"model_grader_refusal_error\""
+          ],
+          "exact": true,
+          "field": "apiModelGraderRefusalError",
+          "name": "api_model_grader_refusal_error",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": true,
+          "type": "bool",
+          "typed": false,
+          "wire": "model_grader_refusal_error"
+        },
+        {
+          "annotationText": "bool",
+          "attrs": [
+            "rename = \"model_grader_server_error\""
+          ],
+          "exact": true,
+          "field": "apiModelGraderServerError",
+          "name": "api_model_grader_server_error",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": true,
+          "type": "bool",
+          "typed": false,
+          "wire": "model_grader_server_error"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"model_grader_server_error_details\""
+          ],
+          "exact": true,
+          "field": "apiModelGraderServerErrorDetails",
+          "name": "api_model_grader_server_error_details",
+          "nullable": true,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "model_grader_server_error_details"
+        },
+        {
+          "annotationText": "bool",
+          "attrs": [
+            "rename = \"other_error\""
+          ],
+          "exact": true,
+          "field": "otherError",
+          "name": "other_error",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": true,
+          "type": "bool",
+          "typed": false,
+          "wire": "other_error"
+        },
+        {
+          "annotationText": "bool",
+          "attrs": [
+            "rename = \"python_grader_runtime_error\""
+          ],
+          "exact": true,
+          "field": "pythonGraderRuntimeError",
+          "name": "python_grader_runtime_error",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": true,
+          "type": "bool",
+          "typed": false,
+          "wire": "python_grader_runtime_error"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"python_grader_runtime_error_details\""
+          ],
+          "exact": true,
+          "field": "pythonGraderRuntimeErrorDetails",
+          "name": "python_grader_runtime_error_details",
+          "nullable": true,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "python_grader_runtime_error_details"
+        },
+        {
+          "annotationText": "bool",
+          "attrs": [
+            "rename = \"python_grader_server_error\""
+          ],
+          "exact": true,
+          "field": "pythonGraderServerError",
+          "name": "python_grader_server_error",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": true,
+          "type": "bool",
+          "typed": false,
+          "wire": "python_grader_server_error"
+        },
+        {
+          "annotationText": "Optional[str]",
+          "attrs": [
+            "default",
+            "skip_serializing_if = \"Optional::IsMissing\"",
+            "rename = \"python_grader_server_error_type\""
+          ],
+          "exact": true,
+          "field": "pythonGraderServerErrorType",
+          "name": "python_grader_server_error_type",
+          "nullable": true,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": false,
+          "sample": "fixture",
+          "type": "Optional<String>",
+          "typed": false,
+          "wire": "python_grader_server_error_type"
+        },
+        {
+          "annotationText": "bool",
+          "attrs": [
+            "rename = \"sample_parse_error\""
+          ],
+          "exact": true,
+          "field": "sampleParseError",
+          "name": "sample_parse_error",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": true,
+          "type": "bool",
+          "typed": false,
+          "wire": "sample_parse_error"
+        },
+        {
+          "annotationText": "bool",
+          "attrs": [
+            "rename = \"truncated_observation_error\""
+          ],
+          "exact": true,
+          "field": "truncatedObservationError",
+          "name": "truncated_observation_error",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": true,
+          "type": "bool",
+          "typed": false,
+          "wire": "truncated_observation_error"
+        },
+        {
+          "annotationText": "bool",
+          "attrs": [
+            "rename = \"unresponsive_reward_error\""
+          ],
+          "exact": true,
+          "field": "unresponsiveRewardError",
+          "name": "unresponsive_reward_error",
+          "nullable": false,
+          "origin": "src/openai/types/fine_tuning/alpha/grader_run_response.py",
+          "required": true,
+          "sample": true,
+          "type": "bool",
+          "typed": false,
+          "wire": "unresponsive_reward_error"
+        }
+      ],
+      "rustType": "GenFineTuningAlphaGraderRunResponseMetadataErrors"
     },
     {
       "canonical": "src/openai/types/fine_tuning/alpha/grader_validate_response.py:GraderValidateResponse",

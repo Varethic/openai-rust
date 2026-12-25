@@ -151,6 +151,12 @@ class Graph:
             required=(total if typed else item.value is None)
             if flag=="Required":required=True
             elif flag=="NotRequired":required=False
+            # Migrate the source-audited grader response required/default aliases first.
+            # Other previously published route models keep their existing field types until their own migration.
+            elif not typed and file=="src/openai/types/fine_tuning/alpha/grader_run_response.py" and isinstance(item.value,ast.Call) and Last(item.value.func) in ("Field","FieldInfo"):
+                default=next((k.value for k in item.value.keywords if k.arg=="default"),item.value.args[0] if item.value.args else None)
+                factory=any(k.arg=="default_factory" for k in item.value.keywords)
+                required=not factory and (default is None or isinstance(default,ast.Constant) and default.value is Ellipsis)
             ann=Unwrap(ann)
             wire=Alias(item.annotation,name)
             if item.value is not None:wire=Alias(item.value,wire)
@@ -215,6 +221,10 @@ class Graph:
             except (SyntaxError,RecursionError):return self.Fallback(file,node,context,"Forward annotation unresolved")
         name=Last(node)
         primitive={"str":("String","fixture"),"int":("i64",1),"float":("f64",0.5),"bool":("bool",True),"object":("Value",{"fixture":True}),"Any":("Value",{"fixture":True}),"Metadata":("BTreeMap<String,String>",{"fixture":"value"})}
+        if name=="Metadata":
+            metadata=self.Resolve(file,name)
+            if metadata and isinstance(metadata[1],ast.ClassDef):
+                primitive.pop("Metadata")
         if name in primitive:
             typ,sample=primitive[name];return typ,sample,name not in ("object","Any")
         if depth<0:return self.Fallback(file,node,context,"Depth bounded; explicit dynamic field")
@@ -476,7 +486,7 @@ def Render(graph,ops,admin=False,extra=False):
     for group in sorted(groups):
         if extra and group=="beta":continue
         struct="Gen"+Pascal(group)+"Resource"
-        visibility="pub(crate) " if group=="beta" or extra else ""
+        visibility="pub(crate) " if group in ("beta","beta.responses.input_items","conversations.items") or extra else ""
         lines += [f"pub struct {struct}<'a> {{ {visibility}client: &'a Client }}"]
     lines += ["impl Client {"]
     for group in sorted(g for g in groups if "." not in g and not (extra and g=="beta")):

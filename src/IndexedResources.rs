@@ -2858,7 +2858,7 @@ pub struct GenBetaResponsesResource<'a> {
     client: &'a Client,
 }
 pub struct GenBetaResponsesInputItemsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenBetaResponsesInputTokensResource<'a> {
     client: &'a Client,
@@ -2870,7 +2870,7 @@ pub struct GenConversationsResource<'a> {
     client: &'a Client,
 }
 pub struct GenConversationsItemsResource<'a> {
-    client: &'a Client,
+    pub(crate) client: &'a Client,
 }
 pub struct GenDecisionsResource<'a> {
     client: &'a Client,

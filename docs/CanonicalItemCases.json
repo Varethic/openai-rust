@@ -1,0 +1,584 @@
+{
+  "caveat": "Source-only candidate, actual nonempty typed page union item and cursor, exact typed direct/raw/owned-open HTTP fixture plus complete pinned raw result rule. Existing Value methods preserved; no Python runtime identity or live calls.",
+  "nativeCases": 16,
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "rows": [
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary47F3A6B0E87170C0",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestAsyncItems::test_method_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary5783FE40F0AB0328",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestAsyncItems::test_method_list_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary47F3A6B0E87170C0",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestAsyncItems::test_raw_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary47F3A6B0E87170C0",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestAsyncItems::test_streaming_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary47F3A6B0E87170C0",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestItems::test_method_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary5783FE40F0AB0328",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestItems::test_method_list_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary47F3A6B0E87170C0",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestItems::test_raw_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary47F3A6B0E87170C0",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestItems::test_streaming_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryA3CFB8929B96E53E",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestAsyncItems::test_method_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryAF228FA2F0F93227",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestAsyncItems::test_method_list_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryA3CFB8929B96E53E",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestAsyncItems::test_raw_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryA3CFB8929B96E53E",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestAsyncItems::test_streaming_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryA3CFB8929B96E53E",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestItems::test_method_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryAF228FA2F0F93227",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestItems::test_method_list_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryA3CFB8929B96E53E",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestItems::test_raw_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryA3CFB8929B96E53E",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestItems::test_streaming_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryFD3ABDA0DB74EC63",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestAsyncItems::test_method_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary81E4526F2EBDB574",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestAsyncItems::test_method_list_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryFD3ABDA0DB74EC63",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestAsyncItems::test_raw_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryFD3ABDA0DB74EC63",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestAsyncItems::test_streaming_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryFD3ABDA0DB74EC63",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestItems::test_method_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary81E4526F2EBDB574",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestItems::test_method_list_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryFD3ABDA0DB74EC63",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestItems::test_raw_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionItemPage",
+      "operation": "client.beta.agents.sessions.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryFD3ABDA0DB74EC63",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestItems::test_streaming_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionOpaqueItemPage",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary04921E53BB45F860",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestAsyncItems::test_method_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionOpaqueItemPage",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary49C3AAA13854BEC1",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestAsyncItems::test_method_list_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionOpaqueItemPage",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary04921E53BB45F860",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestAsyncItems::test_raw_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionOpaqueItemPage",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary04921E53BB45F860",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestAsyncItems::test_streaming_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionOpaqueItemPage",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary04921E53BB45F860",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestItems::test_method_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionOpaqueItemPage",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary49C3AAA13854BEC1",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestItems::test_method_list_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionOpaqueItemPage",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary04921E53BB45F860",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestItems::test_raw_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.AgentSessionItem",
+      "nativeResultType": "openai::CanonicalItems::AgentSessionOpaqueItemPage",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary04921E53BB45F860",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestItems::test_streaming_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.BetaResponseItem",
+      "nativeResultType": "openai::CanonicalItems::BetaResponseItemPage",
+      "operation": "client.beta.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryBC593949084A020C",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestAsyncInputItems::test_method_list"
+    },
+    {
+      "itemReference": "openai.types.beta.BetaResponseItem",
+      "nativeResultType": "openai::CanonicalItems::BetaResponseItemPage",
+      "operation": "client.beta.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary8B6F4AB24C392AC2",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestAsyncInputItems::test_method_list_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.beta.BetaResponseItem",
+      "nativeResultType": "openai::CanonicalItems::BetaResponseItemPage",
+      "operation": "client.beta.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryBC593949084A020C",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestAsyncInputItems::test_raw_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.BetaResponseItem",
+      "nativeResultType": "openai::CanonicalItems::BetaResponseItemPage",
+      "operation": "client.beta.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryBC593949084A020C",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestAsyncInputItems::test_streaming_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.BetaResponseItem",
+      "nativeResultType": "openai::CanonicalItems::BetaResponseItemPage",
+      "operation": "client.beta.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryBC593949084A020C",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestInputItems::test_method_list"
+    },
+    {
+      "itemReference": "openai.types.beta.BetaResponseItem",
+      "nativeResultType": "openai::CanonicalItems::BetaResponseItemPage",
+      "operation": "client.beta.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary8B6F4AB24C392AC2",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestInputItems::test_method_list_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.beta.BetaResponseItem",
+      "nativeResultType": "openai::CanonicalItems::BetaResponseItemPage",
+      "operation": "client.beta.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryBC593949084A020C",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestInputItems::test_raw_response_list"
+    },
+    {
+      "itemReference": "openai.types.beta.BetaResponseItem",
+      "nativeResultType": "openai::CanonicalItems::BetaResponseItemPage",
+      "operation": "client.beta.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryBC593949084A020C",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestInputItems::test_streaming_response_list"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItemPage",
+      "operation": "client.conversations.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary319D3BC031DD8E08",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_method_list"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItemPage",
+      "operation": "client.conversations.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary050E0219115AFDDA",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_method_list_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItem",
+      "operation": "client.conversations.items.retrieve",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryE1AB5B5A30F138B9",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_method_retrieve"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItem",
+      "operation": "client.conversations.items.retrieve",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryB013C8FDEB7F71BD",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_method_retrieve_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItemPage",
+      "operation": "client.conversations.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary319D3BC031DD8E08",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_raw_response_list"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItem",
+      "operation": "client.conversations.items.retrieve",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryE1AB5B5A30F138B9",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_raw_response_retrieve"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItemPage",
+      "operation": "client.conversations.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary319D3BC031DD8E08",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_streaming_response_list"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItem",
+      "operation": "client.conversations.items.retrieve",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryE1AB5B5A30F138B9",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_streaming_response_retrieve"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItemPage",
+      "operation": "client.conversations.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary319D3BC031DD8E08",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_method_list"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItemPage",
+      "operation": "client.conversations.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary050E0219115AFDDA",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_method_list_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItem",
+      "operation": "client.conversations.items.retrieve",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryE1AB5B5A30F138B9",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_method_retrieve"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItem",
+      "operation": "client.conversations.items.retrieve",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryB013C8FDEB7F71BD",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_method_retrieve_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItemPage",
+      "operation": "client.conversations.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary319D3BC031DD8E08",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_raw_response_list"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItem",
+      "operation": "client.conversations.items.retrieve",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryE1AB5B5A30F138B9",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_raw_response_retrieve"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItemPage",
+      "operation": "client.conversations.items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinary319D3BC031DD8E08",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_streaming_response_list"
+    },
+    {
+      "itemReference": "openai.types.conversations.ConversationItem",
+      "nativeResultType": "openai::CanonicalItems::ConversationItem",
+      "operation": "client.conversations.items.retrieve",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemOrdinaryE1AB5B5A30F138B9",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_streaming_response_retrieve"
+    },
+    {
+      "itemReference": "openai.types.responses.ResponseItem",
+      "nativeResultType": "openai::CanonicalItems::ResponseItemPage",
+      "operation": "client.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemStrict6C21D7135328328B",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestAsyncInputItems::test_method_list"
+    },
+    {
+      "itemReference": "openai.types.responses.ResponseItem",
+      "nativeResultType": "openai::CanonicalItems::ResponseItemPage",
+      "operation": "client.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemStrictC83FFAF166670583",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestAsyncInputItems::test_method_list_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.responses.ResponseItem",
+      "nativeResultType": "openai::CanonicalItems::ResponseItemPage",
+      "operation": "client.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemStrict6C21D7135328328B",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestAsyncInputItems::test_raw_response_list"
+    },
+    {
+      "itemReference": "openai.types.responses.ResponseItem",
+      "nativeResultType": "openai::CanonicalItems::ResponseItemPage",
+      "operation": "client.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemStrict6C21D7135328328B",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestAsyncInputItems::test_streaming_response_list"
+    },
+    {
+      "itemReference": "openai.types.responses.ResponseItem",
+      "nativeResultType": "openai::CanonicalItems::ResponseItemPage",
+      "operation": "client.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemStrict6C21D7135328328B",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestInputItems::test_method_list"
+    },
+    {
+      "itemReference": "openai.types.responses.ResponseItem",
+      "nativeResultType": "openai::CanonicalItems::ResponseItemPage",
+      "operation": "client.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemStrictC83FFAF166670583",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestInputItems::test_method_list_with_all_params"
+    },
+    {
+      "itemReference": "openai.types.responses.ResponseItem",
+      "nativeResultType": "openai::CanonicalItems::ResponseItemPage",
+      "operation": "client.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemStrict6C21D7135328328B",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestInputItems::test_raw_response_list"
+    },
+    {
+      "itemReference": "openai.types.responses.ResponseItem",
+      "nativeResultType": "openai::CanonicalItems::ResponseItemPage",
+      "operation": "client.responses.input_items.list",
+      "statusCandidate": "verified-alternate",
+      "test": "CanonicalItemStrict6C21D7135328328B",
+      "testFile": "tests/CanonicalItemCases.rs",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestInputItems::test_streaming_response_list"
+    }
+  ],
+  "sourceDefinitions": 64
+}

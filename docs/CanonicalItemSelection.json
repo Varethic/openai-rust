@@ -1,0 +1,570 @@
+{
+  "operations": {
+    "client.beta.agents.sessions.items.list": [
+      "ExtraResources",
+      "GenBetaAgentsSessionsItemsResource",
+      "GenBetaAgentsSessionsItemsListRequest",
+      [
+        "sessionId"
+      ],
+      "AgentSessionItemPage",
+      "openai.types.beta.AgentSessionItem",
+      false
+    ],
+    "client.beta.agents.sessions.subagents.items.list": [
+      "ExtraResources",
+      "GenBetaAgentsSessionsSubagentsItemsResource",
+      "GenBetaAgentsSessionsSubagentsItemsListRequest",
+      [
+        "sessionId",
+        "subagentId"
+      ],
+      "AgentSessionItemPage",
+      "openai.types.beta.AgentSessionItem",
+      false
+    ],
+    "client.beta.agents.sessions.subagents.turns.items.list": [
+      "ExtraResources",
+      "GenBetaAgentsSessionsSubagentsTurnsItemsResource",
+      "GenBetaAgentsSessionsSubagentsTurnsItemsListRequest",
+      [
+        "sessionId",
+        "subagentId",
+        "turnId"
+      ],
+      "AgentSessionItemPage",
+      "openai.types.beta.AgentSessionItem",
+      false
+    ],
+    "client.beta.agents.sessions.turns.items.list": [
+      "ExtraResources",
+      "GenBetaAgentsSessionsTurnsItemsResource",
+      "GenBetaAgentsSessionsTurnsItemsListRequest",
+      [
+        "sessionId",
+        "turnId"
+      ],
+      "AgentSessionOpaqueItemPage",
+      "openai.types.beta.AgentSessionItem",
+      true
+    ],
+    "client.beta.responses.input_items.list": [
+      "IndexedResources",
+      "GenBetaResponsesInputItemsResource",
+      "GenBetaResponsesInputItemsListRequest",
+      [
+        "responseId"
+      ],
+      "BetaResponseItemPage",
+      "openai.types.beta.BetaResponseItem",
+      false
+    ],
+    "client.conversations.items.list": [
+      "IndexedResources",
+      "GenConversationsItemsResource",
+      "GenConversationsItemsListRequest",
+      [
+        "conversationId"
+      ],
+      "ConversationItemPage",
+      "openai.types.conversations.ConversationItem",
+      true
+    ],
+    "client.conversations.items.retrieve": [
+      "IndexedResources",
+      "GenConversationsItemsResource",
+      "GenConversationsItemsRetrieveRequest",
+      [
+        "conversationId",
+        "itemId"
+      ],
+      "ConversationItem",
+      "openai.types.conversations.ConversationItem",
+      null
+    ],
+    "client.responses.input_items.list": [
+      "StrictStableResources",
+      "GenResponsesInputItemsResource",
+      "GenResponsesInputItemsListRequest",
+      [
+        "responseId"
+      ],
+      "ResponseItemPage",
+      "openai.types.responses.ResponseItem",
+      false
+    ]
+  },
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "publicWireFixturesSHA256": "2b9be61ad86e9339385285bca2d41af5e01fa0650c325c435b46ac728b64b2fc",
+  "resultContractsSHA256": "eaa0d6e9bb28242585fac8be40ecfb5024c480948a64452de2ee9308bad98746",
+  "sourceDefinitions": [
+    {
+      "case": "47f3a6b0e87170c0",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestAsyncItems::test_method_list"
+    },
+    {
+      "case": "5783fe40f0ab0328",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestAsyncItems::test_method_list_with_all_params"
+    },
+    {
+      "case": "47f3a6b0e87170c0",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestAsyncItems::test_raw_response_list"
+    },
+    {
+      "case": "47f3a6b0e87170c0",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestAsyncItems::test_streaming_response_list"
+    },
+    {
+      "case": "47f3a6b0e87170c0",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestItems::test_method_list"
+    },
+    {
+      "case": "5783fe40f0ab0328",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestItems::test_method_list_with_all_params"
+    },
+    {
+      "case": "47f3a6b0e87170c0",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestItems::test_raw_response_list"
+    },
+    {
+      "case": "47f3a6b0e87170c0",
+      "operation": "client.beta.agents.sessions.subagents.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/test_items.py::TestItems::test_streaming_response_list"
+    },
+    {
+      "case": "a3cfb8929b96e53e",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestAsyncItems::test_method_list"
+    },
+    {
+      "case": "af228fa2f0f93227",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestAsyncItems::test_method_list_with_all_params"
+    },
+    {
+      "case": "a3cfb8929b96e53e",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestAsyncItems::test_raw_response_list"
+    },
+    {
+      "case": "a3cfb8929b96e53e",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestAsyncItems::test_streaming_response_list"
+    },
+    {
+      "case": "a3cfb8929b96e53e",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestItems::test_method_list"
+    },
+    {
+      "case": "af228fa2f0f93227",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestItems::test_method_list_with_all_params"
+    },
+    {
+      "case": "a3cfb8929b96e53e",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestItems::test_raw_response_list"
+    },
+    {
+      "case": "a3cfb8929b96e53e",
+      "operation": "client.beta.agents.sessions.subagents.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/subagents/turns/test_items.py::TestItems::test_streaming_response_list"
+    },
+    {
+      "case": "fd3abda0db74ec63",
+      "operation": "client.beta.agents.sessions.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestAsyncItems::test_method_list"
+    },
+    {
+      "case": "81e4526f2ebdb574",
+      "operation": "client.beta.agents.sessions.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestAsyncItems::test_method_list_with_all_params"
+    },
+    {
+      "case": "fd3abda0db74ec63",
+      "operation": "client.beta.agents.sessions.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestAsyncItems::test_raw_response_list"
+    },
+    {
+      "case": "fd3abda0db74ec63",
+      "operation": "client.beta.agents.sessions.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestAsyncItems::test_streaming_response_list"
+    },
+    {
+      "case": "fd3abda0db74ec63",
+      "operation": "client.beta.agents.sessions.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestItems::test_method_list"
+    },
+    {
+      "case": "81e4526f2ebdb574",
+      "operation": "client.beta.agents.sessions.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestItems::test_method_list_with_all_params"
+    },
+    {
+      "case": "fd3abda0db74ec63",
+      "operation": "client.beta.agents.sessions.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestItems::test_raw_response_list"
+    },
+    {
+      "case": "fd3abda0db74ec63",
+      "operation": "client.beta.agents.sessions.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/agents/sessions/test_items.py::TestItems::test_streaming_response_list"
+    },
+    {
+      "case": "04921e53bb45f860",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestAsyncItems::test_method_list"
+    },
+    {
+      "case": "49c3aaa13854bec1",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestAsyncItems::test_method_list_with_all_params"
+    },
+    {
+      "case": "04921e53bb45f860",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestAsyncItems::test_raw_response_list"
+    },
+    {
+      "case": "04921e53bb45f860",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestAsyncItems::test_streaming_response_list"
+    },
+    {
+      "case": "04921e53bb45f860",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestItems::test_method_list"
+    },
+    {
+      "case": "49c3aaa13854bec1",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestItems::test_method_list_with_all_params"
+    },
+    {
+      "case": "04921e53bb45f860",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestItems::test_raw_response_list"
+    },
+    {
+      "case": "04921e53bb45f860",
+      "operation": "client.beta.agents.sessions.turns.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/beta/agents/sessions/turns/test_items.py::TestItems::test_streaming_response_list"
+    },
+    {
+      "case": "bc593949084a020c",
+      "operation": "client.beta.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestAsyncInputItems::test_method_list"
+    },
+    {
+      "case": "8b6f4ab24c392ac2",
+      "operation": "client.beta.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestAsyncInputItems::test_method_list_with_all_params"
+    },
+    {
+      "case": "bc593949084a020c",
+      "operation": "client.beta.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestAsyncInputItems::test_raw_response_list"
+    },
+    {
+      "case": "bc593949084a020c",
+      "operation": "client.beta.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestAsyncInputItems::test_streaming_response_list"
+    },
+    {
+      "case": "bc593949084a020c",
+      "operation": "client.beta.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestInputItems::test_method_list"
+    },
+    {
+      "case": "8b6f4ab24c392ac2",
+      "operation": "client.beta.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestInputItems::test_method_list_with_all_params"
+    },
+    {
+      "case": "bc593949084a020c",
+      "operation": "client.beta.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestInputItems::test_raw_response_list"
+    },
+    {
+      "case": "bc593949084a020c",
+      "operation": "client.beta.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/beta/responses/test_input_items.py::TestInputItems::test_streaming_response_list"
+    },
+    {
+      "case": "319d3bc031dd8e08",
+      "operation": "client.conversations.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_method_list"
+    },
+    {
+      "case": "050e0219115afdda",
+      "operation": "client.conversations.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_method_list_with_all_params"
+    },
+    {
+      "case": "e1ab5b5a30f138b9",
+      "operation": "client.conversations.items.retrieve",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "Value",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_method_retrieve"
+    },
+    {
+      "case": "b013c8fdeb7f71bd",
+      "operation": "client.conversations.items.retrieve",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "Value",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_method_retrieve_with_all_params"
+    },
+    {
+      "case": "319d3bc031dd8e08",
+      "operation": "client.conversations.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_raw_response_list"
+    },
+    {
+      "case": "e1ab5b5a30f138b9",
+      "operation": "client.conversations.items.retrieve",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "Value",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_raw_response_retrieve"
+    },
+    {
+      "case": "319d3bc031dd8e08",
+      "operation": "client.conversations.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_streaming_response_list"
+    },
+    {
+      "case": "e1ab5b5a30f138b9",
+      "operation": "client.conversations.items.retrieve",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "Value",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestAsyncItems::test_streaming_response_retrieve"
+    },
+    {
+      "case": "319d3bc031dd8e08",
+      "operation": "client.conversations.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_method_list"
+    },
+    {
+      "case": "050e0219115afdda",
+      "operation": "client.conversations.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_method_list_with_all_params"
+    },
+    {
+      "case": "e1ab5b5a30f138b9",
+      "operation": "client.conversations.items.retrieve",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "Value",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_method_retrieve"
+    },
+    {
+      "case": "b013c8fdeb7f71bd",
+      "operation": "client.conversations.items.retrieve",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "Value",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_method_retrieve_with_all_params"
+    },
+    {
+      "case": "319d3bc031dd8e08",
+      "operation": "client.conversations.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_raw_response_list"
+    },
+    {
+      "case": "e1ab5b5a30f138b9",
+      "operation": "client.conversations.items.retrieve",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "Value",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_raw_response_retrieve"
+    },
+    {
+      "case": "319d3bc031dd8e08",
+      "operation": "client.conversations.items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,true>",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_streaming_response_list"
+    },
+    {
+      "case": "e1ab5b5a30f138b9",
+      "operation": "client.conversations.items.retrieve",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "Value",
+      "upstream": "tests/api_resources/conversations/test_items.py::TestItems::test_streaming_response_retrieve"
+    },
+    {
+      "case": "6c21d7135328328b",
+      "operation": "client.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestAsyncInputItems::test_method_list"
+    },
+    {
+      "case": "c83ffaf166670583",
+      "operation": "client.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestAsyncInputItems::test_method_list_with_all_params"
+    },
+    {
+      "case": "6c21d7135328328b",
+      "operation": "client.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestAsyncInputItems::test_raw_response_list"
+    },
+    {
+      "case": "6c21d7135328328b",
+      "operation": "client.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestAsyncInputItems::test_streaming_response_list"
+    },
+    {
+      "case": "6c21d7135328328b",
+      "operation": "client.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestInputItems::test_method_list"
+    },
+    {
+      "case": "c83ffaf166670583",
+      "operation": "client.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestInputItems::test_method_list_with_all_params"
+    },
+    {
+      "case": "6c21d7135328328b",
+      "operation": "client.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestInputItems::test_raw_response_list"
+    },
+    {
+      "case": "6c21d7135328328b",
+      "operation": "client.responses.input_items.list",
+      "reason": "dynamic root or generic Value slot remains partial",
+      "responseType": "IndexedPage<Value,false>",
+      "upstream": "tests/api_resources/responses/test_input_items.py::TestInputItems::test_streaming_response_list"
+    }
+  ],
+  "sourceSelectionSHA256": "201010abc0329d4d421fe1baa859d385b3a1a04f1047578e60092bf5a6a8ec1d",
+  "sourceTypes": {
+    "openai.types.beta.AgentSessionItem": [
+      "BetaPublic1Types",
+      "PublicBetaAgentSessionItem"
+    ],
+    "openai.types.beta.BetaResponseItem": [
+      "BetaPublic2Types",
+      "PublicBetaBetaResponseItem"
+    ],
+    "openai.types.conversations.ConversationItem": [
+      "CommonPublicTypes",
+      "PublicConversationsConversationItem"
+    ],
+    "openai.types.responses.ResponseItem": [
+      "ResponsePublic2Types",
+      "PublicResponsesResponseItem"
+    ]
+  },
+  "typeBindingsSHA256": "759a1ca4d42dd5e2a079367dba486fc2e25e0618464e30d0627d615df4a39f27"
+}

@@ -1,6 +1,6 @@
 [package]
 name = "openai-rust"
-version = "0.16.0"
+version = "0.17.0"
 edition = "2024"
 rust-version = "1.88"
 license = "Apache-2.0"
@@ -16,7 +16,7 @@ name = "openai"
 
 [dependencies]
 openai-rust-wire = { path = "crates/shared", version = "=0.1.0" }
-openai-rust-types-common = { path = "crates/PublicCommon", version = "=0.2.0" }
+openai-rust-types-common = { path = "crates/PublicCommon", version = "=0.3.0" }
 openai-rust-types-realtime = { path = "crates/PublicRealtime", version = "=0.1.0" }
 openai-rust-types-responses-one = { path = "crates/PublicResponseOne", version = "=0.2.0" }
 openai-rust-types-beta-one = { path = "crates/PublicBetaOne", version = "=0.1.0" }

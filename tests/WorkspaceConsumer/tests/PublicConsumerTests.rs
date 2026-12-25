@@ -303,3 +303,98 @@ async fn ExternalOwnedReaderUploadCompletesWithActualLoopbackParts() -> TestResu
     );
     Ok(())
 }
+
+#[tokio::test]
+async fn ExternalStrictRawSourceValidationRetainsWireAndRejectsDuplicate() -> TestResult {
+    use openai::{
+        StrictStableResources::GenModel,
+        WireContract::{
+            PlanBodyValidation, ValidateIndexedPlanBody, ValidateRawRouteResponse, WireRawError,
+            WireRawJsonFailure, WireValidation, WireValidationLimits,
+        },
+    };
+    let limits = WireValidationLimits::default();
+    let fixture = r#"{"id":"external","object":"model","created":1,"owned_by":"fixture","future":{"nested":null}}"#;
+    let mock = Mock::New(fixture)?;
+    let client = mock.Client()?;
+    let plan = client.StrictStable().Models().PrepareRetrieve("external")?;
+    assert!(matches!(
+        ValidateIndexedPlanBody("client.models.retrieve", &plan, limits)?,
+        PlanBodyValidation::Absent
+    ));
+    let raw = plan.SendRaw(&client).await?;
+    let result = ValidateRawRouteResponse::<GenModel>("client.models.retrieve", &raw, limits)?;
+    assert_eq!(result.validation, WireValidation::Complete);
+    assert_eq!(result.value.id, "external");
+    assert_eq!(
+        result.value.additional.get("future"),
+        Some(&json!({"nested":null}))
+    );
+    assert_eq!(raw.Body(), fixture.as_bytes());
+    assert_eq!(mock.Finish()?.target, "/v1/models/external");
+
+    let duplicate =
+        r#"{"id":"external","id":"other","object":"model","created":1,"owned_by":"fixture"}"#;
+    let mock = Mock::New(duplicate)?;
+    let client = mock.Client()?;
+    let raw = plan.SendRaw(&client).await?;
+    assert!(matches!(
+        ValidateRawRouteResponse::<GenModel>("client.models.retrieve", &raw, limits),
+        Err(WireRawError::Json(WireRawJsonFailure::DuplicateMember))
+    ));
+    assert_eq!(raw.Body(), duplicate.as_bytes());
+    assert_eq!(mock.Finish()?.target, "/v1/models/external");
+    Ok(())
+}
+
+#[tokio::test]
+async fn ExternalCanonicalItemOpaquePageThroughPublicResource() -> TestResult {
+    use openai::{
+        BetaPublic1Types::PublicBetaAgentSessionItem,
+        CanonicalItems::AgentSessionOpaqueItemPage,
+        ExtraResources::GenBetaAgentsSessionsTurnsItemsListRequest,
+        WireContract::{ValidateRawRouteResponse, WireValidation, WireValidationLimits},
+    };
+    let wire = r#"{"data":[{"id":"fixture","content":[],"phase":"commentary","role":"user","status":"in_progress","turn_id":"fixture","type":"message"}],"has_more":true,"last_id":"cursor-external"}"#;
+    let mock = Mock::New(wire)?;
+    let client = mock.Client()?;
+    let params: GenBetaAgentsSessionsTurnsItemsListRequest = serde_json::from_str("{}")?;
+    let plan = client
+        .Beta()
+        .Agents()
+        .Sessions()
+        .Turns()
+        .Items()
+        .PrepareListCanonical("session_id", "turn_id", &params)?;
+    let raw = plan.SendRaw(&client).await?;
+    let validated = ValidateRawRouteResponse::<AgentSessionOpaqueItemPage>(
+        "client.beta.agents.sessions.turns.items.list",
+        &raw,
+        WireValidationLimits::default(),
+    )?;
+    assert_eq!(validated.validation, WireValidation::Complete);
+    assert_eq!(validated.value.data.len(), 1);
+    assert!(matches!(
+        &validated.value.data[0],
+        PublicBetaAgentSessionItem::Alternative1(_)
+    ));
+    assert_eq!(
+        validated.value.NextAfter()?.as_deref(),
+        Some("cursor-external")
+    );
+    assert!(Contains(
+        &serde_json::to_value(validated.value)?,
+        &serde_json::from_str(wire)?
+    ));
+    assert_eq!(raw.Body(), wire.as_bytes());
+    let request = mock.Finish()?;
+    assert_eq!(
+        request.target,
+        "/v1/agents/sessions/session_id/turns/turn_id/items"
+    );
+    assert_eq!(
+        request.headers.get("openai-beta").map(String::as_str),
+        Some("agents=v1")
+    );
+    Ok(())
+}

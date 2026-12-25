@@ -3181,16 +3181,83 @@ pub struct GenFileObject {
 
 #[derive(Clone, PartialEq, Serialize, Deserialize)]
 pub struct GenFineTuningAlphaGraderRunResponse {
-    pub metadata: BTreeMap<String, String>,
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        rename = "model_grader_token_usage_per_model"
-    )]
-    pub apiModelGraderTokenUsagePerModel: Option<BTreeMap<String, Value>>,
+    pub metadata: Box<GenFineTuningAlphaGraderRunResponseMetadata>,
+    #[serde(rename = "model_grader_token_usage_per_model")]
+    pub apiModelGraderTokenUsagePerModel: BTreeMap<String, Value>,
     pub reward: f64,
     #[serde(rename = "sub_rewards")]
     pub subRewards: BTreeMap<String, Value>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Clone, PartialEq, Serialize, Deserialize)]
+pub struct GenFineTuningAlphaGraderRunResponseMetadata {
+    pub errors: Box<GenFineTuningAlphaGraderRunResponseMetadataErrors>,
+    #[serde(rename = "execution_time")]
+    pub executionTime: f64,
+    pub name: String,
+    #[serde(
+        default,
+        skip_serializing_if = "Optional::IsMissing",
+        rename = "sampled_model_name"
+    )]
+    pub sampledModelName: Optional<String>,
+    pub scores: BTreeMap<String, Value>,
+    #[serde(
+        default,
+        skip_serializing_if = "Optional::IsMissing",
+        rename = "token_usage"
+    )]
+    pub tokenUsage: Optional<i64>,
+    #[serde(rename = "type")]
+    pub wireType: String,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Clone, PartialEq, Serialize, Deserialize)]
+pub struct GenFineTuningAlphaGraderRunResponseMetadataErrors {
+    #[serde(rename = "formula_parse_error")]
+    pub formulaParseError: bool,
+    #[serde(rename = "invalid_variable_error")]
+    pub invalidVariableError: bool,
+    #[serde(rename = "model_grader_parse_error")]
+    pub apiModelGraderParseError: bool,
+    #[serde(rename = "model_grader_refusal_error")]
+    pub apiModelGraderRefusalError: bool,
+    #[serde(rename = "model_grader_server_error")]
+    pub apiModelGraderServerError: bool,
+    #[serde(
+        default,
+        skip_serializing_if = "Optional::IsMissing",
+        rename = "model_grader_server_error_details"
+    )]
+    pub apiModelGraderServerErrorDetails: Optional<String>,
+    #[serde(rename = "other_error")]
+    pub otherError: bool,
+    #[serde(rename = "python_grader_runtime_error")]
+    pub pythonGraderRuntimeError: bool,
+    #[serde(
+        default,
+        skip_serializing_if = "Optional::IsMissing",
+        rename = "python_grader_runtime_error_details"
+    )]
+    pub pythonGraderRuntimeErrorDetails: Optional<String>,
+    #[serde(rename = "python_grader_server_error")]
+    pub pythonGraderServerError: bool,
+    #[serde(
+        default,
+        skip_serializing_if = "Optional::IsMissing",
+        rename = "python_grader_server_error_type"
+    )]
+    pub pythonGraderServerErrorType: Optional<String>,
+    #[serde(rename = "sample_parse_error")]
+    pub sampleParseError: bool,
+    #[serde(rename = "truncated_observation_error")]
+    pub truncatedObservationError: bool,
+    #[serde(rename = "unresponsive_reward_error")]
+    pub unresponsiveRewardError: bool,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -9978,6 +10045,16 @@ impl std::fmt::Debug for GenFileObject {
 impl std::fmt::Debug for GenFineTuningAlphaGraderRunResponse {
     fn fmt(&self, out: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         out.write_str("GenFineTuningAlphaGraderRunResponse { .. }")
+    }
+}
+impl std::fmt::Debug for GenFineTuningAlphaGraderRunResponseMetadata {
+    fn fmt(&self, out: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        out.write_str("GenFineTuningAlphaGraderRunResponseMetadata { .. }")
+    }
+}
+impl std::fmt::Debug for GenFineTuningAlphaGraderRunResponseMetadataErrors {
+    fn fmt(&self, out: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        out.write_str("GenFineTuningAlphaGraderRunResponseMetadataErrors { .. }")
     }
 }
 impl std::fmt::Debug for GenFineTuningAlphaGraderValidateResponse {

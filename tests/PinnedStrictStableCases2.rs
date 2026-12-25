@@ -182,7 +182,7 @@ async fn PinnedStrictStable1DC63D29C564A67E() -> TestResult {
     let response = if false {
         ""
     } else {
-        r#"{"metadata":{"fixture":"value"},"model_grader_token_usage_per_model":{"fixture":{"fixture":true}},"reward":0.5,"sub_rewards":{"fixture":{"fixture":true}}}"#
+        r#"{"metadata":{"errors":{"formula_parse_error":true,"invalid_variable_error":true,"model_grader_parse_error":true,"model_grader_refusal_error":true,"model_grader_server_error":true,"model_grader_server_error_details":"fixture","other_error":true,"python_grader_runtime_error":true,"python_grader_runtime_error_details":"fixture","python_grader_server_error":true,"python_grader_server_error_type":"fixture","sample_parse_error":true,"truncated_observation_error":true,"unresponsive_reward_error":true},"execution_time":0.5,"name":"fixture","sampled_model_name":"fixture","scores":{"fixture":{"fixture":true}},"token_usage":1,"type":"fixture"},"model_grader_token_usage_per_model":{"fixture":{"fixture":true}},"reward":0.5,"sub_rewards":{"fixture":{"fixture":true}}}"#
     };
     let mock = Mock::New(response)?;
     let client = mock.ClientWith(config.clone())?;
@@ -196,7 +196,7 @@ async fn PinnedStrictStable1DC63D29C564A67E() -> TestResult {
     CheckDecoded(
         serde_json::to_value(value)?,
         serde_json::from_str(
-            r#"{"metadata":{"fixture":"value"},"model_grader_token_usage_per_model":{"fixture":{"fixture":true}},"reward":0.5,"sub_rewards":{"fixture":{"fixture":true}}}"#,
+            r#"{"metadata":{"errors":{"formula_parse_error":true,"invalid_variable_error":true,"model_grader_parse_error":true,"model_grader_refusal_error":true,"model_grader_server_error":true,"model_grader_server_error_details":"fixture","other_error":true,"python_grader_runtime_error":true,"python_grader_runtime_error_details":"fixture","python_grader_server_error":true,"python_grader_server_error_type":"fixture","sample_parse_error":true,"truncated_observation_error":true,"unresponsive_reward_error":true},"execution_time":0.5,"name":"fixture","sampled_model_name":"fixture","scores":{"fixture":{"fixture":true}},"token_usage":1,"type":"fixture"},"model_grader_token_usage_per_model":{"fixture":{"fixture":true}},"reward":0.5,"sub_rewards":{"fixture":{"fixture":true}}}"#,
         )?,
     )?;
     CheckPinnedWire(
@@ -224,7 +224,7 @@ async fn PinnedStrictStable1DC63D29C564A67E() -> TestResult {
     CheckDecoded(
         serde_json::to_value(decoded)?,
         serde_json::from_str(
-            r#"{"metadata":{"fixture":"value"},"model_grader_token_usage_per_model":{"fixture":{"fixture":true}},"reward":0.5,"sub_rewards":{"fixture":{"fixture":true}}}"#,
+            r#"{"metadata":{"errors":{"formula_parse_error":true,"invalid_variable_error":true,"model_grader_parse_error":true,"model_grader_refusal_error":true,"model_grader_server_error":true,"model_grader_server_error_details":"fixture","other_error":true,"python_grader_runtime_error":true,"python_grader_runtime_error_details":"fixture","python_grader_server_error":true,"python_grader_server_error_type":"fixture","sample_parse_error":true,"truncated_observation_error":true,"unresponsive_reward_error":true},"execution_time":0.5,"name":"fixture","sampled_model_name":"fixture","scores":{"fixture":{"fixture":true}},"token_usage":1,"type":"fixture"},"model_grader_token_usage_per_model":{"fixture":{"fixture":true}},"reward":0.5,"sub_rewards":{"fixture":{"fixture":true}}}"#,
         )?,
     )?;
     CheckPinnedWire(
@@ -253,7 +253,7 @@ async fn PinnedStrictStable1DC63D29C564A67E() -> TestResult {
     CheckDecoded(
         serde_json::to_value(decoded)?,
         serde_json::from_str(
-            r#"{"metadata":{"fixture":"value"},"model_grader_token_usage_per_model":{"fixture":{"fixture":true}},"reward":0.5,"sub_rewards":{"fixture":{"fixture":true}}}"#,
+            r#"{"metadata":{"errors":{"formula_parse_error":true,"invalid_variable_error":true,"model_grader_parse_error":true,"model_grader_refusal_error":true,"model_grader_server_error":true,"model_grader_server_error_details":"fixture","other_error":true,"python_grader_runtime_error":true,"python_grader_runtime_error_details":"fixture","python_grader_server_error":true,"python_grader_server_error_type":"fixture","sample_parse_error":true,"truncated_observation_error":true,"unresponsive_reward_error":true},"execution_time":0.5,"name":"fixture","sampled_model_name":"fixture","scores":{"fixture":{"fixture":true}},"token_usage":1,"type":"fixture"},"model_grader_token_usage_per_model":{"fixture":{"fixture":true}},"reward":0.5,"sub_rewards":{"fixture":{"fixture":true}}}"#,
         )?,
     )?;
     CheckPinnedWire(

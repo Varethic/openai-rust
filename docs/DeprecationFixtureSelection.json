@@ -1262,7 +1262,7 @@
       "message": "deprecated",
       "expectedInvocations": 3,
       "mode": "mock",
-      "bodySha256": "6906710b390f4c69436ff04fedea3d9a58b8db661c2578228707c03e96fcf9b4",
+      "bodySha256": "b78ee61e3689506cdd2ae22b8f49e9f1b6735089c9f42c97619876d1f6fe6505",
       "upstreamDefinitions": [
         "tests/api_resources/fine_tuning/alpha/test_graders.py::TestAsyncGraders::test_method_run_with_all_params",
         "tests/api_resources/fine_tuning/alpha/test_graders.py::TestGraders::test_method_run_with_all_params"
@@ -1399,7 +1399,7 @@
       "message": "deprecated",
       "expectedInvocations": 3,
       "mode": "mock",
-      "bodySha256": "63b99a89f659eed2d7ee66eb90eb2c819c61eddeb043888f236838b3b9f5e51c",
+      "bodySha256": "5aecdc57c0770f6339ac2bdbb7ea525f5a035d3200b328c13afd81dada15c299",
       "upstreamDefinitions": [
         "tests/api_resources/fine_tuning/alpha/test_graders.py::TestAsyncGraders::test_method_run",
         "tests/api_resources/fine_tuning/alpha/test_graders.py::TestAsyncGraders::test_raw_response_run",
