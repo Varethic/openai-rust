@@ -1,7 +1,10 @@
 use crate::Files::FileData;
 use crate::MediaFormsModule::{AddMediaFile, MediaForm};
 use crate::Models::Optional;
-use crate::{Client, Error, MultipartBody, RawResponse, RequestOptions, SseStream};
+use crate::{
+    BinaryStream, Client, Error, MultipartBody, NonStreamingFlag, RawResponse, RequestOptions,
+    SseStream,
+};
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -209,11 +212,14 @@ pub struct ImageGenerateRequest {
 }
 
 fn MediaObject<T: Serialize>(value: &T, stream: bool) -> Result<Value, Error> {
+    MediaObjectFlag(value, stream.then_some(true))
+}
+fn MediaObjectFlag<T: Serialize>(value: &T, stream: Option<bool>) -> Result<Value, Error> {
     let mut body = serde_json::to_value(value)?;
-    if stream {
+    if let Some(stream) = stream {
         body.as_object_mut()
             .ok_or_else(|| Error::InvalidRequest("Expected image request object".into()))?
-            .insert("stream".into(), Value::Bool(true));
+            .insert("stream".into(), Value::Bool(stream));
     }
     Ok(body)
 }
@@ -328,8 +334,11 @@ impl ImageEditRequest {
     }
 
     fn Wire(self, stream: bool) -> Result<EditWire, Error> {
+        self.WireFlag(stream.then_some(true))
+    }
+    fn WireFlag(self, stream: Option<bool>) -> Result<EditWire, Error> {
         CheckPrompt(&self.prompt)?;
-        let payload = MediaObject(&self, stream)?;
+        let payload = MediaObjectFlag(&self, stream)?;
         if self.image.is_none() && self.markup.is_none() && self.mask.is_none() {
             return Ok(EditWire::Json(payload));
         }
@@ -587,7 +596,16 @@ impl ImagesResource<'_> {
         request: ImageEditRequest,
         options: &RequestOptions,
     ) -> Result<RawResponse, Error> {
-        match request.Wire(false)? {
+        self.EditRawWithFlag(request, NonStreamingFlag::Omitted, options)
+            .await
+    }
+    pub async fn EditRawWithFlag(
+        &self,
+        request: ImageEditRequest,
+        flag: NonStreamingFlag,
+        options: &RequestOptions,
+    ) -> Result<RawResponse, Error> {
+        match request.WireFlag(flag.WireValue())? {
             EditWire::Json(body) => {
                 self.client
                     .RequestRawWithOptions(Method::POST, "images/edits", &[], Some(&body), options)
@@ -607,9 +625,35 @@ impl ImagesResource<'_> {
         }
     }
     pub async fn Edit(&self, request: ImageEditRequest) -> Result<ImagesResponse, Error> {
-        self.EditRaw(request, &RequestOptions::default())
+        self.EditWithFlag(request, NonStreamingFlag::Omitted).await
+    }
+    pub async fn EditWithFlag(
+        &self,
+        request: ImageEditRequest,
+        flag: NonStreamingFlag,
+    ) -> Result<ImagesResponse, Error> {
+        self.EditRawWithFlag(request, flag, &RequestOptions::default())
             .await?
             .Parse()
+    }
+    pub async fn OpenEdit(
+        &self,
+        request: ImageEditRequest,
+        flag: NonStreamingFlag,
+        options: &RequestOptions,
+    ) -> Result<BinaryStream, Error> {
+        match request.WireFlag(flag.WireValue())? {
+            EditWire::Json(body) => {
+                self.client
+                    .OpenRawWithOptions(Method::POST, "images/edits", &[], Some(&body), options)
+                    .await
+            }
+            EditWire::Multipart(body) => {
+                self.client
+                    .OpenMultipartRawWithOptions(Method::POST, "images/edits", &[], &body, options)
+                    .await
+            }
+        }
     }
     pub async fn EditStream(&self, request: ImageEditRequest) -> Result<SseStream, Error> {
         match request.Wire(true)? {
@@ -625,14 +669,33 @@ impl ImagesResource<'_> {
             }
         }
     }
+    pub async fn CreateVariationRaw(
+        &self,
+        request: ImageVariationRequest,
+        options: &RequestOptions,
+    ) -> Result<RawResponse, Error> {
+        let form = request.Multipart()?;
+        self.client
+            .RequestMultipartRawWithOptions(Method::POST, "images/variations", &[], &form, options)
+            .await
+    }
+    pub async fn OpenVariation(
+        &self,
+        request: ImageVariationRequest,
+        options: &RequestOptions,
+    ) -> Result<BinaryStream, Error> {
+        let form = request.Multipart()?;
+        self.client
+            .OpenMultipartRawWithOptions(Method::POST, "images/variations", &[], &form, options)
+            .await
+    }
     pub async fn CreateVariation(
         &self,
         request: ImageVariationRequest,
     ) -> Result<ImagesResponse, Error> {
-        let form = request.Multipart()?;
-        self.client
-            .RequestMultipart(Method::POST, "images/variations", &[], &form)
-            .await
+        self.CreateVariationRaw(request, &RequestOptions::default())
+            .await?
+            .Parse()
     }
 }
 

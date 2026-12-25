@@ -325,50 +325,14 @@ fn BuildUrl(base: &Url, path: &str, query: &[(&str, &str)]) -> Result<Url, Error
     Ok(url)
 }
 
-fn RetryableStatus(status: reqwest::StatusCode, headers: &HeaderMap) -> bool {
-    if let Some(hint) = headers
-        .get("x-should-retry")
-        .and_then(|value| value.to_str().ok())
-    {
-        if hint.eq_ignore_ascii_case("false") {
-            return false;
-        }
-        if hint.eq_ignore_ascii_case("true") {
-            return true;
-        }
+fn RetryJitter() -> f64 {
+    use ring::rand::{SecureRandom, SystemRandom};
+    let mut bytes = [0u8; 8];
+    if SystemRandom::new().fill(&mut bytes).is_err() {
+        return 0.0;
     }
-    matches!(status.as_u16(), 408 | 409 | 429 | 500..=599)
-}
-
-fn RetryDelay(headers: Option<&HeaderMap>, attempt: u32) -> Duration {
-    if let Some(headers) = headers {
-        let millis = headers
-            .get("retry-after-ms")
-            .and_then(|h| h.to_str().ok())
-            .and_then(|s| s.parse::<f64>().ok())
-            .filter(|number| number.is_finite() && *number >= 0.0 && *number <= 60_000.0);
-        if let Some(number) = millis {
-            return Duration::from_secs_f64(number / 1000.0);
-        }
-        if let Some(text) = headers
-            .get("retry-after")
-            .and_then(|value| value.to_str().ok())
-        {
-            if let Ok(number) = text.parse::<f64>()
-                && number.is_finite()
-                && (0.0..=60.0).contains(&number)
-            {
-                return Duration::from_secs_f64(number);
-            }
-            if let Ok(date) = httpdate::parse_http_date(text) {
-                let duration = date.duration_since(SystemTime::now()).unwrap_or_default();
-                if duration <= Duration::from_secs(60) {
-                    return duration;
-                }
-            }
-        }
-    }
-    Duration::from_millis((500u64 << attempt.min(4)).min(8_000))
+    // Keep 53 random bits so conversion cannot round up to 1.0.
+    ((u64::from_le_bytes(bytes) >> 11) as f64) / (1u64 << 53) as f64
 }
 
 async fn ReadBounded(mut response: Response, limit: usize) -> Result<RawResponse, Error> {
@@ -590,21 +554,27 @@ impl Client {
                     if response.status().is_success() {
                         return Ok(response);
                     }
-                    if attempt < retries && RetryableStatus(response.status(), response.headers()) {
-                        let delay = RetryDelay(Some(response.headers()), attempt);
-                        if delay < deadline.saturating_duration_since(Instant::now()) {
-                            drop(response);
-                            tokio::time::sleep(delay).await;
-                            attempt += 1;
-                            continue;
-                        }
+                    if attempt < retries
+                        && let Some(delay) = crate::RetryPolicyModule::Plan(
+                            response.status(),
+                            response.headers(),
+                            attempt,
+                            SystemTime::now(),
+                            RetryJitter(),
+                        )
+                        .WaitDuration()
+                        && delay < deadline.saturating_duration_since(Instant::now())
+                    {
+                        drop(response);
+                        tokio::time::sleep(delay).await;
+                        attempt += 1;
+                        continue;
                     }
                     let reply = ReadBounded(response, options.ResponseLimit(&self.config)).await?;
-                    return Err(Error::Api(Box::new(ApiError::New(
-                        reply.status,
-                        reply.RequestId(),
-                        reply.body,
-                    ))));
+                    return Err(Error::Api(Box::new(
+                        ApiError::New(reply.status, reply.RequestId(), reply.body)
+                            .WithHeaders(reply.headers),
+                    )));
                 }
                 Err(cause) => {
                     let error = Error::FromTransport(cause);
@@ -614,7 +584,8 @@ impl Client {
                             Error::Transport(TransportKind::Connection | TransportKind::Timeout)
                         )
                     {
-                        let delay = RetryDelay(None, attempt);
+                        let delay =
+                            crate::RetryPolicyModule::ConnectionDelay(attempt, RetryJitter());
                         if delay < deadline.saturating_duration_since(Instant::now()) {
                             tokio::time::sleep(delay).await;
                             attempt += 1;

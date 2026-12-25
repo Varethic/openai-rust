@@ -2,8 +2,8 @@ use crate::Files::FileData;
 use crate::MediaFormsModule::{AddMediaFile, MediaForm};
 use crate::Models::{BorrowPairs, CursorPage, Identified};
 use crate::{
-    BinaryStream, Client, EncodeSegment, Error, MultipartBody, RawResponse, RequestOptions,
-    SseStream,
+    BinaryStream, Client, EncodeSegment, Error, MultipartBody, NonStreamingFlag, RawResponse,
+    RequestOptions, SseStream,
 };
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
@@ -228,6 +228,9 @@ impl TranscriptionRequest {
     }
 
     fn Multipart(self, stream: bool) -> Result<MultipartBody, Error> {
+        self.MultipartFlag(stream.then_some(true))
+    }
+    fn MultipartFlag(self, stream: Option<bool>) -> Result<MultipartBody, Error> {
         CheckAudioModel(&self.model, self.temperature)?;
         if let Some(AudioChunking::ServerVad(vad)) = &self.chunkingStrategy
             && vad
@@ -237,11 +240,11 @@ impl TranscriptionRequest {
             return Err(Error::InvalidRequest("Invalid audio VAD threshold".into()));
         }
         let mut fields = serde_json::to_value(&self)?;
-        if stream {
+        if let Some(stream) = stream {
             fields
                 .as_object_mut()
                 .ok_or_else(|| Error::InvalidRequest("Expected transcription object".into()))?
-                .insert("stream".into(), Value::Bool(true));
+                .insert("stream".into(), Value::Bool(stream));
         }
         AddMediaFile(MediaForm(&fields)?, "file", self.file)
     }
@@ -724,7 +727,16 @@ impl TranscriptionsResource<'_> {
         request: TranscriptionRequest,
         options: &RequestOptions,
     ) -> Result<RawResponse, Error> {
-        let form = request.Multipart(false)?;
+        self.CreateRawWithFlag(request, NonStreamingFlag::Omitted, options)
+            .await
+    }
+    pub async fn CreateRawWithFlag(
+        &self,
+        request: TranscriptionRequest,
+        flag: NonStreamingFlag,
+        options: &RequestOptions,
+    ) -> Result<RawResponse, Error> {
+        let form = request.MultipartFlag(flag.WireValue())?;
         self.client
             .RequestMultipartRawWithOptions(
                 Method::POST,
@@ -739,8 +751,18 @@ impl TranscriptionsResource<'_> {
         &self,
         request: TranscriptionRequest,
     ) -> Result<TranscriptionResult, Error> {
+        self.CreateWithFlag(request, NonStreamingFlag::Omitted)
+            .await
+    }
+    pub async fn CreateWithFlag(
+        &self,
+        request: TranscriptionRequest,
+        flag: NonStreamingFlag,
+    ) -> Result<TranscriptionResult, Error> {
         let format = request.responseFormat.unwrap_or(AudioResponseFormat::Json);
-        let raw = self.CreateRaw(request, &RequestOptions::default()).await?;
+        let raw = self
+            .CreateRawWithFlag(request, flag, &RequestOptions::default())
+            .await?;
         match format {
             AudioResponseFormat::Json => Ok(TranscriptionResult::Json(raw.Parse()?)),
             AudioResponseFormat::VerboseJson => Ok(TranscriptionResult::Verbose(raw.Parse()?)),
@@ -749,6 +771,17 @@ impl TranscriptionsResource<'_> {
                 TranscriptionResult::Text(String::from_utf8_lossy(raw.Body()).into_owned()),
             ),
         }
+    }
+    pub async fn OpenCreate(
+        &self,
+        request: TranscriptionRequest,
+        flag: NonStreamingFlag,
+        options: &RequestOptions,
+    ) -> Result<BinaryStream, Error> {
+        let form = request.MultipartFlag(flag.WireValue())?;
+        self.client
+            .OpenMultipartRawWithOptions(Method::POST, "audio/transcriptions", &[], &form, options)
+            .await
     }
     pub async fn CreateStream(&self, request: TranscriptionRequest) -> Result<SseStream, Error> {
         let form = request.Multipart(true)?;
@@ -766,6 +799,16 @@ impl TranslationsResource<'_> {
         let form = request.Multipart()?;
         self.client
             .RequestMultipartRawWithOptions(Method::POST, "audio/translations", &[], &form, options)
+            .await
+    }
+    pub async fn OpenCreate(
+        &self,
+        request: TranslationRequest,
+        options: &RequestOptions,
+    ) -> Result<BinaryStream, Error> {
+        let form = request.Multipart()?;
+        self.client
+            .OpenMultipartRawWithOptions(Method::POST, "audio/translations", &[], &form, options)
             .await
     }
     pub async fn Create(&self, request: TranslationRequest) -> Result<TranslationResult, Error> {
@@ -803,11 +846,30 @@ impl SpeechResource<'_> {
     }
 }
 impl VoicesResource<'_> {
-    pub async fn Create(&self, request: VoiceCreateRequest) -> Result<Voice, Error> {
+    pub async fn CreateRaw(
+        &self,
+        request: VoiceCreateRequest,
+        options: &RequestOptions,
+    ) -> Result<RawResponse, Error> {
         let form = request.Multipart()?;
         self.client
-            .RequestMultipart(Method::POST, "audio/voices", &[], &form)
+            .RequestMultipartRawWithOptions(Method::POST, "audio/voices", &[], &form, options)
             .await
+    }
+    pub async fn OpenCreate(
+        &self,
+        request: VoiceCreateRequest,
+        options: &RequestOptions,
+    ) -> Result<BinaryStream, Error> {
+        let form = request.Multipart()?;
+        self.client
+            .OpenMultipartRawWithOptions(Method::POST, "audio/voices", &[], &form, options)
+            .await
+    }
+    pub async fn Create(&self, request: VoiceCreateRequest) -> Result<Voice, Error> {
+        self.CreateRaw(request, &RequestOptions::default())
+            .await?
+            .Parse()
     }
     pub async fn Delete(&self, id: &str) -> Result<VoiceDeleted, Error> {
         let path = format!("audio/voices/{}", EncodeSegment(id)?);
@@ -815,7 +877,7 @@ impl VoicesResource<'_> {
     }
 }
 impl VoiceConsentsResource<'_> {
-    pub async fn Create(&self, request: VoiceConsentCreateRequest) -> Result<VoiceConsent, Error> {
+    fn ConsentForm(request: VoiceConsentCreateRequest) -> Result<MultipartBody, Error> {
         if request.language.trim().is_empty() || request.name.trim().is_empty() {
             return Err(Error::InvalidRequest(
                 "Voice consent language and name are required".into(),
@@ -824,10 +886,38 @@ impl VoiceConsentsResource<'_> {
         let form = MultipartBody::New()
             .WithText("language", &request.language)?
             .WithText("name", &request.name)?;
-        let form = AddMediaFile(form, "recording", request.recording)?;
+        AddMediaFile(form, "recording", request.recording)
+    }
+    pub async fn CreateRaw(
+        &self,
+        request: VoiceConsentCreateRequest,
+        options: &RequestOptions,
+    ) -> Result<RawResponse, Error> {
+        let form = Self::ConsentForm(request)?;
         self.client
-            .RequestMultipart(Method::POST, "audio/voice_consents", &[], &form)
+            .RequestMultipartRawWithOptions(
+                Method::POST,
+                "audio/voice_consents",
+                &[],
+                &form,
+                options,
+            )
             .await
+    }
+    pub async fn OpenCreate(
+        &self,
+        request: VoiceConsentCreateRequest,
+        options: &RequestOptions,
+    ) -> Result<BinaryStream, Error> {
+        let form = Self::ConsentForm(request)?;
+        self.client
+            .OpenMultipartRawWithOptions(Method::POST, "audio/voice_consents", &[], &form, options)
+            .await
+    }
+    pub async fn Create(&self, request: VoiceConsentCreateRequest) -> Result<VoiceConsent, Error> {
+        self.CreateRaw(request, &RequestOptions::default())
+            .await?
+            .Parse()
     }
     pub async fn Retrieve(&self, id: &str) -> Result<VoiceConsent, Error> {
         self.client

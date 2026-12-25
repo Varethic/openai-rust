@@ -1,0 +1,542 @@
+{
+  "admission": [
+    [
+      {
+        "retry-after": "120"
+      },
+      true
+    ],
+    [
+      {
+        "retry-after": "121"
+      },
+      false
+    ],
+    [
+      {
+        "retry-after-ms": "120000"
+      },
+      true
+    ],
+    [
+      {
+        "retry-after-ms": "120001"
+      },
+      false
+    ],
+    [
+      {
+        "retry-after": "Fri, 29 Sep 2023 16:28:37 GMT"
+      },
+      true
+    ],
+    [
+      {
+        "retry-after": "Fri, 29 Sep 2023 16:28:38 GMT"
+      },
+      false
+    ]
+  ],
+  "archiveSha256": "8835c08e1bc2499fbe74a81007f5397e16e669eecaf14c44a65d225e0cea8949",
+  "calculation": [
+    [
+      3,
+      "20",
+      20
+    ],
+    [
+      3,
+      "0",
+      0.5
+    ],
+    [
+      3,
+      "-10",
+      0.5
+    ],
+    [
+      3,
+      "60",
+      60
+    ],
+    [
+      3,
+      "61",
+      61
+    ],
+    [
+      3,
+      "120",
+      120
+    ],
+    [
+      3,
+      "121",
+      0.5
+    ],
+    [
+      3,
+      "Fri, 29 Sep 2023 16:26:57 GMT",
+      20
+    ],
+    [
+      3,
+      "Fri, 29 Sep 2023 16:26:37 GMT",
+      0.5
+    ],
+    [
+      3,
+      "Fri, 29 Sep 2023 16:26:27 GMT",
+      0.5
+    ],
+    [
+      3,
+      "Fri, 29 Sep 2023 16:27:37 GMT",
+      60
+    ],
+    [
+      3,
+      "Fri, 29 Sep 2023 16:27:38 GMT",
+      61
+    ],
+    [
+      3,
+      "Fri, 29 Sep 2023 16:28:37 GMT",
+      120
+    ],
+    [
+      3,
+      "Fri, 29 Sep 2023 16:28:38 GMT",
+      0.5
+    ],
+    [
+      3,
+      "99999999999999999999999999999999999",
+      0.5
+    ],
+    [
+      3,
+      "inf",
+      0.5
+    ],
+    [
+      3,
+      "nan",
+      0.5
+    ],
+    [
+      3,
+      "Zun, 29 Sep 2023 16:26:27 GMT",
+      0.5
+    ],
+    [
+      3,
+      "Fri, 29 Sep 100000 16:26:57 GMT",
+      0.5
+    ],
+    [
+      3,
+      "",
+      0.5
+    ],
+    [
+      2,
+      "",
+      1.0
+    ],
+    [
+      1,
+      "",
+      2.0
+    ],
+    [
+      -1100,
+      "",
+      8
+    ]
+  ],
+  "cases": [
+    [
+      429,
+      {
+        "retry-after": "1e999"
+      },
+      null
+    ],
+    [
+      503,
+      {
+        "retry-after": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+      },
+      null
+    ],
+    [
+      429,
+      {
+        "retry-after-ms": "1e999"
+      },
+      null
+    ],
+    [
+      503,
+      {
+        "retry-after-ms": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+      },
+      null
+    ],
+    [
+      401,
+      {
+        "retry-after": "1e999",
+        "x-should-retry": "true"
+      },
+      null
+    ],
+    [
+      429,
+      {
+        "retry-after": "inf"
+      },
+      0.5
+    ],
+    [
+      503,
+      {
+        "retry-after": " +Infinity "
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "NaN"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "-1e999"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "1_21"
+      },
+      null
+    ],
+    [
+      503,
+      {
+        "retry-after": "Thu, 01 Jan 2026 00:02:01 GMT junk"
+      },
+      null
+    ],
+    [
+      429,
+      {
+        "retry-after-ms": "1_0"
+      },
+      0.01
+    ],
+    [
+      429,
+      {
+        "retry-after": "2",
+        "retry-after-ms": "120_001"
+      },
+      null
+    ],
+    [
+      503,
+      {
+        "retry-after": "2",
+        "retry-after-ms": "1e9_99"
+      },
+      null
+    ],
+    [
+      429,
+      {
+        "retry-after": "2",
+        "retry-after-ms": "1e999"
+      },
+      null
+    ],
+    [
+      429,
+      {
+        "retry-after": "90",
+        "retry-after-ms": "inf"
+      },
+      90.0
+    ],
+    [
+      503,
+      {
+        "retry-after": "2",
+        "retry-after-ms": "-1e999"
+      },
+      2.0
+    ],
+    [
+      429,
+      {
+        "retry-after": "121",
+        "retry-after-ms": "NaN",
+        "x-should-retry": "true"
+      },
+      null
+    ],
+    [
+      503,
+      {
+        "retry-after": "1_21",
+        "retry-after-ms": "NaN"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "Thu, 01 Jan 2026 00:00:01 GMT",
+        "retry-after-ms": "NaN"
+      },
+      1.0
+    ],
+    [
+      429,
+      {
+        "retry-after": "Thu, 01 Jan 2026 00:00:01 GMT junk",
+        "retry-after-ms": "NaN"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "121",
+        "retry-after-ms": "1_0"
+      },
+      null
+    ],
+    [
+      503,
+      {
+        "retry-after": "0",
+        "retry-after-ms": "1_0"
+      },
+      0.01
+    ],
+    [
+      503,
+      {
+        "retry-after": "Thu, 01 Jan 2026 00:00:00 GMT",
+        "retry-after-ms": "1_0"
+      },
+      0.01
+    ],
+    [
+      429,
+      {
+        "retry-after": "2",
+        "retry-after-ms": "\u0661"
+      },
+      2.0
+    ],
+    [
+      503,
+      {
+        "retry-after": "121",
+        "retry-after-ms": "-0e-400"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "121",
+        "retry-after-ms": "-1.0e-400"
+      },
+      null
+    ],
+    [
+      429,
+      {
+        "retry-after": "1",
+        "retry-after-ms": "-1"
+      },
+      1.0
+    ],
+    [
+      429,
+      {
+        "retry-after": "121",
+        "retry-after-ms": "-1"
+      },
+      null
+    ],
+    [
+      429,
+      {
+        "retry-after": "1_21",
+        "retry-after-ms": "-1"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "1_20",
+        "retry-after-ms": "-1"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "1e9_99",
+        "retry-after-ms": "-1"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "1e999",
+        "retry-after-ms": "-1"
+      },
+      null
+    ],
+    [
+      429,
+      {
+        "retry-after": "\u0661\u0662\u0661",
+        "retry-after-ms": "-1"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "1e\u0669\u0669\u0669",
+        "retry-after-ms": "-1"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "120\u00a0",
+        "retry-after-ms": "-1"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "45\f",
+        "retry-after-ms": "-1"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": " \t1\t ",
+        "retry-after-ms": "-1"
+      },
+      1.0
+    ],
+    [
+      429,
+      {
+        "retry-after": "120\u00a0",
+        "retry-after-ms": "250"
+      },
+      0.25
+    ],
+    [
+      429,
+      {
+        "retry-after": "Thu, 01 Jan 2026 00:00:01 GMT",
+        "retry-after-ms": "-1"
+      },
+      1.0
+    ],
+    [
+      429,
+      {
+        "retry-after": "Thursday, 01-Jan-26 00:00:01 GMT",
+        "retry-after-ms": "-1"
+      },
+      1.0
+    ],
+    [
+      429,
+      {
+        "retry-after": "Thu Jan  1 00:00:01 2026",
+        "retry-after-ms": "-1"
+      },
+      1.0
+    ],
+    [
+      429,
+      {
+        "retry-after": "Thu Jan  1 00:00:01 2026 junk",
+        "retry-after-ms": "-1"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "invalid",
+        "retry-after-ms": "-1"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "Fri, 30 Feb 2999 00:00:00 GMT",
+        "retry-after-ms": "-1"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "1",
+        "retry-after-ms": "0"
+      },
+      0.5
+    ],
+    [
+      429,
+      {
+        "retry-after": "1e2"
+      },
+      100.0
+    ],
+    [
+      503,
+      {
+        "retry-after-ms": "1e5"
+      },
+      100.0
+    ]
+  ],
+  "clientNowSeconds": 1696004797,
+  "limits": "One raw form-feed header rejected by native HTTP parser before transport; no credit for that raw wire value. No upstream test execution. Values match source input only; native tests must pass.",
+  "overflowNowSeconds": 1767225600,
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "source": [
+    "tests/test_retry_after_overflow.py::test_retry_after_numeric_overflow",
+    "tests/test_client.py::TestOpenAI::test_parse_retry_after_header",
+    "tests/test_client.py::TestAsyncOpenAI::test_parse_retry_after_header",
+    "tests/test_client.py::TestOpenAI::test_retry_after_max_delay"
+  ]
+}

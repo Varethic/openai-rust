@@ -1,0 +1,1119 @@
+{
+  "archiveSha256": "8835c08e1bc2499fbe74a81007f5397e16e669eecaf14c44a65d225e0cea8949",
+  "caveat": "Source-definition review inventory only. No whole-case equivalence. Integrate only as reviewed partial/missing/unverified rows after release coordination.",
+  "counts": {
+    "missing": 28,
+    "partial": 22,
+    "unverified": 2
+  },
+  "pin": "3e432ed070623e8b2ea7e131d06b297ca0d36b73",
+  "rows": [
+    {
+      "assertions": [
+        "'timeout' in get_args(retry['reason'])",
+        "'backoff' in get_args(retry['delay_source'])",
+        "'cancelled' in get_args(get_type_hints(CallFinishedEvent)['stop_reason'])"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No public typed retry/call-finished event contract; source reflection itself is Python specific.",
+      "sourceEnd": 76,
+      "sourceLine": 72,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_public_event_type_hints"
+    },
+    {
+      "assertions": [
+        "TypeAdapter(RetryEvent).validate_json(retry).reason == 'http'",
+        "TypeAdapter(CallFinishedEvent).validate_json(finished).stop_reason == 'success'"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No event callbacks or serialized event values.",
+      "sourceEnd": 98,
+      "sourceLine": 81,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_event_callbacks_can_record_json"
+    },
+    {
+      "assertions": [
+        "sequence == ['send', 'retry', 'send', 'retry', 'send', 'finished']",
+        "isinstance(first, RetryEvent) and isinstance(second, RetryEvent) and isinstance(final, CallFinishedEvent)",
+        "first.call_id == second.call_id == final.call_id",
+        "first.call_id and all((first.call_id not in str(request.headers) for request in requests))",
+        "'private' not in repr(events) and 'synthetic-key' not in repr(events)",
+        "(first.status_code, first.request_id, first.reason) == (429, 'first', 'http')",
+        "(first.attempt, first.next_attempt, first.max_attempts) == (1, 2, 3)",
+        "(first.server_delay, first.planned_delay, first.delay_source) == (0.001, 0.001, 'retry-after-ms')",
+        "(second.status_code, second.request_id, second.attempt, second.next_attempt) == (503, 'second', 2, 3)",
+        "(second.server_delay, second.planned_delay, second.delay_source) == (0.002, 0.002, 'retry-after')",
+        "(final.status_code, final.request_id, final.outcome, final.stop_reason) == (200, 'last', 'success', 'success')",
+        "(final.attempts_sent, final.retries_sent) == (3, 2)",
+        "final.elapsed >= final.total_wait > 0",
+        "await send(observed.copy()) == {'private': True}"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "RetrySafeReadAndOptInMutation"
+        }
+      ],
+      "limitations": "Actual 429 then successful safe GET and stable opt-in mutation replay are tested, not ordered retry/finish callbacks, call ID or wait accounting.",
+      "sourceEnd": 159,
+      "sourceLine": 102,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_waits_and_completion"
+    },
+    {
+      "assertions": [
+        "retries == []",
+        "(summary.outcome, summary.stop_reason, summary.status_code) == ('error', reason, 429)",
+        "(summary.attempts_sent, summary.retries_sent, summary.total_wait) == (1, 0, 0)"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "RejectRedirectAndHonorRetryVeto"
+        }
+      ],
+      "limitations": "Explicit provider retry veto yields one actual 503 request and error. Full 429 header\u00d7retry-count matrix, stop reason and zero event accounting absent.",
+      "sourceEnd": 190,
+      "sourceLine": 177,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_no_retry"
+    },
+    {
+      "assertions": [
+        "sends == (['0', '1'] if temporary_first else ['0'])",
+        "(raised.value.code, raised.value.request_id) == ('credit_balance_exhausted', 'req_stop')",
+        "[event.request_id for event in retries] == (['req_wait'] if temporary_first else [])",
+        "(summary.outcome, summary.stop_reason, summary.request_id) == ('error', 'non_retryable', 'req_stop')",
+        "(summary.attempts_sent, summary.retries_sent) == (len(sends), len(retries))"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "RejectRedirectAndHonorRetryVeto"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "RetrySafeReadAndOptInMutation"
+        }
+      ],
+      "limitations": "Generic error code/request-ID preserved and veto enforced; no source-specialized billing stop, streamed 429 saved error or callback accounting.",
+      "sourceEnd": 226,
+      "sourceLine": 195,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_pre_stream_retry_stop_preserves_final_billing_error"
+    },
+    {
+      "assertions": [
+        "isinstance(client, AsyncOpenAI)",
+        "sends == 1 and [r.planned_delay for r in retries] == ([delay or 0.4] if callback_time else [])",
+        "(exc.value.status_code, exc.value.request_id, exc.value.code) == (429, 'limited', 'rate_limit_exceeded')",
+        "exc.value.response.json() == body and exc.value.body == body['error']",
+        "(summary.outcome, summary.stop_reason) == ('error', 'retry_delay_exceeded')",
+        "(summary.status_code, summary.request_id) == (429, 'limited')",
+        "(summary.attempts_sent, summary.retries_sent, summary.total_wait) == (1, 0, 0)"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "BoundedResponseDecodeEmptyAndDeadline"
+        }
+      ],
+      "limitations": "Explicit bounded request timeout exists and is native-tested; not dynamic ambient AnyIO deadline, callback timing or saved rate-limit response.",
+      "sourceEnd": 283,
+      "sourceLine": 232,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_rate_limit_respects_anyio_deadline"
+    },
+    {
+      "assertions": [
+        "(event.delay_source, event.server_delay, event.planned_delay) == ('retry-after', delay, delay)",
+        "(summary.attempts_sent, summary.total_wait, summary.elapsed) == (2, delay - callback_time, seconds)",
+        "not events and summary.stop_reason == 'retry_delay_exceeded' and (summary.attempts_sent == 1)",
+        "(event.delay_source, event.server_delay, event.planned_delay) == ('backoff', delay, delay + 0.4)",
+        "summary.attempts_sent == 2 and summary.elapsed == pytest.approx(seconds + 0.4)"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "Retry delay selected at response head, not after body reading; no source observation delay/date accounting.",
+      "sourceEnd": 389,
+      "sourceLine": 304,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_retry_date_after_reading_rate_limit_body"
+    },
+    {
+      "assertions": [
+        "paths == ['/models'] * (1 if late else 2)",
+        "(retry.status_code, retry.request_id, retry.reason) == (429, 'limited', 'http')",
+        "end.call_id == retry.call_id",
+        "(retry.delay_source, retry.planned_delay, retry.server_delay) == ('backoff', 0.4, None)",
+        "retry.planned_delay == 0.025",
+        "(end.stop_reason, end.attempts_sent, end.request_id, end.total_wait) == ('retry_delay_exceeded', 1, 'limited', 0)",
+        "(end.outcome, end.attempts_sent, end.request_id) == ('success', 2, 'success')",
+        "late and (error.status_code, error.request_id, error.body) == (429, 'limited', None)",
+        "not late and result.status_code == 200",
+        "not late and async_result.status_code == 200"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "Native retry loop drops the prior response before waiting, but exact stalled/trickle HTTP connection and late deadline observer matrix untested.",
+      "sourceEnd": 500,
+      "sourceLine": 396,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "unverified",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_streamed_rate_limit_releases_a_stalled_connection"
+    },
+    {
+      "assertions": [
+        "limited.is_closed and len(retries) == (0 if outcome in ('terminal', 'unfit') else 1)",
+        "policy.call_count == (0 if outcome == 'terminal' else 1)",
+        "yielded < len(chunks)",
+        "yielded == 1 and retries[0].reason == 'http'",
+        "yielded == 0",
+        "(summary.attempts_sent, summary.request_id) == (2, 'ok')",
+        "(summary.attempts_sent, summary.status_code, summary.request_id) == (1, 429, 'limited')",
+        "caught is not None and caught.value.request_id == 'limited'",
+        "caught.value.body is None and caught.value.code is None",
+        "caught.value.code == 'rate_limit_exceeded'",
+        "caught.value.response.content == b'{\"error\":{\"code\":\"rate_limit_exceeded\"}}' + b' ' * (8 << 20)"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "BoundedResponseDecodeEmptyAndDeadline"
+        }
+      ],
+      "limitations": "Bounded body reading is tested on success, not pinned large streamed rate-limit retention, stop policy, withheld partial body or event accounting.",
+      "sourceEnd": 634,
+      "sourceLine": 521,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_large_rate_limit_body_before_stream_retry"
+    },
+    {
+      "assertions": [
+        "limited.is_closed and caught.value is error",
+        "(summary.attempts_sent, summary.status_code, summary.request_id) == (1, 429, 'limited')"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No custom retry policy hook with explicit policy failure/finish semantics.",
+      "sourceEnd": 662,
+      "sourceLine": 638,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_streamed_rate_limit_policy_error_does_not_cause_another_send"
+    },
+    {
+      "assertions": [
+        "body.closed and (retry.reason, retry.status_code, retry.request_id) == ('timeout', 429, 'limited')",
+        "caught is not None and caught.value.__cause__ is error",
+        "(summary.stop_reason, summary.status_code, summary.request_id) == ('retry_delay_exceeded', 429, 'limited')",
+        "summary.attempts_sent == 1",
+        "(summary.attempts_sent, summary.request_id) == (2, 'ok')"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No separate rate-limit budget or preserved interrupted 429 body/error-cause semantics.",
+      "sourceEnd": 724,
+      "sourceLine": 668,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_rate_limit_budget_with_incomplete_body"
+    },
+    {
+      "assertions": [
+        "isinstance(client, AsyncOpenAI)",
+        "scope.cancelled_caught and (not retries)",
+        "(summary.outcome, summary.attempts_sent, summary.retries_sent, summary.total_wait) == ('cancelled', 1, 0, 0)",
+        "(summary.status_code, summary.request_id) == (429, 'limited')"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No canceled-call completion event and deadline-bound saved response contract.",
+      "sourceEnd": 754,
+      "sourceLine": 729,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_rate_limit_after_cancellation_does_not_schedule_retry"
+    },
+    {
+      "assertions": [
+        "isinstance(client, AsyncOpenAI)",
+        "scope.cancelled_caught == (case == 'cancel')",
+        "sends == (2 if case in {'recover', 'date', 'date_late'} else 1)",
+        "sleep.call_count == sends - 1",
+        "0.375 <= sleep.call_args.args[0] <= 0.5",
+        "summary.attempts_sent == sends",
+        "(summary.status_code, summary.request_id) == ((200, 'ok') if sends == 2 else (429, 'limited'))",
+        "(error.value.status_code, error.value.code, error.value.request_id) == (429, 'rate_limit_exceeded', 'limited')",
+        "interrupted.value.__cause__ is failure",
+        "(await client.models.list()).data == []"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "Deadline is fixed at send entry, no dynamic caller deadline or observer timeline.",
+      "sourceEnd": 842,
+      "sourceLine": 772,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_rate_limit_deadline_set_during_the_first_send"
+    },
+    {
+      "assertions": [
+        "isinstance(client, AsyncOpenAI)",
+        "retry.request_id == 'limited' and summary.call_id == retry.call_id",
+        "jitter.call_count == int(case in {'backoff', 'broken'})",
+        "scope.cancelled_caught == (case == 'cancel')",
+        "sends == summary.attempts_sent == 2 and summary.request_id == 'ok'",
+        "sends == summary.attempts_sent == 1 and summary.request_id == 'limited'",
+        "summary.stop_reason == ('cancelled' if case == 'cancel' else 'retry_delay_exceeded')",
+        "interrupted.value.__cause__ is failure",
+        "(limited.value.status_code, limited.value.request_id) == (429, 'limited')",
+        "limited.value.code == (None if case == 'stream' and (not budgeted) else 'limited')",
+        "(await client.models.list()).data == []"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No retry callback or dynamic deadline changes during callback.",
+      "sourceEnd": 909,
+      "sourceLine": 847,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_rate_limit_deadline_set_by_retry_callback"
+    },
+    {
+      "assertions": [
+        "isinstance(client, AsyncOpenAI)",
+        "scope.cancelled_caught == (case == 'cancel')",
+        "sends == 2",
+        "sends == 1",
+        "summary.attempts_sent == sends and len(retries) == sends - 1",
+        "summary.request_id == ('ok' if sends == 2 else 'limited')",
+        "(limited.value.status_code, limited.value.request_id, limited.value.code) == (429, 'limited', None)",
+        "(await result.parse()).data == []"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No dynamic deadline during close, saved 429/observer behavior.",
+      "sourceEnd": 974,
+      "sourceLine": 914,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_rate_limit_deadline_set_while_closing_the_stream"
+    },
+    {
+      "assertions": [
+        "scope.cancelled_caught and sends == (0 if initial else 1)",
+        "(summary.outcome, summary.stop_reason, summary.attempts_sent) == ('cancelled', 'cancelled', sends)",
+        "(summary.status_code, summary.request_id) == ((None, None) if initial else (429, 'limited'))"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "CredentialRefreshUsesRemainingTimeoutAndRedaction"
+        }
+      ],
+      "limitations": "Refreshing provider callback uses remaining request timeout; source x509/issuer, cancellation and retry summary absent.",
+      "sourceEnd": 1020,
+      "sourceLine": 982,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_rate_limit_cancellation_while_preparing_the_next_attempt"
+    },
+    {
+      "assertions": [
+        "scope.cancelled_caught == cancel_on_wake",
+        "sends == 1 and exchanges == (1 if cancel_on_wake else 2)",
+        "delay == 0.001",
+        "(limited.value.code, limited.value.request_id) == ('limited', 'first')"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "CredentialRefreshUsesRemainingTimeoutAndRedaction"
+        }
+      ],
+      "limitations": "Fresh provider credential per native retry tested. Not source canceled-scope wake or initial Workload exchange/saved 429.",
+      "sourceEnd": 1059,
+      "sourceLine": 1024,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_silent_429_still_checks_the_caller_before_renewal"
+    },
+    {
+      "assertions": [
+        "waits == ([1, 90] if fits else [1])",
+        "exchanges == ([0, 1, 91] if recover else [0, 1])",
+        "sends == ([0, 91] if recover else [0])",
+        "(event.call_id, event.request_id, event.planned_delay) == (summary.call_id, 'first', 1)",
+        "(summary.attempts_sent, summary.retries_sent, summary.total_wait) == (len(sends), len(sends) - 1, 1)",
+        "(summary.status_code, summary.request_id, summary.stop_reason) == ((200, 'last', 'success') if recover else (429, 'first', 'retry_delay_exceeded'))",
+        "waits == ([90] if fits else [])",
+        "exchanges == ([0, 90] if recover else [0])",
+        "sends == ([90] if recover else [])",
+        "not retries",
+        "(summary.attempts_sent, summary.retries_sent, summary.total_wait) == (len(sends), 0, 0)",
+        "(summary.status_code, summary.request_id) == ((200, 'last') if recover else (None, None))",
+        "await send(observed) == {'ok': True}",
+        "(exc.value.status_code, exc.value.code, exc.value.request_id) == (429, 'rate_limit_exceeded', 'first')",
+        "exc.value.response.json() == body"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No x509 token exchange or distinct resource/issuer rate-limit budget.",
+      "sourceEnd": 1154,
+      "sourceLine": 1068,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_rate_limit_budget_during_x509_token_exchange"
+    },
+    {
+      "assertions": [
+        "delays == waits",
+        "exchanges == ([0, 1, sum(waits)] if recover else [0, 1])",
+        "sends == ([sum(waits)] if recover else [])",
+        "(summary.attempts_sent, summary.retries_sent, summary.total_wait) == (len(sends), 0, 0)",
+        "(summary.status_code, summary.request_id) == ((200, 'last') if recover else (None, None))",
+        "await send(observed) == {'ok': True}",
+        "exc.value.__cause__ is failure"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No issuer phase budget across heterogeneous failures.",
+      "sourceEnd": 1230,
+      "sourceLine": 1169,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_initial_issuer_budget_survives_a_different_error"
+    },
+    {
+      "assertions": [
+        "summary.call_id and summary.elapsed == now",
+        "sends == [0] and retries == []",
+        "(summary.status_code, summary.request_id, summary.outcome, summary.stop_reason) == (status, 'first', 'error', source)",
+        "(summary.attempts_sent, summary.retries_sent, summary.total_wait, now) == (1, 0, 0, 1)",
+        "sends == [0, 1 + delay]",
+        "(event.call_id, event.status_code, event.request_id) == (summary.call_id, status, 'first')",
+        "(event.attempt, event.next_attempt, event.max_attempts, event.reason) == (1, 2, 3, 'http')",
+        "(event.planned_delay, event.delay_source) == (delay, source)",
+        "event.server_delay == (None if source == 'backoff' else delay)",
+        "(summary.status_code, summary.request_id, summary.outcome) == (200, 'last', 'success')",
+        "(summary.attempts_sent, summary.retries_sent, summary.total_wait) == (2, 1, delay)",
+        "(exc.value.status_code, exc.value.code, exc.value.request_id) == (status, code, 'first')",
+        "exc.value.response.json() == body and exc.value.body == body['error']",
+        "await send(observed) == {'ok': True}"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "BoundedResponseDecodeEmptyAndDeadline"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "RejectRedirectAndHonorRetryVeto"
+        }
+      ],
+      "limitations": "Explicit overall timeout and retry-veto tests, not nested rate-limit budget/absolute retry accounting.",
+      "sourceEnd": 1326,
+      "sourceLine": 1262,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_rate_limit_retry_budget"
+    },
+    {
+      "assertions": [],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No nested distinct rate limit context.",
+      "sourceEnd": 1345,
+      "sourceLine": 1330,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_rate_limit_budget_nests_and_resets_without_observers"
+    },
+    {
+      "assertions": [
+        "sends == 1 and response.is_closed and (exc.value.response.content == body)",
+        "(exc.value.code, exc.value.request_id) == ('rate_limit_exceeded', 'limited')",
+        "(summary.stop_reason, summary.status_code, summary.request_id) == ('retry_delay_exceeded', 429, 'limited')",
+        "(summary.attempts_sent, summary.retries_sent) == (1, 0)",
+        "summary.total_wait == {'callback': 0, 'sleep': 110, 'prepare': 90}[overrun]",
+        "response.is_closed"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No notification hook, saved response across expiration or distinct budget.",
+      "sourceEnd": 1401,
+      "sourceLine": 1350,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_rate_limit_budget_expiring_after_notification"
+    },
+    {
+      "assertions": [],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No rate-limit budget constructor; timeout validation not an equivalent separate policy.",
+      "sourceEnd": 1407,
+      "sourceLine": 1405,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_invalid_rate_limit_retry_budget"
+    },
+    {
+      "assertions": [],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No separate saved-error size allowance.",
+      "sourceEnd": 1416,
+      "sourceLine": 1411,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_invalid_saved_error_allowance"
+    },
+    {
+      "assertions": [
+        "jitter.call_count == 3",
+        "[event.planned_delay for event in retries] == [call.args[0] for call in sleep.call_args_list] == [0.5, 1, 2]",
+        "[event.reason for event in retries] == ['http', 'timeout', 'connection']",
+        "[event.server_delay for event in retries] == [0, None, None]",
+        "all((event.delay_source == 'backoff' for event in retries))",
+        "all((event.status_code is None and event.request_id is None for event in [*retries[1:], summary]))",
+        "(summary.attempts_sent, summary.retries_sent, summary.stop_reason) == (4, 3, 'retries_exhausted')"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "Connection/timeout retry branch exists; exact HTTP\u2192timeout\u2192connect sequence, metadata reset and jitter/accounting not fixture-tested.",
+      "sourceEnd": 1452,
+      "sourceLine": 1420,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "unverified",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_network_errors_reset_response_and_keep_backoff"
+    },
+    {
+      "assertions": [
+        "(summary.outcome, summary.stop_reason, summary.status_code) == ('cancelled', 'cancelled', 429)",
+        "len(requests) == summary.attempts_sent == 1",
+        "body is None or body.closed",
+        "summary.retries_sent == summary.total_wait == 0"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "Rust future cancellation drops owned future, but no explicit canceled-call summary or interrupted retry observer lifecycle.",
+      "sourceEnd": 1482,
+      "sourceLine": 1457,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_cancelled_future_stops_retry"
+    },
+    {
+      "assertions": [
+        "scope.cancelled_caught",
+        "(summary.outcome, summary.stop_reason, summary.attempts_sent) == ('cancelled', 'cancelled', 1)"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No canceled scope completion observer; native task runtime distinct.",
+      "sourceEnd": 1513,
+      "sourceLine": 1486,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_cancelled_scope_delivers_completion"
+    },
+    {
+      "assertions": [
+        "retry.next_attempt == 2 and retry.planned_delay == 60",
+        "(summary.attempts_sent, summary.retries_sent, summary.request_id) == (1, 0, 'first')",
+        "(summary.outcome, summary.stop_reason) == ('cancelled', 'cancelled')",
+        "0 < summary.total_wait < retry.planned_delay",
+        "body is None or body.closed"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No cancellation summary including partial actual sleep and last request ID.",
+      "sourceEnd": 1552,
+      "sourceLine": 1517,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_cancel_during_wait"
+    },
+    {
+      "assertions": [
+        "len(original) == 2 and len(replacement) == 1 and (len(retries) == 3)",
+        "retries[0].call_id == replacement[0].call_id",
+        "retries[2].call_id == original[1].call_id",
+        "len({original[0].call_id, *(event.call_id for event in retries)}) == 4"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "Client clone exists but no observer override/disable semantics.",
+      "sourceEnd": 1576,
+      "sourceLine": 1556,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_copies_inherit_override_and_disable_independently"
+    },
+    {
+      "assertions": [
+        "(event.outcome, event.attempts_sent, event.retries_sent) == ('error', 0, 0)",
+        "event.status_code is None and event.request_id is None"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "CredentialRefreshUsesRemainingTimeoutAndRedaction"
+        }
+      ],
+      "limitations": "Native provider failure/timeout pre-dispatch and redaction tested, not Workload JWT exchange or finish with zero attempts.",
+      "sourceEnd": 1618,
+      "sourceLine": 1580,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_credential_failure_precedes_first_attempt"
+    },
+    {
+      "assertions": [
+        "[(e.attempt, e.next_attempt, e.max_attempts) for e in retries] == [(1, 2, 3), (2, 3, 3)]",
+        "all((e.reason == 'timeout' and e.status_code is None and (e.request_id is None) for e in timeouts))",
+        "summary.status_code is None and summary.request_id is None",
+        "summary.attempts_sent == len(requests) == int(initial_503)",
+        "(summary.retries_sent, summary.stop_reason) == (0, 'retries_exhausted')",
+        "(retries[0].reason, retries[0].status_code, retries[0].request_id) == ('http', 503, 'first')"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "CredentialRefreshUsesRemainingTimeoutAndRedaction"
+        }
+      ],
+      "limitations": "Actual fresh token per retry and remaining timeout; pinned initial 503/token-timeout/multiple attempts metadata not implemented.",
+      "sourceEnd": 1665,
+      "sourceLine": 1623,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_token_timeout_positions"
+    },
+    {
+      "assertions": [
+        "not retries",
+        "(event.stop_reason, event.attempts_sent) == ('streaming_body', 1)"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "MultipartDoesNotReplayUnlessExplicitlyAuthorized"
+        }
+      ],
+      "limitations": "Mutation replay requires explicit idempotency; buffered body always rebuildable, no Python one-shot iterable stream or stop reason.",
+      "sourceEnd": 1686,
+      "sourceLine": 1668,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_one_shot_body_suppresses_retry"
+    },
+    {
+      "assertions": [
+        "limited.is_closed and all((b'synthetic upload' in body for body in requests))",
+        "summary.attempts_sent == len(requests) == (1 if rewind_fails else 2)",
+        "caught.value.response.content == data and caught.value.code == 'rate_limit_exceeded'",
+        "(caught.value.status_code, caught.value.request_id) == (429, 'first')",
+        "summary.stop_reason == 'streaming_body' and (not retries)",
+        "not limited.is_stream_consumed and summary.request_id == 'ok'",
+        "len(retries) == policy.call_count == 1"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "MultipartDoesNotReplayUnlessExplicitlyAuthorized"
+        }
+      ],
+      "limitations": "Native actual same multipart bytes on explicitly authorized replay; no caller file rewind callback, policy hook, saved 429 body or summary.",
+      "sourceEnd": 1738,
+      "sourceLine": 1691,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_streamed_429_checks_multipart_rewind_before_timeout_policy"
+    },
+    {
+      "assertions": [
+        "isinstance(summary, CallFinishedEvent)",
+        "(summary.outcome, summary.status_code, summary.request_id) == ('success', 200, 'last')",
+        "summary.attempts_sent == 2",
+        "summary.retries_sent == response.retries_taken == 1",
+        "0 < summary.total_wait <= summary.elapsed",
+        "response.parse().data == []",
+        "response.call_summary is summary",
+        "summary is event",
+        "finished == []"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "RawRequestAuthQueryJsonAndMetadata"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "RetrySafeReadAndOptInMutation"
+        }
+      ],
+      "limitations": "Actual raw metadata/buffered parse and 429 safe retry; no call summary or callback identity.",
+      "sourceEnd": 1774,
+      "sourceLine": 1743,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_raw_response_call_summary"
+    },
+    {
+      "assertions": [
+        "summary is not None",
+        "(summary.attempts_sent, summary.retries_sent, summary.total_wait) == (1, 0, 0)",
+        "not raw.is_stream_consumed",
+        "(await response.parse()).data == []",
+        "response.call_summary is summary"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "BinaryRawAndOwnedStreamPreserveExactBytesAndMetadata"
+        }
+      ],
+      "limitations": "Owned raw binary stream reads exact bytes/metadata/closure, but no call summary or explicit pre-consumption observation.",
+      "sourceEnd": 1790,
+      "sourceLine": 1777,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_async_streaming_response_call_summary_without_callbacks"
+    },
+    {
+      "assertions": [
+        "len(finished) == 1",
+        "event.outcome == 'success'",
+        "response.call_summary is event",
+        "response.parse().data == []"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "BinaryRawAndOwnedStreamPreserveExactBytesAndMetadata"
+        }
+      ],
+      "limitations": "Owned-open body read/closure tested; no call finished event at handoff (before body read).",
+      "sourceEnd": 1809,
+      "sourceLine": 1793,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_finish_on_stream_handoff"
+    },
+    {
+      "assertions": [
+        "[r.headers['x-stainless-retry-count'] for r in requests] == [str(i) for i in range(attempts)]",
+        "(summary.outcome, summary.attempts_sent, summary.retries_sent) == ('error', attempts, attempts - 1)",
+        "[e.reason for e in retries] == ['connection'] * (attempts - 1)",
+        "summary.call_id and all((e.call_id == summary.call_id for e in retries))",
+        "'authorization' not in raised.value.request.headers",
+        "all((marker not in repr([*retries, summary]) for marker in ('private', 'synthetic-key')))",
+        "isinstance(raised.value, RateLimitError)",
+        "(raised.value.code, raised.value.request_id) == ('credit_balance_exhausted', 'req_stop')",
+        "raised.value.response.headers['retry-after'] == '1'",
+        "(summary.stop_reason, summary.status_code, summary.request_id) == ('non_retryable', 429, 'req_stop')",
+        "isinstance(raised.value.__cause__, httpx2.RemoteProtocolError)",
+        "summary.stop_reason == 'retries_exhausted'",
+        "(request.method, request.url.path) == ('POST', f'/v1/audio/{endpoint}')",
+        "len(request.content) == int(request.headers['content-length'])",
+        "summary.call_id not in request.headers.values()",
+        "all((e.status_code is None and e.request_id is None for e in [*retries, summary]))",
+        "len(partials) == attempts",
+        "all((reply.is_stream_consumed and reply.is_closed for reply in partials))",
+        "json.loads(request.content) == {'model': 'synthetic', 'input': 'private text', 'voice': 'alloy', 'response_format': 'wav'}",
+        "message.get_content_type() == 'multipart/form-data' and (not message.defects)",
+        "[v for k, v in fields if k == 'timestamp_granularities[]'] == [b'word', b'segment']",
+        "('stream', b'false') in fields and ('file', AUDIO_INPUT) in fields"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "RetrySafeReadAndOptInMutation"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "MultipartDoesNotReplayUnlessExplicitlyAuthorized"
+        }
+      ],
+      "limitations": "Mutation retry safety only with explicit idempotency; no exact audio POST connection failure variants, attempt headers or callbacks.",
+      "sourceEnd": 1953,
+      "sourceLine": 1876,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_audio_post_before_handoff"
+    },
+    {
+      "assertions": [
+        "chunks_at_handoff == 0",
+        "reply.is_closed and chunks == [b'private prefix']",
+        "(summary.outcome, summary.status_code, summary.request_id) == ('success', 200, 'req_audio')",
+        "(summary.attempts_sent, summary.retries_sent) == (1, 0)",
+        "'private' not in repr(summary)"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "BinaryRawAndOwnedStreamPreserveExactBytesAndMetadata"
+        }
+      ],
+      "limitations": "Owned stream exact bytes and closure tested; no exact post-handoff partial I/O failure and callback/accounting matrix.",
+      "sourceEnd": 1979,
+      "sourceLine": 1957,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_partial_speech_does_not_replay_after_handoff"
+    },
+    {
+      "assertions": [
+        "fast_response.call_summary is fast",
+        "slow_response.call_summary is slow",
+        "(fast.request_id, fast.attempts_sent) == ('fast', 1)",
+        "(slow.request_id, slow.attempts_sent) == ('slow', 2)",
+        "fast.call_id != slow.call_id == retry.call_id"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "BoundedConcurrencyPreservesOrderAndPeak"
+        }
+      ],
+      "limitations": "Bounded concurrent native tasks measured; no interleaved callback pause and independent call-summary IDs.",
+      "sourceEnd": 2018,
+      "sourceLine": 1982,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_concurrent_calls_have_independent_attempts"
+    },
+    {
+      "assertions": [
+        "[(event.planned_delay, event.server_delay, event.delay_source) for event in retries] == ([(0.037, 25.0, 'backoff')] if observed else [])",
+        "[event.stop_reason for event in finished] == (['retries_exhausted'] if observed else [])",
+        "all(('observation' not in call.kwargs for call in dispatch.call_args_list))"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No callback instrumentation or overridable retry policy hook.",
+      "sourceEnd": 2051,
+      "sourceLine": 2023,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_observing_does_not_change_retry_policy"
+    },
+    {
+      "assertions": [
+        "calculate.call_count == (0 if refused_hint else 1)",
+        "(exc.value.code, exc.value.request_id) == ('rate_limit_exceeded', 'first')",
+        "not retries",
+        "await send(client) == {'ok': True}",
+        "retry.server_delay == server_delay",
+        "retry.planned_delay == wait",
+        "retry.delay_source == ('retry-after' if wait == server_delay else 'backoff')"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "BoundedResponseDecodeEmptyAndDeadline"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "RetrySafeReadAndOptInMutation"
+        }
+      ],
+      "limitations": "Actual deadline/retry control is native tested; custom timeout policy and independently bounded server-hint accounting missing.",
+      "sourceEnd": 2161,
+      "sourceLine": 2072,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_bounded_rate_limit_uses_the_timeout_policy"
+    },
+    {
+      "assertions": [
+        "await send(client) == {'ok': True}",
+        "sends == [0, 9]",
+        "(exc.value.code, exc.value.request_id) == ('limited', 'first')",
+        "sends == [0]"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No customizable policy planning clock/dynamic elapsed hint accounting or saved 429.",
+      "sourceEnd": 2216,
+      "sourceLine": 2167,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_rate_limit_date_includes_time_spent_planning"
+    },
+    {
+      "assertions": [
+        "isinstance(client, OpenAI)",
+        "event.delay_source == 'retry-after'",
+        "event.server_delay == event.planned_delay",
+        "24 < event.planned_delay <= 25"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No scheduled-delay event provenance or exact HTTP-date observer fixture.",
+      "sourceEnd": 2232,
+      "sourceLine": 2219,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_retry_date_preserves_the_scheduled_delay"
+    },
+    {
+      "assertions": [
+        "isinstance(client, OpenAI)",
+        "response.is_closed"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No interruptible synchronous callback/handoff API.",
+      "sourceEnd": 2246,
+      "sourceLine": 2235,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_interrupted_sync_handoff_closes_stream"
+    },
+    {
+      "assertions": [
+        "isinstance(client, AsyncOpenAI)",
+        "response.is_closed",
+        "len(events) == 1"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No canceled async callback/completion transaction at handoff, stream ownership alone is not the source behavior.",
+      "sourceEnd": 2272,
+      "sourceLine": 2249,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_cancelled_async_handoff_closes_stream"
+    },
+    {
+      "assertions": [
+        "ids == ['a', 'b']",
+        "cursors == [None, 'a', 'a']",
+        "first.call_id != second.call_id == retry.call_id",
+        "(first.attempts_sent, second.attempts_sent) == (1, 2)"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/ResourceTests.rs",
+          "test": "ResponsesInputItemsCursor"
+        }
+      ],
+      "limitations": "Native source-shaped cursor continuation is tested; per-page retry observer call IDs are absent.",
+      "sourceEnd": 2305,
+      "sourceLine": 2276,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_pagination_starts_a_new_observation"
+    },
+    {
+      "assertions": [
+        "isinstance(client, OpenAI)",
+        "'AsyncOpenAI' in caplog.text",
+        "observed.models.list().data == []"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No observer callback API; Python warning/coroutine runtime identity intentionally not inferred as native N/A.",
+      "sourceEnd": 2318,
+      "sourceLine": 2308,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_async_callback_on_sync_client_does_not_leak_coroutine"
+    },
+    {
+      "assertions": [
+        "sizes == [len(payload), None]",
+        "raw.http_response.content == payload",
+        "raw.http_response.is_closed",
+        "raw.parse().data == []",
+        "raw.call_summary is finished[0]",
+        "sizes == [len(payload)]",
+        "not response.is_stream_consumed",
+        "response.elapsed.total_seconds() >= 0",
+        "await streamed.read() == payload",
+        "streamed.read() == payload"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No caller transport dispatch instrumentation or injected custom send hooks.",
+      "sourceEnd": 2396,
+      "sourceLine": 2342,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_custom_send_preserves_buffered_and_streaming_calls"
+    },
+    {
+      "assertions": [
+        "response.content == payload",
+        "client.models.list().data == []"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No caller transport send instrumentation with access after buffered content read.",
+      "sourceEnd": 2412,
+      "sourceLine": 2400,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_instrumented_send_can_read_buffered_content"
+    },
+    {
+      "assertions": [
+        "caught.value.__cause__ is error",
+        "sends == 1 and body.closed",
+        "not retries",
+        "(summary.attempts_sent, summary.retries_sent, summary.total_wait) == (1, 0, 0)",
+        "(summary.status_code, summary.request_id) == (status, 'first')",
+        "(summary.outcome, summary.stop_reason) == ('error', reason)"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "RejectRedirectAndHonorRetryVeto"
+        }
+      ],
+      "limitations": "Explicit retry-veto prevents second send in native fixture; incomplete body preserving response/error cause and complete matrix not implemented.",
+      "sourceEnd": 2466,
+      "sourceLine": 2430,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_stop_survives_incomplete_error_body"
+    },
+    {
+      "assertions": [
+        "body.closed",
+        "retry.reason == ('timeout' if timeout else 'connection')",
+        "(retry.status_code, retry.request_id) == (status, 'first')",
+        "(retry.planned_delay, retry.delay_source) == (delay, source)",
+        "retry.server_delay == (None if source == 'backoff' else delay)",
+        "(summary.attempts_sent, summary.status_code, summary.request_id) == (2, 200, 'last')",
+        "await send(client) == {'ok': True}"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [],
+      "limitations": "No buffered-body failed-read retry with source saved status and delay metadata.",
+      "sourceEnd": 2519,
+      "sourceLine": 2486,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "missing",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_incomplete_body_without_stop_can_still_recover"
+    },
+    {
+      "assertions": [
+        "[retry.planned_delay for retry in retries] == ([first_delay] if stage in ('auth', 'backoff', 'no_hint') else [first_delay, 1])",
+        "(end.attempts_sent, end.retries_sent) == (sends, sends - 1)",
+        "(sends, end.status_code, end.request_id, end.outcome) == (2, 200, 'success', 'success')",
+        "(sends, end.status_code, end.request_id, end.stop_reason) == (1, 429, 'limited', 'retry_delay_exceeded')",
+        "error.value.response.json() == body",
+        "(error.value.code, error.value.request_id) == ('rate_limit_exceeded', 'limited')"
+      ],
+      "evidence": "Conservative pinned source/assertion and actual native implementation review; no complete verification credit.",
+      "fixtures": [
+        {
+          "file": "tests/ProviderTests.rs",
+          "test": "CredentialRefreshUsesRemainingTimeoutAndRedaction"
+        },
+        {
+          "file": "tests/CoreTests.rs",
+          "test": "BoundedResponseDecodeEmptyAndDeadline"
+        }
+      ],
+      "limitations": "Existing refreshed credentials and remaining timeout tested; separate source rate-limit deadline/saved error through token timeout missing.",
+      "sourceEnd": 2595,
+      "sourceLine": 2524,
+      "sourceSha256": "bf966010d235905a7b768ade37f728a55b07e7756734073d99327856a8d3353f",
+      "status": "partial",
+      "transport": "published native Windows loopback or pure bounded native fixtures where referenced; no actual upstream test execution",
+      "upstream": "tests/test_retry_observers.py::test_rate_limit_deadline_survives_token_timeout_before_dispatch"
+    }
+  ],
+  "sourceFile": "tests/test_retry_observers.py"
+}

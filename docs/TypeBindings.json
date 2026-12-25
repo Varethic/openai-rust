@@ -2690,12 +2690,428 @@
       "upstream": "openai.types.beta.BetaNamespaceTool"
     },
     {
+      "canonical": "src/openai/types/beta/beta_namespace_tool_reference.py:BetaNamespaceToolReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaNamespaceToolReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaNamespaceToolReference"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_replace_tool_update.py:BetaReplaceToolUpdate",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaReplaceToolUpdate",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaReplaceToolUpdate"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_replay_tool.py:BetaReplayTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "PublicBetaBetaReplayTool",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaReplayTool"
+    },
+    {
       "canonical": "src/openai/types/beta/beta_response.py:BetaResponse",
       "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
       "rustFile": "src/IndexedResources.rs",
       "rustType": "GenBetaBetaResponse",
       "status": "partial-structure",
       "upstream": "openai.types.beta.BetaResponse"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_apply_patch_tool_call.py:BetaResponseApplyPatchToolCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseApplyPatchToolCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseApplyPatchToolCall"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_apply_patch_tool_call_output.py:BetaResponseApplyPatchToolCallOutput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseApplyPatchToolCallOutput",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseApplyPatchToolCallOutput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_audio_delta_event.py:BetaResponseAudioDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseAudioDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseAudioDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_audio_done_event.py:BetaResponseAudioDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseAudioDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseAudioDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_audio_transcript_delta_event.py:BetaResponseAudioTranscriptDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseAudioTranscriptDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseAudioTranscriptDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_audio_transcript_done_event.py:BetaResponseAudioTranscriptDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseAudioTranscriptDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseAudioTranscriptDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_client_video_reference.py:BetaResponseClientVideoReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseClientVideoReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseClientVideoReference"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_clock_call.py:BetaResponseClockCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseClockCall",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseClockCall"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_clock_call_output.py:BetaResponseClockCallOutput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseClockCallOutput",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseClockCallOutput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_clock_call_output_param.py:BetaResponseClockCallOutputParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseClockCallOutputParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseClockCallOutputParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_clock_call_param.py:BetaResponseClockCallParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseClockCallParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseClockCallParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_code_interpreter_call_code_delta_event.py:BetaResponseCodeInterpreterCallCodeDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCodeInterpreterCallCodeDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseCodeInterpreterCallCodeDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_code_interpreter_call_code_done_event.py:BetaResponseCodeInterpreterCallCodeDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCodeInterpreterCallCodeDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseCodeInterpreterCallCodeDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_code_interpreter_call_completed_event.py:BetaResponseCodeInterpreterCallCompletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCodeInterpreterCallCompletedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseCodeInterpreterCallCompletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_code_interpreter_call_in_progress_event.py:BetaResponseCodeInterpreterCallInProgressEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCodeInterpreterCallInProgressEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseCodeInterpreterCallInProgressEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_code_interpreter_call_interpreting_event.py:BetaResponseCodeInterpreterCallInterpretingEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCodeInterpreterCallInterpretingEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseCodeInterpreterCallInterpretingEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_code_interpreter_tool_call.py:BetaResponseCodeInterpreterToolCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCodeInterpreterToolCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseCodeInterpreterToolCall"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_compaction_compacting_event.py:BetaResponseCompactionCompactingEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCompactionCompactingEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseCompactionCompactingEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_compaction_item.py:BetaResponseCompactionItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCompactionItem",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseCompactionItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_compaction_item_param.py:BetaResponseCompactionItemParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCompactionItemParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseCompactionItemParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_completed_event.py:BetaResponseCompletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCompletedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseCompletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_computer_tool_call.py:BetaResponseComputerToolCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseComputerToolCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseComputerToolCall"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_computer_tool_call_output_item.py:BetaResponseComputerToolCallOutputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseComputerToolCallOutputItem",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseComputerToolCallOutputItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_computer_tool_call_output_screenshot.py:BetaResponseComputerToolCallOutputScreenshot",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseComputerToolCallOutputScreenshot",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseComputerToolCallOutputScreenshot"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_configuration_update_item.py:BetaResponseConfigurationUpdateItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseConfigurationUpdateItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseConfigurationUpdateItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_configuration_update_item_param.py:BetaResponseConfigurationUpdateItemParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseConfigurationUpdateItemParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseConfigurationUpdateItemParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_container_reference.py:BetaResponseContainerReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseContainerReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseContainerReference"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_content_part_added_event.py:BetaResponseContentPartAddedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseContentPartAddedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseContentPartAddedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_content_part_buffer_append_event.py:BetaResponseContentPartBufferAppendEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseContentPartBufferAppendEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferAppendEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_content_part_buffer_appended_event.py:BetaResponseContentPartBufferAppendedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseContentPartBufferAppendedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferAppendedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_content_part_buffer_audio.py:BetaResponseContentPartBufferAudio",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseContentPartBufferAudio",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferAudio"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_content_part_buffer_create_event.py:BetaResponseContentPartBufferCreateEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseContentPartBufferCreateEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferCreateEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_content_part_buffer_created_event.py:BetaResponseContentPartBufferCreatedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseContentPartBufferCreatedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferCreatedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_content_part_buffer_delete_event.py:BetaResponseContentPartBufferDeleteEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseContentPartBufferDeleteEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferDeleteEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_content_part_buffer_deleted_event.py:BetaResponseContentPartBufferDeletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseContentPartBufferDeletedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferDeletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_content_part_buffer_reference.py:BetaResponseContentPartBufferReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseContentPartBufferReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseContentPartBufferReference"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_content_part_done_event.py:BetaResponseContentPartDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseContentPartDoneEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseContentPartDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_context_input_item_param.py:BetaResponseContextInputItemParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "PublicBetaBetaResponseContextInputItemParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseContextInputItemParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_context_tool_param.py:BetaResponseContextToolParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "PublicBetaBetaResponseContextToolParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseContextToolParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_conversation_param.py:BetaResponseConversationParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseConversationParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseConversationParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_created_event.py:BetaResponseCreatedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCreatedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseCreatedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_current_time_reminder.py:BetaResponseCurrentTimeReminder",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCurrentTimeReminder",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseCurrentTimeReminder"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_current_time_reminder_param.py:BetaResponseCurrentTimeReminderParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCurrentTimeReminderParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseCurrentTimeReminderParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_custom_tool_call.py:BetaResponseCustomToolCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCustomToolCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseCustomToolCall"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_custom_tool_call_input_delta_event.py:BetaResponseCustomToolCallInputDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCustomToolCallInputDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseCustomToolCallInputDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_custom_tool_call_input_done_event.py:BetaResponseCustomToolCallInputDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCustomToolCallInputDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseCustomToolCallInputDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_custom_tool_call_item.py:BetaResponseCustomToolCallItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCustomToolCallItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseCustomToolCallItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_custom_tool_call_output.py:BetaResponseCustomToolCallOutput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCustomToolCallOutput",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseCustomToolCallOutput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_custom_tool_call_output_item.py:BetaResponseCustomToolCallOutputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseCustomToolCallOutputItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseCustomToolCallOutputItem"
     },
     {
       "canonical": "src/openai/types/beta/beta_response_error.py:BetaResponseError",
@@ -2706,12 +3122,764 @@
       "upstream": "openai.types.beta.BetaResponseError"
     },
     {
+      "canonical": "src/openai/types/beta/beta_response_error_event.py:BetaResponseErrorEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseErrorEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseErrorEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_failed_event.py:BetaResponseFailedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFailedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseFailedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_file_search_call_completed_event.py:BetaResponseFileSearchCallCompletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFileSearchCallCompletedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseFileSearchCallCompletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_file_search_call_in_progress_event.py:BetaResponseFileSearchCallInProgressEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFileSearchCallInProgressEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseFileSearchCallInProgressEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_file_search_call_searching_event.py:BetaResponseFileSearchCallSearchingEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFileSearchCallSearchingEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseFileSearchCallSearchingEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_file_search_tool_call.py:BetaResponseFileSearchToolCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFileSearchToolCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseFileSearchToolCall"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_format_text_config.py:BetaResponseFormatTextConfig",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "PublicBetaBetaResponseFormatTextConfig",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseFormatTextConfig"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_format_text_json_schema_config.py:BetaResponseFormatTextJSONSchemaConfig",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFormatTextJSONSchemaConfig",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseFormatTextJSONSchemaConfig"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_function_call_arguments_delta_event.py:BetaResponseFunctionCallArgumentsDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFunctionCallArgumentsDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseFunctionCallArgumentsDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_function_call_arguments_done_event.py:BetaResponseFunctionCallArgumentsDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFunctionCallArgumentsDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseFunctionCallArgumentsDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_function_call_output_item.py:BetaResponseFunctionCallOutputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "PublicBetaBetaResponseFunctionCallOutputItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseFunctionCallOutputItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_function_call_output_item_list.py:BetaResponseFunctionCallOutputItemList",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "PublicBetaBetaResponseFunctionCallOutputItemList",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseFunctionCallOutputItemList"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_function_shell_call_output_content.py:BetaResponseFunctionShellCallOutputContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFunctionShellCallOutputContent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseFunctionShellCallOutputContent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_function_shell_tool_call.py:BetaResponseFunctionShellToolCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFunctionShellToolCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseFunctionShellToolCall"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_function_shell_tool_call_output.py:BetaResponseFunctionShellToolCallOutput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFunctionShellToolCallOutput",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseFunctionShellToolCallOutput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_function_tool_call.py:BetaResponseFunctionToolCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFunctionToolCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseFunctionToolCall"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_function_tool_call_item.py:BetaResponseFunctionToolCallItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFunctionToolCallItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseFunctionToolCallItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_function_tool_call_output_item.py:BetaResponseFunctionToolCallOutputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFunctionToolCallOutputItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseFunctionToolCallOutputItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_function_web_search.py:BetaResponseFunctionWebSearch",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseFunctionWebSearch",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseFunctionWebSearch"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_hosted_video_reference.py:BetaResponseHostedVideoReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseHostedVideoReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseHostedVideoReference"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_image_gen_call_completed_event.py:BetaResponseImageGenCallCompletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseImageGenCallCompletedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseImageGenCallCompletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_image_gen_call_generating_event.py:BetaResponseImageGenCallGeneratingEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseImageGenCallGeneratingEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseImageGenCallGeneratingEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_image_gen_call_in_progress_event.py:BetaResponseImageGenCallInProgressEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseImageGenCallInProgressEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseImageGenCallInProgressEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_image_gen_call_partial_image_event.py:BetaResponseImageGenCallPartialImageEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseImageGenCallPartialImageEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseImageGenCallPartialImageEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_in_progress_event.py:BetaResponseInProgressEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseInProgressEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseInProgressEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_includable.py:BetaResponseIncludable",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "PublicBetaBetaResponseIncludable",
+      "status": "alternate-structure",
+      "upstream": "openai.types.beta.BetaResponseIncludable"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_incomplete_event.py:BetaResponseIncompleteEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseIncompleteEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseIncompleteEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_inject_created_event.py:BetaResponseInjectCreatedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseInjectCreatedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseInjectCreatedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_inject_event.py:BetaResponseInjectEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseInjectEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseInjectEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_inject_failed_event.py:BetaResponseInjectFailedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseInjectFailedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseInjectFailedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input.py:BetaResponseInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "PublicBetaBetaResponseInput",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseInput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input_audio_content_param.py:BetaResponseInputAudioContentParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "PublicBetaBetaResponseInputAudioContentParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseInputAudioContentParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input_audio_file.py:BetaResponseInputAudioFile",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseInputAudioFile",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseInputAudioFile"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input_audio_format.py:BetaResponseInputAudioFormat",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "PublicBetaBetaResponseInputAudioFormat",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseInputAudioFormat"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input_audio_url.py:BetaResponseInputAudioURL",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseInputAudioURL",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseInputAudioURL"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input_content.py:BetaResponseInputContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "PublicBetaBetaResponseInputContent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseInputContent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input_file.py:BetaResponseInputFile",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseInputFile",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseInputFile"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input_file_content.py:BetaResponseInputFileContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseInputFileContent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseInputFileContent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input_image.py:BetaResponseInputImage",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseInputImage",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseInputImage"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input_image_content.py:BetaResponseInputImageContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseInputImageContent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseInputImageContent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input_item.py:BetaResponseInputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "PublicBetaBetaResponseInputItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseInputItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input_message_content_list.py:BetaResponseInputMessageContentList",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "PublicBetaBetaResponseInputMessageContentList",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseInputMessageContentList"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input_message_item.py:BetaResponseInputMessageItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseInputMessageItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseInputMessageItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input_text.py:BetaResponseInputText",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseInputText",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseInputText"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_input_text_content.py:BetaResponseInputTextContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseInputTextContent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseInputTextContent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_item.py:BetaResponseItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "PublicBetaBetaResponseItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_local_environment.py:BetaResponseLocalEnvironment",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseLocalEnvironment",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseLocalEnvironment"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_mcp_call_arguments_delta_event.py:BetaResponseMcpCallArgumentsDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaTwo/src/BetaPublic2Types.rs",
+      "rustType": "GenBetaBetaResponseMcpCallArgumentsDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseMcpCallArgumentsDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_mcp_call_arguments_done_event.py:BetaResponseMcpCallArgumentsDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseMcpCallArgumentsDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseMcpCallArgumentsDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_mcp_call_completed_event.py:BetaResponseMcpCallCompletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseMcpCallCompletedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseMcpCallCompletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_mcp_call_failed_event.py:BetaResponseMcpCallFailedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseMcpCallFailedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseMcpCallFailedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_mcp_call_in_progress_event.py:BetaResponseMcpCallInProgressEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseMcpCallInProgressEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseMcpCallInProgressEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_mcp_list_tools_completed_event.py:BetaResponseMcpListToolsCompletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseMcpListToolsCompletedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseMcpListToolsCompletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_mcp_list_tools_failed_event.py:BetaResponseMcpListToolsFailedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseMcpListToolsFailedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseMcpListToolsFailedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_mcp_list_tools_in_progress_event.py:BetaResponseMcpListToolsInProgressEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseMcpListToolsInProgressEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseMcpListToolsInProgressEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_media_user_message.py:BetaResponseMediaUserMessage",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseMediaUserMessage",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseMediaUserMessage"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_output_item.py:BetaResponseOutputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaResponseOutputItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseOutputItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_output_item_added_event.py:BetaResponseOutputItemAddedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseOutputItemAddedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseOutputItemAddedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_output_item_done_event.py:BetaResponseOutputItemDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseOutputItemDoneEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseOutputItemDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_output_message.py:BetaResponseOutputMessage",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseOutputMessage",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseOutputMessage"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_output_refusal.py:BetaResponseOutputRefusal",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseOutputRefusal",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseOutputRefusal"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_output_text.py:BetaResponseOutputText",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseOutputText",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseOutputText"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_output_text_annotation_added_event.py:BetaResponseOutputTextAnnotationAddedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseOutputTextAnnotationAddedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseOutputTextAnnotationAddedEvent"
+    },
+    {
       "canonical": "src/openai/types/beta/beta_response_prompt.py:BetaResponsePrompt",
       "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
       "rustFile": "src/IndexedResources.rs",
       "rustType": "GenBetaBetaResponsePrompt",
       "status": "partial-structure",
       "upstream": "openai.types.beta.BetaResponsePrompt"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_queued_event.py:BetaResponseQueuedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseQueuedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseQueuedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_reasoning_deadline.py:BetaResponseReasoningDeadline",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseReasoningDeadline",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseReasoningDeadline"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_reasoning_deadline_param.py:BetaResponseReasoningDeadlineParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseReasoningDeadlineParam",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseReasoningDeadlineParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_reasoning_item.py:BetaResponseReasoningItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseReasoningItem",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseReasoningItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_reasoning_summary_part_added_event.py:BetaResponseReasoningSummaryPartAddedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseReasoningSummaryPartAddedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseReasoningSummaryPartAddedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_reasoning_summary_part_done_event.py:BetaResponseReasoningSummaryPartDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseReasoningSummaryPartDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseReasoningSummaryPartDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_reasoning_summary_text_delta_event.py:BetaResponseReasoningSummaryTextDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseReasoningSummaryTextDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseReasoningSummaryTextDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_reasoning_summary_text_done_event.py:BetaResponseReasoningSummaryTextDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseReasoningSummaryTextDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseReasoningSummaryTextDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_reasoning_text_delta_event.py:BetaResponseReasoningTextDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseReasoningTextDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseReasoningTextDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_reasoning_text_done_event.py:BetaResponseReasoningTextDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseReasoningTextDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseReasoningTextDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_refusal_delta_event.py:BetaResponseRefusalDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseRefusalDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseRefusalDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_refusal_done_event.py:BetaResponseRefusalDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseRefusalDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseRefusalDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_returned_input_audio.py:BetaResponseReturnedInputAudio",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseReturnedInputAudio",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseReturnedInputAudio"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_returned_input_content.py:BetaResponseReturnedInputContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaResponseReturnedInputContent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseReturnedInputContent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_returned_video_reference.py:BetaResponseReturnedVideoReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseReturnedVideoReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseReturnedVideoReference"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_shell_call_command_added_event.py:BetaResponseShellCallCommandAddedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseShellCallCommandAddedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseShellCallCommandAddedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_shell_call_command_delta_event.py:BetaResponseShellCallCommandDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseShellCallCommandDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseShellCallCommandDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_shell_call_command_done_event.py:BetaResponseShellCallCommandDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseShellCallCommandDoneEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseShellCallCommandDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_shell_call_output_content_delta_event.py:BetaResponseShellCallOutputContentDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseShellCallOutputContentDeltaEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseShellCallOutputContentDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_shell_call_output_content_done_event.py:BetaResponseShellCallOutputContentDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseShellCallOutputContentDoneEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseShellCallOutputContentDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_status.py:BetaResponseStatus",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaResponseStatus",
+      "status": "alternate-structure",
+      "upstream": "openai.types.beta.BetaResponseStatus"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_steer_accepted_event.py:BetaResponseSteerAcceptedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseSteerAcceptedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseSteerAcceptedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_steer_error_code.py:BetaResponseSteerErrorCode",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaResponseSteerErrorCode",
+      "status": "alternate-structure",
+      "upstream": "openai.types.beta.BetaResponseSteerErrorCode"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_steer_event.py:BetaResponseSteerEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseSteerEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseSteerEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_steer_failed_event.py:BetaResponseSteerFailedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseSteerFailedEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseSteerFailedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_steer_input.py:BetaResponseSteerInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaResponseSteerInput",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseSteerInput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_steer_input_content.py:BetaResponseSteerInputContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaResponseSteerInputContent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseSteerInputContent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_steer_pending_event.py:BetaResponseSteerPendingEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseSteerPendingEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseSteerPendingEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_steer_pending_reason.py:BetaResponseSteerPendingReason",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaResponseSteerPendingReason",
+      "status": "alternate-structure",
+      "upstream": "openai.types.beta.BetaResponseSteerPendingReason"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_steer_required_input.py:BetaResponseSteerRequiredInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaResponseSteerRequiredInput",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseSteerRequiredInput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_stream_event.py:BetaResponseStreamEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaResponseStreamEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseStreamEvent"
     },
     {
       "canonical": "src/openai/types/beta/beta_response_text_config.py:BetaResponseTextConfig",
@@ -2722,6 +3890,54 @@
       "upstream": "openai.types.beta.BetaResponseTextConfig"
     },
     {
+      "canonical": "src/openai/types/beta/beta_response_text_delta_event.py:BetaResponseTextDeltaEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseTextDeltaEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseTextDeltaEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_text_done_event.py:BetaResponseTextDoneEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseTextDoneEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseTextDoneEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_tool_audio.py:BetaResponseToolAudio",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseToolAudio",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseToolAudio"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_tool_search_call.py:BetaResponseToolSearchCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseToolSearchCall",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseToolSearchCall"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_tool_search_output_item.py:BetaResponseToolSearchOutputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseToolSearchOutputItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseToolSearchOutputItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_tool_search_output_item_param.py:BetaResponseToolSearchOutputItemParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseToolSearchOutputItemParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseToolSearchOutputItemParam"
+    },
+    {
       "canonical": "src/openai/types/beta/beta_response_usage.py:BetaResponseUsage",
       "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
       "rustFile": "src/IndexedResources.rs",
@@ -2730,12 +3946,396 @@
       "upstream": "openai.types.beta.BetaResponseUsage"
     },
     {
+      "canonical": "src/openai/types/beta/beta_response_user_input_content.py:BetaResponseUserInputContent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaResponseUserInputContent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseUserInputContent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_video_frame_options.py:BetaResponseVideoFrameOptions",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseVideoFrameOptions",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseVideoFrameOptions"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_video_media.py:BetaResponseVideoMedia",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseVideoMedia",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseVideoMedia"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_video_media_input.py:BetaResponseVideoMediaInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseVideoMediaInput",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseVideoMediaInput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_video_metadata.py:BetaResponseVideoMetadata",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseVideoMetadata",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseVideoMetadata"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_video_metadata_call.py:BetaResponseVideoMetadataCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseVideoMetadataCall",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseVideoMetadataCall"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_video_metadata_call_input.py:BetaResponseVideoMetadataCallInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseVideoMetadataCallInput",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseVideoMetadataCallInput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_video_metadata_call_output.py:BetaResponseVideoMetadataCallOutput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseVideoMetadataCallOutput",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseVideoMetadataCallOutput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_video_metadata_call_output_input.py:BetaResponseVideoMetadataCallOutputInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseVideoMetadataCallOutputInput",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseVideoMetadataCallOutputInput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_video_metadata_input.py:BetaResponseVideoMetadataInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseVideoMetadataInput",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseVideoMetadataInput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_video_read_call.py:BetaResponseVideoReadCall",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseVideoReadCall",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseVideoReadCall"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_video_read_call_input.py:BetaResponseVideoReadCallInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseVideoReadCallInput",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseVideoReadCallInput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_video_read_call_output.py:BetaResponseVideoReadCallOutput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseVideoReadCallOutput",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseVideoReadCallOutput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_video_read_call_output_input.py:BetaResponseVideoReadCallOutputInput",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseVideoReadCallOutputInput",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseVideoReadCallOutputInput"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_video_read_tool.py:BetaResponseVideoReadTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseVideoReadTool",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseVideoReadTool"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_web_search_call_completed_event.py:BetaResponseWebSearchCallCompletedEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseWebSearchCallCompletedEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseWebSearchCallCompletedEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_web_search_call_in_progress_event.py:BetaResponseWebSearchCallInProgressEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseWebSearchCallInProgressEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseWebSearchCallInProgressEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_web_search_call_searching_event.py:BetaResponseWebSearchCallSearchingEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseWebSearchCallSearchingEvent",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaResponseWebSearchCallSearchingEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_websocket_input_item.py:BetaResponseWebsocketInputItem",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaResponseWebsocketInputItem",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseWebsocketInputItem"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_response_websocket_user_message.py:BetaResponseWebsocketUserMessage",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaResponseWebsocketUserMessage",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponseWebsocketUserMessage"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_responses_client_event.py:BetaResponsesClientEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaResponsesClientEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponsesClientEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_responses_server_event.py:BetaResponsesServerEvent",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaResponsesServerEvent",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaResponsesServerEvent"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_service_tier.py:BetaServiceTier",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaServiceTier",
+      "status": "alternate-structure",
+      "upstream": "openai.types.beta.BetaServiceTier"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_skill_reference.py:BetaSkillReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaSkillReference",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaSkillReference"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool.py:BetaTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaTool",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaTool"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_choice_allowed.py:BetaToolChoiceAllowed",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaToolChoiceAllowed",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaToolChoiceAllowed"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_choice_apply_patch.py:BetaToolChoiceApplyPatch",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaToolChoiceApplyPatch",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaToolChoiceApplyPatch"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_choice_custom.py:BetaToolChoiceCustom",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaToolChoiceCustom",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaToolChoiceCustom"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_choice_function.py:BetaToolChoiceFunction",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaToolChoiceFunction",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaToolChoiceFunction"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_choice_mcp.py:BetaToolChoiceMcp",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaToolChoiceMcp",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaToolChoiceMcp"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_choice_options.py:BetaToolChoiceOptions",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaToolChoiceOptions",
+      "status": "alternate-structure",
+      "upstream": "openai.types.beta.BetaToolChoiceOptions"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_choice_shell.py:BetaToolChoiceShell",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaToolChoiceShell",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaToolChoiceShell"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_choice_types.py:BetaToolChoiceTypes",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaToolChoiceTypes",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaToolChoiceTypes"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_definition.py:BetaToolDefinition",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaToolDefinition",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaToolDefinition"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_definition_entry.py:BetaToolDefinitionEntry",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaToolDefinitionEntry",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaToolDefinitionEntry"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_reference.py:BetaToolReference",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaToolReference",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaToolReference"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_reference_entry.py:BetaToolReferenceEntry",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaToolReferenceEntry",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaToolReferenceEntry"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_search_output_namespace_tool.py:BetaToolSearchOutputNamespaceTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaToolSearchOutputNamespaceTool",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaToolSearchOutputNamespaceTool"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_search_tool.py:BetaToolSearchTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaToolSearchTool",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaToolSearchTool"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_update.py:BetaToolUpdate",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaToolUpdate",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaToolUpdate"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_tool_update_entry.py:BetaToolUpdateEntry",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaBetaToolUpdateEntry",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.BetaToolUpdateEntry"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_web_search_preview_tool.py:BetaWebSearchPreviewTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaWebSearchPreviewTool",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaWebSearchPreviewTool"
+    },
+    {
+      "canonical": "src/openai/types/beta/beta_web_search_tool.py:BetaWebSearchTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaBetaWebSearchTool",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.BetaWebSearchTool"
+    },
+    {
       "canonical": "src/openai/types/beta/chatkit_workflow.py:ChatKitWorkflow",
       "limitations": "Bounded source annotation representation; not complete default/coercion or every nested/behavior assertion.",
       "rustFile": "src/ExtraResources.rs",
       "rustType": "GenBetaChatKitWorkflow",
       "status": "partial-structure",
       "upstream": "openai.types.beta.ChatKitWorkflow"
+    },
+    {
+      "canonical": "src/openai/types/beta/code_interpreter_tool.py:CodeInterpreterTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaCodeInterpreterTool",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.CodeInterpreterTool"
+    },
+    {
+      "canonical": "src/openai/types/beta/environment.py:Environment",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaEnvironment",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.Environment"
+    },
+    {
+      "canonical": "src/openai/types/beta/environment_param.py:EnvironmentParam",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "PublicBetaEnvironmentParam",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.EnvironmentParam"
+    },
+    {
+      "canonical": "src/openai/types/beta/file_search_tool.py:FileSearchTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaFileSearchTool",
+      "status": "declared-structure",
+      "upstream": "openai.types.beta.FileSearchTool"
+    },
+    {
+      "canonical": "src/openai/types/beta/function_tool.py:FunctionTool",
+      "limitations": "Bounded source-qualified Serde structure; explicit alias expressions, missing/null distinctions, and actual codec fixtures. Dynamic nested shapes/default coercions are not complete runtime parity.",
+      "rustFile": "crates/PublicBetaThree/src/BetaPublic3Types.rs",
+      "rustType": "GenBetaFunctionTool",
+      "status": "partial-structure",
+      "upstream": "openai.types.beta.FunctionTool"
     },
     {
       "canonical": "src/openai/types/beta/hosted_environment_file.py:HostedEnvironmentFile",

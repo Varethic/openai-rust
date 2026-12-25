@@ -23,7 +23,7 @@ The public SDK library remains `openai` (Cargo package `openai-rust`), with reso
 
 - Structured, StructuredChat and StructuredResponses provide explicit caller-provided schema/Serde traits, bounded recursive strict schema transformations, typed finish errors with redacted Debug and opt-in snapshot, strict function matching, independent final-answer output parts, and owned managed SSE. No tool callbacks/execution or reflection is implied.
 
-- CommonPublicTypes, four Data/Admin/Live/Realtime cohorts, three Responses public cohorts and two Beta public cohorts provide strict source-qualified DTOs, literal enums, non-lossy union decoding, required-null/omitted-nonnull distinctions and explicit raw extension boundaries. IndexedRequest.DecodeAs retypes an unchanged credential-free wire plan.
+- CommonPublicTypes, four Data/Admin/Live/Realtime cohorts, three Responses public cohorts and four Beta public cohorts provide strict source-qualified DTOs, literal enums, non-lossy union decoding, required-null/omitted-nonnull distinctions and explicit raw extension boundaries. IndexedRequest.DecodeAs retypes an unchanged credential-free wire plan.
 
 - StrictStableResources provides explicit `Client::StrictStable()` typed plans for 63 existing manual ordinary JSON routes, independent source-derived request fields and result envelope, three actual typed/raw/open transport uses per literal case. Twelve non-JSON or special normalizer routes remain with their existing specific adapters. QueryString provides bounded ordered nested query Items/Stringify with repeat/comma/brackets/indices and dots/brackets formats.
 

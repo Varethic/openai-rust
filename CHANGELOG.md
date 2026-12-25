@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.0
+
+- Add remaining two strict Beta source-qualified public model graphs covering 200 references and four inherited optional non-null wire async field cases; native-tested structural total 1,252/1,252 indexed reference structures (645 declared,557 partial,50 alternate). All twelve deterministic model cohort generators pass exact regeneration; all 200 new codec and four reserved-field native fixtures passed.
+- Correct HTTP retry hint admission to respect pinned 120-second maximum and refuse excessive positive delays/numeric overflow before any backoff; retain original response headers on typed API errors, add exact source-derived retry tests, strict no-unrequested mutation replay and bounded request deadline unchanged. Add remaining source literal matrix, endpoint-specific raw/open embedding parse, explicit nonstreaming false, multipart raw/open/stream wrappers, exact upload path guard and public Video shared typed creation surface. No new indexed route/helper names.
+- Fix fluent Uploads Parts resource lifetime to borrow its actual Client, allowing typed/direct/raw/owned-open chained use. Preserve the exact generated special JSON idempotency-header assertion.
+- 298/298 focused native, 2,717/2,717 complete native, 3/3 documentation compile and 16/16 external consumer tests passed; offline check/fmt/strict Clippy and ten local Cargo package verifications passed. Source evidence upgrades 137 whole native alternates and 50 partial definitions: 2,285/6,078 (37.5946% scoped floor), 1,624 partial, 28 missing, 2 unverified, 2,139 not reviewed. All 3,793 generated SDK source definitions have an explicit review status. No external dependency changes, live calls, CI, or registry publication.
+
 ## 0.14.0
 
 - Add two strict source-qualified Beta model cohorts (189 indexed refs) under a new internal model crate; cumulative 1,052/1,252 (545 declared,463 partial,44 alternate). Correct functional TypedDict reserved-key inheritance for optional non-null wire `async` fields; existing Common and first Responses internal packages increment to 0.2.0. Eight dedicated codec/presence fixtures across existing and new generated records.

@@ -1,6 +1,6 @@
 [package]
 name = "openai-rust"
-version = "0.14.0"
+version = "0.15.0"
 edition = "2024"
 rust-version = "1.88"
 license = "Apache-2.0"
@@ -9,7 +9,7 @@ repository = "https://github.com/Varethic/openai-rust"
 
 [workspace]
 resolver = "3"
-members = ["crates/shared", "crates/PublicCommon", "crates/PublicRealtime", "crates/PublicResponseOne", "crates/PublicResponseTwo", "crates/PublicResponseThree", "crates/PublicBetaOne"]
+members = ["crates/shared", "crates/PublicCommon", "crates/PublicRealtime", "crates/PublicResponseOne", "crates/PublicResponseTwo", "crates/PublicResponseThree", "crates/PublicBetaOne", "crates/PublicBetaTwo", "crates/PublicBetaThree"]
 
 [lib]
 name = "openai"
@@ -20,6 +20,8 @@ openai-rust-types-common = { path = "crates/PublicCommon", version = "=0.2.0" }
 openai-rust-types-realtime = { path = "crates/PublicRealtime", version = "=0.1.0" }
 openai-rust-types-responses-one = { path = "crates/PublicResponseOne", version = "=0.2.0" }
 openai-rust-types-beta-one = { path = "crates/PublicBetaOne", version = "=0.1.0" }
+openai-rust-types-beta-two = { path = "crates/PublicBetaTwo", version = "=0.1.0" }
+openai-rust-types-beta-three = { path = "crates/PublicBetaThree", version = "=0.1.0" }
 openai-rust-types-responses-two = { path = "crates/PublicResponseTwo", version = "=0.1.0" }
 openai-rust-types-responses-three = { path = "crates/PublicResponseThree", version = "=0.1.0" }
 reqwest = { version = "=0.13.5", default-features = false, features = ["rustls", "http2", "json", "query", "stream", "multipart"] }

@@ -805,3 +805,77 @@ async fn PerCallLimitsCannotWeakenClientBudgets() {
     ));
     Observations(server).await;
 }
+
+#[tokio::test]
+async fn RetryAdviceExcessiveWaitKeepsOriginalApiStatusHeadersAndBody() {
+    let body = r#"{"error":{"message":"Synthetic retry error","type":"synthetic_error","code":"synthetic_code"}}"#;
+    for (status, hints) in [
+        (429, vec![("Retry-After", "121")]),
+        (503, vec![("Retry-After-Ms", "120001")]),
+        (429, vec![("Retry-After-Ms", "1e999"), ("Retry-After", "2")]),
+        (
+            401,
+            vec![("Retry-After", "1e999"), ("X-Should-Retry", "true")],
+        ),
+        (
+            429,
+            vec![("Retry-After-Ms", "120_001"), ("Retry-After", "2")],
+        ),
+        (503, vec![("Retry-After", "100")]),
+        (429, vec![("Retry-After", "61")]),
+        (429, vec![("Retry-After", "1"), ("X-Should-Retry", "false")]),
+    ] {
+        let mut reply = Reply::New(status, body).Header("X-Request-ID", "synthetic-id");
+        for (key, value) in &hints {
+            reply = reply.Header(key, value)
+        }
+        let (base, server) = StartServer(vec![reply]).await;
+        let options = RequestOptions::New()
+            .WithTimeout(Duration::from_secs(2))
+            .unwrap();
+        let error = LocalClient(&base)
+            .RequestWithOptions::<Value>(Method::GET, "models/test", &[], None, &options)
+            .await
+            .unwrap_err();
+        let Error::Api(api) = error else {
+            panic!("Expected original API status")
+        };
+        assert_eq!(api.status.as_u16(), status);
+        assert_eq!(api.requestId.as_deref(), Some("synthetic-id"));
+        assert_eq!(api.Body(), body.as_bytes());
+        assert_eq!(
+            api.details.as_ref().unwrap().code.as_ref(),
+            Some(&json!("synthetic_code"))
+        );
+        for (key, value) in hints {
+            assert_eq!(api.Headers().get(key).unwrap().to_str().unwrap(), value)
+        }
+        assert!(!format!("{api:?}").contains("synthetic-id"));
+        assert!(!format!("{api:?}").contains("Synthetic retry error"));
+        let observed = Observations(server).await;
+        assert_eq!(observed.len(), 1);
+        assert_eq!(observed[0].requestLine, "GET /v1/models/test HTTP/1.1");
+    }
+}
+
+#[tokio::test]
+async fn PinnedClientRetryCapAndInvalidDatePreserveOriginalStatus() {
+    for (status, hint) in [(429, "121"), (400, "Fri, 29 Sep 100000 16:26:57 GMT")] {
+        let body = r#"{"error": {}}"#;
+        let reply = Reply::New(status, body).Header("Retry-After", hint);
+        let (base, server) = StartServer(vec![reply]).await;
+        let result = LocalClient(&base)
+            .RequestRaw(Method::GET, "foo", &[], None)
+            .await;
+        let Err(Error::Api(api)) = result else {
+            panic!("Expected source API status failure")
+        };
+        assert_eq!(api.status.as_u16(), status);
+        assert_eq!(api.Body(), body.as_bytes());
+        assert_eq!(
+            api.Headers().get("retry-after").unwrap().to_str().unwrap(),
+            hint
+        );
+        assert_eq!(Observations(server).await.len(), 1);
+    }
+}

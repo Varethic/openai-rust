@@ -1,0 +1,15 @@
+# Retry policy and original response metadata
+
+Verified v0.15.0. All three source-derived native pure retry policy fixture groups and both new native Core loopback fixtures passed in the focused and complete gate.
+
+The pinned client distinguishes parsing a Retry-After hint from deciding whether another attempt is admissible. A positive wait above 120 seconds, including a finite sentinel for numeric overflow, must not become a short exponential retry. Milliseconds take precedence when valid; bounded source-style fallback handles negative, non-finite and nonstandard paired values without shortening an excessive accepted hint. A valid positive wait through 120 seconds is subject to the existing bounded request deadline. Zero, negative or literal non-finite values use bounded exponential backoff with existing ring randomness for 0–25% downward jitter. A raw forbidden HTTP header value is rejected by the native transport, not interpreted as a Python unchecked test value.
+
+Mutation retry remains opt-in with an explicit idempotency key; safe reads are bounded by the same client/per-call timeout. A retry veto remains honored conservatively (case-insensitive false). Redirects are not followed. This is not a separate nested rate-limit budget, dynamically changing ambient anyio deadline, saved streamed-429 body across credential exchanges, retry observers, injected Python sender, or Python sync engine. See [source-reviewed observer gaps](RetryObserverReview.json).
+
+API error responses retain exact bounded raw body, status, request ID, and the original response header map through explicit ApiError.Headers access; Debug/Display do not include private body or header values. Do not expose these diagnostics inadvertently. Sources: [pinned retry policy](https://github.com/openai/openai-python/blob/3e432ed070623e8b2ea7e131d06b297ca0d36b73/src/openai/_base_client.py), [overflow cases](https://github.com/openai/openai-python/blob/3e432ed070623e8b2ea7e131d06b297ca0d36b73/tests/test_retry_after_overflow.py), [client tests](https://github.com/openai/openai-python/blob/3e432ed070623e8b2ea7e131d06b297ca0d36b73/tests/test_client.py). The fixture generator extracts 48 overflow literal vectors, 23 timeout calculations and six admission cases without executing upstream code.
+
+Reproduce the source-only literal vectors:
+
+    python tools/GenerateRetryPolicyCases.py --upstream-archive target/ParityInput/UpstreamPython.tar.gz --check
+
+Actual native policy tests cover exact fixture values and native refusal of the forbidden form-feed header. The public HTTP loopback cases check excessive/overflowing hints and non-admitted long waits produce a single dispatch and exact original API errors, plus the pinned 429 above-cap and 400 invalid-date cases. All pinned policy vectors and actual native loopback cases passed. Four source definitions have whole native-alternate evidence; four remain partial because the Python transport/timing and forbidden-header variants are not fully equivalent.

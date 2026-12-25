@@ -1,0 +1,13 @@
+# Remaining generated source literal transport cases
+
+Verified v0.15.0. The exact [remaining definition selection](PinnedRemainingLiteralSelection.json) freezes 179 previously unreviewed generated source test declarations from pinned openai-python. It is independent of future ledger edits and pinned by source archive hash.
+
+The exact public upstream AST literal calls are grouped into 46 unique cases covering 178 declarations. [Manual media and stream cases](PinnedManualMediaCases.json) cover 30 native fixture definitions (110 source declarations), including Embeddings endpoint-specific post-parsing through direct/buffered/open entrypoints, multipart Files/Uploads/Audio/Images, exact explicit nonstreaming false, binary Speech, and guarded SSE path errors. [Special multipart/SDP cases](PinnedSpecialMultipartCases.json) cover 16 native fixture definitions (68 source declarations), including Containers/Skills attachments, Videos, Content Provenance, and exact raw SDP or session JSON multipart with the pinned synthetic JSON response. The additional Video signature case shares the creation request type between direct creation and create-and-poll. It is a native compile-time surface check, not Python signature reflection.
+
+Each valid ordinary case exercises actual typed, buffered raw, and owned-open response paths with independent loopback wire assertions; binary Speech and incremental SSE use the explicit native owned response types. Attachment bytes, MIME field, safe default filename, field name and multipart scalar/nested contents are checked. Source integer zero expressed through a typed f64 temperature serializes as decimal 0.0, deliberately equivalent numeric value rather than literal Python integer spelling. Source warnings are not reproduced by compile-time Rust deprecation attributes. Forty-six source warning declarations remain partial. Native async ownership substitutes for Python-specific HTTPX/aiohttp/client reflection. No provider availability, external credential, actual audio/image/video generation, or live transport claim.
+
+Regeneration:
+
+    python tools/GenerateRemainingLiteralCases.py --upstream-archive target/ParityInput/UpstreamPython.tar.gz --check
+
+The checker extracts only pinned source declarations, groups their literal AST inputs, verifies exact completeness and reproduces the native fixture source and manifests. All 46 exact native literal fixtures and the one native typed signature fixture passed within the focused and full test gates. The 132 whole-literal and one shared-type source classifications are verified native alternates; 46 warning cases remain partial. Do not equate source declarations or operation names with full SDK semantic parity.

@@ -1,4 +1,4 @@
-use reqwest::StatusCode;
+use reqwest::{StatusCode, header::HeaderMap};
 use serde::Deserialize;
 use std::fmt;
 
@@ -39,6 +39,7 @@ pub struct ApiError {
     pub requestId: Option<String>,
     pub details: Option<ApiErrorBody>,
     body: Vec<u8>,
+    headers: HeaderMap,
 }
 
 impl ApiError {
@@ -55,7 +56,18 @@ impl ApiError {
             requestId,
             details,
             body,
+            headers: HeaderMap::new(),
         }
+    }
+
+    pub(crate) fn WithHeaders(mut self, headers: HeaderMap) -> Self {
+        self.headers = headers;
+        self
+    }
+
+    // Explicit caller access only; Debug and Display never expose headers.
+    pub fn Headers(&self) -> &HeaderMap {
+        &self.headers
     }
 
     pub fn Body(&self) -> &[u8] {

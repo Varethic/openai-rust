@@ -1,5 +1,7 @@
 use crate::Files::{ExpiresAfter, FileData, FileObject, FilePurpose};
-use crate::{Client, EncodeSegment, Error, MultipartBody, RawResponse};
+use crate::{
+    BinaryStream, Client, EncodeSegment, Error, MultipartBody, RawResponse, RequestOptions,
+};
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -160,7 +162,12 @@ pub struct UploadPartsResource<'a> {
 }
 
 impl UploadPartsResource<'_> {
-    pub async fn CreateRaw(&self, uploadId: &str, data: FileData) -> Result<RawResponse, Error> {
+    fn PartForm(uploadId: &str, data: FileData) -> Result<(String, MultipartBody), Error> {
+        if uploadId.is_empty() {
+            return Err(Error::InvalidRequest(
+                "Expected a non-empty value for `upload_id` but received ''".into(),
+            ));
+        }
         let path = format!("uploads/{}/parts", EncodeSegment(uploadId)?);
         let body = MultipartBody::New().WithFile(
             PartFieldName,
@@ -168,11 +175,25 @@ impl UploadPartsResource<'_> {
             data.mimeType.as_deref().or(Some(FallbackMime)),
             data.bytes,
         )?;
+        Ok((path, body))
+    }
+    pub async fn CreateRaw(&self, uploadId: &str, data: FileData) -> Result<RawResponse, Error> {
+        let (path, body) = Self::PartForm(uploadId, data)?;
         self.client
             .RequestMultipartRaw(Method::POST, &path, &[], &body)
             .await
     }
-
+    pub async fn OpenCreate(
+        &self,
+        uploadId: &str,
+        data: FileData,
+        options: &RequestOptions,
+    ) -> Result<BinaryStream, Error> {
+        let (path, body) = Self::PartForm(uploadId, data)?;
+        self.client
+            .OpenMultipartRawWithOptions(Method::POST, &path, &[], &body, options)
+            .await
+    }
     pub async fn Create(&self, uploadId: &str, data: FileData) -> Result<UploadPart, Error> {
         self.CreateRaw(uploadId, data).await?.Parse()
     }
@@ -188,8 +209,8 @@ impl Client {
     }
 }
 
-impl UploadsResource<'_> {
-    pub fn Parts(&self) -> UploadPartsResource<'_> {
+impl<'a> UploadsResource<'a> {
+    pub fn Parts(&self) -> UploadPartsResource<'a> {
         UploadPartsResource {
             client: self.client,
         }

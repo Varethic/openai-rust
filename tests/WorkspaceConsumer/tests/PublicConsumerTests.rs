@@ -150,3 +150,17 @@ fn BetaPublic4PublicModule() -> TestResult {
         r#"{"file_id":"fixture","id":"fixture","path":"fixture","size_bytes":1,"type":"file_id"}"#,
     )
 }
+
+#[test]
+fn BetaPublic2PublicModule() -> TestResult {
+    Check::<openai::BetaPublic2Types::GenBetaBetaNamespaceToolReference>(
+        r#"{"name":"fixture","type":"namespace"}"#,
+    )
+}
+
+#[test]
+fn BetaPublic3PublicModule() -> TestResult {
+    Check::<openai::BetaPublic3Types::GenBetaBetaResponseMcpCallArgumentsDoneEvent>(
+        r#"{"agent":{"agent_name":"fixture"},"arguments":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call_arguments.done"}"#,
+    )
+}

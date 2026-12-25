@@ -1,0 +1,2927 @@
+// Native source-derived codec and presence assertions.
+use openai::BetaPublic3Types::*;
+use serde::Serialize;
+use serde::de::DeserializeOwned;
+use serde_json::Value;
+fn Subset(actual: &Value, expected: &Value) -> bool {
+    match expected {
+        Value::Object(m) => actual.as_object().is_some_and(|a| {
+            m.iter()
+                .all(|(k, v)| a.get(k).is_some_and(|item| Subset(item, v)))
+        }),
+        Value::Array(v) => actual
+            .as_array()
+            .is_some_and(|a| a.len() == v.len() && a.iter().zip(v).all(|(a, e)| Subset(a, e))),
+        _ => actual == expected,
+    }
+}
+fn Check<T: DeserializeOwned + Serialize>(
+    sample: &str,
+    required: &[&str],
+    nullable: &[&str],
+    optionalNonNull: &[&str],
+    requiredNonNull: &[&str],
+) {
+    let expected: Value = serde_json::from_str(sample).unwrap();
+    let parsed: T = serde_json::from_value(expected.clone())
+        .unwrap_or_else(|error| panic!("Model fixture rejected: {error}"));
+    let wire = serde_json::to_value(parsed).unwrap();
+    assert!(Subset(&wire, &expected));
+    for key in required {
+        let mut v = expected.clone();
+        v.as_object_mut().unwrap().remove(*key);
+        assert!(
+            serde_json::from_value::<T>(v).is_err(),
+            "Missing required: {key}"
+        );
+    }
+    for key in nullable {
+        let mut v = expected.clone();
+        v[*key] = Value::Null;
+        assert!(
+            serde_json::from_value::<T>(v).is_ok(),
+            "Required nullable: {key}"
+        );
+    }
+    for key in optionalNonNull.iter().chain(requiredNonNull) {
+        let mut v = expected.clone();
+        v[*key] = Value::Null;
+        assert!(
+            serde_json::from_value::<T>(v).is_err(),
+            "Explicit null not allowed: {key}"
+        );
+    }
+}
+#[test]
+fn PublicBetaPublic3ShapeD8948A1D7AB1336F() {
+    Check::<GenBetaBetaResponseMcpCallArgumentsDoneEvent>(
+        r#"{"arguments":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call_arguments.done","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "arguments",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "arguments",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeC930F7FDF74882EA() {
+    Check::<GenBetaBetaResponseMcpCallCompletedEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call.completed","agent":{"agent_name":"fixture"}}"#,
+        &["item_id", "output_index", "sequence_number", "type"],
+        &[],
+        &[],
+        &["item_id", "output_index", "sequence_number", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeF7B0E9D5E41F1BA5() {
+    Check::<GenBetaBetaResponseMcpCallFailedEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call.failed","agent":{"agent_name":"fixture"}}"#,
+        &["item_id", "output_index", "sequence_number", "type"],
+        &[],
+        &[],
+        &["item_id", "output_index", "sequence_number", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeBF61E6AD1368B5A2() {
+    Check::<GenBetaBetaResponseMcpCallInProgressEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call.in_progress","agent":{"agent_name":"fixture"}}"#,
+        &["item_id", "output_index", "sequence_number", "type"],
+        &[],
+        &[],
+        &["item_id", "output_index", "sequence_number", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape101260F9DFC338B3() {
+    Check::<GenBetaBetaResponseMcpListToolsCompletedEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_list_tools.completed","agent":{"agent_name":"fixture"}}"#,
+        &["item_id", "output_index", "sequence_number", "type"],
+        &[],
+        &[],
+        &["item_id", "output_index", "sequence_number", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeB9AAB9E87B96064B() {
+    Check::<GenBetaBetaResponseMcpListToolsFailedEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_list_tools.failed","agent":{"agent_name":"fixture"}}"#,
+        &["item_id", "output_index", "sequence_number", "type"],
+        &[],
+        &[],
+        &["item_id", "output_index", "sequence_number", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape76E34152BE74AED2() {
+    Check::<GenBetaBetaResponseMcpListToolsInProgressEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_list_tools.in_progress","agent":{"agent_name":"fixture"}}"#,
+        &["item_id", "output_index", "sequence_number", "type"],
+        &[],
+        &[],
+        &["item_id", "output_index", "sequence_number", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape4279BBF8A6DD342B() {
+    Check::<GenBetaBetaResponseMediaUserMessage>(
+        r#"{"content":[{"fixture":true}],"role":"user","type":"message"}"#,
+        &["content", "role"],
+        &[],
+        &[],
+        &["role"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape7D9440C100679CD2() {
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","content":[{"fixture":true}],"role":"assistant","status":"in_progress","type":"message","agent":{"agent_name":"fixture"},"phase":"commentary"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","queries":["fixture"],"status":"in_progress","type":"file_search_call","agent":{"agent_name":"fixture"},"results":[{"attributes":{"fixture":{"fixture":true}},"file_id":"fixture","filename":"fixture","score":0.5,"text":"fixture"}]}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"arguments":"fixture","call_id":"fixture","name":"fixture","type":"function_call","id":"fixture","agent":{"agent_name":"fixture"},"async":true,"caller":{"fixture":true},"namespace":"fixture","status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","output":"fixture","status":"in_progress","type":"function_call_output","agent":{"agent_name":"fixture"},"call_id":"fixture","caller":{"fixture":true},"created_by":"fixture","name":"fixture","namespace":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","author":"fixture","content":[{"fixture":true}],"recipient":"fixture","type":"agent_message","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","action":"spawn_agent","arguments":"fixture","call_id":"fixture","type":"multi_agent_call","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","action":"spawn_agent","call_id":"fixture","output":[{"annotations":[{"fixture":true}],"text":"fixture","type":"output_text","logprobs":[{"fixture":true}]}],"type":"multi_agent_call_output","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","action":{"fixture":true},"status":"in_progress","type":"web_search_call","agent":{"agent_name":"fixture"},"results":[{"fixture":true}]}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","pending_safety_checks":[{"id":"fixture","code":"fixture","message":"fixture"}],"status":"in_progress","type":"computer_call","action":{"fixture":true},"actions":[{"fixture":true}],"agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","output":{"type":"computer_screenshot","file_id":"fixture","image_url":"fixture"},"status":"completed","type":"computer_call_output","acknowledged_safety_checks":[{"id":"fixture","code":"fixture","message":"fixture"}],"agent":{"agent_name":"fixture"},"created_by":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","summary":[{"text":"fixture","type":"summary_text"}],"type":"reasoning","agent":{"agent_name":"fixture"},"content":[{"text":"fixture","type":"reasoning_text"}],"encrypted_content":"fixture","status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","deadline":"fixture","reason":"activated","type":"reasoning_deadline","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","current_time":"fixture","type":"current_time_reminder","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","type":"clock_call","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","output":"fixture","type":"clock_call_output","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","code":"fixture","fingerprint":"fixture","type":"program","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","result":"fixture","status":"completed","type":"program_output","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","arguments":{"fixture":true},"call_id":"fixture","execution":"server","status":"in_progress","type":"tool_search_call","agent":{"agent_name":"fixture"},"created_by":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","execution":"server","status":"in_progress","tools":[{"fixture":true}],"type":"tool_search_output","agent":{"agent_name":"fixture"},"created_by":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","role":"unknown","tools":[{"fixture":true}],"type":"additional_tools","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","encrypted_content":"fixture","type":"compaction","agent":{"agent_name":"fixture"},"created_by":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","result":"fixture","status":"in_progress","type":"image_generation_call","action":"generate","agent":{"agent_name":"fixture"},"background":"transparent","error":{"code":"fixture","message":"fixture","param":"fixture","type":"fixture","moderation_details":{"categories":["fixture"],"moderation_stage":"input"}},"output_format":"png","quality":"low","revised_prompt":"fixture","size":"fixture","svg_usage":{"input_tokens":1,"model":"fixture","output_tokens":1,"reasoning_tokens":1,"total_tokens":1}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","code":"fixture","container_id":"fixture","outputs":[{"fixture":true}],"status":"in_progress","type":"code_interpreter_call","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","action":{"command":["fixture"],"env":{"fixture":"fixture"},"type":"exec","timeout_ms":1,"user":"fixture","working_directory":"fixture"},"call_id":"fixture","status":"in_progress","type":"local_shell_call","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","output":"fixture","type":"local_shell_call_output","agent":{"agent_name":"fixture"},"status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","action":{"commands":["fixture"],"max_output_length":1,"timeout_ms":1},"call_id":"fixture","environment":{"fixture":true},"status":"in_progress","type":"shell_call","agent":{"agent_name":"fixture"},"caller":{"fixture":true},"created_by":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","max_output_length":1,"output":[{"outcome":{"fixture":true},"stderr":"fixture","stdout":"fixture","created_by":"fixture"}],"status":"in_progress","type":"shell_call_output","agent":{"agent_name":"fixture"},"caller":{"fixture":true},"created_by":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","operation":{"fixture":true},"status":"in_progress","type":"apply_patch_call","agent":{"agent_name":"fixture"},"caller":{"fixture":true},"created_by":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","status":"completed","type":"apply_patch_call_output","agent":{"agent_name":"fixture"},"caller":{"fixture":true},"created_by":"fixture","output":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","arguments":"fixture","name":"fixture","server_label":"fixture","type":"mcp_call","agent":{"agent_name":"fixture"},"approval_request_id":"fixture","error":{"fixture":true},"output":"fixture","status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","server_label":"fixture","tools":[{"input_schema":{"fixture":true},"name":"fixture","annotations":{"fixture":true},"description":"fixture"}],"type":"mcp_list_tools","agent":{"agent_name":"fixture"},"error":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","arguments":"fixture","name":"fixture","server_label":"fixture","type":"mcp_approval_request","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","approval_request_id":"fixture","approve":true,"type":"mcp_approval_response","agent":{"agent_name":"fixture"},"reason":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"call_id":"fixture","input":"fixture","name":"fixture","type":"custom_tool_call","id":"fixture","agent":{"agent_name":"fixture"},"async":true,"caller":{"fixture":true},"namespace":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"call_id":"fixture","output":"fixture","type":"custom_tool_call_output","id":"fixture","agent":{"agent_name":"fixture"},"caller":{"fixture":true},"status":"in_progress","created_by":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","execution":"client","type":"video_metadata_call","agent":{"agent_name":"fixture"},"file_id":"fixture","video_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","execution":"client","output":{"fixture":true},"type":"video_metadata_call_output","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","status":"in_progress","type":"video_read_call","agent":{"agent_name":"fixture"},"compression":0.5,"end_seconds":0.5,"execution":"client","file_id":"fixture","frames":{"fps":0.5,"crop":{"height":1,"width":1,"x":1,"y":1},"size":{"height":1,"width":1}},"modalities":["frames"],"start_seconds":0.5,"video_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","execution":"client","status":"in_progress","type":"video_read_call_output","agent":{"agent_name":"fixture"},"output":{"fixture":true}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseOutputItem>(
+        r#"{"id":"fixture","type":"configuration_update","agent":{"agent_name":"fixture"},"reasoning":{"effort":"none","experimental":{"persistent":{"fixture":true}}},"text":{"format":{"fixture":true}},"tools":{"fixture":true}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape1617F8A491ED6313() {
+    Check::<GenBetaBetaResponseOutputItemAddedEvent>(
+        r#"{"item":{"fixture":true},"output_index":1,"sequence_number":1,"type":"response.output_item.added","agent":{"agent_name":"fixture"}}"#,
+        &["item", "output_index", "sequence_number", "type"],
+        &[],
+        &[],
+        &["output_index", "sequence_number", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape5AB23E7B7CBB337D() {
+    Check::<GenBetaBetaResponseOutputItemDoneEvent>(
+        r#"{"item":{"fixture":true},"output_index":1,"sequence_number":1,"type":"response.output_item.done","agent":{"agent_name":"fixture"}}"#,
+        &["item", "output_index", "sequence_number", "type"],
+        &[],
+        &[],
+        &["output_index", "sequence_number", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape08AF337E3082FA11() {
+    Check::<GenBetaBetaResponseOutputMessage>(
+        r#"{"id":"fixture","content":[{"fixture":true}],"role":"assistant","status":"in_progress","type":"message","agent":{"agent_name":"fixture"},"phase":"commentary"}"#,
+        &["id", "content", "role", "status", "type"],
+        &[],
+        &[],
+        &["id", "role", "status", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape7B33321BA3A2BF06() {
+    Check::<GenBetaBetaResponseOutputRefusal>(
+        r#"{"refusal":"fixture","type":"refusal"}"#,
+        &["refusal", "type"],
+        &[],
+        &[],
+        &["refusal", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeAA47BB0FA9D95CED() {
+    Check::<GenBetaBetaResponseOutputText>(
+        r#"{"annotations":[{"fixture":true}],"text":"fixture","type":"output_text","logprobs":[{"fixture":true}]}"#,
+        &["annotations", "text", "type"],
+        &[],
+        &[],
+        &["text", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape3A0FDDBE9145DBA8() {
+    Check::<GenBetaBetaResponseOutputTextAnnotationAddedEvent>(
+        r#"{"annotation":{"file_id":"fixture","filename":"fixture","index":1,"type":"file_citation"},"annotation_index":1,"content_index":1,"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.output_text.annotation.added","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "annotation_index",
+            "content_index",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "annotation_index",
+            "content_index",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape541FE998414627C9() {
+    Check::<GenBetaBetaResponseQueuedEvent>(
+        r#"{"response":{"id":"fixture","access_programs":{"cyber":"standard"},"created_at":0.5,"error":{"code":"server_error","message":"fixture","misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"incomplete_details":{"reason":"max_output_tokens"},"instructions":"fixture","metadata":{"fixture":"fixture"},"model":"fixture","object":"response","output":[{"fixture":true}],"parallel_tool_calls":true,"temperature":0.5,"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"background":true,"completed_at":0.5,"conversation":{"id":"fixture"},"image":{"context_compression":"enabled"},"input_transformations":[{"id":"fixture","action":"removed","reason":"organization_mismatch","type":"reasoning"}],"max_output_tokens":1,"max_tool_calls":1,"moderation":{"input":{"fixture":true},"output":{"fixture":true}},"previous_response_id":"fixture","prompt":{"id":"fixture","variables":{"fixture":{"fixture":true}},"version":"fixture"},"prompt_cache_diagnostics":{"fixture":true},"prompt_cache_key":"fixture","prompt_cache_options":{"mode":"implicit","ttl":"30m","comparison_response_id":"fixture"},"prompt_cache_retention":"in_memory","reasoning":{"context":"auto","effort":"none","experimental":{"persistent":{"fixture":true}},"generate_summary":"auto","mode":"fixture","summary":"auto"},"safety_identifier":"fixture","service_tier":"auto","status":"completed","text":{"format":{"fixture":true},"verbosity":"low"},"tool_usage":{"image_gen":{"input_tokens":1,"input_tokens_details":{"fixture":true},"output_tokens":1,"total_tokens":1,"cached_tokens":1,"cached_tokens_details":{"fixture":true},"output_tokens_details":{"fixture":true}},"web_search":{"num_requests":1}},"top_logprobs":1,"truncation":"auto","usage":{"input_tokens":1,"input_tokens_details":{"cache_write_tokens":1,"cached_tokens":1,"cache_write_tokens_details":{"fixture":true}},"output_tokens":1,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":1},"user":"fixture"},"sequence_number":1,"type":"response.queued","agent":{"agent_name":"fixture"}}"#,
+        &["response", "sequence_number", "type"],
+        &[],
+        &[],
+        &["sequence_number", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeE672901DF80B5AE6() {
+    Check::<GenBetaBetaResponseReasoningDeadline>(
+        r#"{"id":"fixture","deadline":"fixture","reason":"activated","type":"reasoning_deadline","agent":{"agent_name":"fixture"}}"#,
+        &["id", "deadline", "reason", "type"],
+        &[],
+        &[],
+        &["id", "deadline", "reason", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape18798F68A6D2C33C() {
+    Check::<GenBetaBetaResponseReasoningDeadlineParam>(
+        r#"{"id":"fixture","deadline":"fixture","reason":"activated","type":"reasoning_deadline"}"#,
+        &["id", "deadline", "reason", "type"],
+        &[],
+        &[],
+        &["id", "deadline", "reason", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeE6A0C7113455686E() {
+    Check::<GenBetaBetaResponseReasoningItem>(
+        r#"{"id":"fixture","summary":[{"text":"fixture","type":"summary_text"}],"type":"reasoning","agent":{"agent_name":"fixture"},"content":[{"text":"fixture","type":"reasoning_text"}],"encrypted_content":"fixture","status":"in_progress"}"#,
+        &["id", "summary", "type"],
+        &[],
+        &[],
+        &["id", "summary", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeA5934A0E2F95DDF6() {
+    Check::<GenBetaBetaResponseReasoningSummaryPartAddedEvent>(
+        r#"{"item_id":"fixture","output_index":1,"part":{"text":"fixture","type":"summary_text"},"sequence_number":1,"summary_index":1,"type":"response.reasoning_summary_part.added","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "item_id",
+            "output_index",
+            "part",
+            "sequence_number",
+            "summary_index",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "item_id",
+            "output_index",
+            "part",
+            "sequence_number",
+            "summary_index",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape9D6CD7000576F5AB() {
+    Check::<GenBetaBetaResponseReasoningSummaryPartDoneEvent>(
+        r#"{"item_id":"fixture","output_index":1,"part":{"text":"fixture","type":"summary_text"},"sequence_number":1,"summary_index":1,"type":"response.reasoning_summary_part.done","agent":{"agent_name":"fixture"},"status":"incomplete"}"#,
+        &[
+            "item_id",
+            "output_index",
+            "part",
+            "sequence_number",
+            "summary_index",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "item_id",
+            "output_index",
+            "part",
+            "sequence_number",
+            "summary_index",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape635A400FB1949F5F() {
+    Check::<GenBetaBetaResponseReasoningSummaryTextDeltaEvent>(
+        r#"{"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"summary_index":1,"type":"response.reasoning_summary_text.delta","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "delta",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "summary_index",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "delta",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "summary_index",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape424929101B11EA2F() {
+    Check::<GenBetaBetaResponseReasoningSummaryTextDoneEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"summary_index":1,"text":"fixture","type":"response.reasoning_summary_text.done","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "summary_index",
+            "text",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "summary_index",
+            "text",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape29F881A36C877C56() {
+    Check::<GenBetaBetaResponseReasoningTextDeltaEvent>(
+        r#"{"content_index":1,"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.reasoning_text.delta","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "content_index",
+            "delta",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "content_index",
+            "delta",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape80489A3F63BBD4F9() {
+    Check::<GenBetaBetaResponseReasoningTextDoneEvent>(
+        r#"{"content_index":1,"item_id":"fixture","output_index":1,"sequence_number":1,"text":"fixture","type":"response.reasoning_text.done","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "content_index",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "text",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "content_index",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "text",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeE11789A50B5E7266() {
+    Check::<GenBetaBetaResponseRefusalDeltaEvent>(
+        r#"{"content_index":1,"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.refusal.delta","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "content_index",
+            "delta",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "content_index",
+            "delta",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape9ED22445873C9E23() {
+    Check::<GenBetaBetaResponseRefusalDoneEvent>(
+        r#"{"content_index":1,"item_id":"fixture","output_index":1,"refusal":"fixture","sequence_number":1,"type":"response.refusal.done","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "content_index",
+            "item_id",
+            "output_index",
+            "refusal",
+            "sequence_number",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "content_index",
+            "item_id",
+            "output_index",
+            "refusal",
+            "sequence_number",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeB63808BBF2C20E53() {
+    Check::<GenBetaBetaResponseReturnedInputAudio>(
+        r#"{"type":"input_audio","audio_url":"fixture","file_id":"fixture","format":{"type":"fixture","sample_rate":1},"prompt_cache_breakpoint":{"mode":"explicit","ttl":"30m"}}"#,
+        &["type"],
+        &[],
+        &[],
+        &["type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape2CEE4A4B0767B643() {
+    Check::<PublicBetaBetaResponseReturnedInputContent>(
+        r#"{"text":"fixture","type":"input_text","prompt_cache_breakpoint":{"mode":"explicit","ttl":"30m"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeD44C40DA93598A12() {
+    Check::<GenBetaBetaResponseReturnedVideoReference>(
+        r#"{"execution":"client","type":"input_video_reference","file_id":"fixture","prompt_cache_breakpoint":{"mode":"explicit","ttl":"30m"},"video_id":"fixture"}"#,
+        &["execution", "type"],
+        &[],
+        &[],
+        &["execution", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape3175B47587CE9CB4() {
+    Check::<GenBetaBetaResponseShellCallCommandAddedEvent>(
+        r#"{"command":"fixture","command_index":1,"output_index":1,"sequence_number":1,"type":"response.shell_call_command.added","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "command",
+            "command_index",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "command",
+            "command_index",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeCEB3925E38C7E8C8() {
+    Check::<GenBetaBetaResponseShellCallCommandDeltaEvent>(
+        r#"{"command_index":1,"delta":"fixture","output_index":1,"sequence_number":1,"type":"response.shell_call_command.delta","agent":{"agent_name":"fixture"},"obfuscation":"fixture"}"#,
+        &[
+            "command_index",
+            "delta",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "command_index",
+            "delta",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape5DA8562B475067E1() {
+    Check::<GenBetaBetaResponseShellCallCommandDoneEvent>(
+        r#"{"command":"fixture","command_index":1,"output_index":1,"sequence_number":1,"type":"response.shell_call_command.done","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "command",
+            "command_index",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "command",
+            "command_index",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape6B153CE01D91CC85() {
+    Check::<GenBetaBetaResponseShellCallOutputContentDeltaEvent>(
+        r#"{"command_index":1,"delta":{"stderr":"fixture","stdout":"fixture"},"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.shell_call_output_content.delta","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "command_index",
+            "delta",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "command_index",
+            "delta",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeED58227586BACBAE() {
+    Check::<GenBetaBetaResponseShellCallOutputContentDoneEvent>(
+        r#"{"command_index":1,"item_id":"fixture","output":[{"outcome":{"fixture":true},"stderr":"fixture","stdout":"fixture","created_by":"fixture"}],"output_index":1,"sequence_number":1,"type":"response.shell_call_output_content.done","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "command_index",
+            "item_id",
+            "output",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "command_index",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape70B92B64DC7E58F6() {
+    Check::<PublicBetaBetaResponseStatus>(r#""completed""#, &[], &[], &[], &[]);
+    Check::<PublicBetaBetaResponseStatus>(r#""failed""#, &[], &[], &[], &[]);
+    Check::<PublicBetaBetaResponseStatus>(r#""in_progress""#, &[], &[], &[], &[]);
+    Check::<PublicBetaBetaResponseStatus>(r#""cancelled""#, &[], &[], &[], &[]);
+    Check::<PublicBetaBetaResponseStatus>(r#""queued""#, &[], &[], &[], &[]);
+    Check::<PublicBetaBetaResponseStatus>(r#""incomplete""#, &[], &[], &[], &[]);
+}
+#[test]
+fn PublicBetaPublic3ShapeFF13B855F560E49C() {
+    Check::<GenBetaBetaResponseSteerAcceptedEvent>(
+        r#"{"sequence_number":1,"steer":{"id":"fixture","previous_response_id":"fixture"},"type":"response.steer.accepted","stream_id":"fixture"}"#,
+        &["sequence_number", "steer", "type"],
+        &[],
+        &[],
+        &["sequence_number", "steer", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape1BA8E2E89CFAA124() {
+    Check::<PublicBetaBetaResponseSteerErrorCode>(r#""fixture""#, &[], &[], &[], &[]);
+}
+#[test]
+fn PublicBetaPublic3Shape6E03BDD36429C8D6() {
+    Check::<GenBetaBetaResponseSteerEvent>(
+        r#"{"input":"fixture","previous_response_id":"fixture","type":"response.steer"}"#,
+        &["input", "previous_response_id", "type"],
+        &[],
+        &[],
+        &["previous_response_id", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeF443EEC3B33A2442() {
+    Check::<GenBetaBetaResponseSteerFailedEvent>(
+        r#"{"error":{"code":"fixture","message":"fixture","type":"invalid_request_error"},"sequence_number":1,"steer":{"input":"fixture","previous_response_id":"fixture","id":"fixture"},"type":"response.steer.failed","stream_id":"fixture"}"#,
+        &["error", "sequence_number", "steer", "type"],
+        &[],
+        &[],
+        &["error", "sequence_number", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeE3E88F9ED0A110BB() {
+    Check::<PublicBetaBetaResponseSteerInput>(r#""fixture""#, &[], &[], &[], &[]);
+}
+#[test]
+fn PublicBetaPublic3Shape62A524B2F1FA2D7B() {
+    Check::<PublicBetaBetaResponseSteerInputContent>(
+        r#"{"text":"fixture","type":"input_text","prompt_cache_breakpoint":{"mode":"explicit","ttl":"30m"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape2D3A661664CCDB92() {
+    Check::<GenBetaBetaResponseSteerPendingEvent>(
+        r#"{"reason":"fixture","required_input":[{"fixture":true}],"sequence_number":1,"steer":{"id":"fixture","previous_response_id":"fixture"},"type":"response.steer.pending","stream_id":"fixture"}"#,
+        &[
+            "reason",
+            "required_input",
+            "sequence_number",
+            "steer",
+            "type",
+        ],
+        &[],
+        &[],
+        &["reason", "sequence_number", "steer", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape8F7D88BE8E2932D2() {
+    Check::<PublicBetaBetaResponseSteerPendingReason>(r#""fixture""#, &[], &[], &[], &[]);
+}
+#[test]
+fn PublicBetaPublic3ShapeDAC3CB69777611FF() {
+    Check::<PublicBetaBetaResponseSteerRequiredInput>(
+        r#"{"call_id":"fixture","name":"fixture","type":"function_call_output"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape362E1A3F9BAB8126() {
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"delta":"fixture","sequence_number":1,"type":"response.audio.delta","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"sequence_number":1,"type":"response.audio.done","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"delta":"fixture","sequence_number":1,"type":"response.audio.transcript.delta","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"sequence_number":1,"type":"response.audio.transcript.done","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.code_interpreter_call_code.delta","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"code":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.code_interpreter_call_code.done","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.code_interpreter_call.completed","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.code_interpreter_call.in_progress","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.code_interpreter_call.interpreting","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.compaction.compacting","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"response":{"id":"fixture","access_programs":{"cyber":"standard"},"created_at":0.5,"error":{"code":"server_error","message":"fixture","misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"incomplete_details":{"reason":"max_output_tokens"},"instructions":"fixture","metadata":{"fixture":"fixture"},"model":"fixture","object":"response","output":[{"fixture":true}],"parallel_tool_calls":true,"temperature":0.5,"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"background":true,"completed_at":0.5,"conversation":{"id":"fixture"},"image":{"context_compression":"enabled"},"input_transformations":[{"id":"fixture","action":"removed","reason":"organization_mismatch","type":"reasoning"}],"max_output_tokens":1,"max_tool_calls":1,"moderation":{"input":{"fixture":true},"output":{"fixture":true}},"previous_response_id":"fixture","prompt":{"id":"fixture","variables":{"fixture":{"fixture":true}},"version":"fixture"},"prompt_cache_diagnostics":{"fixture":true},"prompt_cache_key":"fixture","prompt_cache_options":{"mode":"implicit","ttl":"30m","comparison_response_id":"fixture"},"prompt_cache_retention":"in_memory","reasoning":{"context":"auto","effort":"none","experimental":{"persistent":{"fixture":true}},"generate_summary":"auto","mode":"fixture","summary":"auto"},"safety_identifier":"fixture","service_tier":"auto","status":"completed","text":{"format":{"fixture":true},"verbosity":"low"},"tool_usage":{"image_gen":{"input_tokens":1,"input_tokens_details":{"fixture":true},"output_tokens":1,"total_tokens":1,"cached_tokens":1,"cached_tokens_details":{"fixture":true},"output_tokens_details":{"fixture":true}},"web_search":{"num_requests":1}},"top_logprobs":1,"truncation":"auto","usage":{"input_tokens":1,"input_tokens_details":{"cache_write_tokens":1,"cached_tokens":1,"cache_write_tokens_details":{"fixture":true}},"output_tokens":1,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":1},"user":"fixture"},"sequence_number":1,"type":"response.completed","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"content_index":1,"item_id":"fixture","output_index":1,"part":{"fixture":true},"sequence_number":1,"type":"response.content_part.added","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"content_index":1,"item_id":"fixture","output_index":1,"part":{"fixture":true},"sequence_number":1,"type":"response.content_part.done","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"response":{"id":"fixture","access_programs":{"cyber":"standard"},"created_at":0.5,"error":{"code":"server_error","message":"fixture","misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"incomplete_details":{"reason":"max_output_tokens"},"instructions":"fixture","metadata":{"fixture":"fixture"},"model":"fixture","object":"response","output":[{"fixture":true}],"parallel_tool_calls":true,"temperature":0.5,"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"background":true,"completed_at":0.5,"conversation":{"id":"fixture"},"image":{"context_compression":"enabled"},"input_transformations":[{"id":"fixture","action":"removed","reason":"organization_mismatch","type":"reasoning"}],"max_output_tokens":1,"max_tool_calls":1,"moderation":{"input":{"fixture":true},"output":{"fixture":true}},"previous_response_id":"fixture","prompt":{"id":"fixture","variables":{"fixture":{"fixture":true}},"version":"fixture"},"prompt_cache_diagnostics":{"fixture":true},"prompt_cache_key":"fixture","prompt_cache_options":{"mode":"implicit","ttl":"30m","comparison_response_id":"fixture"},"prompt_cache_retention":"in_memory","reasoning":{"context":"auto","effort":"none","experimental":{"persistent":{"fixture":true}},"generate_summary":"auto","mode":"fixture","summary":"auto"},"safety_identifier":"fixture","service_tier":"auto","status":"completed","text":{"format":{"fixture":true},"verbosity":"low"},"tool_usage":{"image_gen":{"input_tokens":1,"input_tokens_details":{"fixture":true},"output_tokens":1,"total_tokens":1,"cached_tokens":1,"cached_tokens_details":{"fixture":true},"output_tokens_details":{"fixture":true}},"web_search":{"num_requests":1}},"top_logprobs":1,"truncation":"auto","usage":{"input_tokens":1,"input_tokens_details":{"cache_write_tokens":1,"cached_tokens":1,"cache_write_tokens_details":{"fixture":true}},"output_tokens":1,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":1},"user":"fixture"},"sequence_number":1,"type":"response.created","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"code":"fixture","message":"fixture","param":"fixture","sequence_number":1,"type":"error","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.file_search_call.completed","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.file_search_call.in_progress","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.file_search_call.searching","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.function_call_arguments.delta","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"arguments":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.function_call_arguments.done","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"command":"fixture","command_index":1,"output_index":1,"sequence_number":1,"type":"response.shell_call_command.added","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"command_index":1,"delta":"fixture","output_index":1,"sequence_number":1,"type":"response.shell_call_command.delta","agent":{"agent_name":"fixture"},"obfuscation":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"command":"fixture","command_index":1,"output_index":1,"sequence_number":1,"type":"response.shell_call_command.done","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"command_index":1,"delta":{"stderr":"fixture","stdout":"fixture"},"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.shell_call_output_content.delta","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"command_index":1,"item_id":"fixture","output":[{"outcome":{"fixture":true},"stderr":"fixture","stdout":"fixture","created_by":"fixture"}],"output_index":1,"sequence_number":1,"type":"response.shell_call_output_content.done","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"response":{"id":"fixture","access_programs":{"cyber":"standard"},"created_at":0.5,"error":{"code":"server_error","message":"fixture","misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"incomplete_details":{"reason":"max_output_tokens"},"instructions":"fixture","metadata":{"fixture":"fixture"},"model":"fixture","object":"response","output":[{"fixture":true}],"parallel_tool_calls":true,"temperature":0.5,"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"background":true,"completed_at":0.5,"conversation":{"id":"fixture"},"image":{"context_compression":"enabled"},"input_transformations":[{"id":"fixture","action":"removed","reason":"organization_mismatch","type":"reasoning"}],"max_output_tokens":1,"max_tool_calls":1,"moderation":{"input":{"fixture":true},"output":{"fixture":true}},"previous_response_id":"fixture","prompt":{"id":"fixture","variables":{"fixture":{"fixture":true}},"version":"fixture"},"prompt_cache_diagnostics":{"fixture":true},"prompt_cache_key":"fixture","prompt_cache_options":{"mode":"implicit","ttl":"30m","comparison_response_id":"fixture"},"prompt_cache_retention":"in_memory","reasoning":{"context":"auto","effort":"none","experimental":{"persistent":{"fixture":true}},"generate_summary":"auto","mode":"fixture","summary":"auto"},"safety_identifier":"fixture","service_tier":"auto","status":"completed","text":{"format":{"fixture":true},"verbosity":"low"},"tool_usage":{"image_gen":{"input_tokens":1,"input_tokens_details":{"fixture":true},"output_tokens":1,"total_tokens":1,"cached_tokens":1,"cached_tokens_details":{"fixture":true},"output_tokens_details":{"fixture":true}},"web_search":{"num_requests":1}},"top_logprobs":1,"truncation":"auto","usage":{"input_tokens":1,"input_tokens_details":{"cache_write_tokens":1,"cached_tokens":1,"cache_write_tokens_details":{"fixture":true}},"output_tokens":1,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":1},"user":"fixture"},"sequence_number":1,"type":"response.in_progress","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"response":{"id":"fixture","access_programs":{"cyber":"standard"},"created_at":0.5,"error":{"code":"server_error","message":"fixture","misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"incomplete_details":{"reason":"max_output_tokens"},"instructions":"fixture","metadata":{"fixture":"fixture"},"model":"fixture","object":"response","output":[{"fixture":true}],"parallel_tool_calls":true,"temperature":0.5,"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"background":true,"completed_at":0.5,"conversation":{"id":"fixture"},"image":{"context_compression":"enabled"},"input_transformations":[{"id":"fixture","action":"removed","reason":"organization_mismatch","type":"reasoning"}],"max_output_tokens":1,"max_tool_calls":1,"moderation":{"input":{"fixture":true},"output":{"fixture":true}},"previous_response_id":"fixture","prompt":{"id":"fixture","variables":{"fixture":{"fixture":true}},"version":"fixture"},"prompt_cache_diagnostics":{"fixture":true},"prompt_cache_key":"fixture","prompt_cache_options":{"mode":"implicit","ttl":"30m","comparison_response_id":"fixture"},"prompt_cache_retention":"in_memory","reasoning":{"context":"auto","effort":"none","experimental":{"persistent":{"fixture":true}},"generate_summary":"auto","mode":"fixture","summary":"auto"},"safety_identifier":"fixture","service_tier":"auto","status":"completed","text":{"format":{"fixture":true},"verbosity":"low"},"tool_usage":{"image_gen":{"input_tokens":1,"input_tokens_details":{"fixture":true},"output_tokens":1,"total_tokens":1,"cached_tokens":1,"cached_tokens_details":{"fixture":true},"output_tokens_details":{"fixture":true}},"web_search":{"num_requests":1}},"top_logprobs":1,"truncation":"auto","usage":{"input_tokens":1,"input_tokens_details":{"cache_write_tokens":1,"cached_tokens":1,"cache_write_tokens_details":{"fixture":true}},"output_tokens":1,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":1},"user":"fixture"},"sequence_number":1,"type":"response.failed","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"response":{"id":"fixture","access_programs":{"cyber":"standard"},"created_at":0.5,"error":{"code":"server_error","message":"fixture","misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"incomplete_details":{"reason":"max_output_tokens"},"instructions":"fixture","metadata":{"fixture":"fixture"},"model":"fixture","object":"response","output":[{"fixture":true}],"parallel_tool_calls":true,"temperature":0.5,"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"background":true,"completed_at":0.5,"conversation":{"id":"fixture"},"image":{"context_compression":"enabled"},"input_transformations":[{"id":"fixture","action":"removed","reason":"organization_mismatch","type":"reasoning"}],"max_output_tokens":1,"max_tool_calls":1,"moderation":{"input":{"fixture":true},"output":{"fixture":true}},"previous_response_id":"fixture","prompt":{"id":"fixture","variables":{"fixture":{"fixture":true}},"version":"fixture"},"prompt_cache_diagnostics":{"fixture":true},"prompt_cache_key":"fixture","prompt_cache_options":{"mode":"implicit","ttl":"30m","comparison_response_id":"fixture"},"prompt_cache_retention":"in_memory","reasoning":{"context":"auto","effort":"none","experimental":{"persistent":{"fixture":true}},"generate_summary":"auto","mode":"fixture","summary":"auto"},"safety_identifier":"fixture","service_tier":"auto","status":"completed","text":{"format":{"fixture":true},"verbosity":"low"},"tool_usage":{"image_gen":{"input_tokens":1,"input_tokens_details":{"fixture":true},"output_tokens":1,"total_tokens":1,"cached_tokens":1,"cached_tokens_details":{"fixture":true},"output_tokens_details":{"fixture":true}},"web_search":{"num_requests":1}},"top_logprobs":1,"truncation":"auto","usage":{"input_tokens":1,"input_tokens_details":{"cache_write_tokens":1,"cached_tokens":1,"cache_write_tokens_details":{"fixture":true}},"output_tokens":1,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":1},"user":"fixture"},"sequence_number":1,"type":"response.incomplete","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item":{"fixture":true},"output_index":1,"sequence_number":1,"type":"response.output_item.added","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item":{"fixture":true},"output_index":1,"sequence_number":1,"type":"response.output_item.done","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"part":{"text":"fixture","type":"summary_text"},"sequence_number":1,"summary_index":1,"type":"response.reasoning_summary_part.added","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"part":{"text":"fixture","type":"summary_text"},"sequence_number":1,"summary_index":1,"type":"response.reasoning_summary_part.done","agent":{"agent_name":"fixture"},"status":"incomplete"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"summary_index":1,"type":"response.reasoning_summary_text.delta","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"summary_index":1,"text":"fixture","type":"response.reasoning_summary_text.done","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"content_index":1,"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.reasoning_text.delta","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"content_index":1,"item_id":"fixture","output_index":1,"sequence_number":1,"text":"fixture","type":"response.reasoning_text.done","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"content_index":1,"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.refusal.delta","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"content_index":1,"item_id":"fixture","output_index":1,"refusal":"fixture","sequence_number":1,"type":"response.refusal.done","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"content_index":1,"delta":"fixture","item_id":"fixture","logprobs":[{"token":"fixture","logprob":0.5,"top_logprobs":[{"fixture":true}]}],"output_index":1,"sequence_number":1,"type":"response.output_text.delta","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"content_index":1,"item_id":"fixture","logprobs":[{"token":"fixture","logprob":0.5,"top_logprobs":[{"fixture":true}]}],"output_index":1,"sequence_number":1,"text":"fixture","type":"response.output_text.done","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.web_search_call.completed","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.web_search_call.in_progress","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.web_search_call.searching","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.image_generation_call.completed","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.image_generation_call.generating","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.image_generation_call.in_progress","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"partial_image_b64":"fixture","partial_image_index":1,"sequence_number":1,"type":"response.image_generation_call.partial_image","agent":{"agent_name":"fixture"},"background":"fixture","output_format":"fixture","quality":"fixture","size":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call_arguments.delta","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"arguments":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call_arguments.done","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call.completed","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call.failed","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call.in_progress","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_list_tools.completed","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_list_tools.failed","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_list_tools.in_progress","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"annotation":{"file_id":"fixture","filename":"fixture","index":1,"type":"file_citation"},"annotation_index":1,"content_index":1,"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.output_text.annotation.added","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"response":{"id":"fixture","access_programs":{"cyber":"standard"},"created_at":0.5,"error":{"code":"server_error","message":"fixture","misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"incomplete_details":{"reason":"max_output_tokens"},"instructions":"fixture","metadata":{"fixture":"fixture"},"model":"fixture","object":"response","output":[{"fixture":true}],"parallel_tool_calls":true,"temperature":0.5,"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"background":true,"completed_at":0.5,"conversation":{"id":"fixture"},"image":{"context_compression":"enabled"},"input_transformations":[{"id":"fixture","action":"removed","reason":"organization_mismatch","type":"reasoning"}],"max_output_tokens":1,"max_tool_calls":1,"moderation":{"input":{"fixture":true},"output":{"fixture":true}},"previous_response_id":"fixture","prompt":{"id":"fixture","variables":{"fixture":{"fixture":true}},"version":"fixture"},"prompt_cache_diagnostics":{"fixture":true},"prompt_cache_key":"fixture","prompt_cache_options":{"mode":"implicit","ttl":"30m","comparison_response_id":"fixture"},"prompt_cache_retention":"in_memory","reasoning":{"context":"auto","effort":"none","experimental":{"persistent":{"fixture":true}},"generate_summary":"auto","mode":"fixture","summary":"auto"},"safety_identifier":"fixture","service_tier":"auto","status":"completed","text":{"format":{"fixture":true},"verbosity":"low"},"tool_usage":{"image_gen":{"input_tokens":1,"input_tokens_details":{"fixture":true},"output_tokens":1,"total_tokens":1,"cached_tokens":1,"cached_tokens_details":{"fixture":true},"output_tokens_details":{"fixture":true}},"web_search":{"num_requests":1}},"top_logprobs":1,"truncation":"auto","usage":{"input_tokens":1,"input_tokens_details":{"cache_write_tokens":1,"cached_tokens":1,"cache_write_tokens_details":{"fixture":true}},"output_tokens":1,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":1},"user":"fixture"},"sequence_number":1,"type":"response.queued","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.custom_tool_call_input.delta","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseStreamEvent>(
+        r#"{"input":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.custom_tool_call_input.done","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeDC5C0BE98EACBFE2() {
+    Check::<GenBetaBetaResponseTextDeltaEvent>(
+        r#"{"content_index":1,"delta":"fixture","item_id":"fixture","logprobs":[{"token":"fixture","logprob":0.5,"top_logprobs":[{"fixture":true}]}],"output_index":1,"sequence_number":1,"type":"response.output_text.delta","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "content_index",
+            "delta",
+            "item_id",
+            "logprobs",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "content_index",
+            "delta",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeE83921BE8D5D3B5B() {
+    Check::<GenBetaBetaResponseTextDoneEvent>(
+        r#"{"content_index":1,"item_id":"fixture","logprobs":[{"token":"fixture","logprob":0.5,"top_logprobs":[{"fixture":true}]}],"output_index":1,"sequence_number":1,"text":"fixture","type":"response.output_text.done","agent":{"agent_name":"fixture"}}"#,
+        &[
+            "content_index",
+            "item_id",
+            "logprobs",
+            "output_index",
+            "sequence_number",
+            "text",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "content_index",
+            "item_id",
+            "output_index",
+            "sequence_number",
+            "text",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape71A4B027CB884CE3() {
+    Check::<GenBetaBetaResponseToolAudio>(
+        r#"{"type":"input_audio","audio_url":"fixture","file_id":"fixture","format":{"type":"fixture","sample_rate":1},"prompt_cache_breakpoint":{"mode":"explicit","ttl":"30m"}}"#,
+        &["type"],
+        &[],
+        &[],
+        &["type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape2B8E471A5CB61F60() {
+    Check::<GenBetaBetaResponseToolSearchCall>(
+        r#"{"id":"fixture","arguments":{"fixture":true},"call_id":"fixture","execution":"server","status":"in_progress","type":"tool_search_call","agent":{"agent_name":"fixture"},"created_by":"fixture"}"#,
+        &["id", "arguments", "execution", "status", "type"],
+        &[],
+        &[],
+        &["id", "execution", "status", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeE5C58579EF618E7A() {
+    Check::<GenBetaBetaResponseToolSearchOutputItem>(
+        r#"{"id":"fixture","call_id":"fixture","execution":"server","status":"in_progress","tools":[{"fixture":true}],"type":"tool_search_output","agent":{"agent_name":"fixture"},"created_by":"fixture"}"#,
+        &["id", "execution", "status", "tools", "type"],
+        &[],
+        &[],
+        &["id", "execution", "status", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape16E63B6D60849871() {
+    Check::<GenBetaBetaResponseToolSearchOutputItemParam>(
+        r#"{"tools":[{"fixture":true}],"type":"tool_search_output","id":"fixture","agent":{"agent_name":"fixture"},"call_id":"fixture","execution":"server","status":"in_progress"}"#,
+        &["tools", "type"],
+        &[],
+        &[],
+        &["type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape2BC8E1DC309EE8EE() {
+    Check::<PublicBetaBetaResponseUserInputContent>(
+        r#"{"text":"fixture","type":"input_text","prompt_cache_breakpoint":{"mode":"explicit","ttl":"30m"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape8F53F03DF5380C1D() {
+    Check::<GenBetaBetaResponseVideoFrameOptions>(
+        r#"{"fps":0.5,"crop":{"height":1,"width":1,"x":1,"y":1},"size":{"height":1,"width":1}}"#,
+        &["fps"],
+        &[],
+        &[],
+        &["fps"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape04E48F4A40A7378B() {
+    Check::<GenBetaBetaResponseVideoMedia>(
+        r#"{"audio":{"start_seconds":0.5,"audio_url":"fixture"},"frames":[{"timestamp_seconds":0.5,"image_url":"fixture"}],"prompt_cache_breakpoint":{"mode":"explicit","ttl":"30m"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape1456A8B89183DB0B() {
+    Check::<GenBetaBetaResponseVideoMediaInput>(
+        r#"{"audio":{"audio_url":"fixture","start_seconds":0.5},"frames":[{"image_url":"fixture","timestamp_seconds":0.5}],"prompt_cache_breakpoint":{"mode":"explicit","ttl":"30m"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape8080CF7847AF406B() {
+    Check::<GenBetaBetaResponseVideoMetadata>(
+        r#"{"duration_seconds":0.5,"has_audio":true,"height":1,"width":1,"source_fps":0.5}"#,
+        &["duration_seconds", "has_audio", "height", "width"],
+        &[],
+        &[],
+        &["duration_seconds", "has_audio", "height", "width"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape147C1796DB5B02D2() {
+    Check::<GenBetaBetaResponseVideoMetadataCall>(
+        r#"{"id":"fixture","call_id":"fixture","execution":"client","type":"video_metadata_call","agent":{"agent_name":"fixture"},"file_id":"fixture","video_id":"fixture"}"#,
+        &["id", "call_id", "execution", "type"],
+        &[],
+        &[],
+        &["id", "call_id", "execution", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape36C437DF5A5129A1() {
+    Check::<GenBetaBetaResponseVideoMetadataCallInput>(
+        r#"{"id":"fixture","call_id":"fixture","execution":"client","type":"video_metadata_call","agent":{"agent_name":"fixture"},"file_id":"fixture","video_id":"fixture"}"#,
+        &["id", "call_id", "execution", "type"],
+        &[],
+        &[],
+        &["id", "call_id", "execution", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeAA2BF5D0EBE09AD1() {
+    Check::<GenBetaBetaResponseVideoMetadataCallOutput>(
+        r#"{"id":"fixture","call_id":"fixture","execution":"client","output":{"fixture":true},"type":"video_metadata_call_output","agent":{"agent_name":"fixture"}}"#,
+        &["id", "call_id", "execution", "output", "type"],
+        &[],
+        &[],
+        &["id", "call_id", "execution", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeC2C3AB6EF9AB0EA7() {
+    Check::<GenBetaBetaResponseVideoMetadataCallOutputInput>(
+        r#"{"call_id":"fixture","output":{"duration_seconds":0.5,"has_audio":true,"height":1,"width":1,"source_fps":0.5},"type":"video_metadata_call_output","id":"fixture","agent":{"agent_name":"fixture"},"execution":"client"}"#,
+        &["call_id", "output", "type"],
+        &[],
+        &[],
+        &["call_id", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeFAE7DD37C673D3B9() {
+    Check::<GenBetaBetaResponseVideoMetadataInput>(
+        r#"{"duration_seconds":0.5,"has_audio":true,"height":1,"width":1,"source_fps":0.5}"#,
+        &["duration_seconds", "has_audio", "height", "width"],
+        &[],
+        &[],
+        &["duration_seconds", "has_audio", "height", "width"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeCF893605B6B55368() {
+    Check::<GenBetaBetaResponseVideoReadCall>(
+        r#"{"id":"fixture","call_id":"fixture","status":"in_progress","type":"video_read_call","agent":{"agent_name":"fixture"},"compression":0.5,"end_seconds":0.5,"execution":"client","file_id":"fixture","frames":{"fps":0.5,"crop":{"height":1,"width":1,"x":1,"y":1},"size":{"height":1,"width":1}},"modalities":["frames"],"start_seconds":0.5,"video_id":"fixture"}"#,
+        &["id", "call_id", "status", "type"],
+        &[],
+        &[],
+        &["id", "call_id", "status", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape7DCC0BBD99973B3F() {
+    Check::<GenBetaBetaResponseVideoReadCallInput>(
+        r#"{"id":"fixture","call_id":"fixture","end_seconds":0.5,"execution":"client","modalities":["frames"],"start_seconds":0.5,"status":"completed","type":"video_read_call","agent":{"agent_name":"fixture"},"compression":0.5,"file_id":"fixture","frames":{"fps":0.5,"crop":{"height":1,"width":1,"x":1,"y":1},"size":{"height":1,"width":1}},"video_id":"fixture"}"#,
+        &[
+            "id",
+            "call_id",
+            "end_seconds",
+            "execution",
+            "modalities",
+            "start_seconds",
+            "status",
+            "type",
+        ],
+        &[],
+        &[],
+        &[
+            "id",
+            "call_id",
+            "end_seconds",
+            "execution",
+            "modalities",
+            "start_seconds",
+            "status",
+            "type",
+        ],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape473538157520602E() {
+    Check::<GenBetaBetaResponseVideoReadCallOutput>(
+        r#"{"id":"fixture","call_id":"fixture","execution":"client","status":"in_progress","type":"video_read_call_output","agent":{"agent_name":"fixture"},"output":{"fixture":true}}"#,
+        &["id", "call_id", "execution", "status", "type"],
+        &[],
+        &[],
+        &["id", "call_id", "execution", "status", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape0B1268A1A77B0263() {
+    Check::<GenBetaBetaResponseVideoReadCallOutputInput>(
+        r#"{"call_id":"fixture","execution":"client","output":{"audio":{"audio_url":"fixture","start_seconds":0.5},"frames":[{"image_url":"fixture","timestamp_seconds":0.5}],"prompt_cache_breakpoint":{"mode":"explicit","ttl":"30m"}},"status":"completed","type":"video_read_call_output","id":"fixture","agent":{"agent_name":"fixture"}}"#,
+        &["call_id", "execution", "output", "status", "type"],
+        &[],
+        &[],
+        &["call_id", "execution", "status", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape7696A0D0C21E99D0() {
+    Check::<GenBetaBetaResponseVideoReadTool>(
+        r#"{"execution":"client","type":"video_read"}"#,
+        &["execution", "type"],
+        &[],
+        &[],
+        &["execution", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeF80802B871A4B534() {
+    Check::<GenBetaBetaResponseWebSearchCallCompletedEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.web_search_call.completed","agent":{"agent_name":"fixture"}}"#,
+        &["item_id", "output_index", "sequence_number", "type"],
+        &[],
+        &[],
+        &["item_id", "output_index", "sequence_number", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape6607AF819BC2A474() {
+    Check::<GenBetaBetaResponseWebSearchCallInProgressEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.web_search_call.in_progress","agent":{"agent_name":"fixture"}}"#,
+        &["item_id", "output_index", "sequence_number", "type"],
+        &[],
+        &[],
+        &["item_id", "output_index", "sequence_number", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape55F4F6774551296A() {
+    Check::<GenBetaBetaResponseWebSearchCallSearchingEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.web_search_call.searching","agent":{"agent_name":"fixture"}}"#,
+        &["item_id", "output_index", "sequence_number", "type"],
+        &[],
+        &[],
+        &["item_id", "output_index", "sequence_number", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape1201E76E20C79415() {
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"content":{"fixture":true},"role":"user","phase":"commentary","type":"message"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"content":[{"fixture":true}],"role":"user","agent":{"agent_name":"fixture"},"status":"in_progress","type":"message"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","content":[{"fixture":true}],"role":"assistant","status":"in_progress","type":"message","agent":{"agent_name":"fixture"},"phase":"commentary"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","queries":["fixture"],"status":"in_progress","type":"file_search_call","agent":{"agent_name":"fixture"},"results":[{"attributes":{"fixture":{"fixture":true}},"file_id":"fixture","filename":"fixture","score":0.5,"text":"fixture"}]}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","call_id":"fixture","pending_safety_checks":[{"id":"fixture","code":"fixture","message":"fixture"}],"status":"in_progress","type":"computer_call","action":{"fixture":true},"actions":[{"fixture":true}],"agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"call_id":"fixture","output":{"type":"computer_screenshot","file_id":"fixture","image_url":"fixture"},"type":"computer_call_output","id":"fixture","acknowledged_safety_checks":[{"id":"fixture","code":"fixture","message":"fixture"}],"agent":{"agent_name":"fixture"},"status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","action":{"fixture":true},"status":"in_progress","type":"web_search_call","agent":{"agent_name":"fixture"},"results":[{"fixture":true}]}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"arguments":"fixture","call_id":"fixture","name":"fixture","type":"function_call","id":"fixture","agent":{"agent_name":"fixture"},"async":true,"caller":{"fixture":true},"namespace":"fixture","status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"output":{"fixture":true},"type":"function_call_output","id":"fixture","agent":{"agent_name":"fixture"},"call_id":"fixture","caller":{"fixture":true},"name":"fixture","namespace":"fixture","status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"author":"fixture","content":[{"fixture":true}],"recipient":"fixture","type":"agent_message","id":"fixture","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"action":"spawn_agent","arguments":"fixture","call_id":"fixture","type":"multi_agent_call","id":"fixture","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"action":"spawn_agent","call_id":"fixture","output":[{"text":"fixture","type":"output_text","annotations":[{"fixture":true}]}],"type":"multi_agent_call_output","id":"fixture","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"arguments":{"fixture":true},"type":"tool_search_call","id":"fixture","agent":{"agent_name":"fixture"},"call_id":"fixture","execution":"server","status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"tools":[{"fixture":true}],"type":"tool_search_output","id":"fixture","agent":{"agent_name":"fixture"},"call_id":"fixture","execution":"server","status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"role":"developer","tools":[{"fixture":true}],"type":"additional_tools","id":"fixture","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"type":"configuration_update","id":"fixture","agent":{"agent_name":"fixture"},"reasoning":{"effort":"none","experimental":{"persistent":{"fixture":true}}},"text":{"format":{"fixture":true}},"tools":{"fixture":true}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","summary":[{"text":"fixture","type":"summary_text"}],"type":"reasoning","agent":{"agent_name":"fixture"},"content":[{"text":"fixture","type":"reasoning_text"}],"encrypted_content":"fixture","status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","deadline":"fixture","reason":"activated","type":"reasoning_deadline"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","current_time":"fixture","type":"current_time_reminder"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","call_id":"fixture","type":"clock_call"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","call_id":"fixture","output":"fixture","type":"clock_call_output"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"encrypted_content":"fixture","type":"compaction","id":"fixture","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","result":"fixture","status":"in_progress","type":"image_generation_call","action":"generate","agent":{"agent_name":"fixture"},"background":"transparent","error":{"code":"fixture","message":"fixture","param":"fixture","type":"fixture","moderation_details":{"categories":["fixture"],"moderation_stage":"input"}},"output_format":"png","quality":"low","revised_prompt":"fixture","size":"fixture","svg_usage":{"input_tokens":1,"model":"fixture","output_tokens":1,"reasoning_tokens":1,"total_tokens":1}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","code":"fixture","container_id":"fixture","outputs":[{"fixture":true}],"status":"in_progress","type":"code_interpreter_call","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","action":{"command":["fixture"],"env":{"fixture":"fixture"},"type":"exec","timeout_ms":1,"user":"fixture","working_directory":"fixture"},"call_id":"fixture","status":"in_progress","type":"local_shell_call","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","output":"fixture","type":"local_shell_call_output","agent":{"agent_name":"fixture"},"status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"action":{"commands":["fixture"],"max_output_length":1,"timeout_ms":1},"call_id":"fixture","type":"shell_call","id":"fixture","agent":{"agent_name":"fixture"},"caller":{"fixture":true},"environment":{"fixture":true},"status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"call_id":"fixture","output":[{"outcome":{"fixture":true},"stderr":"fixture","stdout":"fixture"}],"type":"shell_call_output","id":"fixture","agent":{"agent_name":"fixture"},"caller":{"fixture":true},"max_output_length":1,"status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"call_id":"fixture","operation":{"fixture":true},"status":"in_progress","type":"apply_patch_call","id":"fixture","agent":{"agent_name":"fixture"},"caller":{"fixture":true}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"call_id":"fixture","status":"completed","type":"apply_patch_call_output","id":"fixture","agent":{"agent_name":"fixture"},"caller":{"fixture":true},"output":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","server_label":"fixture","tools":[{"input_schema":{"fixture":true},"name":"fixture","annotations":{"fixture":true},"description":"fixture"}],"type":"mcp_list_tools","agent":{"agent_name":"fixture"},"error":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","arguments":"fixture","name":"fixture","server_label":"fixture","type":"mcp_approval_request","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"approval_request_id":"fixture","approve":true,"type":"mcp_approval_response","id":"fixture","agent":{"agent_name":"fixture"},"reason":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","arguments":"fixture","name":"fixture","server_label":"fixture","type":"mcp_call","agent":{"agent_name":"fixture"},"approval_request_id":"fixture","error":{"fixture":true},"output":"fixture","status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"call_id":"fixture","output":"fixture","type":"custom_tool_call_output","id":"fixture","agent":{"agent_name":"fixture"},"caller":{"fixture":true}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"call_id":"fixture","input":"fixture","name":"fixture","type":"custom_tool_call","id":"fixture","agent":{"agent_name":"fixture"},"async":true,"caller":{"fixture":true},"namespace":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"type":"compaction_trigger","id":"fixture","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","agent":{"agent_name":"fixture"},"type":"item_reference"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","call_id":"fixture","code":"fixture","fingerprint":"fixture","type":"program","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","call_id":"fixture","result":"fixture","status":"completed","type":"program_output","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"content":[{"fixture":true}],"role":"user","type":"message"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"call_id":"fixture","output":[{"fixture":true}],"type":"custom_tool_call_output","id":"fixture","agent":{"agent_name":"fixture"},"caller":{"fixture":true},"status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","call_id":"fixture","execution":"client","type":"video_metadata_call","agent":{"agent_name":"fixture"},"file_id":"fixture","video_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"id":"fixture","call_id":"fixture","end_seconds":0.5,"execution":"client","modalities":["frames"],"start_seconds":0.5,"status":"completed","type":"video_read_call","agent":{"agent_name":"fixture"},"compression":0.5,"file_id":"fixture","frames":{"fps":0.5,"crop":{"height":1,"width":1,"x":1,"y":1},"size":{"height":1,"width":1}},"video_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"call_id":"fixture","output":{"duration_seconds":0.5,"has_audio":true,"height":1,"width":1,"source_fps":0.5},"type":"video_metadata_call_output","id":"fixture","agent":{"agent_name":"fixture"},"execution":"client"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"call_id":"fixture","execution":"client","output":{"audio":{"audio_url":"fixture","start_seconds":0.5},"frames":[{"image_url":"fixture","timestamp_seconds":0.5}],"prompt_cache_breakpoint":{"mode":"explicit","ttl":"30m"}},"status":"completed","type":"video_read_call_output","id":"fixture","agent":{"agent_name":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"content":"fixture","role":"user","agent":{"agent_name":"fixture"},"status":"in_progress","type":"message"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponseWebsocketInputItem>(
+        r#"{"call_id":"fixture","output":[{"fixture":true}],"type":"custom_tool_call_output","id":"fixture","agent":{"agent_name":"fixture"},"caller":{"fixture":true},"status":"in_progress"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape9E64C8952DE17A5F() {
+    Check::<GenBetaBetaResponseWebsocketUserMessage>(
+        r#"{"content":"fixture","role":"user","agent":{"agent_name":"fixture"},"status":"in_progress","type":"message"}"#,
+        &["content", "role"],
+        &[],
+        &[],
+        &["role"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape34C2CF805F6960C6() {
+    Check::<PublicBetaBetaResponsesClientEvent>(
+        r#"{"type":"response.create","access_programs":{"cyber":"standard"},"background":true,"background_options":{"completion_window":"soonest","continuation_id":"fixture"},"context_management":[{"fixture":true}],"conversation":{"fixture":true},"generate":true,"image":{"context_compression":"auto"},"include":[{"fixture":true}],"input":{"fixture":true},"instructions":"fixture","max_output_tokens":1,"max_tool_calls":1,"metadata":{"fixture":"fixture"},"model":"fixture","moderation":{"model":"fixture","policy":{"fixture":true}},"multi_agent":{"enabled":true,"max_concurrent_subagents":1},"parallel_tool_calls":true,"previous_response_id":"fixture","prompt":{"id":"fixture","variables":{"fixture":{"fixture":true}},"version":"fixture"},"prompt_cache_key":"fixture","prompt_cache_options":{"comparison_response_id":"fixture","mode":"implicit","prewarm":true,"ttl":"30m"},"prompt_cache_retention":"in_memory","reasoning":{"context":"auto","effort":"none","experimental":{"fixture":true},"generate_summary":"auto","mode":"fixture","summary":"auto"},"safety_identifier":"fixture","service_tier":{"fixture":true},"storage_routing":{"routing_key":"fixture"},"store":true,"stream":true,"stream_id":"fixture","stream_options":{"include_obfuscation":true},"temperature":0.5,"text":{"format":{"fixture":true},"verbosity":"low"},"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_logprobs":1,"top_p":0.5,"truncation":"auto","user":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeEF33CD95946608D4() {
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"delta":"fixture","sequence_number":1,"type":"response.audio.delta","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"sequence_number":1,"type":"response.audio.done","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"delta":"fixture","sequence_number":1,"type":"response.audio.transcript.delta","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"sequence_number":1,"type":"response.audio.transcript.done","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.code_interpreter_call_code.delta","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"code":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.code_interpreter_call_code.done","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.code_interpreter_call.completed","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.code_interpreter_call.in_progress","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.code_interpreter_call.interpreting","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.compaction.compacting","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"response":{"id":"fixture","access_programs":{"cyber":"standard"},"created_at":0.5,"error":{"code":"server_error","message":"fixture","misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"incomplete_details":{"reason":"max_output_tokens"},"instructions":"fixture","metadata":{"fixture":"fixture"},"model":"fixture","object":"response","output":[{"fixture":true}],"parallel_tool_calls":true,"temperature":0.5,"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"background":true,"completed_at":0.5,"conversation":{"id":"fixture"},"image":{"context_compression":"enabled"},"input_transformations":[{"id":"fixture","action":"removed","reason":"organization_mismatch","type":"reasoning"}],"max_output_tokens":1,"max_tool_calls":1,"moderation":{"input":{"fixture":true},"output":{"fixture":true}},"previous_response_id":"fixture","prompt":{"id":"fixture","variables":{"fixture":{"fixture":true}},"version":"fixture"},"prompt_cache_diagnostics":{"fixture":true},"prompt_cache_key":"fixture","prompt_cache_options":{"mode":"implicit","ttl":"30m","comparison_response_id":"fixture"},"prompt_cache_retention":"in_memory","reasoning":{"context":"auto","effort":"none","experimental":{"persistent":{"fixture":true}},"generate_summary":"auto","mode":"fixture","summary":"auto"},"safety_identifier":"fixture","service_tier":"auto","status":"completed","text":{"format":{"fixture":true},"verbosity":"low"},"tool_usage":{"image_gen":{"input_tokens":1,"input_tokens_details":{"fixture":true},"output_tokens":1,"total_tokens":1,"cached_tokens":1,"cached_tokens_details":{"fixture":true},"output_tokens_details":{"fixture":true}},"web_search":{"num_requests":1}},"top_logprobs":1,"truncation":"auto","usage":{"input_tokens":1,"input_tokens_details":{"cache_write_tokens":1,"cached_tokens":1,"cache_write_tokens_details":{"fixture":true}},"output_tokens":1,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":1},"user":"fixture"},"sequence_number":1,"type":"response.completed","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"content_index":1,"item_id":"fixture","output_index":1,"part":{"fixture":true},"sequence_number":1,"type":"response.content_part.added","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"content_index":1,"item_id":"fixture","output_index":1,"part":{"fixture":true},"sequence_number":1,"type":"response.content_part.done","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"response":{"id":"fixture","access_programs":{"cyber":"standard"},"created_at":0.5,"error":{"code":"server_error","message":"fixture","misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"incomplete_details":{"reason":"max_output_tokens"},"instructions":"fixture","metadata":{"fixture":"fixture"},"model":"fixture","object":"response","output":[{"fixture":true}],"parallel_tool_calls":true,"temperature":0.5,"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"background":true,"completed_at":0.5,"conversation":{"id":"fixture"},"image":{"context_compression":"enabled"},"input_transformations":[{"id":"fixture","action":"removed","reason":"organization_mismatch","type":"reasoning"}],"max_output_tokens":1,"max_tool_calls":1,"moderation":{"input":{"fixture":true},"output":{"fixture":true}},"previous_response_id":"fixture","prompt":{"id":"fixture","variables":{"fixture":{"fixture":true}},"version":"fixture"},"prompt_cache_diagnostics":{"fixture":true},"prompt_cache_key":"fixture","prompt_cache_options":{"mode":"implicit","ttl":"30m","comparison_response_id":"fixture"},"prompt_cache_retention":"in_memory","reasoning":{"context":"auto","effort":"none","experimental":{"persistent":{"fixture":true}},"generate_summary":"auto","mode":"fixture","summary":"auto"},"safety_identifier":"fixture","service_tier":"auto","status":"completed","text":{"format":{"fixture":true},"verbosity":"low"},"tool_usage":{"image_gen":{"input_tokens":1,"input_tokens_details":{"fixture":true},"output_tokens":1,"total_tokens":1,"cached_tokens":1,"cached_tokens_details":{"fixture":true},"output_tokens_details":{"fixture":true}},"web_search":{"num_requests":1}},"top_logprobs":1,"truncation":"auto","usage":{"input_tokens":1,"input_tokens_details":{"cache_write_tokens":1,"cached_tokens":1,"cache_write_tokens_details":{"fixture":true}},"output_tokens":1,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":1},"user":"fixture"},"sequence_number":1,"type":"response.created","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.file_search_call.completed","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.file_search_call.in_progress","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.file_search_call.searching","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.function_call_arguments.delta","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"arguments":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.function_call_arguments.done","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"command":"fixture","command_index":1,"output_index":1,"sequence_number":1,"type":"response.shell_call_command.added","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"command_index":1,"delta":"fixture","output_index":1,"sequence_number":1,"type":"response.shell_call_command.delta","agent":{"agent_name":"fixture"},"obfuscation":"fixture","stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"command":"fixture","command_index":1,"output_index":1,"sequence_number":1,"type":"response.shell_call_command.done","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"command_index":1,"delta":{"stderr":"fixture","stdout":"fixture"},"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.shell_call_output_content.delta","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"command_index":1,"item_id":"fixture","output":[{"outcome":{"fixture":true},"stderr":"fixture","stdout":"fixture","created_by":"fixture"}],"output_index":1,"sequence_number":1,"type":"response.shell_call_output_content.done","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"response":{"id":"fixture","access_programs":{"cyber":"standard"},"created_at":0.5,"error":{"code":"server_error","message":"fixture","misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"incomplete_details":{"reason":"max_output_tokens"},"instructions":"fixture","metadata":{"fixture":"fixture"},"model":"fixture","object":"response","output":[{"fixture":true}],"parallel_tool_calls":true,"temperature":0.5,"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"background":true,"completed_at":0.5,"conversation":{"id":"fixture"},"image":{"context_compression":"enabled"},"input_transformations":[{"id":"fixture","action":"removed","reason":"organization_mismatch","type":"reasoning"}],"max_output_tokens":1,"max_tool_calls":1,"moderation":{"input":{"fixture":true},"output":{"fixture":true}},"previous_response_id":"fixture","prompt":{"id":"fixture","variables":{"fixture":{"fixture":true}},"version":"fixture"},"prompt_cache_diagnostics":{"fixture":true},"prompt_cache_key":"fixture","prompt_cache_options":{"mode":"implicit","ttl":"30m","comparison_response_id":"fixture"},"prompt_cache_retention":"in_memory","reasoning":{"context":"auto","effort":"none","experimental":{"persistent":{"fixture":true}},"generate_summary":"auto","mode":"fixture","summary":"auto"},"safety_identifier":"fixture","service_tier":"auto","status":"completed","text":{"format":{"fixture":true},"verbosity":"low"},"tool_usage":{"image_gen":{"input_tokens":1,"input_tokens_details":{"fixture":true},"output_tokens":1,"total_tokens":1,"cached_tokens":1,"cached_tokens_details":{"fixture":true},"output_tokens_details":{"fixture":true}},"web_search":{"num_requests":1}},"top_logprobs":1,"truncation":"auto","usage":{"input_tokens":1,"input_tokens_details":{"cache_write_tokens":1,"cached_tokens":1,"cache_write_tokens_details":{"fixture":true}},"output_tokens":1,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":1},"user":"fixture"},"sequence_number":1,"type":"response.in_progress","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"response":{"id":"fixture","access_programs":{"cyber":"standard"},"created_at":0.5,"error":{"code":"server_error","message":"fixture","misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"incomplete_details":{"reason":"max_output_tokens"},"instructions":"fixture","metadata":{"fixture":"fixture"},"model":"fixture","object":"response","output":[{"fixture":true}],"parallel_tool_calls":true,"temperature":0.5,"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"background":true,"completed_at":0.5,"conversation":{"id":"fixture"},"image":{"context_compression":"enabled"},"input_transformations":[{"id":"fixture","action":"removed","reason":"organization_mismatch","type":"reasoning"}],"max_output_tokens":1,"max_tool_calls":1,"moderation":{"input":{"fixture":true},"output":{"fixture":true}},"previous_response_id":"fixture","prompt":{"id":"fixture","variables":{"fixture":{"fixture":true}},"version":"fixture"},"prompt_cache_diagnostics":{"fixture":true},"prompt_cache_key":"fixture","prompt_cache_options":{"mode":"implicit","ttl":"30m","comparison_response_id":"fixture"},"prompt_cache_retention":"in_memory","reasoning":{"context":"auto","effort":"none","experimental":{"persistent":{"fixture":true}},"generate_summary":"auto","mode":"fixture","summary":"auto"},"safety_identifier":"fixture","service_tier":"auto","status":"completed","text":{"format":{"fixture":true},"verbosity":"low"},"tool_usage":{"image_gen":{"input_tokens":1,"input_tokens_details":{"fixture":true},"output_tokens":1,"total_tokens":1,"cached_tokens":1,"cached_tokens_details":{"fixture":true},"output_tokens_details":{"fixture":true}},"web_search":{"num_requests":1}},"top_logprobs":1,"truncation":"auto","usage":{"input_tokens":1,"input_tokens_details":{"cache_write_tokens":1,"cached_tokens":1,"cache_write_tokens_details":{"fixture":true}},"output_tokens":1,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":1},"user":"fixture"},"sequence_number":1,"type":"response.failed","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"response":{"id":"fixture","access_programs":{"cyber":"standard"},"created_at":0.5,"error":{"code":"server_error","message":"fixture","misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"incomplete_details":{"reason":"max_output_tokens"},"instructions":"fixture","metadata":{"fixture":"fixture"},"model":"fixture","object":"response","output":[{"fixture":true}],"parallel_tool_calls":true,"temperature":0.5,"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"background":true,"completed_at":0.5,"conversation":{"id":"fixture"},"image":{"context_compression":"enabled"},"input_transformations":[{"id":"fixture","action":"removed","reason":"organization_mismatch","type":"reasoning"}],"max_output_tokens":1,"max_tool_calls":1,"moderation":{"input":{"fixture":true},"output":{"fixture":true}},"previous_response_id":"fixture","prompt":{"id":"fixture","variables":{"fixture":{"fixture":true}},"version":"fixture"},"prompt_cache_diagnostics":{"fixture":true},"prompt_cache_key":"fixture","prompt_cache_options":{"mode":"implicit","ttl":"30m","comparison_response_id":"fixture"},"prompt_cache_retention":"in_memory","reasoning":{"context":"auto","effort":"none","experimental":{"persistent":{"fixture":true}},"generate_summary":"auto","mode":"fixture","summary":"auto"},"safety_identifier":"fixture","service_tier":"auto","status":"completed","text":{"format":{"fixture":true},"verbosity":"low"},"tool_usage":{"image_gen":{"input_tokens":1,"input_tokens_details":{"fixture":true},"output_tokens":1,"total_tokens":1,"cached_tokens":1,"cached_tokens_details":{"fixture":true},"output_tokens_details":{"fixture":true}},"web_search":{"num_requests":1}},"top_logprobs":1,"truncation":"auto","usage":{"input_tokens":1,"input_tokens_details":{"cache_write_tokens":1,"cached_tokens":1,"cache_write_tokens_details":{"fixture":true}},"output_tokens":1,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":1},"user":"fixture"},"sequence_number":1,"type":"response.incomplete","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item":{"fixture":true},"output_index":1,"sequence_number":1,"type":"response.output_item.added","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item":{"fixture":true},"output_index":1,"sequence_number":1,"type":"response.output_item.done","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"part":{"text":"fixture","type":"summary_text"},"sequence_number":1,"summary_index":1,"type":"response.reasoning_summary_part.added","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"part":{"text":"fixture","type":"summary_text"},"sequence_number":1,"summary_index":1,"type":"response.reasoning_summary_part.done","agent":{"agent_name":"fixture"},"status":"incomplete","stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"summary_index":1,"type":"response.reasoning_summary_text.delta","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"summary_index":1,"text":"fixture","type":"response.reasoning_summary_text.done","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"content_index":1,"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.reasoning_text.delta","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"content_index":1,"item_id":"fixture","output_index":1,"sequence_number":1,"text":"fixture","type":"response.reasoning_text.done","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"content_index":1,"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.refusal.delta","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"content_index":1,"item_id":"fixture","output_index":1,"refusal":"fixture","sequence_number":1,"type":"response.refusal.done","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"content_index":1,"delta":"fixture","item_id":"fixture","logprobs":[{"token":"fixture","logprob":0.5,"top_logprobs":[{"fixture":true}]}],"output_index":1,"sequence_number":1,"type":"response.output_text.delta","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"content_index":1,"item_id":"fixture","logprobs":[{"token":"fixture","logprob":0.5,"top_logprobs":[{"fixture":true}]}],"output_index":1,"sequence_number":1,"text":"fixture","type":"response.output_text.done","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.web_search_call.completed","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.web_search_call.in_progress","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.web_search_call.searching","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.image_generation_call.completed","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.image_generation_call.generating","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.image_generation_call.in_progress","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"partial_image_b64":"fixture","partial_image_index":1,"sequence_number":1,"type":"response.image_generation_call.partial_image","agent":{"agent_name":"fixture"},"background":"fixture","output_format":"fixture","quality":"fixture","size":"fixture","stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call_arguments.delta","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"arguments":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call_arguments.done","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call.completed","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call.failed","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_call.in_progress","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_list_tools.completed","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_list_tools.failed","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.mcp_list_tools.in_progress","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"annotation":{"fixture":true},"annotation_index":1,"content_index":1,"item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.output_text.annotation.added","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"response":{"id":"fixture","access_programs":{"cyber":"standard"},"created_at":0.5,"error":{"code":"server_error","message":"fixture","misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}},"param":"fixture","type":"fixture"},"incomplete_details":{"reason":"max_output_tokens"},"instructions":"fixture","metadata":{"fixture":"fixture"},"model":"fixture","object":"response","output":[{"fixture":true}],"parallel_tool_calls":true,"temperature":0.5,"tool_choice":{"fixture":true},"tools":[{"fixture":true}],"top_p":0.5,"background":true,"completed_at":0.5,"conversation":{"id":"fixture"},"image":{"context_compression":"enabled"},"input_transformations":[{"id":"fixture","action":"removed","reason":"organization_mismatch","type":"reasoning"}],"max_output_tokens":1,"max_tool_calls":1,"moderation":{"input":{"fixture":true},"output":{"fixture":true}},"previous_response_id":"fixture","prompt":{"id":"fixture","variables":{"fixture":{"fixture":true}},"version":"fixture"},"prompt_cache_diagnostics":{"fixture":true},"prompt_cache_key":"fixture","prompt_cache_options":{"mode":"implicit","ttl":"30m","comparison_response_id":"fixture"},"prompt_cache_retention":"in_memory","reasoning":{"context":"auto","effort":"none","experimental":{"persistent":{"fixture":true}},"generate_summary":"auto","mode":"fixture","summary":"auto"},"safety_identifier":"fixture","service_tier":"auto","status":"completed","text":{"format":{"fixture":true},"verbosity":"low"},"tool_usage":{"image_gen":{"input_tokens":1,"input_tokens_details":{"fixture":true},"output_tokens":1,"total_tokens":1,"cached_tokens":1,"cached_tokens_details":{"fixture":true},"output_tokens_details":{"fixture":true}},"web_search":{"num_requests":1}},"top_logprobs":1,"truncation":"auto","usage":{"input_tokens":1,"input_tokens_details":{"cache_write_tokens":1,"cached_tokens":1,"cache_write_tokens_details":{"fixture":true}},"output_tokens":1,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":1},"user":"fixture"},"sequence_number":1,"type":"response.queued","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"delta":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.custom_tool_call_input.delta","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"input":"fixture","item_id":"fixture","output_index":1,"sequence_number":1,"type":"response.custom_tool_call_input.done","agent":{"agent_name":"fixture"},"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"error":{"code":"fixture","message":"fixture","param":"fixture","type":"fixture","details":{"buffer_id":"fixture","expires_at":1},"headers":{"fixture":"fixture"},"misalignment":{"detailed_explanation":"fixture","error_type":"fixture","review_target":"fixture","steer":{"fixture":true}}},"type":"error","agent":{"agent_name":"fixture"},"sequence_number":1,"status":1,"stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"sequence_number":1,"steer":{"id":"fixture","previous_response_id":"fixture"},"type":"response.steer.accepted","stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"reason":"fixture","required_input":[{"fixture":true}],"sequence_number":1,"steer":{"id":"fixture","previous_response_id":"fixture"},"type":"response.steer.pending","stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"error":{"code":"fixture","message":"fixture","type":"invalid_request_error"},"sequence_number":1,"steer":{"input":"fixture","previous_response_id":"fixture","id":"fixture"},"type":"response.steer.failed","stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"response_id":"fixture","sequence_number":1,"type":"response.inject.created","stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"error":{"code":"response_already_completed","message":"fixture"},"input":[{"fixture":true}],"response_id":"fixture","sequence_number":1,"type":"response.inject.failed","stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"buffer_id":"fixture","content":{"format":{"fixture":true},"type":"input_audio"},"expires_at":1,"type":"content_part_buffer.created","stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"buffer_id":"fixture","expires_at":1,"type":"content_part_buffer.appended","stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaResponsesServerEvent>(
+        r#"{"buffer_id":"fixture","type":"content_part_buffer.deleted","stream_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape0DBA080AE401EFF2() {
+    Check::<PublicBetaBetaServiceTier>(r#""auto""#, &[], &[], &[], &[]);
+}
+#[test]
+fn PublicBetaPublic3ShapeB8F5067AA073C009() {
+    Check::<GenBetaBetaSkillReference>(
+        r#"{"skill_id":"fixture","type":"skill_reference","version":"fixture"}"#,
+        &["skill_id", "type"],
+        &[],
+        &[],
+        &["skill_id", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeFCCEC513753FFE35() {
+    Check::<PublicBetaBetaTool>(
+        r#"{"name":"fixture","parameters":{"fixture":{"fixture":true}},"strict":true,"type":"function","allowed_callers":["direct"],"async":true,"defer_loading":true,"description":"fixture","output_schema":{"fixture":{"fixture":true}}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaTool>(
+        r#"{"type":"file_search","vector_store_ids":["fixture"],"filters":{"fixture":true},"max_num_results":1,"ranking_options":{"hybrid_search":{"embedding_weight":0.5,"text_weight":0.5},"ranker":"auto","score_threshold":0.5}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaTool>(r#"{"type":"computer"}"#, &[], &[], &[], &[]);
+    Check::<PublicBetaBetaTool>(
+        r#"{"display_height":1,"display_width":1,"environment":"windows","type":"computer_use_preview"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaTool>(
+        r#"{"type":"web_search","external_web_access":true,"filters":{"allowed_domains":["fixture"]},"image_settings":{"caption":true,"max_results":1},"search_content_types":["text"],"search_context_size":"low","user_location":{"city":"fixture","country":"fixture","region":"fixture","timezone":"fixture","type":"approximate"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaTool>(
+        r#"{"server_label":"fixture","type":"mcp","allowed_callers":["direct"],"allowed_tools":{"fixture":true},"authorization":"fixture","connector_id":"connector_dropbox","defer_loading":true,"headers":{"fixture":"fixture"},"require_approval":{"fixture":true},"server_description":"fixture","server_url":"fixture","tunnel_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaTool>(
+        r#"{"container":{"fixture":true},"type":"code_interpreter","allowed_callers":["direct"]}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaTool>(r#"{"type":"clock"}"#, &[], &[], &[], &[]);
+    Check::<PublicBetaBetaTool>(
+        r#"{"type":"programmatic_tool_calling"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaTool>(
+        r#"{"type":"image_generation","action":"generate","background":"transparent","complexity":"low","frame_count":1,"frame_duration_ms":1,"input_fidelity":"high","input_image_mask":{"file_id":"fixture","image_url":"fixture"},"model":"fixture","moderation":"auto","output_compression":1,"output_format":"png","partial_images":1,"quality":"low","size":"fixture","svg":{"model":"fixture","reasoning":{"effort":"none"}}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaTool>(r#"{"type":"local_shell"}"#, &[], &[], &[], &[]);
+    Check::<PublicBetaBetaTool>(
+        r#"{"type":"shell","allowed_callers":["direct"],"environment":{"fixture":true}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaTool>(
+        r#"{"name":"fixture","type":"custom","allowed_callers":["direct"],"async":true,"defer_loading":true,"description":"fixture","format":{"fixture":true}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaTool>(
+        r#"{"description":"fixture","name":"fixture","tools":[{"fixture":true}],"type":"namespace"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaTool>(
+        r#"{"type":"tool_search","description":"fixture","execution":"server","parameters":{"fixture":true}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaTool>(
+        r#"{"type":"web_search_preview","search_content_types":["text"],"search_context_size":"low","user_location":{"type":"approximate","city":"fixture","country":"fixture","region":"fixture","timezone":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaTool>(
+        r#"{"type":"apply_patch","allowed_callers":["direct"]}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaTool>(
+        r#"{"execution":"client","type":"video_read"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeC50DC8C716C0D1E9() {
+    Check::<GenBetaBetaToolChoiceAllowed>(
+        r#"{"mode":"auto","tools":[{"fixture":{"fixture":true}}],"type":"allowed_tools"}"#,
+        &["mode", "tools", "type"],
+        &[],
+        &[],
+        &["mode", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape13ED1D7B559D4596() {
+    Check::<GenBetaBetaToolChoiceApplyPatch>(
+        r#"{"type":"apply_patch"}"#,
+        &["type"],
+        &[],
+        &[],
+        &["type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeD94F2199704C9A30() {
+    Check::<GenBetaBetaToolChoiceCustom>(
+        r#"{"name":"fixture","type":"custom"}"#,
+        &["name", "type"],
+        &[],
+        &[],
+        &["name", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeB29D7CAC87F6059B() {
+    Check::<GenBetaBetaToolChoiceFunction>(
+        r#"{"name":"fixture","type":"function"}"#,
+        &["name", "type"],
+        &[],
+        &[],
+        &["name", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape12C2C55C5B92E620() {
+    Check::<GenBetaBetaToolChoiceMcp>(
+        r#"{"server_label":"fixture","type":"mcp","name":"fixture"}"#,
+        &["server_label", "type"],
+        &[],
+        &[],
+        &["server_label", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeD44CE80394D8EF9C() {
+    Check::<PublicBetaBetaToolChoiceOptions>(r#""none""#, &[], &[], &[], &[]);
+    Check::<PublicBetaBetaToolChoiceOptions>(r#""auto""#, &[], &[], &[], &[]);
+    Check::<PublicBetaBetaToolChoiceOptions>(r#""required""#, &[], &[], &[], &[]);
+}
+#[test]
+fn PublicBetaPublic3ShapeBED16329F449FF15() {
+    Check::<GenBetaBetaToolChoiceShell>(r#"{"type":"shell"}"#, &["type"], &[], &[], &["type"]);
+}
+#[test]
+fn PublicBetaPublic3Shape3CBFE4EA8001ECAE() {
+    Check::<GenBetaBetaToolChoiceTypes>(
+        r#"{"type":"file_search"}"#,
+        &["type"],
+        &[],
+        &[],
+        &["type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeE33F2E990447D0AC() {
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"name":"fixture","type":"function","allowed_callers":["direct"],"async":true,"defer_loading":true,"description":"fixture","output_schema":{"fixture":{"fixture":true}},"parameters":{"fixture":true},"strict":true}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"type":"file_search","vector_store_ids":["fixture"],"filters":{"fixture":true},"max_num_results":1,"ranking_options":{"hybrid_search":{"embedding_weight":0.5,"text_weight":0.5},"ranker":"auto","score_threshold":0.5}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaToolDefinition>(r#"{"type":"computer"}"#, &[], &[], &[], &[]);
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"display_height":1,"display_width":1,"environment":"windows","type":"computer_use_preview"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"type":"web_search","external_web_access":true,"filters":{"allowed_domains":["fixture"]},"image_settings":{"caption":true,"max_results":1},"search_content_types":["text"],"search_context_size":"low","user_location":{"city":"fixture","country":"fixture","region":"fixture","timezone":"fixture","type":"approximate"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"server_label":"fixture","type":"mcp","allowed_callers":["direct"],"allowed_tools":{"fixture":true},"authorization":"fixture","connector_id":"connector_dropbox","defer_loading":true,"headers":{"fixture":"fixture"},"require_approval":{"fixture":true},"server_description":"fixture","server_url":"fixture","tunnel_id":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"container":{"fixture":true},"type":"code_interpreter","allowed_callers":["direct"]}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaToolDefinition>(r#"{"type":"clock"}"#, &[], &[], &[], &[]);
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"type":"programmatic_tool_calling"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"type":"image_generation","action":"generate","background":"transparent","complexity":"low","frame_count":1,"frame_duration_ms":1,"input_fidelity":"high","input_image_mask":{"file_id":"fixture","image_url":"fixture"},"model":"fixture","moderation":"auto","output_compression":1,"output_format":"png","partial_images":1,"quality":"low","size":"fixture","svg":{"model":"fixture","reasoning":{"effort":"none"}}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"type":"shell","allowed_callers":["direct"],"environment":{"fixture":true}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"name":"fixture","type":"custom","allowed_callers":["direct"],"async":true,"defer_loading":true,"description":"fixture","format":{"fixture":true}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"description":"fixture","name":"fixture","tools":[{"fixture":true}],"type":"namespace"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"type":"tool_search","description":"fixture","execution":"server","parameters":{"fixture":true}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"type":"web_search_preview","search_content_types":["text"],"search_context_size":"low","user_location":{"type":"approximate","city":"fixture","country":"fixture","region":"fixture","timezone":"fixture"}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"type":"apply_patch","allowed_callers":["direct"]}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+    Check::<PublicBetaBetaToolDefinition>(
+        r#"{"execution":"client","type":"video_read"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape9B8328B9F4FD9465() {
+    Check::<GenBetaBetaToolDefinitionEntry>(
+        r#"{"definition":{"fixture":true}}"#,
+        &["definition"],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeDAFA761AC3E93012() {
+    Check::<PublicBetaBetaToolReference>(
+        r#"{"name":"fixture","type":"function","namespace":"fixture"}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape1768478C2B6A1339() {
+    Check::<GenBetaBetaToolReferenceEntry>(
+        r#"{"reference":{"name":"fixture","type":"function","namespace":"fixture"}}"#,
+        &["reference"],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape1A8A0DE8327AE201() {
+    Check::<GenBetaBetaToolSearchOutputNamespaceTool>(
+        r#"{"description":"fixture","name":"fixture","tools":[{"fixture":true}],"type":"namespace"}"#,
+        &["description", "name", "tools", "type"],
+        &[],
+        &[],
+        &["description", "name", "type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape593E5D100D9C6BA7() {
+    Check::<GenBetaBetaToolSearchTool>(
+        r#"{"type":"tool_search","description":"fixture","execution":"server","parameters":{"fixture":true}}"#,
+        &["type"],
+        &[],
+        &[],
+        &["type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeE80BDE913D12E83E() {
+    Check::<PublicBetaBetaToolUpdate>(r#"{"replace":[{"fixture":true}]}"#, &[], &[], &[], &[]);
+}
+#[test]
+fn PublicBetaPublic3ShapeDC13847C4D45051C() {
+    Check::<PublicBetaBetaToolUpdateEntry>(
+        r#"{"definition":{"fixture":true}}"#,
+        &[],
+        &[],
+        &[],
+        &[],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape2DB365C89B3E7764() {
+    Check::<GenBetaBetaWebSearchPreviewTool>(
+        r#"{"type":"web_search_preview","search_content_types":["text"],"search_context_size":"low","user_location":{"type":"approximate","city":"fixture","country":"fixture","region":"fixture","timezone":"fixture"}}"#,
+        &["type"],
+        &[],
+        &[],
+        &["type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape8A67B18C6BFAF08B() {
+    Check::<GenBetaBetaWebSearchTool>(
+        r#"{"type":"web_search","external_web_access":true,"filters":{"allowed_domains":["fixture"]},"image_settings":{"caption":true,"max_results":1},"search_content_types":["text"],"search_context_size":"low","user_location":{"city":"fixture","country":"fixture","region":"fixture","timezone":"fixture","type":"approximate"}}"#,
+        &["type"],
+        &[],
+        &[],
+        &["type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeC81033363C44FE9A() {
+    Check::<GenBetaCodeInterpreterTool>(
+        r#"{"type":"code_interpreter"}"#,
+        &["type"],
+        &[],
+        &[],
+        &["type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3Shape179AA8362708316C() {
+    Check::<PublicBetaEnvironment>(r#"{"type":"none"}"#, &[], &[], &[], &[]);
+}
+#[test]
+fn PublicBetaPublic3ShapeFABDC7B52908108F() {
+    Check::<PublicBetaEnvironmentParam>(r#"{"type":"none"}"#, &[], &[], &[], &[]);
+}
+#[test]
+fn PublicBetaPublic3Shape4AA66DA740800955() {
+    Check::<GenBetaFileSearchTool>(
+        r#"{"type":"file_search","file_search":{"max_num_results":1,"ranking_options":{"score_threshold":0.5,"ranker":"auto"}}}"#,
+        &["type"],
+        &[],
+        &[],
+        &["type"],
+    );
+}
+#[test]
+fn PublicBetaPublic3ShapeFC78958F4F917B20() {
+    Check::<GenBetaFunctionTool>(
+        r#"{"function":{"name":"fixture","description":"fixture","parameters":{"fixture":{"fixture":true}},"strict":true},"type":"function"}"#,
+        &["function", "type"],
+        &[],
+        &[],
+        &["type"],
+    );
+}

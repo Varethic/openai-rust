@@ -222,6 +222,16 @@ impl FilesResource<'_> {
             .await
     }
 
+    pub async fn OpenCreate(
+        &self,
+        request: FileCreateRequest,
+        options: &crate::RequestOptions,
+    ) -> Result<BinaryStream, Error> {
+        let body = request.Multipart()?;
+        self.client
+            .OpenMultipartRawWithOptions(Method::POST, "files", &[], &body, options)
+            .await
+    }
     pub async fn Create(&self, request: FileCreateRequest) -> Result<FileObject, Error> {
         self.CreateRaw(request).await?.Parse()
     }

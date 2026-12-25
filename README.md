@@ -4,7 +4,7 @@ An independent, asynchronous OpenAI-compatible SDK written in Rust. It is not an
 
 ## Current scope
 
-Version 0.14.0 extends the internal workspace with two pinned Beta public model cohorts, corrected inherited wire fields and additional exact source-literal transport fixtures. Existing consumers continue to depend on `openai-rust` and import `openai`. **Not complete Python SDK parity.**
+Version 0.15.0 adds the remaining two pinned Beta public model cohorts, an explicit safe Retry-After policy correction and the remaining source-literal transport fixture matrix. All 2,717 native tests, 3 documentation compile tests and 16 independent consumer tests pass on Windows, with formatting, locked offline check, strict Clippy and ten local package verifications. Existing consumers continue to depend on `openai-rust` and import `openai`. **Not complete Python SDK parity.**
 
 - Models: list, retrieve, delete.
 - Responses: create, retrieve, delete, cancel, compact, list input items, count input tokens; create and retrieve SSE.
@@ -25,7 +25,8 @@ Version 0.14.0 extends the internal workspace with two pinned Beta public model 
 - All 30 indexed helper names now have explicit native partial mappings, including eight legacy Assistants compatibility helpers (hosted API sunset August 26, 2026; use [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses) for new integrations) and Agents file selection, upload staging, scoped binary artifacts and subscribe-before-submit owned turn SSE. Automatic tool handlers, full raw/typed event state and Python-specific semantics are not complete.
 - Optional `Client::StrictStable()` typed ordinary request/result plans for 63 existing manual routes, source-literal native raw/open coverage and ordered [structured query serialization](docs/StrictStable.md). Existing ergonomic resource bindings remain; no additional indexed route names.
 - Async authenticated HTTPS transport using reqwest and rustls, explicit config, bounded response bodies, typed errors with raw diagnostic bytes, explicit request options, cursor safeguards, bounded futures, guarded multipart and owned binary streams.
-- Typed common requests and responses, sender-side missing/null/value distinction, selected dynamic extension values, and raw response access. 1,052 of 1,252 indexed source-qualified public type references are mapped, not complete field/runtime parity.
+- Typed common requests and responses, sender-side missing/null/value distinction, selected dynamic extension values, and raw response access. All 1,252 indexed source-qualified public type references have native-tested structural mappings: 645 declared structures, 557 partial structures and 50 actual native structural alternates. This is not complete field/runtime parity.
+- [Retry policy and response metadata](docs/RetryPolicy.md) and [remaining literal source cases](docs/RemainingLiteralCases.md) have native fixture evidence. The scoped whole-definition evidence floor is 2,285/6,078 (37.5946%); 1,624 definitions remain partial. This is not an overall parity percentage.
 - Explicit Azure API-key/bearer, Bedrock bearer, and Vertex bearer configurations with origin-bound credentials, validated endpoint paths and cooperative asynchronous token refresh. See [provider compatibility](docs/Providers.md); no automatic AWS/Google credential discovery, SigV4, workload identity or live provider claim.
 
 ## Use from another Rust crate

@@ -60,3 +60,18 @@ pub(crate) fn MediaForm(value: &Value) -> Result<MultipartBody, Error> {
     }
     Ok(form)
 }
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum NonStreamingFlag {
+    #[default]
+    Omitted,
+    ExplicitFalse,
+}
+impl NonStreamingFlag {
+    pub(crate) fn WireValue(self) -> Option<bool> {
+        match self {
+            Self::Omitted => None,
+            Self::ExplicitFalse => Some(false),
+        }
+    }
+}

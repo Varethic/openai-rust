@@ -1,4 +1,4 @@
-use crate::{Client, Error, RawResponse};
+use crate::{BinaryStream, Client, Error, RawResponse, RequestOptions};
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use reqwest::Method;
@@ -190,6 +190,36 @@ impl WireResponse {
     }
 }
 
+/// Buffered exact wire bytes with the embedding endpoint-specific post-parser.
+pub struct EmbeddingRawResponse {
+    raw: RawResponse,
+    explicitEncoding: bool,
+}
+impl EmbeddingRawResponse {
+    pub fn Raw(&self) -> &RawResponse {
+        &self.raw
+    }
+    pub fn Parse(&self) -> Result<EmbeddingResponse, Error> {
+        self.raw
+            .Parse::<WireResponse>()?
+            .Parsed(self.explicitEncoding)
+    }
+}
+/// Owned response body and endpoint-specific parse rule. The caller reads
+/// the bounded stream; parsing these bytes never performs another request.
+pub struct EmbeddingOpenResponse {
+    stream: BinaryStream,
+    explicitEncoding: bool,
+}
+impl EmbeddingOpenResponse {
+    pub fn Stream(&mut self) -> &mut BinaryStream {
+        &mut self.stream
+    }
+    pub fn ParseBody(&self, bytes: &[u8]) -> Result<EmbeddingResponse, Error> {
+        serde_json::from_slice::<WireResponse>(bytes)?.Parsed(self.explicitEncoding)
+    }
+}
+
 pub struct EmbeddingsResource<'a> {
     client: &'a Client,
 }
@@ -208,13 +238,36 @@ impl EmbeddingsResource<'_> {
             .await
     }
 
+    pub async fn CreateRawParsed(
+        &self,
+        request: &EmbeddingCreateRequest,
+    ) -> Result<EmbeddingRawResponse, Error> {
+        let raw = self.CreateRaw(request).await?;
+        Ok(EmbeddingRawResponse {
+            raw,
+            explicitEncoding: request.encodingFormat.is_some(),
+        })
+    }
+    pub async fn OpenCreate(
+        &self,
+        request: &EmbeddingCreateRequest,
+        options: &RequestOptions,
+    ) -> Result<EmbeddingOpenResponse, Error> {
+        let body = request.Body()?;
+        let stream = self
+            .client
+            .OpenRawWithOptions(Method::POST, "embeddings", &[], Some(&body), options)
+            .await?;
+        Ok(EmbeddingOpenResponse {
+            stream,
+            explicitEncoding: request.encodingFormat.is_some(),
+        })
+    }
     pub async fn Create(
         &self,
         request: &EmbeddingCreateRequest,
     ) -> Result<EmbeddingResponse, Error> {
-        let raw = self.CreateRaw(request).await?;
-        raw.Parse::<WireResponse>()?
-            .Parsed(request.encodingFormat.is_some())
+        self.CreateRawParsed(request).await?.Parse()
     }
 }
 
